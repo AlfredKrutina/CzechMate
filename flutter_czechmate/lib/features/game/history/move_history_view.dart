@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/localization/context_l10n.dart';
 import '../../../core/models/game_snapshot.dart';
+import '../../analysis/move_eval_notifier.dart';
 import '../../connection/board_session_notifier.dart';
+import '../../share/share_from_snapshot.dart';
 import '../state/game_ui_notifier.dart';
+import '../widgets/launcher_copy.dart';
 
 class MoveHistoryView extends ConsumerWidget {
   const MoveHistoryView({super.key});
@@ -18,16 +21,47 @@ class MoveHistoryView extends ConsumerWidget {
     final raw = snap?.history.moves;
     final moves =
         raw == null ? <GameHistoryMove>[] : List<GameHistoryMove>.of(raw);
+    final notifier = ref.read(gameUiNotifierProvider.notifier);
+    final finished = snap?.status.isGameFinished == true;
+    final share = finished && snap != null
+        ? Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => openShareStudio(
+                  context,
+                  snap,
+                  evals: ref.read(moveEvalNotifierProvider).entries,
+                ),
+                icon: const Icon(Icons.ios_share_rounded),
+                label: Text(
+                  LauncherCopy.of(context).shareResult,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          )
+        : null;
     if (moves.isEmpty) {
-      return Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(l10n.moveHistoryEmpty),
-        ),
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(l10n.moveHistoryEmpty),
+            ),
+          ),
+          if (share != null) share,
+        ],
       );
     }
-    final notifier = ref.read(gameUiNotifierProvider.notifier);
-    return Card(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Card(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxHeight: 220),
         child: ListView.builder(
@@ -72,7 +106,10 @@ class MoveHistoryView extends ConsumerWidget {
             );
           },
         ),
-      ),
+          ),
+        ),
+        if (share != null) share,
+      ],
     );
   }
 }

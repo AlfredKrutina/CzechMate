@@ -110,19 +110,34 @@ class FirmwareManifest {
     required this.version,
     required this.url,
     this.changelog,
+    this.sha256,
   });
 
   final String version;
   final String url;
   final String? changelog;
 
+  /// Lower-case hex SHA-256 of the `.bin`. Null on manifests that predate Wave 1.
+  final String? sha256;
+
+  bool get hasSha256 => sha256 != null && sha256!.isNotEmpty;
+
   factory FirmwareManifest.fromJson(Map<String, dynamic> json) {
     return FirmwareManifest(
       version: (json['version'] as String?)?.trim() ?? '',
       url: (json['url'] as String?)?.trim() ?? '',
       changelog: json['changelog'] as String?,
+      sha256: _manifestSha256(json['sha256']),
     );
   }
+}
+
+String? _manifestSha256(Object? raw) {
+  if (raw is! String) return null;
+  var t = raw.trim().toLowerCase();
+  if (t.startsWith('0x')) t = t.substring(2);
+  if (t.isEmpty) return null;
+  return t;
 }
 
 /// Free comparison of `1.0.10` vs `v1.2` (padding zeros).

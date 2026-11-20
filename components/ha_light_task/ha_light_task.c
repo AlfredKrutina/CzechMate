@@ -188,7 +188,6 @@ static struct {
 
 // Externi fronty
 extern QueueHandle_t game_command_queue;
-extern QueueHandle_t squares_event_queue;
 
 // Internal queue for HA task
 static QueueHandle_t ha_light_cmd_queue = NULL;

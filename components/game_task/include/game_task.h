@@ -228,6 +228,12 @@ void game_start_new_game(void);
  */
 bool game_start_new_game_from_fen(const char *fen);
 
+/** True while a FEN game is waiting for physical occupancy to match the position. */
+bool game_is_fen_setup_pending(void);
+void game_clear_fen_setup_pending(void);
+/** Occupancy of the Hall matrix matches the logical board (empty vs piece). */
+bool game_physical_matches_logical_board(void);
+
 /**
  * @brief Monotone version of game state (ETag / If-None-Match on snapshot).
  */

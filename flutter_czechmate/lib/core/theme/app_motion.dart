@@ -1,5 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
+import 'package:flutter/services.dart';
 
 /// Shared timings and curves. Everything is short and ease-out; nothing waits
 /// for effect. Use [resolve] so the system "reduce motion" setting turns
@@ -16,8 +17,33 @@ abstract final class AppMotion {
   static const Curve reverseCurve = Curves.easeInCubic;
   static const Curve emphasisCurve = Curves.easeOutCubic;
 
-  static bool reduced(BuildContext context) =>
-      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  /// Snappy, interruptible motion for the pill and sheets.
+  static const SpringDescription snappy = SpringDescription(
+    mass: 1,
+    stiffness: 380,
+    damping: 28,
+  );
+
+  static bool reduced(BuildContext context) {
+    if (MediaQuery.maybeOf(context) == null) return false;
+    return MediaQuery.disableAnimationsOf(context);
+  }
+
+  /// Drives [controller] with [snappy]. Reduced motion jumps to [target].
+  static void springTo(
+    AnimationController controller, {
+    required double target,
+    required bool reduced,
+    double velocity = 0,
+  }) {
+    if (reduced) {
+      controller.value = target;
+      return;
+    }
+    controller.animateWith(
+      SpringSimulation(snappy, controller.value, target, velocity),
+    );
+  }
 
   static Duration resolve(BuildContext context, Duration d) =>
       reduced(context) ? Duration.zero : d;
@@ -43,4 +69,12 @@ abstract final class AppMotion {
       TargetPlatform.fuchsia: CupertinoPageTransitionsBuilder(),
     },
   );
+}
+
+/// Move, lift, error and game-end taps. No-ops where the platform has no motor.
+abstract final class AppHaptics {
+  static void light() => HapticFeedback.lightImpact();
+  static void medium() => HapticFeedback.mediumImpact();
+  static void heavy() => HapticFeedback.heavyImpact();
+  static void selection() => HapticFeedback.selectionClick();
 }

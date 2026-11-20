@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../app_providers.dart';
+import '../../core/services/board_maintenance_service.dart';
 import '../../core/localization/locale_bridge.dart';
 import '../../core/models/board_firmware_models.dart';
-import '../../core/services/board_api_client.dart';
 import '../../core/services/board_api_exception.dart';
 import '../../core/services/firmware_phone_host_ota.dart';
 import '../../core/utils/board_http_base_url.dart';
@@ -56,7 +56,7 @@ class FirmwareOtaRunner {
       }
     }
 
-    final api = ref.read(boardApiClientProvider);
+    final api = ref.read(boardMaintenanceServiceProvider);
     try {
       final fw = await api.fetchBoardFirmwareInfo(baseUrl);
       if (fw.otaSupported == false) {
@@ -155,7 +155,7 @@ class FirmwareOtaRunner {
     int? baselineSeq,
     void Function(String detail)? onDetail,
   }) async {
-    final api = ref.read(boardApiClientProvider);
+    final api = ref.read(boardMaintenanceServiceProvider);
     final strings = appStringsForPrefs(ref.read(prefsRepositoryProvider));
     final session = ref.read(boardSessionNotifierProvider.notifier);
     var sawStatusOk = false;
@@ -248,7 +248,7 @@ class FirmwareOtaRunner {
   /// Board came back with firmware that has no OTA guard: it cannot report a confirmed
   /// start, so only a detected bootloader rollback is a definite answer.
   static Future<String?> _legacyOutcome(
-    BoardApiClient api,
+    BoardMaintenanceService api,
     String baseUrl,
     AppLocalizations strings,
   ) async {

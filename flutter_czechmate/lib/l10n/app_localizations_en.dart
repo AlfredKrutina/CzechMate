@@ -1247,6 +1247,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDisconnect => 'Disconnect';
 
   @override
+  String get settingsForgetBoard => 'Forget board';
+
+  @override
+  String get settingsForgetBoardConfirm =>
+      'This removes the saved board, tokens and last address from this phone. The board itself is not reset.';
+
+  @override
+  String get settingsForgetBoardDone => 'Saved board forgotten.';
+
+  @override
+  String get firmwareSha256Mismatch =>
+      'Downloaded firmware does not match the manifest SHA-256.';
+
+  @override
+  String get firmwareDownloadUnverifiedSnack =>
+      'Firmware saved. The manifest had no SHA-256, so the file was not verified.';
+
+  @override
   String get settingsAdvanced => 'Advanced';
 
   @override
@@ -4578,6 +4596,121 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsBoardGroupConnectivity => 'Connectivity';
+
+  @override
+  String get settingsBoardWifiNetworks => 'Board Wi‑Fi networks';
+
+  @override
+  String get settingsBoardPairNew => 'Pair a new board';
+
+  @override
+  String get settingsBoardGroupHome => 'Smart home';
+
+  @override
+  String get settingsBoardGroupLight => 'Lighting & LED';
+
+  @override
+  String get settingsBoardFineCalibration => 'Fine calibration';
+
+  @override
+  String get settingsBoardGroupAi => 'AI coach';
+
+  @override
+  String get settingsBoardGroupSystem => 'System';
+
+  @override
+  String get settingsBoardIpFilter => 'IP filter';
+
+  @override
+  String get settingsBoardIpFilterHint =>
+      'Third octets of LAN addresses to reject, separated by commas. Leave empty to turn the filter off.';
+
+  @override
+  String get settingsBoardIpFilterSaved => 'IP filter saved.';
+
+  @override
+  String get settingsBoardWatch => 'Watch integration';
+
+  @override
+  String get settingsLinkDiagTitle => 'Link diagnostics';
+
+  @override
+  String get settingsLinkDiagLead =>
+      'Telemetry from the ESP32-C6, over BLE when there is no LAN and over /api/wifi/status when the board is on the network.';
+
+  @override
+  String get settingsLinkDiagWifiRssi => 'Wi‑Fi STA';
+
+  @override
+  String get settingsLinkDiagBleRssi => 'BLE RSSI';
+
+  @override
+  String get settingsLinkDiagPlane => 'Transport phase';
+
+  @override
+  String get settingsLinkDiagBleInterval => 'BLE interval';
+
+  @override
+  String get settingsLinkDiagDrops => 'Dropouts';
+
+  @override
+  String get settingsLinkDiagHeap => 'Free heap';
+
+  @override
+  String get settingsLinkDiagMinHeap => 'Minimum heap';
+
+  @override
+  String get settingsLinkDiagSourceLan => 'Read from the board over LAN.';
+
+  @override
+  String get settingsLinkDiagSourceBle => 'Read from the board over BLE.';
+
+  @override
+  String get settingsLinkDiagSourceBoth =>
+      'LAN and BLE both answered. Each value is tagged with the source that supplied it.';
+
+  @override
+  String get settingsLinkDiagSourceNone =>
+      'The board has not sent link telemetry yet.';
+
+  @override
+  String get settingsLinkDiagChipLan => 'LAN';
+
+  @override
+  String get settingsLinkDiagChipBle => 'BLE';
+
+  @override
+  String get settingsLinkPlaneDisconnected => 'Disconnected';
+
+  @override
+  String get settingsLinkPlaneBleConnecting => 'BLE connecting';
+
+  @override
+  String get settingsLinkPlaneBleRealtime => 'BLE realtime';
+
+  @override
+  String get settingsLinkPlaneLanProbing => 'LAN probe';
+
+  @override
+  String get settingsLinkPlaneWifiData => 'Wi‑Fi data';
+
+  @override
+  String get settingsLinkPlaneWifiSilent => 'Wi‑Fi quiet';
+
+  @override
+  String get settingsLinkPlaneBleFallback => 'BLE fallback';
+
+  @override
+  String get settingsLinkDiagUnitDbm => 'dBm';
+
+  @override
+  String get settingsLinkDiagUnitMs => 'ms';
+
+  @override
+  String get settingsLinkDiagUnitKib => 'KiB';
+
+  @override
   String get navLearn => 'Learn';
 
   @override
@@ -4876,4 +5009,92 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiDisconnect => 'Disconnect';
+
+  @override
+  String get shellNavPlay => 'Play';
+
+  @override
+  String get shellNavBoard => 'Board';
+
+  @override
+  String get pillLinkWifi => 'Local Wi‑Fi';
+
+  @override
+  String get pillLinkBle => 'Bluetooth';
+
+  @override
+  String get pillLinkConnecting => 'Connecting';
+
+  @override
+  String get pillLinkOffline => 'Offline';
+
+  @override
+  String get pillLampOn => 'Lamp';
+
+  @override
+  String pillErrorPiece(String piece, String invalid, String original) {
+    return 'Return the $piece from $invalid to $original';
+  }
+
+  @override
+  String pillErrorSquares(String invalid, String original) {
+    return 'Move the piece from $invalid back to $original';
+  }
+
+  @override
+  String get pillErrorGeneric => 'Put the piece back on its square';
+
+  @override
+  String get piecePawn => 'pawn';
+
+  @override
+  String get pieceKnight => 'knight';
+
+  @override
+  String get pieceBishop => 'bishop';
+
+  @override
+  String get pieceRook => 'rook';
+
+  @override
+  String get pieceQueen => 'queen';
+
+  @override
+  String get pieceKing => 'king';
+
+  @override
+  String get quickBoardTitle => 'Board';
+
+  @override
+  String get quickLampTitle => 'Table lamp';
+
+  @override
+  String get quickLampColor => 'Color and temperature';
+
+  @override
+  String get quickBrightness => 'LED brightness';
+
+  @override
+  String get quickGuidance => 'LED guidance';
+
+  @override
+  String get guideOff => 'Off';
+
+  @override
+  String get guideErrors => 'Errors';
+
+  @override
+  String get guideLegal => 'Legal moves';
+
+  @override
+  String get guideFull => 'Full hints';
+
+  @override
+  String get quickConnect => 'Connect';
+
+  @override
+  String get quickSetupWifi => 'Set up Wi‑Fi';
+
+  @override
+  String get quickLinkLive => 'Connected';
 }

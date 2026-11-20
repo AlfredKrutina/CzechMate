@@ -72,7 +72,7 @@ void main() {
 
   test('lines due for review after 3 days with two stars', () {
     final lines = [
-      OpeningLine(
+      const OpeningLine(
         id: 'test_line',
         eco: 'A00',
         nameCs: 'T',

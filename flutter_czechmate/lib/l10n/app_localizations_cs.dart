@@ -1249,6 +1249,24 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsDisconnect => 'Odpojit';
 
   @override
+  String get settingsForgetBoard => 'Zapomenout desku';
+
+  @override
+  String get settingsForgetBoardConfirm =>
+      'Smaže uloženou desku, tokeny a poslední adresu z tohoto telefonu. Deska se neresetuje.';
+
+  @override
+  String get settingsForgetBoardDone => 'Uložená deska zapomenuta.';
+
+  @override
+  String get firmwareSha256Mismatch =>
+      'Stažený firmware nesedí na SHA-256 z manifestu.';
+
+  @override
+  String get firmwareDownloadUnverifiedSnack =>
+      'Firmware uložen. Manifest neměl SHA-256, soubor proto není ověřený.';
+
+  @override
   String get settingsAdvanced => 'Pokročilé';
 
   @override
@@ -4578,6 +4596,121 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get settingsBoardGroupConnectivity => 'Konektivita';
+
+  @override
+  String get settingsBoardWifiNetworks => 'Wi‑Fi sítě šachovnice';
+
+  @override
+  String get settingsBoardPairNew => 'Spárovat novou desku';
+
+  @override
+  String get settingsBoardGroupHome => 'Chytrá domácnost';
+
+  @override
+  String get settingsBoardGroupLight => 'Osvětlení a LED';
+
+  @override
+  String get settingsBoardFineCalibration => 'Jemná kalibrace';
+
+  @override
+  String get settingsBoardGroupAi => 'AI trenér';
+
+  @override
+  String get settingsBoardGroupSystem => 'Systém';
+
+  @override
+  String get settingsBoardIpFilter => 'IP filtr';
+
+  @override
+  String get settingsBoardIpFilterHint =>
+      'Třetí oktety LAN adres k odmítnutí, oddělené čárkou. Prázdné pole filtr vypne.';
+
+  @override
+  String get settingsBoardIpFilterSaved => 'IP filtr uložen.';
+
+  @override
+  String get settingsBoardWatch => 'Integrace hodinek';
+
+  @override
+  String get settingsLinkDiagTitle => 'Technická diagnostika spojení';
+
+  @override
+  String get settingsLinkDiagLead =>
+      'Telemetrie z ESP32-C6: přes BLE, když není LAN, a přes /api/wifi/status, když je deska v síti.';
+
+  @override
+  String get settingsLinkDiagWifiRssi => 'Wi‑Fi STA';
+
+  @override
+  String get settingsLinkDiagBleRssi => 'BLE RSSI';
+
+  @override
+  String get settingsLinkDiagPlane => 'Transportní fáze';
+
+  @override
+  String get settingsLinkDiagBleInterval => 'BLE interval';
+
+  @override
+  String get settingsLinkDiagDrops => 'Výpadky';
+
+  @override
+  String get settingsLinkDiagHeap => 'Volný heap';
+
+  @override
+  String get settingsLinkDiagMinHeap => 'Minimální heap';
+
+  @override
+  String get settingsLinkDiagSourceLan => 'Načteno z desky po LAN.';
+
+  @override
+  String get settingsLinkDiagSourceBle => 'Načteno z desky po BLE.';
+
+  @override
+  String get settingsLinkDiagSourceBoth =>
+      'Odpověděla LAN i BLE. U každé hodnoty je zdroj, který ji poslal.';
+
+  @override
+  String get settingsLinkDiagSourceNone =>
+      'Deska zatím neposlala telemetrii spojení.';
+
+  @override
+  String get settingsLinkDiagChipLan => 'LAN';
+
+  @override
+  String get settingsLinkDiagChipBle => 'BLE';
+
+  @override
+  String get settingsLinkPlaneDisconnected => 'Odpojeno';
+
+  @override
+  String get settingsLinkPlaneBleConnecting => 'BLE se připojuje';
+
+  @override
+  String get settingsLinkPlaneBleRealtime => 'BLE v reálném čase';
+
+  @override
+  String get settingsLinkPlaneLanProbing => 'Zkouška LAN';
+
+  @override
+  String get settingsLinkPlaneWifiData => 'Wi‑Fi data';
+
+  @override
+  String get settingsLinkPlaneWifiSilent => 'Wi‑Fi ticho';
+
+  @override
+  String get settingsLinkPlaneBleFallback => 'Záloha BLE';
+
+  @override
+  String get settingsLinkDiagUnitDbm => 'dBm';
+
+  @override
+  String get settingsLinkDiagUnitMs => 'ms';
+
+  @override
+  String get settingsLinkDiagUnitKib => 'KiB';
+
+  @override
   String get navLearn => 'Učení';
 
   @override
@@ -4870,4 +5003,92 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get uiDisconnect => 'Odpojit';
+
+  @override
+  String get shellNavPlay => 'Hrát';
+
+  @override
+  String get shellNavBoard => 'Deska';
+
+  @override
+  String get pillLinkWifi => 'Místní Wi‑Fi';
+
+  @override
+  String get pillLinkBle => 'Bluetooth';
+
+  @override
+  String get pillLinkConnecting => 'Připojuji se';
+
+  @override
+  String get pillLinkOffline => 'Offline';
+
+  @override
+  String get pillLampOn => 'Lampa';
+
+  @override
+  String pillErrorPiece(String piece, String invalid, String original) {
+    return 'Vrať $piece z $invalid na $original';
+  }
+
+  @override
+  String pillErrorSquares(String invalid, String original) {
+    return 'Vrať figuru z $invalid na $original';
+  }
+
+  @override
+  String get pillErrorGeneric => 'Vrať figuru na původní pole';
+
+  @override
+  String get piecePawn => 'pěšce';
+
+  @override
+  String get pieceKnight => 'jezdce';
+
+  @override
+  String get pieceBishop => 'střelce';
+
+  @override
+  String get pieceRook => 'věž';
+
+  @override
+  String get pieceQueen => 'dámu';
+
+  @override
+  String get pieceKing => 'krále';
+
+  @override
+  String get quickBoardTitle => 'Deska';
+
+  @override
+  String get quickLampTitle => 'Stolní lampa';
+
+  @override
+  String get quickLampColor => 'Barva a teplota';
+
+  @override
+  String get quickBrightness => 'Jas LED';
+
+  @override
+  String get quickGuidance => 'LED vedení';
+
+  @override
+  String get guideOff => 'Vypnuto';
+
+  @override
+  String get guideErrors => 'Chyby';
+
+  @override
+  String get guideLegal => 'Legální tahy';
+
+  @override
+  String get guideFull => 'Plná nápověda';
+
+  @override
+  String get quickConnect => 'Připojit';
+
+  @override
+  String get quickSetupWifi => 'Nastavit Wi‑Fi';
+
+  @override
+  String get quickLinkLive => 'Připojeno';
 }

@@ -71,6 +71,7 @@ class ErrorStateJson {
     this.invalidPos,
     this.originalPos,
     this.errorCount,
+    this.piece,
   });
 
   final bool active;
@@ -78,12 +79,119 @@ class ErrorStateJson {
   final String? originalPos;
   final int? errorCount;
 
+  /// Best-effort piece from `chess_core` or the last known move.
+  /// Null when the board omits it or sends `""` (ambiguous multi-square restore).
+  final String? piece;
+
   factory ErrorStateJson.fromJson(Map<String, dynamic> json) {
     return ErrorStateJson(
       active: json['active'] as bool? ?? false,
       invalidPos: json['invalid_pos'] as String?,
       originalPos: json['original_pos'] as String?,
       errorCount: (json['error_count'] as num?)?.toInt(),
+      piece: optionalStatusPiece(json['piece']),
+    );
+  }
+
+  ErrorStateJson withPiece(String? piece) {
+    return ErrorStateJson(
+      active: active,
+      invalidPos: invalidPos,
+      originalPos: originalPos,
+      errorCount: errorCount,
+      piece: piece,
+    );
+  }
+}
+
+/// Eight wire values from firmware `board_state`, plus [unknown] for anything else.
+enum BoardRuntimeState {
+  idle,
+  setupRequired,
+  playing,
+  tutorial,
+  errorRecovery,
+  promotionPending,
+  paused,
+  finished,
+  unknown;
+
+  static BoardRuntimeState parse(String? raw) {
+    switch (raw?.trim().toLowerCase()) {
+      case 'idle':
+        return BoardRuntimeState.idle;
+      case 'setup_required':
+        return BoardRuntimeState.setupRequired;
+      case 'playing':
+        return BoardRuntimeState.playing;
+      case 'tutorial':
+        return BoardRuntimeState.tutorial;
+      case 'error_recovery':
+        return BoardRuntimeState.errorRecovery;
+      case 'promotion_pending':
+        return BoardRuntimeState.promotionPending;
+      case 'paused':
+        return BoardRuntimeState.paused;
+      case 'finished':
+        return BoardRuntimeState.finished;
+      default:
+        return BoardRuntimeState.unknown;
+    }
+  }
+}
+
+/// Occupancy delta vs the expected FEN. Hall sensors do not identify piece type.
+class SetupDiffJson {
+  const SetupDiffJson({
+    this.missing = const [],
+    this.extra = const [],
+  });
+
+  final List<String> missing;
+  final List<String> extra;
+
+  static SetupDiffJson? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    return SetupDiffJson(
+      missing: statusSquares(raw['missing']),
+      extra: statusSquares(raw['extra']),
+    );
+  }
+}
+
+/// LED / lesson guide. [kind] stays a string so newer firmware kinds still parse.
+class BoardGuideJson {
+  const BoardGuideJson({
+    required this.kind,
+    this.from,
+    this.to,
+    this.zone = const [],
+    this.messageKey,
+  });
+
+  final String kind;
+  final String? from;
+  final String? to;
+  final List<String> zone;
+  final String? messageKey;
+
+  static BoardGuideJson? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    final kind = (raw['kind'] as String?)?.trim() ?? '';
+    final from = optionalStatusSquare(raw['from']);
+    final to = optionalStatusSquare(raw['to']);
+    final zone = statusSquares(raw['zone']);
+    final key = (raw['message_key'] as String?)?.trim();
+    if (kind.isEmpty && from == null && to == null && zone.isEmpty &&
+        (key == null || key.isEmpty)) {
+      return null;
+    }
+    return BoardGuideJson(
+      kind: kind,
+      from: from,
+      to: to,
+      zone: zone,
+      messageKey: (key == null || key.isEmpty) ? null : key,
     );
   }
 }
@@ -291,6 +399,11 @@ class GameStatus {
     this.powerScale,
     this.powerBrownoutStreak,
     this.powerBrownoutTotal,
+    this.fen,
+    this.boardState = '',
+    this.boardStateExplicit = false,
+    this.setupDiff,
+    this.guide,
   });
 
   final String gameState;
@@ -333,6 +446,28 @@ class GameStatus {
   final int? powerBrownoutStreak;
   final int? powerBrownoutTotal;
 
+  /// Authoritative FEN from `position_to_fen`. Null on firmware that only sends `board`.
+  final String? fen;
+
+  /// Wire `board_state`, or a legacy mapping from `game_state` when the field is absent.
+  final String boardState;
+
+  /// True when this snapshot contained a non-empty `board_state` (status or root).
+  final bool boardStateExplicit;
+
+  final SetupDiffJson? setupDiff;
+  final BoardGuideJson? guide;
+
+  BoardRuntimeState get boardRuntime {
+    final raw = boardState.trim().isNotEmpty
+        ? boardState
+        : legacyBoardStateWire(
+            gameState: gameState,
+            errorActive: errorState?.active == true,
+          );
+    return BoardRuntimeState.parse(raw);
+  }
+
   bool get isTimerRunning {
     final s = gameState.toLowerCase();
     return s == 'active' || s == 'playing';
@@ -347,6 +482,14 @@ class GameStatus {
   bool get isErrorRecoveryActive => errorState?.active == true;
 
   factory GameStatus.fromJson(Map<String, dynamic> json) {
+    final error = json['error_state'] is Map
+        ? ErrorStateJson.fromJson(
+            Map<String, dynamic>.from(json['error_state'] as Map),
+          )
+        : null;
+    final rawBoard = json['board_state'];
+    final explicitBoard = rawBoard is String ? rawBoard.trim() : '';
+    final explicit = explicitBoard.isNotEmpty;
     return GameStatus(
       gameState: json['game_state'] as String? ?? '',
       currentPlayer: json['current_player'] as String? ?? 'White',
@@ -370,11 +513,7 @@ class GameStatus {
               Map<String, dynamic>.from(json['piece_lifted'] as Map),
             )
           : null,
-      errorState: json['error_state'] != null
-          ? ErrorStateJson.fromJson(
-              Map<String, dynamic>.from(json['error_state'] as Map),
-            )
-          : null,
+      errorState: error,
       restoreState: json['restore_state'] != null
           ? RestoreStateJson.fromJson(
               Map<String, dynamic>.from(json['restore_state'] as Map),
@@ -416,6 +555,21 @@ class GameStatus {
       powerScale: (json['power_scale'] as num?)?.toInt(),
       powerBrownoutStreak: (json['power_brownout_streak'] as num?)?.toInt(),
       powerBrownoutTotal: (json['power_brownout_total'] as num?)?.toInt(),
+      fen: optionalStatusFen(json['fen']),
+      boardState: explicit
+          ? explicitBoard
+          : legacyBoardStateWire(
+              gameState: json['game_state'] as String? ?? '',
+              errorActive: error?.active == true,
+              boardSetupTutorial: json['board_setup_tutorial'] == true,
+              puzzleSetup: json['puzzle'] is Map &&
+                  (json['puzzle'] as Map)['setup_active'] == true,
+              openingSetup: _openingSetup(json['opening_training']),
+              openingActive: _openingActive(json['opening_training']),
+            ),
+      boardStateExplicit: explicit,
+      setupDiff: SetupDiffJson.tryParse(json['setup_diff']),
+      guide: BoardGuideJson.tryParse(json['guide']),
     );
   }
 
@@ -462,6 +616,14 @@ class GameStatus {
       powerScale: powerScale ?? previous.powerScale,
       powerBrownoutStreak: powerBrownoutStreak ?? previous.powerBrownoutStreak,
       powerBrownoutTotal: powerBrownoutTotal ?? previous.powerBrownoutTotal,
+      fen: fen ?? previous.fen,
+      boardState:
+          boardState.trim().isNotEmpty ? boardState : previous.boardState,
+      boardStateExplicit: boardState.trim().isNotEmpty
+          ? boardStateExplicit
+          : previous.boardStateExplicit,
+      setupDiff: setupDiff,
+      guide: guide,
     );
   }
 
@@ -514,6 +676,184 @@ class GameStatus {
       powerScale: powerScale,
       powerBrownoutStreak: powerBrownoutStreak,
       powerBrownoutTotal: powerBrownoutTotal,
+      fen: fen,
+      boardState: boardState,
+      boardStateExplicit: boardStateExplicit,
+      setupDiff: setupDiff,
+      guide: guide,
     );
+  }
+
+  /// Fills contract fields that arrived beside `status` (older or partial frames).
+  /// Values already parsed from `status` win.
+  GameStatus absorbingRootContract(Map<String, dynamic> root) {
+    var nextFen = fen;
+    if (nextFen == null || nextFen.isEmpty) {
+      nextFen = optionalStatusFen(root['fen']) ?? nextFen;
+    }
+    var nextBoard = boardState;
+    var explicit = boardStateExplicit;
+    if (!explicit) {
+      final raw = root['board_state'];
+      if (raw is String && raw.trim().isNotEmpty) {
+        nextBoard = raw.trim();
+        explicit = true;
+      }
+    }
+    var nextDiff = setupDiff ?? SetupDiffJson.tryParse(root['setup_diff']);
+    var nextGuide = guide ?? BoardGuideJson.tryParse(root['guide']);
+    var nextErr = errorState;
+    final rootErr = root['error_state'];
+    if (rootErr is Map) {
+      final piece = optionalStatusPiece(rootErr['piece']);
+      if (nextErr == null) {
+        nextErr = ErrorStateJson.fromJson(Map<String, dynamic>.from(rootErr));
+      } else if ((nextErr.piece == null || nextErr.piece!.isEmpty) &&
+          piece != null) {
+        nextErr = nextErr.withPiece(piece);
+      }
+    }
+    if (nextFen == fen &&
+        nextBoard == boardState &&
+        explicit == boardStateExplicit &&
+        identical(nextDiff, setupDiff) &&
+        identical(nextGuide, guide) &&
+        identical(nextErr, errorState)) {
+      return this;
+    }
+    return GameStatus(
+      gameState: gameState,
+      currentPlayer: currentPlayer,
+      moveCount: moveCount,
+      whiteTime: whiteTime,
+      blackTime: blackTime,
+      inCheck: inCheck,
+      checkmate: checkmate,
+      stalemate: stalemate,
+      webLocked: webLocked,
+      internetConnected: internetConnected,
+      brightness: brightness,
+      castlingInProgress: castlingInProgress,
+      gameEnd: gameEnd,
+      pieceLifted: pieceLifted,
+      errorState: nextErr,
+      restoreState: restoreState,
+      boardSetupTutorial: boardSetupTutorial,
+      puzzle: puzzle,
+      openingTraining: openingTraining,
+      guidedCaptureHintsEnabled: guidedCaptureHintsEnabled,
+      ledGuidanceLevel: ledGuidanceLevel,
+      matrixGuardActive: matrixGuardActive,
+      matrixGuardConflicts: matrixGuardConflicts,
+      matrixGuardLiftedLow: matrixGuardLiftedLow,
+      matrixGuardLiftedHigh: matrixGuardLiftedHigh,
+      matrixGuardDroppedLow: matrixGuardDroppedLow,
+      matrixGuardDroppedHigh: matrixGuardDroppedHigh,
+      lightMode: lightMode,
+      lightState: lightState,
+      lightR: lightR,
+      lightG: lightG,
+      lightB: lightB,
+      autoLampTimeoutSec: autoLampTimeoutSec,
+      chessHintLimit: chessHintLimit,
+      matrixOccupied: matrixOccupied,
+      powerLimit: powerLimit,
+      powerScale: powerScale,
+      powerBrownoutStreak: powerBrownoutStreak,
+      powerBrownoutTotal: powerBrownoutTotal,
+      fen: nextFen,
+      boardState: nextBoard,
+      boardStateExplicit: explicit,
+      setupDiff: nextDiff,
+      guide: nextGuide,
+    );
+  }
+}
+
+String? optionalStatusPiece(Object? raw) {
+  if (raw is! String) return null;
+  final t = raw.trim();
+  if (t.isEmpty) return null;
+  return t;
+}
+
+String? optionalStatusFen(Object? raw) {
+  if (raw is! String) return null;
+  final t = raw.trim();
+  if (t.isEmpty || t.length > 120) return null;
+  if (t.contains('"') || t.contains('\n') || t.contains('{')) return null;
+  return t;
+}
+
+String? optionalStatusSquare(Object? raw) {
+  if (raw is! String) return null;
+  final t = raw.trim().toLowerCase();
+  if (t.length != 2) return null;
+  final file = t.codeUnitAt(0);
+  final rank = t.codeUnitAt(1);
+  if (file < 97 || file > 104 || rank < 49 || rank > 56) return null;
+  return t;
+}
+
+List<String> statusSquares(Object? raw) {
+  if (raw is! List) return const [];
+  final out = <String>[];
+  for (final item in raw) {
+    final sq = optionalStatusSquare(item);
+    if (sq != null) out.add(sq);
+  }
+  return out;
+}
+
+bool _openingSetup(Object? raw) {
+  if (raw is! Map) return false;
+  return raw['setup_phase'] == true || raw['setup_active'] == true;
+}
+
+bool _openingActive(Object? raw) {
+  if (raw is! Map) return false;
+  return raw['active'] == true;
+}
+
+/// Maps pre-`board_state` firmware onto the eight wire values.
+String legacyBoardStateWire({
+  required String gameState,
+  required bool errorActive,
+  bool boardSetupTutorial = false,
+  bool puzzleSetup = false,
+  bool openingSetup = false,
+  bool openingActive = false,
+}) {
+  if (errorActive) return 'error_recovery';
+  switch (gameState.trim().toLowerCase()) {
+    case 'finished':
+      return 'finished';
+    case 'promotion':
+    case 'promotion_pending':
+      return 'promotion_pending';
+    case 'error':
+    case 'error_recovery':
+      return 'error_recovery';
+    case 'paused':
+      return 'paused';
+    case 'tutorial':
+      return 'tutorial';
+    case 'setup':
+    case 'setup_required':
+    case 'waiting_for_board_setup':
+      return 'setup_required';
+    case 'active':
+    case 'playing':
+      return 'playing';
+    case 'idle':
+    case '':
+      if (boardSetupTutorial || openingActive) return 'tutorial';
+      if (puzzleSetup || openingSetup) return 'setup_required';
+      return 'idle';
+    default:
+      final parsed = BoardRuntimeState.parse(gameState);
+      return parsed == BoardRuntimeState.unknown
+          ? gameState.trim()
+          : gameState.trim().toLowerCase();
   }
 }

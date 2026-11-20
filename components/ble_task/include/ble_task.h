@@ -26,6 +26,9 @@ void ble_task_init(void);
  */
 bool ble_task_conn_is_encrypted(void);
 
+/** True while a central holds the GATT link (encryption not required). */
+bool ble_task_link_up(void);
+
 /**
  * @brief NimBLE host synced with the controller (GATT + OTA reachable over BLE).
  * Used by main as one of the health conditions before confirming a new OTA image.
@@ -59,6 +62,16 @@ void ble_task_push_snapshot_json(const uint8_t *data, size_t len);
  * or without a connection.
  */
 void ble_task_push_network_info(void);
+
+/**
+ * @brief Active-link quality for UART, HTTP and the BLE network characteristic.
+ * @param rssi dBm. 0 when there is no link or the controller read fails.
+ * @param interval_hundredths Negotiated interval as conn_itvl * 1.25 ms,
+ *        in hundredths (interval 6 -> 750 = 7.50 ms). 0 when there is no link.
+ * @param drops Disconnects and discarded notifications since boot.
+ *        Any pointer may be NULL.
+ */
+void ble_task_link_quality(int *rssi, int *interval_hundredths, uint32_t *drops);
 
 /**
  * @brief Write one BLE status line (NimBLE / GATT) for the UART BLE command.

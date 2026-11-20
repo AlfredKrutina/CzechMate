@@ -23,7 +23,9 @@ esp_err_t ota_update_register_http_handlers(httpd_handle_t hd);
  */
 esp_err_t ota_update_ble_try_dispatch(const char *json_buf);
 
-/** BLE JSON {"cmd":"ota_ble_begin","size":<bytes>} before `OB…` chunks. */
+/** BLE JSON {"cmd":"ota_ble_begin","size":<bytes>,"crc":true?} before `OB…` chunks.
+ *  `"crc":true` requires a 4-byte little-endian CRC32 trailer after each chunk payload
+ *  (`esp_crc32_le(0, payload)`). */
 esp_err_t ota_update_ble_begin_from_json(const char *json_buf);
 
 /** Cancels the ongoing BLE OTA stream (releases the semaphore). */
@@ -37,7 +39,8 @@ esp_err_t ota_update_ble_abort(void);
 void ota_update_ble_on_disconnect(void);
 
 /**
- * BLE CMD write with `OB` header + uint16 LE chunk_idx + uint16 LE chunk_total + raw payload.
+ * BLE CMD write with `OB` header + uint16 LE chunk_idx + uint16 LE chunk_total + raw payload
+ * (+ optional 4-byte LE CRC32 when ota_ble_begin set `"crc":true`).
  * After the last byte according to `size` from begin, esp_ota_end and restart.
  */
 esp_err_t ota_update_ble_feed_chunk(const uint8_t *data, size_t len);

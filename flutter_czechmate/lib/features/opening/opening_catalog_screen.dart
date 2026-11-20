@@ -113,8 +113,9 @@ class _OpeningCatalogScreenState extends ConsumerState<OpeningCatalogScreen> {
     BuildContext context,
     OpeningLine line,
     int stars,
-    List<OpeningLine> allLines,
-  ) {
+    List<OpeningLine> allLines, {
+    int mastery = 0,
+  }) {
     final locale = Localizations.localeOf(context).languageCode;
     final subtitle = line.subtitleForLocale(locale);
     final cs = locale.startsWith('cs');
@@ -132,7 +133,7 @@ class _OpeningCatalogScreenState extends ConsumerState<OpeningCatalogScreen> {
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('★$stars'),
+            Text(mastery > 0 ? '★$stars · $mastery%' : '★$stars'),
             const Icon(Icons.chevron_right),
           ],
         ),
@@ -184,6 +185,7 @@ class _OpeningCatalogScreenState extends ConsumerState<OpeningCatalogScreen> {
                       line,
                       data.progress[line.id]?.stars ?? 0,
                       data.lines,
+                      mastery: data.progress[line.id]?.masteryPercent ?? 0,
                     ),
                   ),
                 ] else ...[
@@ -279,6 +281,7 @@ class _OpeningCatalogScreenState extends ConsumerState<OpeningCatalogScreen> {
                               line,
                               stars,
                               data.lines,
+                              mastery: data.progress[id]?.masteryPercent ?? 0,
                             );
                           })
                         else

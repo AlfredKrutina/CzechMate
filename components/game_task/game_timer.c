@@ -224,6 +224,7 @@ esp_err_t game_handle_time_expiration(void) {
 
   ESP_LOGI(TAG, "Game ended due to timeout. Winner: %s", winner_name);
   game_snapshot_persist_after_valid_move();
+  game_bump_revision_and_notify();
 
   return ESP_OK;
 }

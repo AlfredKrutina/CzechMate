@@ -7,14 +7,18 @@ import '../../app_providers.dart';
 import '../../core/layout/form_factor.dart';
 import '../../core/localization/context_l10n.dart';
 import '../../core/widgets/glass_snackbar.dart';
+import '../../core/models/game_status_models.dart';
 import '../../core/utils/board_setup_fen_steps.dart';
 import '../connection/board_session_notifier.dart';
 import '../setup/board_setup_wizard_screen.dart';
 import 'opening_catalog_repository.dart';
 import 'opening_common_mistake.dart';
 import 'opening_feedback_l10n.dart';
+import 'opening_led_guide.dart';
 import 'opening_lesson_board.dart';
+import 'opening_progress_repository.dart';
 import 'opening_rationale.dart';
+import 'opening_walkthrough.dart';
 
 class OpeningTrainerScreen extends ConsumerStatefulWidget {
   const OpeningTrainerScreen({
@@ -47,10 +51,11 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
   bool _timedExpired = false;
   bool _progressSaved = false;
   bool _setupWizardInFlight = false;
-  Timer? _hintRefreshTimer;
+  bool _hintUsed = false;
+  String? _sentStepKey;
+  int _seenWrong = 0;
   Timer? _countdownTimer;
 
-  static const _hintRefreshMs = 600;
   static const _timedLimitSec = 90;
 
   @override
@@ -61,7 +66,6 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
 
   @override
   void dispose() {
-    _stopHintRefresh();
     _countdownTimer?.cancel();
     super.dispose();
   }
@@ -107,32 +111,39 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
           mode: widget.mode,
           drillErrors: _drillErrors,
           timedSuccess: widget.mode != 'timed' || !_timedExpired,
+          hintUsed: _hintUsed,
         );
   }
 
-  void _stopHintRefresh() {
-    _hintRefreshTimer?.cancel();
-    _hintRefreshTimer = null;
-  }
-
-  void _syncHintRefresh(bool activeLesson, bool checkpoint) {
-    if (!activeLesson || checkpoint) {
-      _stopHintRefresh();
-      return;
-    }
-    if (_hintRefreshTimer != null) return;
-    _hintRefreshTimer = Timer.periodic(
-      const Duration(milliseconds: _hintRefreshMs),
-      (_) => _refreshOpeningHint(),
-    );
-  }
-
-  Future<void> _refreshOpeningHint() async {
+  Future<void> _sendTutorial(OpeningTutorialCommand step) async {
+    final key = '${step.messageKey}:${step.from}${step.to}';
+    if (_sentStepKey == key) return;
+    _sentStepKey = key;
     try {
       await ref
           .read(boardSessionNotifierProvider.notifier)
-          .postOpeningRaw({'action': 'hint'});
+          .postTrainingCommand(step.toJson());
     } catch (_) {}
+  }
+
+  void _pushGuidedStep(OpeningTrainingStatusJson opening) {
+    if (widget.isDrillLike || _feedback == 'complete') return;
+    if (_feedback == 'wrong' ||
+        _feedback == 'illegal' ||
+        _feedback == 'mistake_hint') {
+      return;
+    }
+    final line = _line;
+    final ply = opening.plyIndex;
+    if (line == null || ply == null) return;
+    final step = OpeningWalkthrough.stepFor(
+      line: line,
+      ply: ply,
+      guided: true,
+      hint: false,
+    );
+    if (step == null) return;
+    unawaited(_sendTutorial(step));
   }
 
   Future<void> _load() async {
@@ -223,12 +234,30 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
   }
 
   Future<void> _hint() async {
-    final n = ref.read(boardSessionNotifierProvider.notifier);
-    await n.postOpeningRaw({'action': 'hint'});
+    final line = _line;
+    if (line != null) {
+      final indices = line.playerPlyIndices;
+      final ply = _playerPly >= 0 && _playerPly < indices.length
+          ? indices[_playerPly]
+          : null;
+      if (ply != null) {
+        if (widget.isDrillLike) _hintUsed = true;
+        _sentStepKey = null;
+        final step = OpeningWalkthrough.stepFor(
+          line: line,
+          ply: ply,
+          guided: !widget.isDrillLike,
+          hint: true,
+        );
+        if (step != null) {
+          await _sendTutorial(step);
+          return;
+        }
+      }
+    }
   }
 
   Future<void> _cancel() async {
-    _stopHintRefresh();
     _countdownTimer?.cancel();
     final n = ref.read(boardSessionNotifierProvider.notifier);
     await n.postOpeningRaw({'action': 'cancel'});
@@ -320,7 +349,13 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
         if (!mounted) return;
         final prevFeedback = _feedback;
         setState(() {
-          if (opening.feedback == 'wrong' || opening.feedback == 'illegal') {
+          final wrong = opening.wrongMoveCount;
+          if (wrong != null && wrong > _seenWrong) {
+            _drillErrors += wrong - _seenWrong;
+            _seenWrong = wrong;
+          } else if (wrong == null &&
+              (opening.feedback == 'wrong' || opening.feedback == 'illegal') &&
+              prevFeedback != opening.feedback) {
             _drillErrors++;
           }
           _feedback = opening.feedback ?? 'none';
@@ -336,11 +371,7 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
             !_setupWizardInFlight) {
           unawaited(_openSetupWizard(_line!));
         }
-        _syncHintRefresh(
-          (opening.active == true || opening.feedback == 'opponent_turn') &&
-              opening.setupPhase != true,
-          opening.feedback == 'checkpoint' || opening.awaitingCheckpointAck == true,
-        );
+        _pushGuidedStep(opening);
       });
     }
 
@@ -365,6 +396,10 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
         : const <String>[];
 
     final line = _line;
+    final guidePly = opening?.plyIndex;
+    final plyGuide = line != null && guidePly != null
+        ? OpeningLedGuide.of(line.id, guidePly)
+        : null;
     final stepComment = line?.commentForPlayerPly(_playerPly, locale);
     final opponentComment = line?.commentForOpponentPly(opening?.plyIndex, locale);
     final showOpponentComment = !widget.isDrillLike &&
@@ -456,17 +491,26 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
                         if (showMistakePedagogy) ...[
                           const SizedBox(height: 8),
                           Text(
-                            mistakeHint!,
+                            mistakeHint,
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                   color: Theme.of(context).colorScheme.tertiary,
                                   fontWeight: FontWeight.w600,
                                 ),
                           ),
                         ],
+                        if (widget.isDrillLike &&
+                            (_feedback == 'wrong' || _feedback == 'illegal')) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            _isCs()
+                                ? 'Špatný tah — vrať figuru a zkus znovu, nebo si vezmi nápovědu.'
+                                : 'Wrong move — take it back and try again, or take the hint.',
+                          ),
+                        ],
                         if (showOpponentComment) ...[
                           const SizedBox(height: 8),
                           Text(
-                            opponentComment!,
+                            opponentComment,
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                   color: Theme.of(context).colorScheme.secondary,
                                   fontWeight: FontWeight.w600,
@@ -476,6 +520,13 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
                         if (!widget.isDrillLike && idea != null && idea.isNotEmpty) ...[
                           const SizedBox(height: 8),
                           Text(idea, style: Theme.of(context).textTheme.bodyLarge),
+                        ],
+                        if (!widget.isDrillLike && plyGuide != null) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            '${plyGuide.san} — ${plyGuide.why(locale)}',
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
                         ],
                         if (showRationale) ...[
                           const SizedBox(height: 8),
@@ -589,7 +640,20 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
                             _feedback != 'complete')
                           OutlinedButton(
                             onPressed: _busy ? null : _hint,
-                            child: Text(_isCs() ? 'LED nápověda' : 'LED hint'),
+                            child: Text(
+                              widget.isDrillLike
+                                  ? (_isCs() ? 'Nápověda' : 'Hint')
+                                  : (_isCs() ? 'Znovu rozsvítit tah' : 'Show the move again'),
+                            ),
+                          ),
+                        if (_feedback == 'complete' && widget.isDrillLike)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text(
+                              _isCs()
+                                  ? 'Mastery ${OpeningMastery.percent(errors: _drillErrors, hinted: _hintUsed)} %'
+                                  : 'Mastery ${OpeningMastery.percent(errors: _drillErrors, hinted: _hintUsed)}%',
+                            ),
                           ),
                         if (_feedback == 'complete')
                           Padding(

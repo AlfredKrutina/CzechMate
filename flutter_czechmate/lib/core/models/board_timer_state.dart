@@ -90,6 +90,10 @@ class EspWifiStatus {
     this.uptimeSec,
     this.cpuMhz,
     this.tasksCount,
+    this.bleRssi,
+    this.bleIntervalMs,
+    this.bleDrops,
+    this.wsDrops,
   });
 
   final String apSsid;
@@ -114,6 +118,21 @@ class EspWifiStatus {
   final int? cpuMhz;
   final int? tasksCount;
 
+  /// Optional link quality. Firmware may omit these until it can measure them.
+  final int? bleRssi;
+  final int? bleIntervalMs;
+  final int? bleDrops;
+  final int? wsDrops;
+
+  BoardNetworkInfo get network => BoardNetworkInfo(
+        staRssi: staRssi,
+        freeHeap: freeHeap,
+        bleRssi: bleRssi,
+        bleIntervalMs: bleIntervalMs,
+        bleDrops: bleDrops,
+        wsDrops: wsDrops,
+      );
+
   factory EspWifiStatus.fromJson(Map<String, dynamic> json) {
     final apIp = json['ap_ip'] as String? ?? '';
     final apActiveRaw = json['ap_active'];
@@ -135,12 +154,51 @@ class EspWifiStatus {
       locked: json['locked'] as bool? ?? false,
       staBlkOct: json['sta_blk_oct'] as String? ?? '',
       mdnsHost: json['mdns_host'] as String? ?? '',
-      staRssi: (json['sta_rssi'] as num?)?.toInt(),
-      freeHeap: (json['free_heap'] as num?)?.toInt(),
-      minFreeHeap: (json['min_free_heap'] as num?)?.toInt(),
+      staRssi: _wifiInt(json, 'sta_rssi', 'staRssi'),
+      freeHeap: _wifiInt(json, 'free_heap', 'freeHeap'),
+      minFreeHeap: _wifiInt(json, 'min_free_heap', 'minFreeHeap'),
       uptimeSec: (json['uptime_sec'] as num?)?.toInt(),
       cpuMhz: (json['cpu_mhz'] as num?)?.toInt(),
       tasksCount: (json['tasks_count'] as num?)?.toInt(),
+      bleRssi: _wifiInt(json, 'ble_rssi', 'bleRssi'),
+      bleIntervalMs: _wifiInt(json, 'ble_interval_ms', 'bleIntervalMs'),
+      bleDrops: _wifiInt(json, 'ble_drops', 'bleDrops'),
+      wsDrops: _wifiInt(json, 'ws_drops', 'wsDrops'),
     );
   }
+}
+
+/// Link quality carried by `GET /api/wifi/status` and the BLE network JSON.
+class BoardNetworkInfo {
+  const BoardNetworkInfo({
+    this.staRssi,
+    this.freeHeap,
+    this.bleRssi,
+    this.bleIntervalMs,
+    this.bleDrops,
+    this.wsDrops,
+  });
+
+  final int? staRssi;
+  final int? freeHeap;
+  final int? bleRssi;
+  final int? bleIntervalMs;
+  final int? bleDrops;
+  final int? wsDrops;
+
+  factory BoardNetworkInfo.fromJson(Map<String, dynamic> json) {
+    return BoardNetworkInfo(
+      staRssi: _wifiInt(json, 'sta_rssi', 'staRssi'),
+      freeHeap: _wifiInt(json, 'free_heap', 'freeHeap'),
+      bleRssi: _wifiInt(json, 'ble_rssi', 'bleRssi'),
+      bleIntervalMs: _wifiInt(json, 'ble_interval_ms', 'bleIntervalMs'),
+      bleDrops: _wifiInt(json, 'ble_drops', 'bleDrops'),
+      wsDrops: _wifiInt(json, 'ws_drops', 'wsDrops'),
+    );
+  }
+}
+
+int? _wifiInt(Map<String, dynamic> json, String snake, String camel) {
+  final raw = json[snake] ?? json[camel];
+  return (raw as num?)?.toInt();
 }

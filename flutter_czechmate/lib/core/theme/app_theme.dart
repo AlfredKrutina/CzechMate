@@ -2,43 +2,72 @@ import 'package:flutter/material.dart';
 
 import 'app_motion.dart';
 
-/// Graphite surfaces, one steel-blue accent. The clock of the side on move is
-/// the only large coloured area; everything else stays quiet.
-/// Dark is the default look; light is the second variant with the same roles.
+/// Obsidian dark and a clean light counterpart. Gold and emerald are accents;
+/// the hairline is the only border.
+abstract final class AppPalette {
+  static const Color obsidian = Color(0xFF0B0D11);
+  static const Color elevated = Color(0xFF151921);
+  static const Color emerald = Color(0xFF3DDC97);
+  static const Color emeraldInk = Color(0xFF042216);
+  static const Color emeraldDeep = Color(0xFF0F7A4A);
+  static const Color gold = Color(0xFFE2B657);
+  static const Color wifi = Color(0xFF3DDC97);
+  static const Color ble = Color(0xFF5B8DEF);
+  static const Color connecting = Color(0xFFE5923A);
+  static const Color offline = Color(0xFF8B919A);
+  static const Color recovery = Color(0xFFB42318);
+  static const Color lamp = Color(0xFFE7B15A);
+
+  static Color hairline(Brightness brightness) => brightness == Brightness.dark
+      ? const Color.fromRGBO(255, 255, 255, 0.08)
+      : const Color.fromRGBO(0, 0, 0, 0.08);
+}
+
+/// Clocks, engine evals and Elo stay on tabular figures so digits do not jump.
+abstract final class AppType {
+  static const List<FontFeature> tabularFeatures = <FontFeature>[
+    FontFeature.tabularFigures(),
+  ];
+
+  static TextStyle tabular(TextStyle style) =>
+      style.copyWith(fontFeatures: tabularFeatures);
+}
+
+/// Dark is the default look; light follows the same roles.
 abstract final class AppTheme {
   static const double radius = 12;
 
   static ThemeData dark() {
     const scheme = ColorScheme(
       brightness: Brightness.dark,
-      primary: Color(0xFF8FB3E8),
-      onPrimary: Color(0xFF0A1626),
-      primaryContainer: Color(0xFF243A5A),
-      onPrimaryContainer: Color(0xFFD6E4F8),
+      primary: Color(0xFF3DDC97),
+      onPrimary: Color(0xFF042216),
+      primaryContainer: Color(0xFF0E3A28),
+      onPrimaryContainer: Color(0xFFD6F8E8),
       secondary: Color(0xFFA3A9B2),
       onSecondary: Color(0xFF111317),
       secondaryContainer: Color(0xFF2A3546),
       onSecondaryContainer: Color(0xFFECEEF1),
-      tertiary: Color(0xFFF2B544),
-      onTertiary: Color(0xFF1F1300),
+      tertiary: Color(0xFFE2B657),
+      onTertiary: Color(0xFF1F1400),
       tertiaryContainer: Color(0xFF4A3608),
-      onTertiaryContainer: Color(0xFFFFE2AE),
+      onTertiaryContainer: Color(0xFFFFE7C2),
       error: Color(0xFFF29A8F),
       onError: Color(0xFF2A0604),
       errorContainer: Color(0xFF5C1A14),
       onErrorContainer: Color(0xFFFFDAD5),
-      surface: Color(0xFF111317),
-      onSurface: Color(0xFFECEEF1),
+      surface: Color(0xFF0B0D11),
+      onSurface: Color(0xFFF2F4F7),
       onSurfaceVariant: Color(0xFFA3A9B2),
-      surfaceDim: Color(0xFF0C0E11),
-      surfaceBright: Color(0xFF2A2E35),
-      surfaceContainerLowest: Color(0xFF0C0E11),
-      surfaceContainerLow: Color(0xFF16181C),
-      surfaceContainer: Color(0xFF1A1D22),
-      surfaceContainerHigh: Color(0xFF22262C),
-      surfaceContainerHighest: Color(0xFF2A2E35),
-      outline: Color(0xFF5A6069),
-      outlineVariant: Color(0xFF33373E),
+      surfaceDim: Color(0xFF07090C),
+      surfaceBright: Color(0xFF1C212B),
+      surfaceContainerLowest: Color(0xFF07090C),
+      surfaceContainerLow: Color(0xFF10141B),
+      surfaceContainer: Color(0xFF151921),
+      surfaceContainerHigh: Color(0xFF1C212B),
+      surfaceContainerHighest: Color(0xFF242A35),
+      outline: Color(0xFF8B939E),
+      outlineVariant: Color.fromRGBO(255, 255, 255, 0.08),
       shadow: Color(0xFF000000),
       scrim: Color(0xFF000000),
       inverseSurface: Color(0xFFECEEF1),
@@ -51,34 +80,34 @@ abstract final class AppTheme {
   static ThemeData light() {
     const scheme = ColorScheme(
       brightness: Brightness.light,
-      primary: Color(0xFF224F8F),
+      primary: Color(0xFF0F7A4A),
       onPrimary: Color(0xFFFFFFFF),
-      primaryContainer: Color(0xFFD6E4F8),
-      onPrimaryContainer: Color(0xFF0A1626),
+      primaryContainer: Color(0xFFD7F5E6),
+      onPrimaryContainer: Color(0xFF062616),
       secondary: Color(0xFF474D56),
       onSecondary: Color(0xFFFFFFFF),
       secondaryContainer: Color(0xFFDCE3EE),
       onSecondaryContainer: Color(0xFF15171B),
-      tertiary: Color(0xFF7A4E00),
+      tertiary: Color(0xFF8C5E12),
       onTertiary: Color(0xFFFFFFFF),
-      tertiaryContainer: Color(0xFFFFE2AE),
+      tertiaryContainer: Color(0xFFFFE7C2),
       onTertiaryContainer: Color(0xFF2A1A00),
       error: Color(0xFF9E2A20),
       onError: Color(0xFFFFFFFF),
       errorContainer: Color(0xFFFFDAD5),
       onErrorContainer: Color(0xFF410002),
-      surface: Color(0xFFF4F5F7),
-      onSurface: Color(0xFF15171B),
+      surface: Color(0xFFF7F8FA),
+      onSurface: Color(0xFF121418),
       onSurfaceVariant: Color(0xFF474D56),
-      surfaceDim: Color(0xFFDDE0E5),
+      surfaceDim: Color(0xFFE6E8EC),
       surfaceBright: Color(0xFFFFFFFF),
       surfaceContainerLowest: Color(0xFFFFFFFF),
       surfaceContainerLow: Color(0xFFFFFFFF),
-      surfaceContainer: Color(0xFFEDEFF2),
-      surfaceContainerHigh: Color(0xFFE9EBEF),
-      surfaceContainerHighest: Color(0xFFE1E4E9),
-      outline: Color(0xFF7D838C),
-      outlineVariant: Color(0xFFD3D7DD),
+      surfaceContainer: Color(0xFFFFFFFF),
+      surfaceContainerHigh: Color(0xFFF0F2F5),
+      surfaceContainerHighest: Color(0xFFE6E8EC),
+      outline: Color(0xFF6E7680),
+      outlineVariant: Color.fromRGBO(0, 0, 0, 0.08),
       shadow: Color(0xFF000000),
       scrim: Color(0xFF000000),
       inverseSurface: Color(0xFF22262C),
@@ -89,8 +118,10 @@ abstract final class AppTheme {
   }
 
   static ThemeData _build(ColorScheme scheme, ClockTokens clocks) {
+    final hairline = BorderSide(color: AppPalette.hairline(scheme.brightness));
     final rounded = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
+      side: hairline,
     );
     final text = ThemeData(colorScheme: scheme, useMaterial3: true).textTheme;
     final indicator = scheme.primary.withValues(alpha: 0.16);
@@ -154,15 +185,21 @@ abstract final class AppTheme {
         iconColor: scheme.onSurfaceVariant,
       ),
       dialogTheme: DialogThemeData(
+        elevation: 0,
         shape: rounded,
         backgroundColor: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
       ),
       bottomSheetTheme: BottomSheetThemeData(
+        elevation: 0,
         backgroundColor: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
         dragHandleColor: scheme.outline,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          side: hairline,
+        ),
       ),
       popupMenuTheme: PopupMenuThemeData(
         color: scheme.surfaceContainerHigh,
@@ -319,7 +356,7 @@ class ClockTokens extends ThemeExtension<ClockTokens> {
   final Color mutedForeground;
 
   static const dark = ClockTokens(
-    idleBackground: Color(0xFF1A1D22),
+    idleBackground: Color(0xFF151921),
     idleForeground: Color(0xFFD4D8DE),
     activeBackground: Color(0xFFA9C8F2),
     activeForeground: Color(0xFF0A1626),

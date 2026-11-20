@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_providers.dart';
+import '../../core/services/board_maintenance_service.dart';
 import '../../core/layout/form_factor.dart';
 import '../../core/localization/context_l10n.dart';
 import '../../l10n/app_localizations.dart';
@@ -94,7 +95,7 @@ class _HomeAssistantMqttScreenState
     if (url == null || url.isEmpty) return;
     setState(() => _busy = true);
     try {
-      final m = await ref.read(boardApiClientProvider).fetchMQTTStatus(url);
+      final m = await ref.read(boardMaintenanceServiceProvider).fetchMQTTStatus(url);
       if (mounted) {
         setState(() {
           _status = m;
@@ -120,7 +121,7 @@ class _HomeAssistantMqttScreenState
     setState(() => _busy = true);
     try {
       final p = int.tryParse(_port.text.trim()) ?? 1883;
-      await ref.read(boardApiClientProvider).postMQTTConfig(
+      await ref.read(boardMaintenanceServiceProvider).postMQTTConfig(
             url,
             _host.text.trim(),
             p,

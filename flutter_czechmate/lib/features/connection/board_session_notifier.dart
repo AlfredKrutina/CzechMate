@@ -17,6 +17,8 @@ import '../../core/models/board_timer_state.dart';
 import '../../core/models/game_snapshot.dart';
 import '../../core/models/game_status_models.dart';
 import '../../core/models/board_firmware_models.dart';
+import '../../core/models/status_models.dart' hide TimerConfigPart;
+import 'connection_orchestrator.dart';
 import '../../core/services/ble_czechmate_client.dart';
 import '../../core/services/board_api_client.dart';
 import '../../core/services/mock_board_simulator.dart';
@@ -43,6 +45,7 @@ final boardSessionNotifierProvider =
 class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   BoardSessionNotifier(this._prefs, this._ref)
       : super(const BoardSessionState()) {
+    _orch = _ref.read(connectionOrchestratorProvider);
     _ble.onAckTimeout = () {
       unawaited(refreshNow());
     };
@@ -81,6 +84,16 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   DateTime? _lastPostHintDestBleAt;
   String? _lastPostHintDestBleSquare;
 
+  bool _suppressAutoReconnect = false;
+  bool _wsDownInFlight = false;
+  bool _wsPromoteInFlight = false;
+  bool _wsPlaneReady = false;
+  bool _wantPeriodicHttpPoll = false;
+
+  late final ConnectionOrchestrator _orch;
+
+  TransportPlane get transportPlane => _orch.phase;
+
   bool _linkRecoveryInFlight = false;
   DateTime? _linkRecoveryNotBefore;
   int _consecutivePollFails = 0;
@@ -116,6 +129,9 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
 
   @override
   void dispose() {
+    _suppressAutoReconnect = true;
+    _orch.stopBackgroundReconnect();
+    _orch.stopHeartbeat();
     _clearBleHandoffCooldown();
     _stopMockClock();
     _stopBleHandoffTimer();
@@ -235,6 +251,9 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     await Future<void>.delayed(const Duration(milliseconds: 750));
     if (state.busy || _resumeHasWorkingTransport()) return;
     await _runResumeTransportAttemptsOnce(preserveGame: true);
+    if (!_resumeHasWorkingTransport()) {
+      _startAutoReconnect();
+    }
   }
 
   /// Wifi active polling or BLE GATT — no "dead" branch after resume.
@@ -242,7 +261,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     if (state.transport == BoardTransport.mock) return true;
     if (state.busy) return false;
     if (state.transport == BoardTransport.wifi) {
-      return state.pollingActive;
+      return state.webSocketActive || state.pollingActive;
     }
     if (state.transport == BoardTransport.ble) {
       return state.bleGattConnected;
@@ -357,10 +376,19 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   BoardCommandPort? _commandPortOrNull() {
+    if (_orch.phase == TransportPlane.wifiSilent ||
+        _orch.phase == TransportPlane.bleFallback ||
+        _orch.phase == TransportPlane.bleConnecting) {
+      return null;
+    }
+    if (_orch.commandsUseWebSocket && _ws.isConnected) {
+      return WsBoardCommandPort(_ws);
+    }
     switch (state.transport) {
       case BoardTransport.wifi:
         final base = state.wifiBaseUrl;
         if (base == null || base.isEmpty) return null;
+        if (_orch.phase == TransportPlane.wifiData) return null;
         return HttpBoardCommandPort(_boardHttp, base);
       case BoardTransport.ble:
         return BleBoardCommandPort(_ble);
@@ -371,30 +399,223 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     }
   }
 
+  /// During Wi-Fi silence the command waits until BLE fallback owns the link.
+  Future<BoardCommandPort?> _awaitCommandPort() async {
+    final immediate = _commandPortOrNull();
+    if (immediate != null) return immediate;
+    if (_orch.phase != TransportPlane.wifiSilent &&
+        _orch.phase != TransportPlane.bleFallback) {
+      return null;
+    }
+    final deadline = DateTime.now().add(const Duration(seconds: 4));
+    while (DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      final port = _commandPortOrNull();
+      if (port != null) return port;
+      if (_orch.phase == TransportPlane.disconnected) return null;
+    }
+    return _commandPortOrNull();
+  }
+
   Future<void> _claimWriteSession(String transport) async {
     final epoch = BoardCommandPayload.beginEpoch();
-    try {
-      if (transport == 'ble') {
-        await _ble.postSessionClaim(epoch: epoch, transport: 'ble');
-      } else {
-        final base = state.wifiBaseUrl;
-        if (base == null || base.isEmpty) return;
-        await _boardHttp.postSessionClaim(
-          base,
-          epoch: epoch,
-          transport: 'wifi',
-        );
+    if (transport == 'ble') {
+      await _ble.postSessionClaim(epoch: epoch, transport: 'ble');
+      return;
+    }
+    if (transport == 'ws') {
+      if (!_ws.isConnected) {
+        throw StateError('WebSocket is not connected');
       }
-    } catch (e) {
-      connDebugLog('session claim', '$transport $e');
+      await _ws.sendCommand(<String, dynamic>{
+        'cmd': 'session_claim',
+        'epoch': epoch,
+        'transport': 'ws',
+      });
+      return;
+    }
+    final base = state.wifiBaseUrl;
+    if (base == null || base.isEmpty) {
+      throw StateError('Board HTTP URL is missing');
+    }
+    await _boardHttp.postSessionClaim(
+      base,
+      epoch: epoch,
+      transport: transport,
+    );
+  }
+
+  void _startAutoReconnect() {
+    if (_suppressAutoReconnect || _prefs.useMockBoard) return;
+    final savedBle = _prefs.lastBleRemoteId;
+    final hasBle = savedBle != null && savedBle.isNotEmpty;
+    final url = _prefs.lastBoardBaseUrl?.trim();
+    final hasWifi = url != null && url.isNotEmpty;
+    if (!hasBle && !hasWifi) return;
+    _orch.startBackgroundReconnect(() async {
+      if (_suppressAutoReconnect || _prefs.useMockBoard) return true;
+      if (_resumeHasWorkingTransport() &&
+          _orch.phase != TransportPlane.disconnected &&
+          _orch.phase != TransportPlane.bleConnecting) {
+        return true;
+      }
+      await _runResumeTransportAttemptsOnce(preserveGame: true);
+      return _resumeHasWorkingTransport();
+    });
+  }
+
+  Future<void> _releaseWriteSession() async {
+    final epoch = BoardCommandPayload.epoch;
+    if (epoch == null) return;
+    if (_ws.isConnected) {
+      await _ws.sendCommand(<String, dynamic>{
+        'cmd': 'session_release',
+        'epoch': epoch,
+      });
+      return;
+    }
+    if (state.bleGattConnected) {
+      await _ble.postSessionRelease(epoch: epoch);
     }
   }
 
   Future<void> _refreshAfterWifiCommand() async {
+    if (_orch.phase == TransportPlane.wifiData) return;
     if (state.transport != BoardTransport.wifi) return;
     final base = state.wifiBaseUrl;
     if (base == null || base.isEmpty) return;
-    await _pollOnce(base);
+    await _pollOnce(base, force: true);
+  }
+
+  void _scheduleWsDown(String reason) {
+    unawaited(_handleWsDown(reason));
+  }
+
+  Future<void> _promoteToWifiData(GameSnapshot snap, String base) async {
+    _orch.noteWsTraffic();
+    if (_wsPlaneReady) {
+      _applySnapshot(snap, base, lane: SnapshotLane.webSocket);
+      return;
+    }
+    if (_wsPromoteInFlight) return;
+    _wsPromoteInFlight = true;
+    try {
+      await _claimWriteSession('ws');
+      _wsPlaneReady = true;
+      _wantPeriodicHttpPoll = false;
+      _pollTimer?.cancel();
+      _pollTimer = null;
+      _orch.transition(TransportPlane.wifiData, reason: 'session_claim ws');
+      _orch.armHeartbeat(() => _scheduleWsDown('missed heartbeats'));
+      _orch.stopBackgroundReconnect();
+      state = state.copyWith(
+        transport: BoardTransport.wifi,
+        pollingActive: false,
+        webSocketActive: true,
+        wifiChannelActive: true,
+        busy: false,
+      );
+      _applySnapshot(snap, base, lane: SnapshotLane.webSocket);
+    } catch (e) {
+      connDebugLog('session_claim', 'ws failed: $e');
+      _wsPlaneReady = false;
+      state = state.copyWith(lastError: e, webSocketActive: false);
+      _ws.disconnect();
+      final afterClaim = _orch.sessionClaimFailurePlane(
+        bleGattConnected: state.bleGattConnected,
+      );
+      if (afterClaim == TransportPlane.bleRealtime) {
+        _orch.transition(afterClaim, reason: 'ws claim failed');
+        state = state.copyWith(transport: BoardTransport.ble);
+      } else {
+        await _handleWsDown('session_claim failed');
+      }
+    } finally {
+      _wsPromoteInFlight = false;
+    }
+  }
+
+  Future<void> _handleWsDown(String reason) async {
+    if (_wsDownInFlight) return;
+    if (_orch.phase != TransportPlane.wifiData &&
+        _orch.phase != TransportPlane.lanProbing) {
+      if (state.webSocketActive) {
+        state = state.copyWith(webSocketActive: false);
+      }
+      return;
+    }
+    _wsDownInFlight = true;
+    try {
+      connDebugLog('ws down', reason);
+      _orch.stopHeartbeat();
+      _wsPlaneReady = false;
+      _ws.disconnect();
+      if (_orch.phase == TransportPlane.lanProbing && state.bleGattConnected) {
+        _orch.transition(TransportPlane.bleRealtime, reason: reason);
+        state = state.copyWith(
+          webSocketActive: false,
+          transport: BoardTransport.ble,
+          pollingActive: false,
+        );
+        return;
+      }
+      // Hold the last frame. Do not send new_game.
+      _orch.transition(TransportPlane.wifiSilent, reason: reason);
+      state = state.copyWith(
+        webSocketActive: false,
+        pollingActive: false,
+        lastError: StateError(reason),
+      );
+      await _enterBleFallback();
+    } catch (e) {
+      connDebugLog('ws down', 'handler failed: $e');
+      _orch.transition(TransportPlane.disconnected, reason: 'handler failed');
+      _startAutoReconnect();
+    } finally {
+      _wsDownInFlight = false;
+    }
+  }
+
+  Future<void> _enterBleFallback() async {
+    _orch.transition(TransportPlane.bleFallback, reason: 'ws lost');
+    _wantPeriodicHttpPoll = false;
+    if (!isFlutterBluePlusHostSupported) {
+      _orch.transition(TransportPlane.disconnected, reason: 'no ble host');
+      _startAutoReconnect();
+      return;
+    }
+    final id = _prefs.lastBleRemoteId;
+    if (id == null || id.isEmpty) {
+      connDebugLog('ble fallback', 'no saved remote id');
+      _orch.transition(TransportPlane.disconnected, reason: 'no saved ble');
+      _startAutoReconnect();
+      return;
+    }
+    try {
+      if (!state.bleGattConnected) {
+        await reconnectSavedBle(preserveGameOnFailure: true);
+        if (!state.bleGattConnected) {
+          throw StateError('BLE fallback did not attach GATT');
+        }
+      } else {
+        await _ble.ensureGattReadyForCommands();
+        await _claimWriteSession('ble');
+        _orch.transition(TransportPlane.bleRealtime, reason: 'fallback claim');
+        _orch.stopBackgroundReconnect();
+        state = state.copyWith(
+          transport: BoardTransport.ble,
+          bleGattConnected: true,
+          webSocketActive: false,
+          pollingActive: false,
+          busy: false,
+        );
+      }
+    } catch (e) {
+      connDebugLog('ble fallback', '$e');
+      state = state.copyWith(lastError: e, bleGattConnected: false);
+      _orch.transition(TransportPlane.disconnected, reason: 'fallback failed');
+      _startAutoReconnect();
+    }
   }
 
   /// Drop mid-game: reconnect the saved board and read its snapshot.
@@ -610,6 +831,8 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> connectMock() async {
+    _orch.stopBackgroundReconnect();
+    _orch.transition(TransportPlane.disconnected, reason: 'mock');
     _clearBleHandoffCooldown();
     _stopBleHandoffTimer();
     _stopWifiTransport();
@@ -693,9 +916,12 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       );
       try {
         await _prefs.setLastBoardLinkKind('wifi');
-        // More reliable than delta pollFailureCount (it can "hang" from an earlier session).
+        _orch.transition(
+          TransportPlane.lanProbing,
+          reason: keepBleAsRealtime ? 'ble watchdog' : 'wifi probe',
+        );
         final pollsOkBefore = state.pollSuccessCount;
-        await _pollOnce(normalized);
+        await _pollOnce(normalized, force: true);
         if (state.pollSuccessCount <= pollsOkBefore) {
           connDebugLog(
             'BoardSession.connectWifi',
@@ -704,40 +930,48 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
           throw state.lastError ??
               StateError(_strings.errBoardSnapshotUnreachable);
         }
-        connDebugLog(
-          'BoardSession.connectWifi OK',
-          'polling HTTP $normalized',
-        );
-        _pollTimer = Timer.periodic(const Duration(seconds: 2), (_) {
-          unawaited(_pollOnce(normalized));
-        });
-        state = state.copyWith(pollingActive: true, busy: false);
-        if (!keepBleAsRealtime) {
-          unawaited(_claimWriteSession('wifi'));
-        }
         unawaited(_persistMdnsHostFromWifiStatus(normalized));
         if (useWs) {
-          _ws.connect(
+          _wantPeriodicHttpPoll = false;
+          _wsPlaneReady = false;
+          await _ws.connect(
             normalized,
             commandToken: _prefs.boardCommandToken,
-            onSnapshot: (s) => _applySnapshot(s, normalized),
+            onSnapshot: (s) => unawaited(_promoteToWifiData(s, normalized)),
             onError: (e) {
-              state = state.copyWith(
-                lastError: e,
-                webSocketActive: false,
-              );
-              if (AppEnvironment.staging) {
-                debugPrint('[staging] WS error: $e');
-              }
+              connDebugLog('ws error', '$e');
+              state = state.copyWith(lastError: e);
             },
             onDisconnect: () {
-              state = state.copyWith(webSocketActive: false);
+              if (_wsPromoteInFlight) return;
+              _scheduleWsDown('socket closed');
             },
             onMessageReceived: () {
+              _orch.noteWsTraffic();
               state = state.copyWith(wsMessageCount: state.wsMessageCount + 1);
             },
           );
-          state = state.copyWith(webSocketActive: true);
+          state = state.copyWith(
+            pollingActive: false,
+            webSocketActive: true,
+            busy: false,
+          );
+          connDebugLog('BoardSession.connectWifi', 'ws open $normalized');
+        } else {
+          _wantPeriodicHttpPoll = true;
+          _pollTimer = Timer.periodic(const Duration(seconds: 2), (_) {
+            unawaited(_pollOnce(normalized));
+          });
+          state = state.copyWith(pollingActive: true, busy: false);
+          if (!keepBleAsRealtime) {
+            try {
+              await _claimWriteSession('wifi');
+            } catch (e) {
+              connDebugLog('session_claim', 'wifi http failed: $e');
+              state = state.copyWith(lastError: e);
+            }
+          }
+          _orch.stopBackgroundReconnect();
         }
       } catch (e) {
         connDebugLog(
@@ -745,6 +979,10 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
           '${e.runtimeType}: $e',
         );
         if (disconnectBle) {
+          _orch.transition(
+            TransportPlane.disconnected,
+            reason: 'wifi connect failed',
+          );
           state = state.copyWith(
             busy: false,
             lastError: e,
@@ -759,8 +997,16 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
           if (allowTransportFallback) {
             await _bleFallbackAfterWifiFailure();
           }
+          if (!_resumeHasWorkingTransport()) {
+            _startAutoReconnect();
+          }
         } else {
-          // Background Wi‑Fi channel failed; BLE realtime path stays up.
+          if (state.bleGattConnected) {
+            _orch.transition(
+              TransportPlane.bleRealtime,
+              reason: 'lan probe failed',
+            );
+          }
           state = state.copyWith(
             busy: false,
             lastError: e,
@@ -841,9 +1087,11 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       'BoardSession.connectBle start',
       'remoteId=${device.remoteId.str} label="${label ?? device.platformName}"',
     );
+    _orch.transition(TransportPlane.bleConnecting, reason: 'connectBle');
+    _wantPeriodicHttpPoll = false;
+    _wsPlaneReady = false;
     _stopBleHandoffTimer();
-    // V2: do not tear down a reachable Wi‑Fi channel; it becomes the bulk /
-    // failover path while BLE handles realtime commands.
+    _stopWifiTransport();
     await _ble.disconnect();
     state = state.copyWith(
       transport: BoardTransport.ble,
@@ -857,12 +1105,17 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     try {
       await _ble.connect(
         device,
-        onSnapshot: (s) => _applySnapshot(s, ''),
+        onSnapshot: (s) => _applySnapshot(s, '', lane: SnapshotLane.ble),
         onError: (e) {
           connDebugLog(
             'BoardSession BLE stream/error',
             connBleErrorDetail(e),
           );
+          if (_orch.phase == TransportPlane.wifiData ||
+              _orch.phase == TransportPlane.lanProbing) {
+            state = state.copyWith(lastError: e, bleGattConnected: false);
+            return;
+          }
           final wasBle = state.transport == BoardTransport.ble;
           state = state.copyWith(
             busy: false,
@@ -890,13 +1143,24 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       await _prefs.setUseMockBoard(false);
       await _prefs.setLastBoardLinkKind('bluetooth');
       state = state.copyWith(busy: false, bleGattConnected: true);
-      unawaited(_claimWriteSession('ble'));
+      try {
+        await _claimWriteSession('ble');
+        _orch.transition(TransportPlane.bleRealtime, reason: 'session_claim ble');
+      } catch (e) {
+        connDebugLog('session_claim', 'ble failed: $e');
+        state = state.copyWith(lastError: e);
+        _orch.transition(
+          TransportPlane.bleRealtime,
+          reason: 'gatt up, claim failed',
+        );
+      }
+      _orch.stopBackgroundReconnect();
       connDebugLog(
         'BoardSession.connectBle OK',
         'GATT attached → sync network metadata',
       );
       _bleAutoHandoffNotBefore =
-          DateTime.now().add(const Duration(seconds: 22));
+          DateTime.now().add(const Duration(seconds: 3));
       await _syncBleNetworkMetadata();
       unawaited(_delayedSyncWifiStaIpBlockToBoard());
       if (state.transport == BoardTransport.ble) {
@@ -909,6 +1173,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       );
       _clearBleHandoffCooldown();
       _stopBleHandoffTimer();
+      _orch.transition(TransportPlane.disconnected, reason: 'ble connect failed');
       state = state.copyWith(
         busy: false,
         lastError: e,
@@ -920,6 +1185,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
         clearTransportStartedAt: !preserveGameOnFailure,
         clearTimer: !preserveGameOnFailure,
       );
+      _startAutoReconnect();
     } finally {
       _clearNextConnectionTransportOnce();
     }
@@ -969,6 +1235,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     _clearBleHandoffCooldown();
     _stopMockClock();
     _stopBleHandoffTimer();
+    _orch.transition(TransportPlane.disconnected, reason: 'disconnect');
     _stopWifiTransport();
     unawaited(_ble.disconnect());
     _pauseTimerSentForFinishedGame = false;
@@ -976,6 +1243,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     _lastPostHintDestBleAt = null;
     _lastPostHintDestBleSquare = null;
     state = const BoardSessionState();
+    _startAutoReconnect();
   }
 
   /// Like [disconnect], but will wait for BLE to end — convenient before reconnecting from a scan.
@@ -983,6 +1251,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     _clearBleHandoffCooldown();
     _stopMockClock();
     _stopBleHandoffTimer();
+    _orch.transition(TransportPlane.disconnected, reason: 'disconnect');
     _stopWifiTransport();
     await _ble.disconnect();
     _pauseTimerSentForFinishedGame = false;
@@ -990,6 +1259,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     _lastPostHintDestBleAt = null;
     _lastPostHintDestBleSquare = null;
     state = const BoardSessionState();
+    _startAutoReconnect();
   }
 
   void _stopMockClock() {
@@ -1167,6 +1437,13 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   void _stopWifiTransport() {
     _pollTimer?.cancel();
     _pollTimer = null;
+    _wantPeriodicHttpPoll = false;
+    _wsPlaneReady = false;
+    _orch.stopHeartbeat();
+    if (_orch.phase == TransportPlane.wifiData ||
+        _orch.phase == TransportPlane.lanProbing) {
+      _orch.transition(TransportPlane.disconnected, reason: 'stop wifi');
+    }
     _ws.disconnect();
     if (state.webSocketActive) {
       state = state.copyWith(
@@ -1177,11 +1454,15 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     }
   }
 
-  Future<void> _pollOnce(String base) async {
+  Future<void> _pollOnce(String base, {bool force = false}) async {
+    if (_orch.httpPollSuppressed) return;
+    if (!force && !_wantPeriodicHttpPoll) return;
     try {
       final tag = state.lastIfNoneMatch;
       final s = await _boardHttp.fetchSnapshotIfChanged(base, ifNoneMatch: tag);
-      if (s != null) _applySnapshot(s, base);
+      if (s != null) {
+        _applySnapshot(s, base, lane: SnapshotLane.http, force: force);
+      }
       _consecutivePollFails = 0;
       state = state.copyWith(
         pollSuccessCount: state.pollSuccessCount + 1,
@@ -1203,14 +1484,25 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     }
   }
 
-  void _applySnapshot(GameSnapshot s, String baseForTimer) {
+  void _applySnapshot(
+    GameSnapshot s,
+    String baseForTimer, {
+    required SnapshotLane lane,
+    bool force = false,
+  }) {
+    if (!force && !_orch.acceptSnapshot(lane)) return;
+    if (lane == SnapshotLane.http &&
+        !_wantPeriodicHttpPoll &&
+        !force) {
+      return;
+    }
     final prev = state.snapshot;
     final incoming = s.stateVersion;
     final held = prev?.stateVersion;
-    final canCompare = incoming != null && held != null;
-    if (canCompare && incoming < held) {
+    if (ConnectionOrchestrator.isStaleStateVersion(incoming, held)) {
       return;
     }
+    final canCompare = incoming != null && held != null;
     var merged = s;
     if (prev != null && (!canCompare || incoming == held)) {
       merged = merged.replacingStatus(
@@ -1264,15 +1556,17 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       }
       return;
     }
+    if (_orch.phase == TransportPlane.wifiData) return;
     final b = state.wifiBaseUrl?.trim();
     if (state.transport == BoardTransport.wifi && b != null && b.isNotEmpty) {
-      await _pollOnce(b);
+      await _pollOnce(b, force: _wantPeriodicHttpPoll);
       return;
     }
     if (state.transport == BoardTransport.ble && state.bleGattConnected) {
+      if (defaultTargetPlatform == TargetPlatform.iOS) return;
       try {
         final s = await _ble.readSnapshot();
-        _applySnapshot(s, '');
+        _applySnapshot(s, '', lane: SnapshotLane.ble, force: true);
         if (AppEnvironment.staging) {
           debugPrint('[staging] BLE snapshot refresh (GATT read)');
         }
@@ -1293,7 +1587,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       return;
     }
     if (state.transport == BoardTransport.mock) {
-      final port = _commandPortOrNull();
+      final port = await _awaitCommandPort();
       if (port == null) {
         throw StateError(_strings.errDemoNoSnapshot);
       }
@@ -1305,7 +1599,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       await port.postMove(from: f, to: t, promotion: promotion);
       return;
     }
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errConnectBeforeMoves);
     }
@@ -1314,7 +1608,10 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> postNewGame({String? fen}) async {
-    final port = _commandPortOrNull();
+    if (_orch.blocksNewGame) {
+      throw StateError(_strings.errNoActiveSession);
+    }
+    final port = await _awaitCommandPort();
     if (port == null) return;
     await port.postNewGame(fen: fen);
     await _refreshAfterWifiCommand();
@@ -1335,7 +1632,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
         state.transport != BoardTransport.ble) {
       return;
     }
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) return;
     if (AppEnvironment.staging) {
       debugPrint(
@@ -1360,7 +1657,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
 
   Future<void> startPuzzlePlay() async {
     if (_puzzleStartBusy) return;
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) return;
     _puzzleStartBusy = true;
     try {
@@ -1383,7 +1680,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   Future<void> cancelPuzzle() async {
     _puzzleAlignWatch = false;
     _puzzleAlignStarts = 0;
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) return;
     if (AppEnvironment.staging) {
       debugPrint('[staging] puzzle cancel');
@@ -1419,7 +1716,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> postTimerPause() async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) return;
     await port.postTimerPause();
     if (state.transport == BoardTransport.wifi && state.wifiBaseUrl != null) {
@@ -1428,7 +1725,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> postTimerResume() async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) return;
     await port.postTimerResume();
     if (state.transport == BoardTransport.wifi && state.wifiBaseUrl != null) {
@@ -1439,7 +1736,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   /// Resign [side] (`white` / `black`) — the board ends the game the same way
   /// as a 10 s king lift (result, clock, snapshot). Throws when refused.
   Future<void> postResign(String side) async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errConnectBeforeMoves);
     }
@@ -1448,6 +1745,93 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     }
     await port.postResign(side: side);
     await _refreshAfterWifiCommand();
+  }
+
+  /// Agrees a draw for the side on move. Wi-Fi uses `POST /api/game/draw`.
+  Future<void> postDraw() async {
+    final snap = state.snapshot;
+    switch (state.transport) {
+      case BoardTransport.none:
+        throw StateError(_strings.errConnectBeforeMoves);
+      case BoardTransport.mock:
+        if (snap == null) throw StateError(_strings.errDemoNoSnapshot);
+        _applyMockResult(mockApplyDraw(
+          snap: snap,
+          timer: state.timer ?? snap.clock,
+        ));
+        return;
+      case BoardTransport.wifi:
+        final base = state.wifiBaseUrl?.trim();
+        if (base == null || base.isEmpty) {
+          throw StateError(_strings.errConnectBeforeMoves);
+        }
+        await _boardHttp.postDraw(base);
+        await _refreshAfterWifiCommand();
+        return;
+      case BoardTransport.ble:
+        await _ble.postDraw();
+        await refreshNow();
+        return;
+    }
+  }
+
+  /// Rewinds one ply. Wi-Fi has no undo route; the screen explains that.
+  Future<void> postUndo() async {
+    final snap = state.snapshot;
+    switch (state.transport) {
+      case BoardTransport.none:
+        throw StateError(_strings.errConnectBeforeMoves);
+      case BoardTransport.wifi:
+        throw StateError('undo_wifi');
+      case BoardTransport.mock:
+        if (snap == null) throw StateError(_strings.errDemoNoSnapshot);
+        _applyMockResult(mockUndoLastMove(
+          snap: snap,
+          timer: state.timer ?? snap.clock,
+        ));
+        return;
+      case BoardTransport.ble:
+        await _ble.postUndo();
+        await refreshNow();
+        return;
+    }
+  }
+
+  /// Promotion choice while the board waits in `promotion_pending`.
+  Future<void> postPromotionChoice(String choice, {String? square}) async {
+    final letter = BoardCommandPayload.promotionLetter(choice) ?? 'q';
+    switch (state.transport) {
+      case BoardTransport.none:
+        throw StateError(_strings.errConnectBeforeMoves);
+      case BoardTransport.mock:
+        throw StateError(_strings.errConnectBeforeMoves);
+      case BoardTransport.wifi:
+        final base = state.wifiBaseUrl?.trim();
+        if (base == null || base.isEmpty) {
+          throw StateError(_strings.errConnectBeforeMoves);
+        }
+        await _boardHttp.postVirtualAction(
+          base,
+          action: 'promote',
+          choice: letter,
+          square: square,
+        );
+        await _refreshAfterWifiCommand();
+        return;
+      case BoardTransport.ble:
+        await _ble.postPromotion(letter);
+        await refreshNow();
+        return;
+    }
+  }
+
+  void _applyMockResult(MockRemoteMoveResult result) {
+    state = state.copyWith(
+      snapshot: result.snapshot,
+      timer: result.timer,
+      snapshotReceivedAt: DateTime.now(),
+      clearError: true,
+    );
   }
 
   Future<void> _refreshTimerHttp(String base) async {
@@ -1465,7 +1849,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     await prev.catchError((_) {});
     try {
       final a = action.trim().toLowerCase();
-      final port = _commandPortOrNull();
+      final port = await _awaitCommandPort();
       if (port == null) {
         throw StateError(_strings.errSetupNeedsConnection);
       }
@@ -1478,7 +1862,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
 
   /// `POST /api/game/opening` — start | cancel | hint | checkpoint_ack (+ line payload on start).
   Future<void> postOpeningAction(Map<String, dynamic> body) async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errSetupNeedsConnection);
     }
@@ -1673,7 +2057,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       _lastPostHintDestBleSquare = sq;
       _lastPostHintDestBleAt = now;
     }
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errHintsNeedConnection);
     }
@@ -1696,7 +2080,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       _lastPostHintDestBleSquare = key;
       _lastPostHintDestBleAt = now;
     }
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errHintsNeedConnection);
     }
@@ -1704,14 +2088,14 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> postHintClearBoard() async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) return;
     await port.postHintClear();
   }
 
   /// Emergency cancel matrix guard (board must be physically aligned).
   Future<void> postGuardClear() async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errHintsNeedConnection);
     }
@@ -1741,7 +2125,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
         '[staging] startNewGameWithTimeControl type=$type min=$customMinutes inc=$customIncrement ${state.transport}',
       );
     }
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errNoActiveSession);
     }
@@ -1799,7 +2183,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> postBoardBrightness(int percent) async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errBrightnessNeedsBoard);
     }
@@ -1808,7 +2192,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> postHallRest() async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errBrightnessNeedsBoard);
     }
@@ -1821,7 +2205,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     required int g,
     required int b,
   }) async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errLampNeedsBoard);
     }
@@ -1840,7 +2224,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     required int bb,
     bool clear = false,
   }) async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errLampNeedsBoard);
     }
@@ -1859,7 +2243,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> postBoardLightGameMode() async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errGameLampNeedsBoard);
     }
@@ -1868,11 +2252,217 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   Future<void> postBoardAutoLampTimeout(int seconds) async {
-    final port = _commandPortOrNull();
+    final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errAutoLampNeedsBoard);
     }
     await port.postAutoLampTimeout(seconds);
     await _refreshAfterWifiCommand();
+  }
+
+  String? _boardHttpBase() {
+    final live = state.wifiBaseUrl?.trim();
+    if (live != null && live.isNotEmpty) return live;
+    return normalizeBoardHttpBaseUrl(_prefs.lastBoardBaseUrl);
+  }
+
+  Future<void> _sendBoardCommand(
+    Map<String, dynamic> cmd,
+    Future<void> Function(String base) http,
+  ) async {
+    if (_orch.commandsUseWebSocket && _ws.isConnected) {
+      await _ws.sendCommand(cmd);
+      return;
+    }
+    if (state.bleGattConnected &&
+        (state.transport == BoardTransport.ble ||
+            _orch.phase == TransportPlane.bleRealtime ||
+            _orch.phase == TransportPlane.bleFallback)) {
+      await _ble.postJson(cmd);
+      return;
+    }
+    final base = _boardHttpBase();
+    if (base == null) {
+      throw StateError(_strings.errNoActiveSession);
+    }
+    await http(base);
+  }
+
+  /// Ends the link, releases the write session and clears saved board prefs.
+  Future<void> forgetBoard() async {
+    _suppressAutoReconnect = true;
+    _orch.stopBackgroundReconnect();
+    try {
+      await _releaseWriteSession();
+    } catch (e) {
+      connDebugLog('session_release', '$e');
+    }
+    await disconnectAwaitBle();
+    await _prefs.setLastBleRemoteId(null);
+    await _prefs.setLastBleDisplayName(null);
+    await _prefs.setBoardCommandToken(null);
+    await _prefs.setBoardApiToken(null);
+    await _prefs.setLastMdnsHost(null);
+    await _prefs.setLastBoardBaseUrl(null);
+    await _prefs.setLastBoardLinkKind('none');
+    _suppressAutoReconnect = false;
+  }
+
+  Future<void> configureBoardWifi({
+    required String ssid,
+    required String password,
+  }) {
+    final name = ssid.trim();
+    if (name.isEmpty) throw StateError(_strings.errWifiSsidEmpty);
+    return _sendBoardCommand(
+      <String, dynamic>{
+        'cmd': 'wifi_sta_config',
+        'ssid': name,
+        'password': password,
+      },
+      (base) => _boardHttp.postWiFiConfig(base, ssid: name, password: password),
+    );
+  }
+
+  Future<void> disconnectBoardWifi() async {
+    final base = _boardHttpBase();
+    if (base == null) throw StateError(_strings.errNoActiveSession);
+    await _boardHttp.postWiFiDisconnect(base);
+  }
+
+  Future<void> clearBoardWifiConfig() async {
+    final base = _boardHttpBase();
+    if (base == null) throw StateError(_strings.errNoActiveSession);
+    await _boardHttp.postWiFiClear(base);
+  }
+
+  Future<EspWifiStatus> fetchBoardWifiStatus() async {
+    final base = _boardHttpBase();
+    if (base == null) throw StateError(_strings.errNoActiveSession);
+    return _boardHttp.fetchWiFiStatus(base);
+  }
+
+  Future<void> configureBoardMqtt({
+    required String host,
+    required int port,
+    String? username,
+    String? password,
+  }) {
+    return _sendBoardCommand(
+      <String, dynamic>{
+        'cmd': 'mqtt_config',
+        'host': host,
+        'port': port,
+        if (username != null && username.isNotEmpty) 'username': username,
+        if (password != null && password.isNotEmpty) 'password': password,
+      },
+      (base) => _boardHttp.postMQTTConfig(
+        base,
+        host,
+        port,
+        username: username,
+        password: password,
+      ),
+    );
+  }
+
+  Future<ESPMQTTStatusJSON> fetchBoardMqttStatus() async {
+    final base = _boardHttpBase();
+    if (base == null) throw StateError(_strings.errNoActiveSession);
+    return _boardHttp.fetchMQTTStatus(base);
+  }
+
+  Future<BoardUISettingsEnvelope> fetchBoardUiSettings() async {
+    final base = _boardHttpBase();
+    if (base == null) throw StateError(_strings.errNoActiveSession);
+    return _boardHttp.fetchBoardUISettings(base);
+  }
+
+  Future<void> saveBoardUiSettings(BoardUISettingsEnvelope payload) async {
+    final base = _boardHttpBase();
+    if (base == null) throw StateError(_strings.errNoActiveSession);
+    await _boardHttp.postBoardUISettings(base, payload);
+  }
+
+  Future<ESPDemoStatusJSON> fetchBoardDemoStatus() async {
+    final base = _boardHttpBase();
+    if (base == null) throw StateError(_strings.errNoActiveSession);
+    return _boardHttp.fetchDemoStatus(base);
+  }
+
+  Future<void> configureBoardDemo({required bool enabled, int? speedMs}) {
+    return _sendBoardCommand(
+      <String, dynamic>{
+        'cmd': 'demo_config',
+        'enabled': enabled,
+        if (speedMs != null) 'speed_ms': speedMs,
+      },
+      (base) => _boardHttp.postDemoConfig(
+        base,
+        enabled: enabled,
+        speedMs: speedMs,
+      ),
+    );
+  }
+
+  Future<void> startBoardDemo() {
+    return _sendBoardCommand(
+      const <String, dynamic>{'cmd': 'demo_start'},
+      _boardHttp.postDemoStart,
+    );
+  }
+
+  Future<void> setBoardLedGuidance(int level) {
+    return _sendBoardCommand(
+      BoardCommandPayload.bleLedGuidanceLevel(level),
+      (base) => _boardHttp.postLedGuidanceLevel(base, level),
+    );
+  }
+
+  Future<void> setBoardGuidedHints(bool enabled) {
+    return _sendBoardCommand(
+      BoardCommandPayload.bleGuidedCaptureHints(enabled),
+      (base) => _boardHttp.postGuidedCaptureHints(base, enabled),
+    );
+  }
+
+  Future<void> factoryResetBoard() {
+    return _sendBoardCommand(
+      const <String, dynamic>{
+        'cmd': 'factory_reset',
+        'confirm': 'erase_all_nvs',
+      },
+      _boardHttp.postFactoryReset,
+    );
+  }
+
+  /// `tutorial_step` or `new_game_fen` on the live command port.
+  ///
+  /// WebSocket and BLE send the command name as-is. HTTP has no
+  /// `tutorial_step` route; `new_game_fen` falls back to `POST /api/game/new`
+  /// with a FEN, which the firmware queues as `GCMD_NEW_GAME_FEN`.
+  Future<void> postTrainingCommand(Map<String, dynamic> body) async {
+    final cmd = Map<String, dynamic>.from(body);
+    final name = cmd['cmd']?.toString() ?? '';
+    if (name != 'tutorial_step' && name != 'new_game_fen') {
+      throw ArgumentError.value(name, 'cmd', 'unsupported training command');
+    }
+    if (state.transport == BoardTransport.mock) return;
+    await _sendBoardCommand(cmd, (base) async {
+      if (name == 'new_game_fen') {
+        await _boardHttp.postNewGame(base, fen: cmd['fen']?.toString());
+        return;
+      }
+      throw StateError(_strings.errHintsNeedConnection);
+    });
+  }
+
+  /// One-shot pairing window. Stores the returned API token.
+  Future<String> pairBoard({String? baseUrl}) async {
+    final base = normalizeBoardHttpBaseUrl(baseUrl) ?? _boardHttpBase();
+    if (base == null) throw StateError(_strings.errNoActiveSession);
+    final token = await _boardHttp.postPair(base);
+    await _prefs.setBoardApiToken(token);
+    return token;
   }
 }

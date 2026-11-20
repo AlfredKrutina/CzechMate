@@ -6,6 +6,7 @@
 #include "cmd_wire.h"
 
 #include "ble_task.h"
+#include "web_server_task.h"
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/portmacro.h"
@@ -21,6 +22,10 @@ static portMUX_TYPE s_lock = portMUX_INITIALIZER_UNLOCKED;
 static bool s_active;
 static uint32_t s_epoch;
 static char s_transport[8];
+static bool s_ws_up;
+static bool s_claim_ws;
+static bool s_ble_snap_override;
+static int s_ack_ws_fd = -1;
 
 static bool s_cache_valid;
 static uint32_t s_cache_id;
@@ -138,18 +143,31 @@ static bool claim_locked(uint32_t epoch, const char *transport) {
   if (transport == NULL || epoch == 0) {
     return false;
   }
-  if (strcmp(transport, "ble") != 0 && strcmp(transport, "wifi") != 0) {
+  if (strcmp(transport, "ble") != 0 && strcmp(transport, "wifi") != 0 &&
+      strcmp(transport, "ws") != 0) {
     return false;
   }
-  if (!s_active || epoch > s_epoch) {
-    s_active = true;
-    s_epoch = epoch;
-    strncpy(s_transport, transport, sizeof(s_transport) - 1);
-    s_transport[sizeof(s_transport) - 1] = '\0';
-    cache_clear_locked();
+  if (!s_active || epoch > s_epoch ||
+      (epoch == s_epoch && strcmp(s_transport, transport) == 0)) {
+    if (!s_active || epoch > s_epoch) {
+      s_active = true;
+      s_epoch = epoch;
+      strncpy(s_transport, transport, sizeof(s_transport) - 1);
+      s_transport[sizeof(s_transport) - 1] = '\0';
+      cache_clear_locked();
+    }
+    if (strcmp(transport, "ws") == 0) {
+      s_claim_ws = true;
+      s_ble_snap_override = false;
+    } else if (strcmp(transport, "ble") == 0) {
+      s_claim_ws = false;
+      s_ble_snap_override = true;
+    } else {
+      s_claim_ws = false;
+    }
     return true;
   }
-  return epoch == s_epoch && strcmp(s_transport, transport) == 0;
+  return false;
 }
 
 static bool release_locked(bool has_epoch, uint32_t epoch) {
@@ -158,6 +176,9 @@ static bool release_locked(bool has_epoch, uint32_t epoch) {
   }
   if (!has_epoch || epoch != s_epoch) {
     return false;
+  }
+  if (strcmp(s_transport, "ws") == 0) {
+    s_claim_ws = false;
   }
   s_active = false;
   s_transport[0] = '\0';
@@ -241,6 +262,92 @@ void cmd_wire_note_dispatch_result(esp_err_t err) {
   unlock();
 }
 
+void cmd_wire_note_ws_session(bool up) {
+  lock();
+  if (!up) {
+    s_ws_up = false;
+    s_claim_ws = false;
+    s_ble_snap_override = false;
+    if (s_ack_ws_fd >= 0) {
+      s_ack_ws_fd = -1;
+    }
+  } else {
+    if (!s_ws_up) {
+      s_ble_snap_override = false;
+    }
+    s_ws_up = true;
+  }
+  unlock();
+}
+
+bool cmd_wire_ble_snapshots_muted(void) {
+  bool muted;
+  lock();
+  muted = !s_ble_snap_override && (s_ws_up || s_claim_ws);
+  unlock();
+  return muted;
+}
+
+void cmd_wire_set_ack_fd(int fd) {
+  lock();
+  s_ack_ws_fd = fd;
+  unlock();
+}
+
+int cmd_wire_ack_fd(void) {
+  int fd;
+  lock();
+  fd = s_ack_ws_fd;
+  unlock();
+  return fd;
+}
+
+const char *cmd_wire_ack_code(esp_err_t err, bool *ok) {
+  const char *code = "internal_error";
+  bool good = false;
+  switch (err) {
+  case ESP_OK:
+    good = true;
+    code = "ok";
+    break;
+  case ESP_ERR_NOT_SUPPORTED:
+    code = "unknown_command";
+    break;
+  case ESP_ERR_NOT_FOUND:
+    code = "missing_cmd";
+    break;
+  case ESP_ERR_INVALID_ARG:
+  case ESP_ERR_INVALID_SIZE:
+  case ESP_ERR_INVALID_CRC:
+    code = "invalid_argument";
+    break;
+  case ESP_ERR_INVALID_STATE:
+    code = "blocked";
+    break;
+  case ESP_ERR_NOT_FINISHED:
+    code = "tutorial_finish_conflict";
+    break;
+  case ESP_ERR_TIMEOUT:
+    code = "busy";
+    break;
+  case ESP_ERR_INVALID_VERSION:
+    code = "stale";
+    break;
+  case ESP_ERR_NOT_ALLOWED:
+    code = "not_allowed";
+    break;
+  case ESP_ERR_NO_MEM:
+    code = "no_mem";
+    break;
+  default:
+    break;
+  }
+  if (ok != NULL) {
+    *ok = good;
+  }
+  return code;
+}
+
 void cmd_wire_on_ble_disconnect(void) {
   lock();
   if (s_active && strcmp(s_transport, "ble") == 0) {
@@ -271,7 +378,7 @@ bool cmd_wire_prefix_id(char *dst, size_t cap, const char *json, uint32_t id,
 }
 
 void cmd_wire_notify_with_id(const char *json, uint32_t id, bool has_id) {
-  char stacked[512];
+  char stacked[1024];
   size_t need;
   char *heap = NULL;
   const char *out = json;
@@ -291,7 +398,11 @@ void cmd_wire_notify_with_id(const char *json, uint32_t id, bool has_id) {
       }
     }
   }
-  ble_task_notify_cmd_ack_json(out);
+  if (cmd_wire_ack_fd() >= 0) {
+    web_ws_send_text_fd(cmd_wire_ack_fd(), out);
+  } else {
+    ble_task_notify_cmd_ack_json(out);
+  }
   free(heap);
 }
 

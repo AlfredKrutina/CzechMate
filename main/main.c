@@ -273,8 +273,6 @@ TaskHandle_t button_task_handle = NULL;
 TaskHandle_t uart_task_handle = NULL;
 /** @brief Handle pro Game task */
 TaskHandle_t game_task_handle = NULL;
-/** @brief Handle for Animation task (NULL if task is disabled in create_system_tasks) */
-TaskHandle_t animation_task_handle = NULL;
 /** @brief Legacy orphan tasks (logic in button_task); NULL unless re-enabled */
 TaskHandle_t reset_button_task_handle = NULL;
 TaskHandle_t promotion_button_task_handle = NULL;
@@ -438,7 +436,7 @@ esp_err_t main_system_init(void) {
   */
 
   // Verify Web server queues
-  if (web_command_queue == NULL || web_server_status_queue == NULL) {
+  if (web_server_command_queue == NULL || web_server_status_queue == NULL) {
     ESP_LOGE(TAG, "Web server queues not available");
     return ESP_FAIL;
   }
@@ -449,12 +447,6 @@ esp_err_t main_system_init(void) {
     return ESP_FAIL;
   }
 #endif
-
-  // Verify Animation queues
-  if (animation_command_queue == NULL || animation_status_queue == NULL) {
-    ESP_LOGE(TAG, "Animation queues not available");
-    return ESP_FAIL;
-  }
 
   ESP_LOGI(TAG, "✅ All system queues verified");
 
@@ -956,23 +948,6 @@ esp_err_t create_system_tasks(void) {
            "with TWDT",
            GAME_TASK_STACK_SIZE / 1024);
 
-  // DISABLED: Create Animation task — legacy component moved to kos/unused/components/animation_task
-  // Animation queues remain created in freertos_chess.c (checked by main_system_init + debug handler).
-  /*
-  result = xTaskCreate((TaskFunction_t)animation_task_start, "animation_task",
-                       ANIMATION_TASK_STACK_SIZE, NULL, ANIMATION_TASK_PRIORITY,
-                       &animation_task_handle);
-
-  if (result != pdPASS) {
-    ESP_LOGE(TAG, "Failed to create Animation task");
-    return ESP_FAIL;
-  }
-
-  ESP_LOGI(TAG,
-           "✓ Animation task created successfully (%dKB stack) - will "
-           "self-register with TWDT",
-           ANIMATION_TASK_STACK_SIZE / 1024);
-  */
   ESP_LOGI(TAG,
            "⏭️ Animation task disabled (legacy component in kos/unused; LED "
            "animace: led_task / unified_animation_manager)");

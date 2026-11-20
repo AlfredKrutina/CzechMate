@@ -11,7 +11,13 @@
 #include "game_snapshot.h"
 #include "position.h"
 #include "game_policy.h"
+#include "game_led_direct.h"
+#include "game_hall_restore_guide.h"
+#include "game_hall_position.h"
 #include "freertos_chess.h"
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+#include "hall_i2c_squares.h"
+#endif
 
 #include "../squares_task/include/squares_task.h"
 #include "../../timer_system/include/timer_system.h"
@@ -27,6 +33,7 @@
 #include <string.h>
 
 static const char *TAG = "GAME_JSON";
+static position_t s_export_fen_pos;
 
 static StaticSemaphore_t s_export_lock_buf;
 static SemaphoreHandle_t s_export_lock;
@@ -200,6 +207,16 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
   pstat = snap->pos_status;
   snap_state = (game_state_t)snap->game_state;
 
+  /* Occupancy for setup_diff / matrix_occupied is captured before game_mutex
+   * so JSON export does not wait on the matrix while holding the game lock. */
+  uint8_t pre_occ[64];
+  bool pre_sensors_ok = true;
+  memset(pre_occ, 0, sizeof(pre_occ));
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+  pre_sensors_ok = hall_i2c_squares_readings_usable();
+#endif
+  squares_get_state(pre_occ);
+
   if (game_mutex != NULL) {
     if (xSemaphoreTake(game_mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
       game_session_snap_release();
@@ -238,8 +255,49 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
   bool in_check = pstat.in_check;
   bool checkmate = pstat.checkmate;
   bool stalemate = pstat.stalemate;
+  bool promo = (*game_state_promotion_state()).pending ||
+               snap_state == GAME_STATE_PROMOTION;
+  bool err_lock =
+      (*game_state_error_recovery_state()).waiting_for_move_correction ||
+      snap_state == GAME_STATE_ERROR_RECOVERY ||
+      snap_state == GAME_STATE_WAITING_FOR_RETURN;
+  bool tutorial = (*game_state_board_setup_tutorial_active()) ||
+                  game_is_opening_trainer_active();
+  bool setup = snap_state == GAME_STATE_WAITING_FOR_BOARD_SETUP ||
+               (*game_state_puzzle_setup_active()) ||
+               game_is_opening_trainer_setup_active();
+  const char *board_state = "idle";
+  char fen[96];
+  if (snap_state == GAME_STATE_FINISHED) {
+    board_state = "finished";
+  } else if (promo) {
+    board_state = "promotion_pending";
+  } else if (err_lock) {
+    board_state = "error_recovery";
+  } else if (snap_state == GAME_STATE_PAUSED) {
+    board_state = "paused";
+  } else if (tutorial) {
+    board_state = "tutorial";
+  } else if (setup) {
+    board_state = "setup_required";
+  } else if (snap_state == GAME_STATE_ACTIVE ||
+             snap_state == GAME_STATE_PLAYING) {
+    board_state = "playing";
+  }
+  memset(&s_export_fen_pos, 0, sizeof(s_export_fen_pos));
+  memcpy(s_export_fen_pos.board, snap->pos.board, sizeof(s_export_fen_pos.board));
+  s_export_fen_pos.side = snap->pos.side;
+  s_export_fen_pos.castling = snap->pos.castling;
+  s_export_fen_pos.ep_square = snap->pos.ep_square;
+  s_export_fen_pos.halfmove = snap->pos.halfmove;
+  s_export_fen_pos.fullmove = snap->pos.fullmove;
+  if (!position_to_fen(&s_export_fen_pos, fen, sizeof(fen))) {
+    fen[0] = '\0';
+  }
 
   GAME_STATUS_JSON_APPEND("{\"game_state\":\"%s\","
+                          "\"board_state\":\"%s\","
+                          "\"fen\":\"%s\","
                           "\"current_player\":\"%s\","
                           "\"move_count\":%" PRIu32 ","
                           "\"white_time\":%" PRIu32 ","
@@ -247,7 +305,7 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
                           "\"in_check\":%s,"
                           "\"checkmate\":%s,"
                           "\"stalemate\":%s",
-                          game_state_str,
+                          game_state_str, board_state, fen,
                           (snap->pos.side == PLAYER_WHITE) ? "White" : "Black",
                           snap->move_count, snap->white_time_total,
                           snap->black_time_total, in_check ? "true" : "false",
@@ -363,16 +421,22 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
                                (*game_state_error_recovery_state()).original_valid_col,
                                original_notation);
 
+    char piece_ch[2] = {0, 0};
+    piece_t err_piece = (*game_state_error_recovery_state()).piece_type;
+    if (err_piece != PIECE_EMPTY) {
+      piece_ch[0] = piece_to_char(err_piece);
+    }
     GAME_STATUS_JSON_APPEND(",\"error_state\":{\"active\":true,"
                             "\"invalid_pos\":\"%s\","
                             "\"original_pos\":\"%s\","
+                            "\"piece\":\"%s\","
                             "\"error_count\":%d}",
-                            invalid_notation, original_notation,
+                            invalid_notation, original_notation, piece_ch,
                             (*game_state_error_recovery_state()).error_count);
   } else {
     /* Close error_state object — previously missing } was breaking JSON (restore_state
      * nested in error_state). */
-    GAME_STATUS_JSON_APPEND(",\"error_state\":{\"active\":false}");
+    GAME_STATUS_JSON_APPEND(",\"error_state\":{\"active\":false,\"piece\":\"\"}");
   }
 
   GAME_STATUS_JSON_APPEND(",\"gameplay_profile\":\"%s\"",
@@ -448,13 +512,118 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
   if ((*game_state_board_setup_tutorial_active()) || (*game_state_puzzle_setup_active()) || (*game_state_puzzle_active()) ||
       game_opening_status_needs_squares()) {
     uint8_t occ[64];
-    squares_get_state(occ);
+    memcpy(occ, pre_occ, sizeof(occ));
     GAME_STATUS_JSON_APPEND(",\"matrix_occupied\":[");
     for (int i = 0; i < 64; i++) {
       GAME_STATUS_JSON_APPEND("%s%u", (i > 0) ? "," : "",
                               (unsigned int)occ[i]);
     }
     GAME_STATUS_JSON_APPEND("]");
+  }
+
+  if (strcmp(board_state, "setup_required") == 0) {
+    uint8_t occ[64] = {0};
+    char missing[32][3];
+    char extra[32][3];
+    int nm = 0;
+    int ne = 0;
+    int sq;
+    bool sensors_ok = pre_sensors_ok;
+    if (!sensors_ok) {
+      GAME_STATUS_JSON_APPEND(",\"setup_diff\":{\"missing\":[],\"extra\":[]}");
+    } else {
+      memcpy(occ, pre_occ, sizeof(occ));
+    for (sq = 0; sq < 64; sq++) {
+      bool want = snap->pos.board[sq / 8][sq % 8] != 0;
+      bool have = sensors_ok && occ[sq] != 0;
+      char *dst = NULL;
+      if (want && !have && nm < 32) {
+        dst = missing[nm++];
+      } else if (!want && have && ne < 32) {
+        dst = extra[ne++];
+      }
+      if (dst != NULL) {
+        dst[0] = (char)('a' + (sq % 8));
+        dst[1] = (char)('1' + (sq / 8));
+        dst[2] = '\0';
+      }
+    }
+    GAME_STATUS_JSON_APPEND(",\"setup_diff\":{\"missing\":[");
+    for (sq = 0; sq < nm; sq++) {
+      GAME_STATUS_JSON_APPEND("%s\"%s\"", (sq > 0) ? "," : "", missing[sq]);
+    }
+    GAME_STATUS_JSON_APPEND("],\"extra\":[");
+    for (sq = 0; sq < ne; sq++) {
+      GAME_STATUS_JSON_APPEND("%s\"%s\"", (sq > 0) ? "," : "", extra[sq]);
+    }
+    GAME_STATUS_JSON_APPEND("]}");
+    }
+  }
+
+  {
+    const char *g_kind = NULL;
+    const char *g_key = NULL;
+    char g_from[4] = "";
+    char g_to[4] = "";
+    char g_zone[8][3];
+    int g_zn = 0;
+    game_led_guide_info_t ginfo;
+    if ((*game_state_error_recovery_state()).waiting_for_move_correction) {
+      g_kind = "error";
+      g_key = "guide.error";
+      game_coords_to_notation(
+          (*game_state_error_recovery_state()).original_valid_row,
+          (*game_state_error_recovery_state()).original_valid_col, g_from);
+      game_coords_to_notation(
+          (*game_state_error_recovery_state()).invalid_row,
+          (*game_state_error_recovery_state()).invalid_col, g_to);
+    } else if (game_led_guide_info(&ginfo) && ginfo.active) {
+      g_kind = ginfo.kind[0] != '\0' ? ginfo.kind : "hint";
+      g_key = ginfo.message_key[0] != '\0' ? ginfo.message_key : "guide.hint";
+      if (ginfo.from_sq < 64) {
+        g_from[0] = (char)('a' + (ginfo.from_sq % 8));
+        g_from[1] = (char)('1' + (ginfo.from_sq / 8));
+        g_from[2] = '\0';
+      }
+      if (ginfo.to_sq < 64) {
+        g_to[0] = (char)('a' + (ginfo.to_sq % 8));
+        g_to[1] = (char)('1' + (ginfo.to_sq / 8));
+        g_to[2] = '\0';
+      }
+      g_zn = ginfo.zone_n > 8 ? 8 : ginfo.zone_n;
+      for (int zi = 0; zi < g_zn; zi++) {
+        uint8_t zsq = ginfo.zone[zi];
+        if (zsq >= 64) {
+          g_zone[zi][0] = '\0';
+          continue;
+        }
+        g_zone[zi][0] = (char)('a' + (zsq % 8));
+        g_zone[zi][1] = (char)('1' + (zsq / 8));
+        g_zone[zi][2] = '\0';
+      }
+    } else if (tutorial) {
+      g_kind = "tutorial";
+      g_key = "guide.tutorial";
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+    } else if (game_hall_restore_guide_is_active() ||
+               game_hall_position_in_chaos_restore()) {
+      g_kind = "restore";
+      g_key = "guide.restore";
+#endif
+    }
+    if (g_kind != NULL) {
+      GAME_STATUS_JSON_APPEND(
+          ",\"guide\":{\"kind\":\"%s\",\"from\":\"%s\",\"to\":\"%s\","
+          "\"zone\":[",
+          g_kind, g_from, g_to);
+      for (int zi = 0; zi < g_zn; zi++) {
+        if (g_zone[zi][0] == '\0') {
+          continue;
+        }
+        GAME_STATUS_JSON_APPEND("%s\"%s\"", (zi > 0) ? "," : "", g_zone[zi]);
+      }
+      GAME_STATUS_JSON_APPEND("],\"message_key\":\"%s\"}", g_key);
+    }
   }
 
   GAME_STATUS_JSON_APPEND("}");

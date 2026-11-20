@@ -21,7 +21,7 @@ void main() {
     final bar = find.byType(NavigationBar);
     expect(bar, findsOneWidget);
     expect(tester.widget<NavigationBar>(bar).destinations, hasLength(3));
-    for (final label in ['Hra', 'Trénink', 'Nastavení']) {
+    for (final label in ['Hrát', 'Trénink', 'Deska']) {
       expect(find.descendant(of: bar, matching: find.text(label)), findsOneWidget);
     }
     expect(find.descendant(of: bar, matching: find.text('Analýza')), findsNothing);
@@ -30,7 +30,7 @@ void main() {
     expect(app.themeMode, ThemeMode.dark);
 
     await tester.tap(
-        find.descendant(of: bar, matching: find.byIcon(Icons.settings_outlined)));
+        find.descendant(of: bar, matching: find.byIcon(Icons.grid_view_outlined)));
     await tester.pump(const Duration(milliseconds: 300));
     expect(prefs.getInt('czechmate.shell.lastMainTab.v3'), 2);
   });

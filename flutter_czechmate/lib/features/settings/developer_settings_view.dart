@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app_providers.dart';
+import '../../../core/services/board_maintenance_service.dart';
 import '../../../core/utils/app_debug_log.dart';
 import '../../../core/models/board_timer_state.dart';
 import '../../../core/utils/fen_from_board.dart';
@@ -61,7 +62,7 @@ class _DeveloperSettingsViewState extends ConsumerState<DeveloperSettingsView> {
     if (baseUrl == null || baseUrl.isEmpty) return;
     setState(() => _isLoading = true);
     try {
-      final s = await ref.read(boardApiClientProvider).fetchWiFiStatus(baseUrl);
+      final s = await ref.read(boardMaintenanceServiceProvider).fetchWiFiStatus(baseUrl);
       if (mounted) setState(() => _wifiStatus = s);
     } catch (e) {
       if (mounted) {
@@ -81,7 +82,7 @@ class _DeveloperSettingsViewState extends ConsumerState<DeveloperSettingsView> {
     });
     final sw = Stopwatch()..start();
     try {
-      await ref.read(boardApiClientProvider).fetchSnapshotIfChanged(baseUrl);
+      await ref.read(boardMaintenanceServiceProvider).fetchSnapshotIfChanged(baseUrl);
       sw.stop();
       if (mounted) setState(() => _pingResult = '${sw.elapsedMilliseconds} ms');
     } catch (e) {
@@ -97,7 +98,7 @@ class _DeveloperSettingsViewState extends ConsumerState<DeveloperSettingsView> {
     if (baseUrl == null || baseUrl.isEmpty) return;
     setState(() => _isLoading = true);
     try {
-      await ref.read(boardApiClientProvider).postWiFiConfig(
+      await ref.read(boardMaintenanceServiceProvider).postWiFiConfig(
             baseUrl,
             ssid: _ssidCtrl.text.trim(),
             password: _passCtrl.text,
@@ -234,7 +235,7 @@ class _DeveloperSettingsViewState extends ConsumerState<DeveloperSettingsView> {
                       setState(() => _isLoading = true);
                       try {
                         await ref
-                            .read(boardApiClientProvider)
+                            .read(boardMaintenanceServiceProvider)
                             .postWiFiDisconnect(baseUrl);
                         if (context.mounted) {
                           showAppSnackBar(context, 'STA disconnected');
@@ -278,7 +279,7 @@ class _DeveloperSettingsViewState extends ConsumerState<DeveloperSettingsView> {
                       setState(() => _isLoading = true);
                       try {
                         await ref
-                            .read(boardApiClientProvider)
+                            .read(boardMaintenanceServiceProvider)
                             .postWiFiClear(baseUrl);
                         if (context.mounted) {
                           showAppSnackBar(context, 'Wi‑Fi NVS cleared');

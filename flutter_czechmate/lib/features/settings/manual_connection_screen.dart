@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_providers.dart';
+import '../../core/services/board_maintenance_service.dart';
 import '../../core/localization/context_l10n.dart';
 import '../../core/debug/connection_debug_log.dart';
 import '../../core/utils/board_http_base_url.dart';
@@ -65,7 +66,7 @@ class _ManualConnectionScreenState
     if (base == null) return;
     setState(() => _wifiBusy = true);
     try {
-      final s = await ref.read(boardApiClientProvider).fetchWiFiStatus(base);
+      final s = await ref.read(boardMaintenanceServiceProvider).fetchWiFiStatus(base);
       if (mounted) setState(() => _wifiStatus = s);
     } catch (e) {
       if (mounted) {
@@ -93,7 +94,7 @@ class _ManualConnectionScreenState
     }
     setState(() => _wifiBusy = true);
     try {
-      await ref.read(boardApiClientProvider).postWiFiDisconnect(base);
+      await ref.read(boardMaintenanceServiceProvider).postWiFiDisconnect(base);
       if (mounted) {
         showAppSnackBar(context, context.l10n.manualConnStaDisconnectedSnack);
       }
@@ -143,7 +144,7 @@ class _ManualConnectionScreenState
     if (ok != true) return;
     setState(() => _wifiBusy = true);
     try {
-      await ref.read(boardApiClientProvider).postWiFiClear(base);
+      await ref.read(boardMaintenanceServiceProvider).postWiFiClear(base);
       if (mounted) {
         showAppSnackBar(context, context.l10n.manualConnNvsClearedSnack);
       }
@@ -230,7 +231,7 @@ class _ManualConnectionScreenState
                   connDebugLog('Manual URL GET snapshot test', 'GET $u');
                   try {
                     await ref
-                        .read(boardApiClientProvider)
+                        .read(boardMaintenanceServiceProvider)
                         .fetchSnapshotIfChanged(u);
                     sw.stop();
                     connDebugLog(

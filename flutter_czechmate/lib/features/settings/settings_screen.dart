@@ -13,6 +13,7 @@ import '../../core/widgets/quiet_list.dart';
 import '../coach/coach_level_selector.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
+import '../connection/widgets/board_wifi_provision_sheet.dart';
 import '../game/state/game_ui_notifier.dart';
 import '../help/help_screen.dart';
 import '../onboarding/onboarding_screen.dart';
@@ -27,6 +28,8 @@ import 'settings_board_light_page.dart';
 import 'settings_connection_page.dart';
 import 'settings_diagnostics_page.dart';
 import 'settings_factory_page.dart';
+import 'settings_ip_filter_page.dart';
+import 'settings_watch_page.dart';
 
 /// Four groups: Board, App, Coach and AI, Advanced.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -89,6 +92,34 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _setAutoSummary(bool v) async {
     await ref.read(prefsRepositoryProvider).setEndgameReportAutoOpen(v);
     ref.invalidate(prefsRepositoryProvider);
+  }
+
+  Future<void> _forgetBoard() async {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.settingsForgetBoard),
+        content: Text(l10n.settingsForgetBoardConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.settingsForgetBoard),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await ref.read(boardSessionNotifierProvider.notifier).forgetBoard();
+    ref.read(connectionModeUiRefreshProvider.notifier).state++;
+    if (!mounted) return;
+    showAppSnackBar(context, l10n.settingsForgetBoardDone);
   }
 
   Future<void> _setDemoMode(bool v) async {
@@ -175,23 +206,90 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           children: [
             const AppUpdateSettingsCallout(),
             QuietGroup(
-              title: l10n.settingsGroupBoard,
+              title: l10n.settingsBoardGroupConnectivity,
               children: [
+                QuietRow(
+                  icon: Icons.wifi_rounded,
+                  title: l10n.settingsBoardWifiNetworks,
+                  onTap: () => showBoardWifiProvisionSheet(context),
+                ),
+                QuietRow(
+                  icon: Icons.bluetooth_searching_rounded,
+                  title: l10n.settingsBoardPairNew,
+                  value: connectionValue,
+                  onTap: () => pushBoardDiscoveryRoute(context),
+                ),
                 QuietRow(
                   icon: Icons.link_rounded,
                   title: l10n.uiConnection,
-                  value: connectionValue,
                   onTap: () => _pushPage(const SettingsConnectionPage()),
                 ),
                 QuietRow(
-                  icon: Icons.grid_on_outlined,
-                  title: l10n.uiBoardDisplay,
-                  onTap: () => _pushPage(const SettingsBoardAppearancePage()),
+                  icon: Icons.phonelink_erase_rounded,
+                  title: l10n.settingsForgetBoard,
+                  destructive: true,
+                  onTap: _forgetBoard,
+                ),
+              ],
+            ),
+            QuietGroup(
+              title: l10n.settingsBoardGroupHome,
+              children: [
+                QuietRow(
+                  icon: Icons.home_work_outlined,
+                  title: l10n.settingsTileSmartHomeTitle,
+                  onTap: () => _pushPage(const HomeAssistantMqttScreen()),
+                ),
+              ],
+            ),
+            QuietGroup(
+              title: l10n.settingsBoardGroupLight,
+              children: [
+                QuietRow(
+                  icon: Icons.timer_outlined,
+                  title: l10n.lampStudioAutoOff,
+                  onTap: () => _pushPage(const SettingsBoardLightPage()),
                 ),
                 QuietRow(
-                  icon: Icons.lightbulb_outline,
-                  title: l10n.settingsTileBoardLightTitle,
+                  icon: Icons.tune_rounded,
+                  title: l10n.settingsBoardFineCalibration,
                   onTap: () => _pushPage(const SettingsBoardLightPage()),
+                ),
+              ],
+            ),
+            QuietGroup(
+              title: l10n.settingsBoardGroupAi,
+              children: [
+                QuietRow(
+                  icon: Icons.psychology_outlined,
+                  title: l10n.uiCoachAi,
+                  onTap: () => _pushPage(const CoachAiSettingsScreen()),
+                ),
+                QuietRow(
+                  icon: Icons.show_chart_rounded,
+                  title: l10n.uiMoveEval,
+                  trailing: Switch(
+                    value: ui.moveEvaluationEnabled,
+                    onChanged: (v) => ref
+                        .read(gameUiNotifierProvider.notifier)
+                        .setMoveEvaluationEnabled(v),
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 4, 16, 14),
+                  child: CoachExplanationLevelBar(),
+                ),
+              ],
+            ),
+            QuietGroup(
+              title: l10n.settingsBoardGroupSystem,
+              children: [
+                QuietRow(
+                  icon: Icons.system_update_alt_outlined,
+                  title: l10n.uiFirmware,
+                  value: firmwareSnap.updateAvailable ? l10n.uiFirmwareNew : null,
+                  badge: firmwareSnap.updateAvailable,
+                  onTap: () => _pushPage(const FirmwareSettingsScreen()),
                 ),
                 QuietRow(
                   icon: Icons.sensors_outlined,
@@ -217,11 +315,38 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   },
                 ),
                 QuietRow(
-                  icon: Icons.system_update_alt_outlined,
-                  title: l10n.uiFirmware,
-                  value: firmwareSnap.updateAvailable ? l10n.uiFirmwareNew : null,
-                  badge: firmwareSnap.updateAvailable,
-                  onTap: () => _pushPage(const FirmwareSettingsScreen()),
+                  icon: Icons.restart_alt_rounded,
+                  title: l10n.settingsFactoryDialogTitle,
+                  destructive: true,
+                  onTap: () => _pushPage(const SettingsFactoryPage()),
+                ),
+              ],
+            ),
+            _AdvancedBoardGroup(
+              title: l10n.settingsGroupAdvanced,
+              children: [
+                QuietRow(
+                  icon: Icons.smart_toy_outlined,
+                  title: l10n.uiDemo,
+                  trailing: Switch(
+                    value: prefs.useMockBoard,
+                    onChanged: _setDemoMode,
+                  ),
+                ),
+                QuietRow(
+                  icon: Icons.insights_outlined,
+                  title: l10n.settingsLinkDiagTitle,
+                  onTap: () => _pushPage(const SettingsDiagnosticsPage()),
+                ),
+                QuietRow(
+                  icon: Icons.filter_alt_outlined,
+                  title: l10n.settingsBoardIpFilter,
+                  onTap: () => _pushPage(const SettingsIpFilterPage()),
+                ),
+                QuietRow(
+                  icon: Icons.watch_outlined,
+                  title: l10n.settingsBoardWatch,
+                  onTap: () => _pushPage(const SettingsWatchPage()),
                 ),
               ],
             ),
@@ -273,36 +398,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ),
                 QuietRow(
-                  icon: Icons.smart_toy_outlined,
-                  title: l10n.uiDemo,
-                  trailing: Switch(
-                    value: prefs.useMockBoard,
-                    onChanged: _setDemoMode,
-                  ),
-                ),
-              ],
-            ),
-            QuietGroup(
-              title: l10n.trainCoach,
-              children: [
-                QuietRow(
-                  icon: Icons.psychology_outlined,
-                  title: l10n.uiCoachAi,
-                  onTap: () => _pushPage(const CoachAiSettingsScreen()),
-                ),
-                QuietRow(
-                  icon: Icons.show_chart_rounded,
-                  title: l10n.uiMoveEval,
-                  trailing: Switch(
-                    value: ui.moveEvaluationEnabled,
-                    onChanged: (v) => ref
-                        .read(gameUiNotifierProvider.notifier)
-                        .setMoveEvaluationEnabled(v),
-                  ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(16, 4, 16, 14),
-                  child: CoachExplanationLevelBar(),
+                  icon: Icons.grid_on_outlined,
+                  title: l10n.uiBoardDisplay,
+                  onTap: () => _pushPage(const SettingsBoardAppearancePage()),
                 ),
               ],
             ),
@@ -321,16 +419,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   onTap: () => _pushPage(const HelpScreen()),
                 ),
                 QuietRow(
-                  icon: Icons.home_work_outlined,
-                  title: l10n.settingsTileSmartHomeTitle,
-                  onTap: () => _pushPage(const HomeAssistantMqttScreen()),
-                ),
-                QuietRow(
-                  icon: Icons.memory_outlined,
-                  title: l10n.uiDiagnostics,
-                  onTap: () => _pushPage(const SettingsDiagnosticsPage()),
-                ),
-                QuietRow(
                   icon: Icons.info_outline,
                   title: l10n.settingsTileAboutTitle,
                   badge: appUpdateHighlight,
@@ -338,16 +426,69 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
               ],
             ),
-            QuietGroup(
-              children: [
-                QuietRow(
-                  icon: Icons.restart_alt_rounded,
-                  title: l10n.settingsFactoryDialogTitle,
-                  destructive: true,
-                  onTap: () => _pushPage(const SettingsFactoryPage()),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Board → Advanced. Collapsed until the user opens it.
+class _AdvancedBoardGroup extends StatefulWidget {
+  const _AdvancedBoardGroup({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  State<_AdvancedBoardGroup> createState() => _AdvancedBoardGroupState();
+}
+
+class _AdvancedBoardGroupState extends State<_AdvancedBoardGroup> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Material(
+        color: cs.surfaceContainer,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            InkWell(
+              onTap: () => setState(() => _open = !_open),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                child: Row(
+                  children: [
+                    Icon(Icons.unfold_more_rounded, color: cs.onSurfaceVariant),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        widget.title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: cs.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      _open ? Icons.expand_less : Icons.expand_more,
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
+            if (_open)
+              for (var i = 0; i < widget.children.length; i++) ...[
+                const Divider(height: 1, indent: 56),
+                widget.children[i],
+              ],
           ],
         ),
       ),

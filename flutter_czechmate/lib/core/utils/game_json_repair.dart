@@ -9,11 +9,4 @@ class GameJsonRepair {
     }
     return s;
   }
-
-  static List<int> repairStatusBytes(List<int> data) {
-    final s = String.fromCharCodes(data);
-    final r = repairStatusString(s);
-    if (identical(r, s)) return data;
-    return r.codeUnits;
-  }
 }

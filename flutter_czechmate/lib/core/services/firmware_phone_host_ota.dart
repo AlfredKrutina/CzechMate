@@ -1,7 +1,22 @@
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+
+/// Downloaded `.bin` plus whether its SHA-256 matched the manifest.
+class FirmwareBinDownload {
+  const FirmwareBinDownload({
+    required this.file,
+    required this.sha256Verified,
+  });
+
+  final File file;
+
+  /// True only when `version.json` contained `sha256` and the bytes matched.
+  /// A missing digest is not a successful verification.
+  final bool sha256Verified;
+}
 
 /// Local HTTP hosting .bin for [ota_update.c] HTTP OTA (the board on the AP downloads from the app on that device).
 class FirmwarePhoneHostOta {
@@ -9,32 +24,72 @@ class FirmwarePhoneHostOta {
 
   static const String _servePath = '/czechmate_ota.bin';
 
+  /// Whole-download budget. Large enough for a slow phone link, short enough to fail closed.
+  static const Duration downloadTimeout = Duration(seconds: 60);
+
   /// Persistent storage (ApplicationSupport) — survives board disconnection and application suspension.
-  static Future<File> downloadBinForOta({
+  ///
+  /// When [expectedSha256] is non-empty the bytes are checked before they are kept.
+  /// A mismatch throws [StateError] `SHA256_MISMATCH` and does not leave the new file.
+  /// When the manifest has no digest, [FirmwareBinDownload.sha256Verified] is false.
+  static Future<FirmwareBinDownload> downloadBinForOta({
     required String httpsBinUrl,
     required String version,
+    String? expectedSha256,
+    Duration timeout = downloadTimeout,
   }) async {
-    final res = await http.get(Uri.parse(httpsBinUrl));
-    if (res.statusCode != 200) {
-      throw StateError('HTTP ${res.statusCode}');
+    final client = http.Client();
+    try {
+      final http.Response res =
+          await client.get(Uri.parse(httpsBinUrl)).timeout(timeout);
+      if (res.statusCode != 200) {
+        throw StateError('HTTP ${res.statusCode}');
+      }
+      final bytes = res.bodyBytes;
+      if (bytes.isEmpty) {
+        throw StateError('EMPTY_BIN');
+      }
+      final digest = sha256.convert(bytes).toString();
+      final expected = _normalizeSha256(expectedSha256);
+      final verified = expected != null && expected == digest;
+      if (expected != null && !verified) {
+        throw StateError('SHA256_MISMATCH');
+      }
+      final dir = await getApplicationSupportDirectory();
+      final firmwareDir = Directory('${dir.path}/firmware_cache');
+      if (!await firmwareDir.exists()) {
+        await firmwareDir.create(recursive: true);
+      }
+      final safe = version.replaceAll(RegExp(r'[^0-9a-zA-Z._-]'), '_');
+      final f = File('${firmwareDir.path}/czechmate_ota_$safe.bin');
+      await f.writeAsBytes(bytes, flush: true);
+      return FirmwareBinDownload(file: f, sha256Verified: verified);
+    } finally {
+      client.close();
     }
-    final dir = await getApplicationSupportDirectory();
-    final firmwareDir = Directory('${dir.path}/firmware_cache');
-    if (!await firmwareDir.exists()) {
-      await firmwareDir.create(recursive: true);
-    }
-    final safe = version.replaceAll(RegExp(r'[^0-9a-zA-Z._-]'), '_');
-    final f = File('${firmwareDir.path}/czechmate_ota_$safe.bin');
-    await f.writeAsBytes(res.bodyBytes, flush: true);
-    return f;
+  }
+
+  static String? _normalizeSha256(String? raw) {
+    if (raw == null) return null;
+    var t = raw.trim().toLowerCase();
+    if (t.startsWith('0x')) t = t.substring(2);
+    if (t.isEmpty) return null;
+    return t;
   }
 
   @Deprecated('Use downloadBinForOta — temp dir may be cleared by the OS.')
   static Future<File> downloadBinToTemp({
     required String httpsBinUrl,
     required String version,
-  }) =>
-      downloadBinForOta(httpsBinUrl: httpsBinUrl, version: version);
+    String? expectedSha256,
+  }) async {
+    final downloaded = await downloadBinForOta(
+      httpsBinUrl: httpsBinUrl,
+      version: version,
+      expectedSha256: expectedSha256,
+    );
+    return downloaded.file;
+  }
 
   /// A client on the board hotspot typically gets 192.168.4.x.
   static Future<String?> ipv4OnBoardApSubnet() async {

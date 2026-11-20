@@ -1,5 +1,7 @@
 import '../services/ble_czechmate_client.dart';
 import '../services/board_api_client.dart';
+import '../services/web_socket_manager.dart';
+import 'board_command_payload.dart';
 
 /// One command set for the live board. HTTP maps onto REST paths.
 /// BLE wraps the same fields in `{"cmd":...}`. OTA *start* is routed here;
@@ -324,4 +326,144 @@ class BleBoardCommandPort implements BoardCommandPort {
   @override
   Future<void> postOtaStart(String firmwareUrl) =>
       _ble.postOtaStart(firmwareUrl);
+}
+
+/// JSON commands on the live `/ws` session. `ok: true` means queued.
+class WsBoardCommandPort implements BoardCommandPort {
+  WsBoardCommandPort(this._ws);
+
+  final SnapshotWebSocketClient _ws;
+
+  Future<void> _send(Map<String, dynamic> body) {
+    return _ws.sendCommand(body);
+  }
+
+  @override
+  Future<void> postMove({
+    required String from,
+    required String to,
+    String? promotion,
+  }) {
+    return _send(BoardCommandPayload.bleMove(
+      from: from,
+      to: to,
+      promotion: promotion,
+    ));
+  }
+
+  @override
+  Future<void> postNewGame({String? fen}) =>
+      _send(BoardCommandPayload.bleNewGame(fen: fen));
+
+  @override
+  Future<void> postResign({required String side}) =>
+      _send(BoardCommandPayload.bleResign(side: side));
+
+  @override
+  Future<void> postTimerConfig({
+    required int type,
+    int? customMinutes,
+    int? customIncrement,
+  }) {
+    return _send(BoardCommandPayload.bleTimerConfig(
+      type: type,
+      customMinutes: customMinutes,
+      customIncrement: customIncrement,
+    ));
+  }
+
+  @override
+  Future<void> postTimerPause() =>
+      _send(<String, dynamic>{'cmd': 'timer_pause'});
+
+  @override
+  Future<void> postTimerResume() =>
+      _send(<String, dynamic>{'cmd': 'timer_resume'});
+
+  @override
+  Future<void> postHintDestination(String square) =>
+      _send(BoardCommandPayload.bleHintDestination(square));
+
+  @override
+  Future<void> postHintMove({required String from, required String to}) =>
+      _send(BoardCommandPayload.bleHintSquares(from: from, to: to));
+
+  @override
+  Future<void> postHintClear() =>
+      _send(<String, dynamic>{'cmd': 'hint_clear'});
+
+  @override
+  Future<void> postGuardClear() =>
+      _send(<String, dynamic>{'cmd': 'guard_clear'});
+
+  @override
+  Future<void> postSetupTutorial(String action) =>
+      _send(BoardCommandPayload.bleSetupTutorial(action));
+
+  @override
+  Future<void> postOpening(Map<String, dynamic> body) =>
+      _send(BoardCommandPayload.bleOpening(body));
+
+  @override
+  Future<void> postPuzzle(Map<String, dynamic> body) =>
+      _send(BoardCommandPayload.blePuzzle(body));
+
+  @override
+  Future<void> postBrightness(int percent) =>
+      _send(BoardCommandPayload.bleBrightness(percent));
+
+  @override
+  Future<void> postHallRest() => _send(<String, dynamic>{'cmd': 'hall_rest'});
+
+  @override
+  Future<void> postLightCommand({
+    required bool lampState,
+    required int r,
+    required int g,
+    required int b,
+  }) {
+    return _send(BoardCommandPayload.bleLightCommand(
+      state: lampState,
+      r: r,
+      g: g,
+      b: b,
+    ));
+  }
+
+  @override
+  Future<void> postLightGameMode() =>
+      _send(<String, dynamic>{'cmd': 'light_game_mode'});
+
+  @override
+  Future<void> postLightPattern({
+    required bool on,
+    required int pen,
+    required int ar,
+    required int ag,
+    required int ab,
+    required int br,
+    required int bg,
+    required int bb,
+    bool clear = false,
+  }) {
+    return _send(BoardCommandPayload.bleLightPattern(
+      on: on,
+      pen: pen,
+      ar: ar,
+      ag: ag,
+      ab: ab,
+      br: br,
+      bg: bg,
+      bb: bb,
+      clear: clear,
+    ));
+  }
+
+  @override
+  Future<void> postAutoLampTimeout(int seconds) =>
+      _send(BoardCommandPayload.bleAutoLampTimeout(seconds));
+
+  @override
+  Future<void> postOtaStart(String firmwareUrl) =>
+      _send(BoardCommandPayload.bleOtaStart(firmwareUrl));
 }

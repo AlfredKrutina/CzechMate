@@ -6,6 +6,10 @@ import '../../core/constants/app_environment.dart';
 import '../../core/models/coach_ai_provider.dart';
 import '../../core/models/game_snapshot.dart';
 import '../../core/services/coach_ai_completion_service.dart';
+import 'ai_coach_context.dart';
+import 'ai_coach_endpoint.dart';
+import 'ai_coach_gateway.dart';
+import 'ai_coach_prompt.dart';
 import '../../core/localization/locale_bridge.dart';
 import '../../core/services/prefs_repository.dart';
 import '../../l10n/app_localizations.dart';
@@ -32,12 +36,18 @@ class CoachChatState {
     this.busy = false,
     this.lastSuccessProvider,
     this.hideSetupBanner = false,
+    this.liveContext,
+    this.lockLiveContext = false,
+    this.cloudLabel,
   });
 
   final List<CoachChatMessage> messages;
   final bool busy;
   final CoachAiProviderId? lastSuccessProvider;
   final bool hideSetupBanner;
+  final AiCoachLiveContext? liveContext;
+  final bool lockLiveContext;
+  final String? cloudLabel;
 
   CoachChatState copyWith({
     List<CoachChatMessage>? messages,
@@ -45,6 +55,10 @@ class CoachChatState {
     CoachAiProviderId? lastSuccessProvider,
     bool? hideSetupBanner,
     bool clearLastSuccessProvider = false,
+    AiCoachLiveContext? liveContext,
+    bool? lockLiveContext,
+    String? cloudLabel,
+    bool clearCloudLabel = false,
   }) {
     return CoachChatState(
       messages: messages ?? this.messages,
@@ -53,6 +67,9 @@ class CoachChatState {
           ? null
           : (lastSuccessProvider ?? this.lastSuccessProvider),
       hideSetupBanner: hideSetupBanner ?? this.hideSetupBanner,
+      liveContext: liveContext ?? this.liveContext,
+      lockLiveContext: lockLiveContext ?? this.lockLiveContext,
+      cloudLabel: clearCloudLabel ? null : (cloudLabel ?? this.cloudLabel),
     );
   }
 }
@@ -62,21 +79,37 @@ class CoachChatNotifier extends StateNotifier<CoachChatState> {
 
   final Ref _ref;
 
-  static const _levelPrompts = {
-    1:
-        'You are a friendly chess coach for absolute beginners. Explain simply, avoid jargon.',
-    2:
-        'You are a chess coach for intermediate players. Explain tactical ideas briefly and clearly.',
-    3:
-        'You are a chess coach for experienced players. Focus on strategy, structure, and planning.',
-    4:
-        'You are a chess coach at IM/GM level. Analyze deeply, mention concrete lines and tempo.',
-  };
+  /// [override] freezes the prompt context until [unlockLiveContext].
+  /// A null override re-reads the board, PGN, eval, and mode.
+  void adoptLiveContext(AiCoachLiveContext? override) {
+    if (override != null) {
+      state = state.copyWith(liveContext: override, lockLiveContext: true);
+      return;
+    }
+    state = state.copyWith(lockLiveContext: false);
+    refreshLiveContext();
+  }
 
-  static const _sessionContinuityHint =
-      'This is a continuing chat session: keep answers consistent with earlier turns. '
-      'If a board position (FEN) appears in your instructions and differs from an older message, '
-      'always treat the latest FEN as the current position.';
+  void unlockLiveContext() {
+    if (!mounted) return;
+    state = state.copyWith(lockLiveContext: false);
+  }
+
+  AiCoachLiveContext refreshLiveContext() {
+    if (state.lockLiveContext && state.liveContext != null) {
+      return state.liveContext!;
+    }
+    final ctx = readAiCoachLiveContext(_ref);
+    state = state.copyWith(liveContext: ctx);
+    return ctx;
+  }
+
+  AiCoachLiveContext _contextForPrompt() {
+    if (state.lockLiveContext && state.liveContext != null) {
+      return state.liveContext!;
+    }
+    return refreshLiveContext();
+  }
 
   void dismissSetupBanner() {
     state = state.copyWith(hideSetupBanner: true);
@@ -141,37 +174,41 @@ class CoachChatNotifier extends StateNotifier<CoachChatState> {
     );
 
     try {
-      final fenLine =
-          snap != null ? '\nCurrent position FEN: ${fenFromSnapshot(snap)}' : '';
-      final systemPrompt =
-          '${_levelPrompts[level] ?? _levelPrompts[2]!}\n$_sessionContinuityHint\n'
-          'Reply in clear English.$fenLine';
+      final systemPrompt = buildAiCoachSystemPrompt(
+        level: level,
+        context: _contextForPrompt(),
+      );
 
       final prior = _priorTurnsBeforeLatest();
       final chain = prefs.coachAiPriority;
+      final hasEnvEndpoint = AiCoachEndpoint.environmentEndpoints().isNotEmpty;
 
       late final String reply;
-      if (chain.isEmpty) {
+      if (chain.isEmpty && !hasEnvEndpoint) {
         reply = await _offlineCoachReply(snap: snap, level: level);
-        state = state.copyWith(clearLastSuccessProvider: true);
+        state = state.copyWith(clearLastSuccessProvider: true, clearCloudLabel: true);
       } else {
-        final result = await CoachAiCompletionService.completeWithFallback(
+        final result = await AiCoachGateway.complete(
           prefs: prefs,
           systemPrompt: systemPrompt,
           priorTurns: prior,
           latestUserMessage: q,
         );
-        if (result.isOffline) {
+        if (result.offline) {
           if (AppEnvironment.staging) {
             debugPrint('[staging][coach] fallback to offline tips after chain failure');
           }
           final offline = await _offlineCoachReply(snap: snap, level: level);
           final s = appStringsForPrefs(prefs);
           reply = '${s.coachChainFailedBanner}\n\n$offline';
-          state = state.copyWith(clearLastSuccessProvider: true);
+          state = state.copyWith(clearLastSuccessProvider: true, clearCloudLabel: true);
         } else {
           reply = result.text;
-          state = state.copyWith(lastSuccessProvider: result.providerId);
+          state = state.copyWith(
+            lastSuccessProvider: result.providerId,
+            cloudLabel: result.label,
+            clearCloudLabel: result.label == null,
+          );
         }
       }
 
@@ -195,6 +232,8 @@ class CoachChatNotifier extends StateNotifier<CoachChatState> {
   }
 
   String providerChipLabel(PrefsRepository prefs, AppLocalizations l10n) {
+    final label = state.cloudLabel;
+    if (label != null && label.isNotEmpty) return label;
     if (prefs.coachAiPriority.isEmpty) return l10n.coachOfflineLabel;
     if (state.lastSuccessProvider != null) {
       return state.lastSuccessProvider!.shortLabel;

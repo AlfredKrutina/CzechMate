@@ -473,6 +473,27 @@ class PrefsRepository {
     }
   }
 
+  /// Drops the remembered board on this phone. Does not factory-reset the board.
+  Future<void> forgetSavedBoard() async {
+    await _p.remove(keyLastBleId);
+    await _p.remove(keyBoardCommandToken);
+    await _p.remove(keyBoardApiToken);
+    await _p.remove(keyBaseUrl);
+    await _p.remove(keyLastMdnsHost);
+    await _p.remove(keyLastBleName);
+    await _p.remove(keyLastLinkKind);
+  }
+
+  bool get hasRememberedBoard {
+    if (lastBleRemoteId?.trim().isNotEmpty ?? false) return true;
+    if (boardCommandToken?.trim().isNotEmpty ?? false) return true;
+    if (boardApiToken?.trim().isNotEmpty ?? false) return true;
+    if (lastBoardBaseUrl?.trim().isNotEmpty ?? false) return true;
+    if (lastMdnsHost?.trim().isNotEmpty ?? false) return true;
+    if (lastBleDisplayName?.trim().isNotEmpty ?? false) return true;
+    return lastBoardLinkKind != 'none';
+  }
+
   String? get lastBleRemoteId => _p.getString(keyLastBleId);
   Future<void> setLastBleRemoteId(String? v) async {
     if (v == null || v.isEmpty) {

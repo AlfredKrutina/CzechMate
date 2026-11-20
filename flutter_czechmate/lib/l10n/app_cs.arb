@@ -676,6 +676,11 @@
   },
   "settingsConnectionLearnMore": "Jak funguje připojení",
   "settingsDisconnect": "Odpojit",
+  "settingsForgetBoard": "Zapomenout desku",
+  "settingsForgetBoardConfirm": "Smaže uloženou desku, tokeny a poslední adresu z tohoto telefonu. Deska se neresetuje.",
+  "settingsForgetBoardDone": "Uložená deska zapomenuta.",
+  "firmwareSha256Mismatch": "Stažený firmware nesedí na SHA-256 z manifestu.",
+  "firmwareDownloadUnverifiedSnack": "Firmware uložen. Manifest neměl SHA-256, soubor proto není ověřený.",
   "settingsAdvanced": "Pokročilé",
   "settingsAdvancedConnectionSubtitle": "Výchozí URL, režim připojení, uložené BLE",
   "settingsReconnectingBle": "Obnovuji Bluetooth k uložené desce…",
@@ -2380,6 +2385,43 @@
       }
     }
   },
+  "settingsBoardGroupConnectivity": "Konektivita",
+  "settingsBoardWifiNetworks": "Wi‑Fi sítě šachovnice",
+  "settingsBoardPairNew": "Spárovat novou desku",
+  "settingsBoardGroupHome": "Chytrá domácnost",
+  "settingsBoardGroupLight": "Osvětlení a LED",
+  "settingsBoardFineCalibration": "Jemná kalibrace",
+  "settingsBoardGroupAi": "AI trenér",
+  "settingsBoardGroupSystem": "Systém",
+  "settingsBoardIpFilter": "IP filtr",
+  "settingsBoardIpFilterHint": "Třetí oktety LAN adres k odmítnutí, oddělené čárkou. Prázdné pole filtr vypne.",
+  "settingsBoardIpFilterSaved": "IP filtr uložen.",
+  "settingsBoardWatch": "Integrace hodinek",
+  "settingsLinkDiagTitle": "Technická diagnostika spojení",
+  "settingsLinkDiagLead": "Telemetrie z ESP32-C6: přes BLE, když není LAN, a přes /api/wifi/status, když je deska v síti.",
+  "settingsLinkDiagWifiRssi": "Wi‑Fi STA",
+  "settingsLinkDiagBleRssi": "BLE RSSI",
+  "settingsLinkDiagPlane": "Transportní fáze",
+  "settingsLinkDiagBleInterval": "BLE interval",
+  "settingsLinkDiagDrops": "Výpadky",
+  "settingsLinkDiagHeap": "Volný heap",
+  "settingsLinkDiagMinHeap": "Minimální heap",
+  "settingsLinkDiagSourceLan": "Načteno z desky po LAN.",
+  "settingsLinkDiagSourceBle": "Načteno z desky po BLE.",
+  "settingsLinkDiagSourceBoth": "Odpověděla LAN i BLE. U každé hodnoty je zdroj, který ji poslal.",
+  "settingsLinkDiagSourceNone": "Deska zatím neposlala telemetrii spojení.",
+  "settingsLinkDiagChipLan": "LAN",
+  "settingsLinkDiagChipBle": "BLE",
+  "settingsLinkPlaneDisconnected": "Odpojeno",
+  "settingsLinkPlaneBleConnecting": "BLE se připojuje",
+  "settingsLinkPlaneBleRealtime": "BLE v reálném čase",
+  "settingsLinkPlaneLanProbing": "Zkouška LAN",
+  "settingsLinkPlaneWifiData": "Wi‑Fi data",
+  "settingsLinkPlaneWifiSilent": "Wi‑Fi ticho",
+  "settingsLinkPlaneBleFallback": "Záloha BLE",
+  "settingsLinkDiagUnitDbm": "dBm",
+  "settingsLinkDiagUnitMs": "ms",
+  "settingsLinkDiagUnitKib": "KiB",
   "navLearn": "Učení",
   "gameTopNoBoard": "Bez desky",
   "gameTopConnecting": "Připojuji…",
@@ -2497,5 +2539,56 @@
   "uiThemeLight": "Světlé",
   "uiFlipBoard": "Otočit desku",
   "uiClearHint": "Zhasnout nápovědu",
-  "uiDisconnect": "Odpojit"
+  "uiDisconnect": "Odpojit",
+  "shellNavPlay": "Hrát",
+  "shellNavBoard": "Deska",
+  "pillLinkWifi": "Místní Wi‑Fi",
+  "pillLinkBle": "Bluetooth",
+  "pillLinkConnecting": "Připojuji se",
+  "pillLinkOffline": "Offline",
+  "pillLampOn": "Lampa",
+  "pillErrorPiece": "Vrať {piece} z {invalid} na {original}",
+  "@pillErrorPiece": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "invalid": {
+        "type": "String"
+      },
+      "original": {
+        "type": "String"
+      }
+    }
+  },
+  "pillErrorSquares": "Vrať figuru z {invalid} na {original}",
+  "@pillErrorSquares": {
+    "placeholders": {
+      "invalid": {
+        "type": "String"
+      },
+      "original": {
+        "type": "String"
+      }
+    }
+  },
+  "pillErrorGeneric": "Vrať figuru na původní pole",
+  "piecePawn": "pěšce",
+  "pieceKnight": "jezdce",
+  "pieceBishop": "střelce",
+  "pieceRook": "věž",
+  "pieceQueen": "dámu",
+  "pieceKing": "krále",
+  "quickBoardTitle": "Deska",
+  "quickLampTitle": "Stolní lampa",
+  "quickLampColor": "Barva a teplota",
+  "quickBrightness": "Jas LED",
+  "quickGuidance": "LED vedení",
+  "guideOff": "Vypnuto",
+  "guideErrors": "Chyby",
+  "guideLegal": "Legální tahy",
+  "guideFull": "Plná nápověda",
+  "quickConnect": "Připojit",
+  "quickSetupWifi": "Nastavit Wi‑Fi",
+  "quickLinkLive": "Připojeno"
 }

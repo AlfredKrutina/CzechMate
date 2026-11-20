@@ -53,6 +53,22 @@ void cmd_wire_note_dispatch_result(esp_err_t err);
 /** Drop a BLE write owner. A Wi-Fi claim stays until release or a higher epoch. */
 void cmd_wire_on_ble_disconnect(void);
 
+/** Active /ws session (handshake up, or the last socket closed). */
+void cmd_wire_note_ws_session(bool up);
+
+/**
+ * BLE `CM` snapshot notifies stay off while a /ws session owns the board,
+ * until session_claim(transport=ble) or the socket closes.
+ */
+bool cmd_wire_ble_snapshots_muted(void);
+
+/** -1 sends cmd_ack on BLE. A socket fd sends it on that /ws client. */
+void cmd_wire_set_ack_fd(int fd);
+int cmd_wire_ack_fd(void);
+
+/** Map a dispatch esp_err_t to the cmd_ack `code` token. *ok is true only for ESP_OK. */
+const char *cmd_wire_ack_code(esp_err_t err, bool *ok);
+
 /**
  * Prefix `"id":N,` into a JSON object when has_id is set.
  * @return false when the stamped text does not fit.

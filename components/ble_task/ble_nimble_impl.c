@@ -13,7 +13,9 @@
 #include "board_api_auth.h"
 #include "esp_app_desc.h"
 #include "esp_log.h"
+#include "esp_system.h"
 #include "esp_timer.h"
+#include "esp_wifi.h"
 #include "nvs.h"
 #include "host/ble_att.h"
 #include "host/ble_gap.h"
@@ -35,6 +37,7 @@ void ble_store_config_init(void);
 #include "freertos/FreeRTOS.h"
 #include "freertos/portmacro.h"
 #include "game_state_notify.h"
+#include "cmd_wire.h"
 #include "ota_update.h"
 #include "transport_policy.h"
 #include "web_server_task.h"
@@ -94,6 +97,11 @@ static uint16_t g_cmd_ack_val_handle;
 static uint16_t s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
 static bool s_net_notify_enabled = false;
 static bool s_cmd_ack_notify_enabled = false;
+static uint32_t s_ble_drops;
+
+static void ble_note_drop(void) {
+  __atomic_fetch_add(&s_ble_drops, 1, __ATOMIC_RELAXED);
+}
 
 #if CONFIG_BT_NIMBLE_SECURITY_ENABLE
 /** Deferred retry of SMP after CONNECT — iOS sometimes does not respond to the first security request. */
@@ -170,11 +178,13 @@ void ble_task_notify_cmd_ack_json(const char *json_utf8) {
   }
   struct os_mbuf *om = ble_hs_mbuf_from_flat(json_utf8, (uint16_t)len);
   if (om == NULL) {
+    ble_note_drop();
     ESP_LOGW(TAG, "cmd_ack_json: mbuf alloc failed");
     return;
   }
   int rc = ble_gatts_notify_custom(s_conn_handle, g_cmd_ack_val_handle, om);
   if (rc != 0) {
+    ble_note_drop();
     ESP_LOGW(TAG, "cmd_ack_json: notify_custom rc=%d", rc);
   }
 }
@@ -269,11 +279,13 @@ void ble_task_notify_command_result(esp_err_t err, const char *json_body) {
   size_t len = strlen(out);
   struct os_mbuf *om = ble_hs_mbuf_from_flat(out, (uint16_t)len);
   if (om == NULL) {
+    ble_note_drop();
     ESP_LOGW(TAG, "cmd_ack: mbuf alloc failed");
     return;
   }
   int rc = ble_gatts_notify_custom(s_conn_handle, g_cmd_ack_val_handle, om);
   if (rc != 0) {
+    ble_note_drop();
     ESP_LOGW(TAG, "cmd_ack: notify_custom rc=%d", rc);
   }
 }
@@ -290,6 +302,21 @@ static int czechmate_build_network_json(char *buf, size_t cap) {
   char mdns_host[24] = {0};
   czechmate_mdns_copy_hostname(mdns_host, sizeof(mdns_host));
 
+  int sta_rssi = 0;
+  if (sta_connected) {
+    wifi_ap_record_t ap_info;
+    if (esp_wifi_sta_get_ap_info(&ap_info) == ESP_OK) {
+      sta_rssi = (int)ap_info.rssi;
+    }
+  }
+  int ble_rssi = 0;
+  int ble_interval_hundredths = 0;
+  uint32_t ble_drops = 0;
+  ble_task_link_quality(&ble_rssi, &ble_interval_hundredths, &ble_drops);
+  const unsigned long free_heap = (unsigned long)esp_get_free_heap_size();
+  const unsigned long min_free_heap =
+      (unsigned long)esp_get_minimum_free_heap_size();
+
   snprintf(buf, cap,
            "{"
            "\"sta_connected\":%s,"
@@ -299,7 +326,14 @@ static int czechmate_build_network_json(char *buf, size_t cap) {
            "\"ap_ssid\":\"%s\","
            "\"ap_active\":%s,"
            "\"online\":%s,"
-           "\"mdns_host\":\"%s\""
+           "\"mdns_host\":\"%s\","
+           "\"sta_rssi\":%d,"
+           "\"free_heap\":%lu,"
+           "\"min_free_heap\":%lu,"
+           "\"ble_rssi\":%d,"
+           "\"ble_interval_ms\":%d.%02d,"
+           "\"ble_drops\":%lu,"
+           "\"ws_drops\":%lu"
            "}",
            sta_connected ? "true" : "false",
            sta_connected ? sta_ip : "",
@@ -308,7 +342,15 @@ static int czechmate_build_network_json(char *buf, size_t cap) {
            ap_ssid_lit,
            ap_on ? "true" : "false",
            sta_connected ? "true" : "false",
-           mdns_host);
+           mdns_host,
+           sta_rssi,
+           free_heap,
+           min_free_heap,
+           ble_rssi,
+           ble_interval_hundredths / 100,
+           ble_interval_hundredths % 100,
+           (unsigned long)ble_drops,
+           (unsigned long)web_ws_drop_count());
   return 0;
 }
 
@@ -346,7 +388,7 @@ static int czechmate_gatt_access(uint16_t conn_handle, uint16_t attr_handle,
       return 0;
     }
     if (attr_handle == g_net_val_handle) {
-      char net_json[512];
+      char net_json[768];
       czechmate_build_network_json(net_json, sizeof(net_json));
       size_t len = strlen(net_json);
       int rc = os_mbuf_append(ctxt->om, net_json, (uint16_t)len);
@@ -943,6 +985,7 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
         }
       }
       transport_policy_on_ble_connect(s_conn_handle);
+      web_server_note_ble_link();
 #if CONFIG_ESP_COEX_ENABLED
       /* One Wi‑Fi + BLE radio: without moving to BLE, ATT often does not respond at all (iOS
        * "0 services"). PREFER_BALANCE was not enough for some C6 + AP+STA — we give
@@ -1119,6 +1162,7 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
 #endif
     /* Release ongoing BLE OTA stream — otherwise hang s_ble_ota_rx + s_ota_sem. */
     ota_update_ble_on_disconnect();
+    ble_note_drop();
     s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
     s_admit_unknown = false;
     s_new_pair_done = false;
@@ -1131,6 +1175,7 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
     web_game_on_client_drop();
     transport_policy_on_ble_disconnect();
     cmd_wire_on_ble_disconnect();
+    web_server_note_ble_link();
 #if CONFIG_ESP_COEX_ENABLED
     {
       esp_err_t ce = esp_coex_preference_set(ESP_COEX_PREFER_WIFI);
@@ -1294,6 +1339,30 @@ void ble_task_format_status(char *buf, size_t cap) {
 
 bool ble_task_host_synced(void) { return ble_hs_synced() != 0; }
 
+void ble_task_link_quality(int *rssi, int *interval_hundredths, uint32_t *drops) {
+  int out_rssi = 0;
+  int out_hundredths = 0;
+  if (s_conn_handle != BLE_HS_CONN_HANDLE_NONE) {
+    struct ble_gap_conn_desc desc;
+    if (ble_gap_conn_find(s_conn_handle, &desc) == 0) {
+      out_hundredths = (int)desc.conn_itvl * 125;
+    }
+    int8_t raw = 0;
+    if (ble_gap_conn_rssi(s_conn_handle, &raw) == 0) {
+      out_rssi = (int)raw;
+    }
+  }
+  if (rssi != NULL) {
+    *rssi = out_rssi;
+  }
+  if (interval_hundredths != NULL) {
+    *interval_hundredths = out_hundredths;
+  }
+  if (drops != NULL) {
+    *drops = __atomic_load_n(&s_ble_drops, __ATOMIC_RELAXED);
+  }
+}
+
 bool ble_task_conn_is_encrypted(void) {
   if (s_conn_handle == BLE_HS_CONN_HANDLE_NONE) {
     return false;
@@ -1316,16 +1385,18 @@ void ble_task_push_network_info(void) {
              (int)s_conn_handle, (int)s_net_notify_enabled);
     return;
   }
-  char net_json[512];
+  char net_json[768];
   czechmate_build_network_json(net_json, sizeof(net_json));
   size_t len = strlen(net_json);
   struct os_mbuf *om = ble_hs_mbuf_from_flat(net_json, (uint16_t)len);
   if (om == NULL) {
+    ble_note_drop();
     ESP_LOGW(TAG, "push_network: mbuf alloc failed");
     return;
   }
   int rc = ble_gatts_notify_custom(s_conn_handle, g_net_val_handle, om);
   if (rc != 0) {
+    ble_note_drop();
     ESP_LOGW(TAG, "push_network: notify_custom rc=%d", rc);
     return;
   }
@@ -1340,7 +1411,14 @@ void ble_task_push_network_info(void) {
  */
 #define SNAPSHOT_NOTIFY_CHUNK_CAP 508
 
+bool ble_task_link_up(void) {
+  return s_conn_handle != BLE_HS_CONN_HANDLE_NONE;
+}
+
 bool ble_task_should_push_snapshot(void) {
+  if (cmd_wire_ble_snapshots_muted()) {
+    return false;
+  }
   if (s_conn_handle == BLE_HS_CONN_HANDLE_NONE || !s_snap_notify_enabled) {
     return false;
   }
@@ -1351,6 +1429,9 @@ bool ble_task_should_push_snapshot(void) {
 }
 
 void ble_task_push_snapshot_json(const uint8_t *data, size_t len) {
+  if (cmd_wire_ble_snapshots_muted()) {
+    return;
+  }
   if (data == NULL || len == 0 || g_snap_val_handle == 0) {
     ESP_LOGV(TAG, "push_snapshot: skip (no data or snap handle 0)");
     return;
@@ -1388,6 +1469,7 @@ void ble_task_push_snapshot_json(const uint8_t *data, size_t len) {
     }
   }
   if (total_u > 255U) {
+    ble_note_drop();
     ESP_LOGE(TAG,
              "push_snapshot: %u B @ mtu=%u cap=%u → %u chunks (max 255); MTU "
              "still or too small",
@@ -1412,10 +1494,12 @@ void ble_task_push_snapshot_json(const uint8_t *data, size_t len) {
     memcpy(pkt + 4, data + off, chunk);
     struct os_mbuf *om = ble_hs_mbuf_from_flat(pkt, (uint16_t)(4 + chunk));
     if (om == NULL) {
+      ble_note_drop();
       return;
     }
     int rc = ble_gatts_notify_custom(s_conn_handle, g_snap_val_handle, om);
     if (rc != 0) {
+      ble_note_drop();
       ESP_LOGW(TAG, "notify_custom rc=%d", rc);
       return;
     }
@@ -1429,6 +1513,7 @@ void ble_task_push_snapshot_json(const uint8_t *data, size_t len) {
 
 void ble_nimble_stack_init(void) {}
 bool ble_task_conn_is_encrypted(void) { return false; }
+bool ble_task_link_up(void) { return false; }
 bool ble_task_host_synced(void) { return false; }
 bool ble_task_should_push_snapshot(void) { return false; }
 void ble_task_push_snapshot_json(const uint8_t *data, size_t len) {
@@ -1436,6 +1521,18 @@ void ble_task_push_snapshot_json(const uint8_t *data, size_t len) {
   (void)len;
 }
 void ble_task_push_network_info(void) {}
+
+void ble_task_link_quality(int *rssi, int *interval_hundredths, uint32_t *drops) {
+  if (rssi != NULL) {
+    *rssi = 0;
+  }
+  if (interval_hundredths != NULL) {
+    *interval_hundredths = 0;
+  }
+  if (drops != NULL) {
+    *drops = 0;
+  }
+}
 
 void ble_task_notify_command_result(esp_err_t err, const char *json_body) {
   (void)err;

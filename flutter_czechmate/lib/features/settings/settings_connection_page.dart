@@ -111,6 +111,37 @@ class _SettingsConnectionPageState
     }
   }
 
+  Future<void> _forgetSavedBoard() async {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.settingsForgetBoard),
+        content: Text(l10n.settingsForgetBoardConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
+          ),
+          TextButton(
+            style:
+                TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.settingsForgetBoard),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await ref.read(boardSessionNotifierProvider.notifier).forgetBoard();
+    ref.read(connectionModeUiRefreshProvider.notifier).state++;
+    _syncControllersFromPrefs(ref.read(prefsRepositoryProvider));
+    if (!mounted) return;
+    setState(() {});
+    showAppSnackBar(context, l10n.settingsForgetBoardDone);
+  }
+
   @override
   void dispose() {
     _url.dispose();
@@ -173,6 +204,18 @@ class _SettingsConnectionPageState
                 label: Text(l10n.settingsDisconnect),
               ),
             ],
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: session.busy ? null : _forgetSavedBoard,
+              icon: Icon(
+                Icons.phonelink_erase,
+                color: Theme.of(context).colorScheme.error,
+              ),
+              label: Text(l10n.settingsForgetBoard),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.error,
+              ),
+            ),
             Theme(
               data: Theme.of(context).copyWith(
                 dividerColor: Colors.transparent,

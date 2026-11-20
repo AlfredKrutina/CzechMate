@@ -30,6 +30,8 @@ import '../../../core/widgets/glass_snackbar.dart';
 import '../../analysis/eval_line_chart.dart';
 import '../../analysis/move_eval_notifier.dart';
 import '../../connection/board_session_notifier.dart';
+import '../../share/share_from_snapshot.dart';
+import '../widgets/launcher_copy.dart';
 import 'board_timeline.dart';
 import 'export_frame_capture.dart';
 import 'game_export_block_id.dart';
@@ -1307,6 +1309,23 @@ class _GameEndReportScreenState extends ConsumerState<GameEndReportScreen> {
                             onPressed: _sharePgn,
                             icon: const Icon(Icons.description_outlined),
                             label: Text(l10n.reportSharePgn),
+                          ),
+                          const SizedBox(height: 8),
+                          SizedBox(
+                            width: double.infinity,
+                            child: FilledButton.tonalIcon(
+                              onPressed: () => openShareStudio(
+                                context,
+                                snapshot,
+                                evals: ref.read(moveEvalNotifierProvider).entries,
+                              ),
+                              icon: const Icon(Icons.ios_share_rounded),
+                              label: Text(
+                                LauncherCopy.of(context).shareResult,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
                           ),
                         ],
                       ),

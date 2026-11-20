@@ -743,6 +743,67 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     return serverBoard;
   }
 
+  /// FEN to show instead of the live snapshot (sandbox or history review).
+  String? presentationFen(GameSnapshot snap) {
+    final sandbox = state.sandboxFenOverride?.trim();
+    if (state.sandboxMode && sandbox != null && sandbox.isNotEmpty) {
+      return sandbox;
+    }
+    final index = state.historyReviewMoveIndex;
+    if (index == null || state.sandboxMode) return null;
+    final moves = snap.history.moves;
+    if (moves.isEmpty) return null;
+    final chess = ch.Chess();
+    final last = index.clamp(0, moves.length - 1);
+    for (var i = 0; i <= last; i++) {
+      final from = moves[i].from;
+      final to = moves[i].to;
+      if (from == null || to == null) break;
+      final ok = chess.move({'from': from, 'to': to, 'promotion': 'q'});
+      if (ok != true) break;
+    }
+    return chess.generate_fen();
+  }
+
+  void noteBoardSquareTap() {
+    if (state.hintFrom != null || state.hintTo != null) {
+      state = state.copyWith(clearHint: true);
+    }
+  }
+
+  /// [BoardView] already resolved the from-square and the to-square.
+  Future<void> acceptVirtualMove(
+    String from,
+    String to,
+    BoardSessionState session,
+    void Function(String msg) snack,
+  ) async {
+    if (state.hintFrom != null || state.hintTo != null) {
+      state = state.copyWith(clearHint: true);
+    }
+    if (state.historyReviewMoveIndex != null && !state.sandboxMode) {
+      _remoteFrom = null;
+      state = state.copyWith(clearHistoryIndex: true, clearSelection: true);
+      return;
+    }
+    if (state.sandboxMode) {
+      _sandboxTap(from, snack);
+      if (state.pendingPromotionFrom != null) return;
+      if (state.selectedSquare == from) _sandboxTap(to, snack);
+      return;
+    }
+    if (state.remoteMovesEnabled &&
+        (session.transport == BoardTransport.wifi ||
+            session.transport == BoardTransport.ble ||
+            session.transport == BoardTransport.mock)) {
+      _remoteFrom = null;
+      await _remoteTwoTap(from, snack, session.snapshot);
+      if (_remoteFrom == from) {
+        await _remoteTwoTap(to, snack, session.snapshot);
+      }
+    }
+  }
+
   Future<void> onSquareTapped(
     String algebraic,
     BoardSessionState session,

@@ -492,3 +492,177 @@ MockRemoteMoveResult mockApplyResign({
     timer: newTimer,
   );
 }
+
+/// Demo board: the side on move agrees a draw and the clock stops.
+MockRemoteMoveResult mockApplyDraw({
+  required GameSnapshot snap,
+  BoardTimerState? timer,
+}) {
+  if (snap.status.isGameFinished) {
+    throw BoardApiException(
+      'Game already finished',
+      statusCode: 409,
+      detail: 'finished',
+    );
+  }
+  final s = snap.status;
+  final newStatus = GameStatus(
+    gameState: 'finished',
+    currentPlayer: s.currentPlayer,
+    moveCount: s.moveCount,
+    whiteTime: s.whiteTime,
+    blackTime: s.blackTime,
+    inCheck: s.inCheck,
+    checkmate: false,
+    stalemate: false,
+    webLocked: s.webLocked,
+    internetConnected: s.internetConnected,
+    brightness: s.brightness,
+    castlingInProgress: false,
+    gameEnd: const GameEndStatus(
+      ended: true,
+      reason: 'draw',
+      winner: '',
+      loser: '',
+    ),
+    pieceLifted: s.pieceLifted,
+    errorState: s.errorState,
+    restoreState: s.restoreState,
+    boardSetupTutorial: s.boardSetupTutorial,
+    puzzle: s.puzzle,
+    openingTraining: s.openingTraining,
+    guidedCaptureHintsEnabled: s.guidedCaptureHintsEnabled,
+    ledGuidanceLevel: s.ledGuidanceLevel,
+    matrixGuardActive: s.matrixGuardActive,
+    matrixGuardConflicts: s.matrixGuardConflicts,
+    matrixGuardLiftedLow: s.matrixGuardLiftedLow,
+    matrixGuardLiftedHigh: s.matrixGuardLiftedHigh,
+    matrixGuardDroppedLow: s.matrixGuardDroppedLow,
+    matrixGuardDroppedHigh: s.matrixGuardDroppedHigh,
+    lightMode: s.lightMode,
+    lightState: s.lightState,
+    lightR: s.lightR,
+    lightG: s.lightG,
+    lightB: s.lightB,
+    autoLampTimeoutSec: s.autoLampTimeoutSec,
+    chessHintLimit: s.chessHintLimit,
+    matrixOccupied: s.matrixOccupied,
+    fen: s.fen,
+    boardState: 'finished',
+    boardStateExplicit: true,
+    setupDiff: s.setupDiff,
+    guide: s.guide,
+  );
+  final newTimer = timer == null
+      ? null
+      : BoardTimerState(
+          whiteTimeMs: timer.whiteTimeMs,
+          blackTimeMs: timer.blackTimeMs,
+          timerRunning: false,
+          isWhiteTurn: timer.isWhiteTurn,
+          gamePaused: timer.gamePaused,
+          timeExpired: timer.timeExpired,
+          config: timer.config,
+          totalMoves: timer.totalMoves,
+          avgMoveTimeMs: timer.avgMoveTimeMs,
+        );
+  return MockRemoteMoveResult(
+    snapshot: snap.replacingStatus(newStatus),
+    timer: newTimer,
+  );
+}
+
+/// Demo board: drop the last history ply and rebuild the position.
+MockRemoteMoveResult mockUndoLastMove({
+  required GameSnapshot snap,
+  BoardTimerState? timer,
+}) {
+  final moves = snap.history.moves;
+  if (moves.isEmpty) {
+    throw BoardApiException(
+      'Nothing to undo',
+      statusCode: 409,
+      detail: 'nothing_to_undo',
+    );
+  }
+  final chess = ch.Chess();
+  for (var i = 0; i < moves.length - 1; i++) {
+    final from = moves[i].from?.trim().toLowerCase();
+    final to = moves[i].to?.trim().toLowerCase();
+    if (from == null || to == null || from.length < 2 || to.length < 2) {
+      throw BoardApiException(
+        'Nothing to undo',
+        statusCode: 409,
+        detail: 'nothing_to_undo',
+      );
+    }
+    final plain = chess.move({'from': from, 'to': to});
+    final played = plain == true ||
+        chess.move({'from': from, 'to': to, 'promotion': 'q'}) == true;
+    if (!played) {
+      throw BoardApiException(
+        'Nothing to undo',
+        statusCode: 409,
+        detail: 'nothing_to_undo',
+      );
+    }
+  }
+  final fen = chess.fen;
+  final kept = moves.sublist(0, moves.length - 1);
+  final s = snap.status;
+  final newStatus = GameStatus(
+    gameState: 'active',
+    currentPlayer: chess.turn == ch.Color.WHITE ? 'White' : 'Black',
+    moveCount: kept.length,
+    whiteTime: s.whiteTime,
+    blackTime: s.blackTime,
+    inCheck: chess.in_check,
+    checkmate: false,
+    stalemate: false,
+    webLocked: s.webLocked,
+    internetConnected: s.internetConnected,
+    brightness: s.brightness,
+    castlingInProgress: false,
+    gameEnd: null,
+    pieceLifted: s.pieceLifted,
+    errorState: s.errorState,
+    restoreState: s.restoreState,
+    boardSetupTutorial: s.boardSetupTutorial,
+    puzzle: s.puzzle,
+    openingTraining: s.openingTraining,
+    guidedCaptureHintsEnabled: s.guidedCaptureHintsEnabled,
+    ledGuidanceLevel: s.ledGuidanceLevel,
+    matrixGuardActive: s.matrixGuardActive,
+    matrixGuardConflicts: s.matrixGuardConflicts,
+    matrixGuardLiftedLow: s.matrixGuardLiftedLow,
+    matrixGuardLiftedHigh: s.matrixGuardLiftedHigh,
+    matrixGuardDroppedLow: s.matrixGuardDroppedLow,
+    matrixGuardDroppedHigh: s.matrixGuardDroppedHigh,
+    lightMode: s.lightMode,
+    lightState: s.lightState,
+    lightR: s.lightR,
+    lightG: s.lightG,
+    lightB: s.lightB,
+    autoLampTimeoutSec: s.autoLampTimeoutSec,
+    chessHintLimit: s.chessHintLimit,
+    matrixOccupied: s.matrixOccupied,
+    fen: fen,
+    boardState: 'playing',
+    boardStateExplicit: true,
+    setupDiff: s.setupDiff,
+    guide: s.guide,
+  );
+  return MockRemoteMoveResult(
+    snapshot: GameSnapshot(
+      stateVersion: (snap.stateVersion ?? 0) + 1,
+      board: boardFromPlacementFen(fen.split(' ').first),
+      timestamp: DateTime.now().millisecondsSinceEpoch,
+      status: newStatus,
+      history: GameMoveHistory(moves: kept),
+      captured: snap.captured,
+      clock: snap.clock,
+      gameId: snap.gameId,
+    ),
+    timer: timer,
+  );
+}

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app_providers.dart';
+import '../../../core/services/board_maintenance_service.dart';
 import '../../../core/utils/app_debug_log.dart';
 import '../../../core/constants/firmware_defaults.dart';
 import '../../../core/localization/context_l10n.dart';
@@ -329,7 +330,7 @@ class _FirmwareUpdateSectionState extends ConsumerState<FirmwareUpdateSection>
       return;
     }
     try {
-      final w = await ref.read(boardApiClientProvider).fetchWiFiStatus(baseUrl);
+      final w = await ref.read(boardMaintenanceServiceProvider).fetchWiFiStatus(baseUrl);
       if (mounted) {
         setState(() => _wifiStatus = w);
       }
@@ -502,12 +503,13 @@ class _FirmwareUpdateSectionState extends ConsumerState<FirmwareUpdateSection>
       _detail = null;
     });
     try {
-      final f = await FirmwarePhoneHostOta.downloadBinForOta(
+      final downloaded = await FirmwarePhoneHostOta.downloadBinForOta(
         httpsBinUrl: meta.url,
         version: meta.version,
+        expectedSha256: meta.sha256,
       );
       await ref.read(prefsRepositoryProvider).setFirmwareCachedBin(
-            absolutePath: f.path,
+            absolutePath: downloaded.file.path,
             version: meta.version,
             httpsBinSourceUrl: meta.url,
           );
@@ -515,22 +517,31 @@ class _FirmwareUpdateSectionState extends ConsumerState<FirmwareUpdateSection>
         return;
       }
       setState(() {
-        _cachedOtaFile = f;
+        _cachedOtaFile = downloaded.file;
         _cachedOtaVersion = meta.version;
         _downloadBusy = false;
         _cacheVersusManifestHint = null;
       });
-      showAppSnackBar(context, context.l10n.firmwareDownloadSavedSnack);
+      final l10n = context.l10n;
+      showAppSnackBar(
+        context,
+        downloaded.sha256Verified
+            ? l10n.firmwareDownloadSavedSnack
+            : l10n.firmwareDownloadUnverifiedSnack,
+      );
     } catch (e) {
       if (!mounted) {
         return;
       }
       final l10n = context.l10n;
+      final mismatch = e is StateError && e.message == 'SHA256_MISMATCH';
       setState(() {
         _downloadBusy = false;
-        _detail = l10n.firmwareDownloadFailedLine(
-          userFacingErrorSummary(l10n, e),
-        );
+        _detail = mismatch
+            ? l10n.firmwareSha256Mismatch
+            : l10n.firmwareDownloadFailedLine(
+                userFacingErrorSummary(l10n, e),
+              );
       });
     }
   }
@@ -856,7 +867,7 @@ class _FirmwareUpdateSectionState extends ConsumerState<FirmwareUpdateSection>
       if (baseGate != null && baseGate.isNotEmpty) {
         try {
           final w =
-              await ref.read(boardApiClientProvider).fetchWiFiStatus(baseGate);
+              await ref.read(boardMaintenanceServiceProvider).fetchWiFiStatus(baseGate);
           if (!w.staConnected && mounted) {
             final bleFlash = sessionForGate.transport == BoardTransport.ble &&
                 sessionForGate.bleGattConnected;
@@ -939,6 +950,62 @@ class _FirmwareUpdateSectionState extends ConsumerState<FirmwareUpdateSection>
     }
   }
 
+  /// Fastest path first: board pulls HTTPS on STA, then LAN/AP HTTP, then BLE.
+  Future<void> _startSmartFirmwareUpdate(FirmwareManifest meta) async {
+    if (_otaBusy || _downloadBusy) return;
+    final session = ref.read(boardSessionNotifierProvider);
+    final https = meta.url.trim().toLowerCase().startsWith('https://');
+    if (https && await _boardStaCanPullHttps(session)) {
+      await _startOta(meta.url, meta);
+      return;
+    }
+    if (await _lanRouteAvailable(session)) {
+      if (!await _ensureCachedBin(meta) || !mounted) return;
+      await _sendFirmwareToBoard(meta);
+      return;
+    }
+    if (session.bleGattConnected) {
+      if (!await _ensureCachedBin(meta) || !mounted) return;
+      await _sendFirmwareViaBle(meta);
+      return;
+    }
+    if (https) {
+      await _startOta(meta.url, meta);
+      return;
+    }
+    if (mounted) {
+      setState(() => _detail = context.l10n.firmwareOtaNoLanRouteNeedBle);
+    }
+  }
+
+  Future<bool> _ensureCachedBin(FirmwareManifest meta) async {
+    final cached = _cachedOtaFile;
+    if (cached != null && await cached.exists()) return true;
+    await _downloadFirmwareToApp(meta);
+    final after = _cachedOtaFile;
+    return after != null && await after.exists();
+  }
+
+  Future<bool> _boardStaCanPullHttps(BoardSessionState session) async {
+    final base = _resolvedBoardHttpUrl(session);
+    if (base == null || base.isEmpty) return false;
+    try {
+      final status =
+          await ref.read(boardMaintenanceServiceProvider).fetchWiFiStatus(base);
+      return status.staConnected;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> _lanRouteAvailable(BoardSessionState session) async {
+    if (await FirmwarePhoneHostOta.ipv4OnBoardApSubnet() != null) return true;
+    final base = _resolvedBoardHttpUrl(session);
+    final host = _ipv4BoardHostForPhoneHostedOta(base, session);
+    if (host == null) return false;
+    return await FirmwarePhoneHostOta.ipv4OnSameSubnet24As(host) != null;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!_ctrlReady) {
@@ -963,15 +1030,11 @@ class _FirmwareUpdateSectionState extends ConsumerState<FirmwareUpdateSection>
         devMode && snap.manifestOlderThanBoard && !updateAvailable;
     final remindersOn = prefs.firmwareUpdateRemindersEnabled;
     final otaCapable = snap.boardOtaSupported != false;
-    final bleFlashPrimary =
-        session.transport == BoardTransport.ble && session.bleGattConnected;
 
     final em = _effectiveManifestForUi(snap);
     final persistedBinReady = _persistedFirmwareBinReady();
     final showFirmwareActionCard = em != null &&
         (showOtaGit || (persistedBinReady && snap.manifest == null));
-    final canHttpsOneStep =
-        em != null && em.url.trim().toLowerCase().startsWith('https://');
 
     final theme = Theme.of(context);
 
@@ -1410,117 +1473,21 @@ class _FirmwareUpdateSectionState extends ConsumerState<FirmwareUpdateSection>
                       ),
                     ],
                     const SizedBox(height: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        FilledButton.tonal(
-                          onPressed: !otaCapable ||
-                                  snap.loading ||
-                                  _otaBusy ||
-                                  _downloadBusy ||
-                                  snap.manifest == null
-                              ? null
-                              : () => _downloadFirmwareToApp(snap.manifest!),
-                          child: _downloadBusy
-                              ? const SizedBox(
-                                  width: 22,
-                                  height: 22,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : Text(
-                                  context.l10n.firmwareDownloadToApp,
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                        ),
-                        const SizedBox(height: 8),
-                        if (bleFlashPrimary) ...[
-                          FilledButton(
-                            onPressed: !otaCapable ||
-                                    snap.loading ||
-                                    _otaBusy ||
-                                    _downloadBusy ||
-                                    _cachedOtaFile == null
-                                ? null
-                                : () => _sendFirmwareViaBle(em),
-                            child: Text(
-                              context.l10n.firmwareSendViaBlePrimary,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          FilledButton.tonal(
-                            onPressed: !otaCapable ||
-                                    snap.loading ||
-                                    _otaBusy ||
-                                    _downloadBusy ||
-                                    _cachedOtaFile == null
-                                ? null
-                                : () => _sendFirmwareToBoard(em),
-                            child: Text(
-                              context.l10n.firmwareSendToBoardHttpAlt,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ] else ...[
-                          FilledButton(
-                            onPressed: !otaCapable ||
-                                    snap.loading ||
-                                    _otaBusy ||
-                                    _downloadBusy ||
-                                    _cachedOtaFile == null
-                                ? null
-                                : () => _sendFirmwareToBoard(em),
-                            child: Text(
-                              context.l10n.firmwareSendToBoard,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          OutlinedButton.icon(
-                            onPressed: !otaCapable ||
-                                    snap.loading ||
-                                    _otaBusy ||
-                                    _downloadBusy ||
-                                    _cachedOtaFile == null ||
-                                    session.transport != BoardTransport.ble ||
-                                    !session.bleGattConnected
-                                ? null
-                                : () => _sendFirmwareViaBle(em),
-                            icon: const Icon(Icons.bluetooth),
-                            label: Text(
-                              context.l10n.firmwareSendViaBle,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                        TextButton(
-                          onPressed: !otaCapable ||
-                                  snap.loading ||
-                                  _otaBusy ||
-                                  _downloadBusy ||
-                                  !canHttpsOneStep
-                              ? null
-                              : () => _startOta(em.url, em),
-                          child: Text(
-                            context.l10n.firmwareOneStepHttpsOta,
-                            textAlign: TextAlign.center,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
+                    FilledButton.icon(
+                      onPressed: !otaCapable ||
+                              snap.loading ||
+                              _otaBusy ||
+                              _downloadBusy
+                          ? null
+                          : () => _startSmartFirmwareUpdate(em),
+                      icon: _otaBusy || _downloadBusy
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.system_update_alt),
+                      label: Text(context.l10n.firmwareUpdateAction),
                     ),
                   ],
                 ),

@@ -22,10 +22,12 @@
 #include "cJSON.h"
 #include "esp_app_format.h"
 #include "esp_crt_bundle.h"
+#include "esp_crc.h"
 #include "esp_http_client.h"
 #include "esp_http_server.h"
 #include "esp_https_ota.h"
 #include "esp_log.h"
+#include "esp_netif.h"
 #include "esp_ota_ops.h"
 #include "esp_partition.h"
 #include "esp_timer.h"
@@ -87,6 +89,7 @@ static uint32_t s_ble_ota_rcvd;
 static uint16_t s_ble_ota_next_idx;
 static uint16_t s_ble_ota_chunk_total_expect;
 static bool s_ble_ota_have_chunk_meta;
+static bool s_ble_ota_crc;
 
 static esp_timer_handle_t s_ble_ota_suspend_timer;
 
@@ -110,6 +113,7 @@ static void ble_ota_session_reset(void) {
   s_ble_ota_next_idx = 0;
   s_ble_ota_rcvd = 0;
   s_ble_ota_total = 0;
+  s_ble_ota_crc = false;
 }
 
 static void ble_ota_suspend_timer_cancel(void) {
@@ -230,6 +234,61 @@ static bool url_is_https(const char *url) {
 static bool url_is_http(const char *url) {
   return url != NULL && strlen(url) >= 10 &&
          strncmp(url, "http://", 7) == 0;
+}
+
+/** http:// is only a phone on the AP /24 or the STA interface's own /24. */
+static bool ipv4_same_subnet(uint32_t host, uint32_t network, uint32_t mask) {
+  if (mask == 0) {
+    mask = esp_ip4addr_aton("255.255.255.0");
+  }
+  return (host & mask) == (network & mask);
+}
+
+static bool http_url_on_local_lan(const char *url) {
+  const char *p;
+  char host[48];
+  size_t n = 0;
+  unsigned a, b, c, d;
+  char canon[16];
+  esp_ip4_addr_t want;
+  esp_netif_ip_info_t info;
+  esp_netif_t *ap;
+  esp_netif_t *sta;
+
+  if (!url_is_http(url)) {
+    return false;
+  }
+  p = url + 7;
+  while (*p != '\0' && *p != '/' && *p != ':' && n + 1 < sizeof(host)) {
+    host[n++] = *p++;
+  }
+  host[n] = '\0';
+  if (sscanf(host, "%u.%u.%u.%u", &a, &b, &c, &d) != 4 || a > 255 || b > 255 ||
+      c > 255 || d > 255) {
+    return false;
+  }
+  snprintf(canon, sizeof(canon), "%u.%u.%u.%u", a, b, c, d);
+  if (strcmp(canon, host) != 0 || esp_netif_str_to_ip4(host, &want) != ESP_OK) {
+    return false;
+  }
+
+  ap = esp_netif_get_handle_from_ifkey("WIFI_AP_DEF");
+  if (ap != NULL && esp_netif_get_ip_info(ap, &info) == ESP_OK &&
+      info.ip.addr != 0) {
+    uint32_t ap_net = esp_ip4addr_aton("192.168.4.0");
+    uint32_t ap_mask = esp_ip4addr_aton("255.255.255.0");
+    if (ipv4_same_subnet(want.addr, ap_net, ap_mask)) {
+      return true;
+    }
+  }
+
+  sta = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+  if (sta != NULL && esp_netif_get_ip_info(sta, &info) == ESP_OK &&
+      info.ip.addr != 0 &&
+      ipv4_same_subnet(want.addr, info.ip.addr, info.netmask.addr)) {
+    return true;
+  }
+  return false;
 }
 
 static void ota_worker_fail(const char *reason) {
@@ -537,7 +596,11 @@ static esp_err_t schedule_ota(const char *url) {
       /* Separate from "buses" (semaphore) — HTTP client maps to 428. */
       return ESP_ERR_NOT_ALLOWED;
     }
-  } else if (!url_is_http(url)) {
+  } else if (!url_is_http(url) || !http_url_on_local_lan(url)) {
+    if (url_is_http(url)) {
+      ESP_LOGW(TAG,
+               "OTA http rejected: only 192.168.4.0/24 (AP) or the STA /24");
+    }
     return ESP_ERR_INVALID_ARG;
   }
   if (xSemaphoreTake(s_ota_sem, 0) != pdTRUE) {
@@ -833,6 +896,8 @@ esp_err_t ota_update_ble_begin_from_json(const char *json_buf) {
     return ESP_ERR_INVALID_ARG;
   }
   uint32_t total = (uint32_t)dv;
+  cJSON *jcrc = cJSON_GetObjectItemCaseSensitive(root, "crc");
+  bool want_crc = cJSON_IsTrue(jcrc);
   cJSON_Delete(root);
 
   const esp_partition_t *p = esp_ota_get_next_update_partition(NULL);
@@ -862,6 +927,7 @@ esp_err_t ota_update_ble_begin_from_json(const char *json_buf) {
   s_ble_ota_next_idx = 0;
   s_ble_ota_rcvd = 0;
   s_ble_ota_total = total;
+  s_ble_ota_crc = want_crc;
   s_ble_ota_part = p;
 
   esp_err_t err = esp_ota_begin(p, total, &s_ble_ota_handle);
@@ -957,7 +1023,21 @@ esp_err_t ota_update_ble_feed_chunk(const uint8_t *data, size_t len) {
 
   uint16_t chunk_idx = (uint16_t)data[2] | ((uint16_t)data[3] << 8);
   uint16_t chunk_total = (uint16_t)data[4] | ((uint16_t)data[5] << 8);
-  size_t payload_len = len - 6;
+  size_t trailer = s_ble_ota_crc ? 4U : 0U;
+  if (len < 6U + trailer) {
+    return ESP_ERR_INVALID_ARG;
+  }
+  size_t payload_len = len - 6U - trailer;
+  if (s_ble_ota_crc) {
+    const uint8_t *crc_b = data + 6 + payload_len;
+    uint32_t got = (uint32_t)crc_b[0] | ((uint32_t)crc_b[1] << 8) |
+                   ((uint32_t)crc_b[2] << 16) | ((uint32_t)crc_b[3] << 24);
+    uint32_t calc = esp_crc32_le(0, data + 6, (uint32_t)payload_len);
+    if (got != calc) {
+      (void)ble_ota_fail_unlock("crc");
+      return ESP_ERR_INVALID_CRC;
+    }
+  }
 
   if (chunk_total == 0 || chunk_idx >= chunk_total) {
     (void)ble_ota_fail_unlock("bad_chunk_header");

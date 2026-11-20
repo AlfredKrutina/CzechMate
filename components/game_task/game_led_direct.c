@@ -15,6 +15,7 @@
 #include "led_mapping.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include <string.h>
 
 static const char *TAG = "GAME_LED_DIRECT";
 
@@ -31,6 +32,8 @@ static uint8_t s_acc_n;
 static bool s_coach_on;
 static uint8_t s_coach_from = 255;
 static uint8_t s_coach_to = 255;
+static game_led_guide_info_t s_guide;
+static portMUX_TYPE s_guide_mux = portMUX_INITIALIZER_UNLOCKED;
 static bool s_flash_on;
 static uint32_t s_flash_until_ms;
 static void (*s_flash_then)(void);
@@ -72,10 +75,78 @@ void game_board_flash_poll(void) {
   }
 }
 
+static void guide_store(const game_led_guide_info_t *info) {
+  portENTER_CRITICAL(&s_guide_mux);
+  s_guide = *info;
+  portEXIT_CRITICAL(&s_guide_mux);
+}
+
+void game_led_guide_clear(void) {
+  game_led_guide_info_t empty = {0};
+  empty.from_sq = 255;
+  empty.to_sq = 255;
+  guide_store(&empty);
+}
+
+bool game_led_guide_info(game_led_guide_info_t *out) {
+  if (out == NULL) {
+    return false;
+  }
+  portENTER_CRITICAL(&s_guide_mux);
+  *out = s_guide;
+  portEXIT_CRITICAL(&s_guide_mux);
+  return out->active;
+}
+
+void game_led_guide_squares(const char *kind, const char *message_key,
+                            const game_led_guide_sq_t *sq, uint8_t count) {
+  game_led_guide_info_t info = {0};
+  uint8_t i;
+  if (!s_frame_open || sq == NULL || count == 0) {
+    return;
+  }
+  info.active = true;
+  info.from_sq = 255;
+  info.to_sq = 255;
+  if (kind != NULL) {
+    strncpy(info.kind, kind, sizeof(info.kind) - 1);
+  }
+  if (message_key != NULL) {
+    strncpy(info.message_key, message_key, sizeof(info.message_key) - 1);
+  }
+  for (i = 0; i < count; i++) {
+    uint8_t row;
+    uint8_t col;
+    if (sq[i].square >= 64) {
+      continue;
+    }
+    row = (uint8_t)(sq[i].square / 8u);
+    col = (uint8_t)(sq[i].square % 8u);
+    if (sq[i].breathe) {
+      game_led_frame_breathe(row, col, sq[i].r, sq[i].g, sq[i].b,
+                             GAME_EVT_BREATHE_SQ, sq[i].floor, 0, 0);
+    } else {
+      game_led_frame_sq(row, col, sq[i].r, sq[i].g, sq[i].b);
+    }
+    if (sq[i].role == GAME_LED_GUIDE_SOURCE && info.from_sq == 255) {
+      info.from_sq = sq[i].square;
+    } else if (sq[i].role == GAME_LED_GUIDE_TARGET && info.to_sq == 255) {
+      info.to_sq = sq[i].square;
+    } else if ((sq[i].role == GAME_LED_GUIDE_ZONE ||
+                sq[i].role == GAME_LED_GUIDE_SETUP ||
+                sq[i].role == GAME_LED_GUIDE_ERROR) &&
+               info.zone_n < 8) {
+      info.zone[info.zone_n++] = sq[i].square;
+    }
+  }
+  guide_store(&info);
+}
+
 void game_coach_hint_clear(void) {
   s_coach_on = false;
   s_coach_from = 255;
   s_coach_to = 255;
+  game_led_guide_clear();
 }
 
 bool game_coach_hint_is_set(void) { return s_coach_on; }
@@ -264,18 +335,64 @@ void game_show_promotion_direct(uint8_t row, uint8_t col) {
   (void)col;
 }
 
+static void paint_sq(uint8_t sq, uint8_t r, uint8_t g, uint8_t b) {
+  if (sq >= 64) {
+    return;
+  }
+  game_led_frame_sq((uint8_t)(sq / 8u), (uint8_t)(sq % 8u), r, g, b);
+}
+
 void game_process_web_hint(const game_cmd_t *cmd) {
   if (cmd == NULL) {
     return;
   }
+  const bool tutorial_step = cmd->kind == GCMD_TUTORIAL_STEP;
   if (cmd->u.hint.clear) {
     game_coach_hint_clear();
-  } else if (cmd->u.hint.from_sq >= 64 && cmd->u.hint.to_sq >= 64) {
+  } else if (!tutorial_step && cmd->u.hint.from_sq >= 64 &&
+             cmd->u.hint.to_sq >= 64) {
     game_coach_hint_clear();
   } else {
     s_coach_on = true;
     s_coach_from = cmd->u.hint.from_sq;
     s_coach_to = cmd->u.hint.to_sq;
+    {
+      game_led_guide_info_t info = {0};
+      info.active = true;
+      info.from_sq = s_coach_from;
+      info.to_sq = s_coach_to;
+      info.zone_n = cmd->u.hint.zone_n > 8 ? 8 : cmd->u.hint.zone_n;
+      if (info.zone_n > 0) {
+        memcpy(info.zone, cmd->u.hint.zone, info.zone_n);
+      }
+      if (tutorial_step) {
+        strncpy(info.kind, "tutorial", sizeof(info.kind) - 1);
+        if (cmd->u.hint.message_key[0] != '\0') {
+          strncpy(info.message_key, cmd->u.hint.message_key,
+                  sizeof(info.message_key) - 1);
+        } else {
+          strncpy(info.message_key, "guide.tutorial",
+                  sizeof(info.message_key) - 1);
+        }
+      } else {
+        strncpy(info.kind, "hint", sizeof(info.kind) - 1);
+        strncpy(info.message_key, "guide.hint", sizeof(info.message_key) - 1);
+      }
+      guide_store(&info);
+    }
+  }
+  /* Tutorial steps must light even while the board is in tutorial mode,
+   * where the idle-board painter bails out. */
+  if (tutorial_step) {
+    uint8_t zi;
+    game_led_frame_begin(GAME_EVT_HINT_FADE_MS, false);
+    paint_sq(cmd->u.hint.from_sq, 255, 255, 0);
+    paint_sq(cmd->u.hint.to_sq, 0, 255, 0);
+    for (zi = 0; zi < cmd->u.hint.zone_n && zi < 8; zi++) {
+      paint_sq(cmd->u.hint.zone[zi], 40, 80, 255);
+    }
+    game_led_frame_end();
+    return;
   }
   if (game_is_puzzle_active() && !game_is_puzzle_setup_active() &&
       !game_puzzle_sync_hold()) {

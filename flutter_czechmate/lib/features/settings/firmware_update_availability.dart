@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_providers.dart';
+import '../../core/services/board_maintenance_service.dart';
 import '../../core/constants/firmware_defaults.dart';
 import '../../core/models/board_firmware_models.dart';
 import '../../core/utils/board_http_base_url.dart';
@@ -168,7 +169,7 @@ class FirmwareUpdateAvailabilityNotifier extends Notifier<FirmwareAvailState> {
 
     state = state.copyWith(loading: true, clearError: true);
 
-    final api = ref.read(boardApiClientProvider);
+    final api = ref.read(boardMaintenanceServiceProvider);
 
     FirmwareManifest manifest;
     try {

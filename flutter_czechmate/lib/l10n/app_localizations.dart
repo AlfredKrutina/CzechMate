@@ -2228,6 +2228,36 @@ abstract class AppLocalizations {
   /// **'Disconnect'**
   String get settingsDisconnect;
 
+  /// No description provided for @settingsForgetBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget board'**
+  String get settingsForgetBoard;
+
+  /// No description provided for @settingsForgetBoardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the saved board, tokens and last address from this phone. The board itself is not reset.'**
+  String get settingsForgetBoardConfirm;
+
+  /// No description provided for @settingsForgetBoardDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved board forgotten.'**
+  String get settingsForgetBoardDone;
+
+  /// No description provided for @firmwareSha256Mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded firmware does not match the manifest SHA-256.'**
+  String get firmwareSha256Mismatch;
+
+  /// No description provided for @firmwareDownloadUnverifiedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Firmware saved. The manifest had no SHA-256, so the file was not verified.'**
+  String get firmwareDownloadUnverifiedSnack;
+
   /// No description provided for @settingsAdvanced.
   ///
   /// In en, this message translates to:
@@ -8061,6 +8091,228 @@ abstract class AppLocalizations {
   /// **'Tasks: {tasks} • Uptime: {uptime} s'**
   String devTasksUptimeLine(int tasks, int uptime);
 
+  /// No description provided for @settingsBoardGroupConnectivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Connectivity'**
+  String get settingsBoardGroupConnectivity;
+
+  /// No description provided for @settingsBoardWifiNetworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Board Wi‑Fi networks'**
+  String get settingsBoardWifiNetworks;
+
+  /// No description provided for @settingsBoardPairNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair a new board'**
+  String get settingsBoardPairNew;
+
+  /// No description provided for @settingsBoardGroupHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart home'**
+  String get settingsBoardGroupHome;
+
+  /// No description provided for @settingsBoardGroupLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighting & LED'**
+  String get settingsBoardGroupLight;
+
+  /// No description provided for @settingsBoardFineCalibration.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine calibration'**
+  String get settingsBoardFineCalibration;
+
+  /// No description provided for @settingsBoardGroupAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI coach'**
+  String get settingsBoardGroupAi;
+
+  /// No description provided for @settingsBoardGroupSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsBoardGroupSystem;
+
+  /// No description provided for @settingsBoardIpFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'IP filter'**
+  String get settingsBoardIpFilter;
+
+  /// No description provided for @settingsBoardIpFilterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Third octets of LAN addresses to reject, separated by commas. Leave empty to turn the filter off.'**
+  String get settingsBoardIpFilterHint;
+
+  /// No description provided for @settingsBoardIpFilterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'IP filter saved.'**
+  String get settingsBoardIpFilterSaved;
+
+  /// No description provided for @settingsBoardWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch integration'**
+  String get settingsBoardWatch;
+
+  /// No description provided for @settingsLinkDiagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link diagnostics'**
+  String get settingsLinkDiagTitle;
+
+  /// No description provided for @settingsLinkDiagLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry from the ESP32-C6, over BLE when there is no LAN and over /api/wifi/status when the board is on the network.'**
+  String get settingsLinkDiagLead;
+
+  /// No description provided for @settingsLinkDiagWifiRssi.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi‑Fi STA'**
+  String get settingsLinkDiagWifiRssi;
+
+  /// No description provided for @settingsLinkDiagBleRssi.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE RSSI'**
+  String get settingsLinkDiagBleRssi;
+
+  /// No description provided for @settingsLinkDiagPlane.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport phase'**
+  String get settingsLinkDiagPlane;
+
+  /// No description provided for @settingsLinkDiagBleInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE interval'**
+  String get settingsLinkDiagBleInterval;
+
+  /// No description provided for @settingsLinkDiagDrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropouts'**
+  String get settingsLinkDiagDrops;
+
+  /// No description provided for @settingsLinkDiagHeap.
+  ///
+  /// In en, this message translates to:
+  /// **'Free heap'**
+  String get settingsLinkDiagHeap;
+
+  /// No description provided for @settingsLinkDiagMinHeap.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum heap'**
+  String get settingsLinkDiagMinHeap;
+
+  /// No description provided for @settingsLinkDiagSourceLan.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from the board over LAN.'**
+  String get settingsLinkDiagSourceLan;
+
+  /// No description provided for @settingsLinkDiagSourceBle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from the board over BLE.'**
+  String get settingsLinkDiagSourceBle;
+
+  /// No description provided for @settingsLinkDiagSourceBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'LAN and BLE both answered. Each value is tagged with the source that supplied it.'**
+  String get settingsLinkDiagSourceBoth;
+
+  /// No description provided for @settingsLinkDiagSourceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The board has not sent link telemetry yet.'**
+  String get settingsLinkDiagSourceNone;
+
+  /// No description provided for @settingsLinkDiagChipLan.
+  ///
+  /// In en, this message translates to:
+  /// **'LAN'**
+  String get settingsLinkDiagChipLan;
+
+  /// No description provided for @settingsLinkDiagChipBle.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE'**
+  String get settingsLinkDiagChipBle;
+
+  /// No description provided for @settingsLinkPlaneDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get settingsLinkPlaneDisconnected;
+
+  /// No description provided for @settingsLinkPlaneBleConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE connecting'**
+  String get settingsLinkPlaneBleConnecting;
+
+  /// No description provided for @settingsLinkPlaneBleRealtime.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE realtime'**
+  String get settingsLinkPlaneBleRealtime;
+
+  /// No description provided for @settingsLinkPlaneLanProbing.
+  ///
+  /// In en, this message translates to:
+  /// **'LAN probe'**
+  String get settingsLinkPlaneLanProbing;
+
+  /// No description provided for @settingsLinkPlaneWifiData.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi‑Fi data'**
+  String get settingsLinkPlaneWifiData;
+
+  /// No description provided for @settingsLinkPlaneWifiSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi‑Fi quiet'**
+  String get settingsLinkPlaneWifiSilent;
+
+  /// No description provided for @settingsLinkPlaneBleFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'BLE fallback'**
+  String get settingsLinkPlaneBleFallback;
+
+  /// No description provided for @settingsLinkDiagUnitDbm.
+  ///
+  /// In en, this message translates to:
+  /// **'dBm'**
+  String get settingsLinkDiagUnitDbm;
+
+  /// No description provided for @settingsLinkDiagUnitMs.
+  ///
+  /// In en, this message translates to:
+  /// **'ms'**
+  String get settingsLinkDiagUnitMs;
+
+  /// No description provided for @settingsLinkDiagUnitKib.
+  ///
+  /// In en, this message translates to:
+  /// **'KiB'**
+  String get settingsLinkDiagUnitKib;
+
   /// No description provided for @navLearn.
   ///
   /// In en, this message translates to:
@@ -8630,6 +8882,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disconnect'**
   String get uiDisconnect;
+
+  /// No description provided for @shellNavPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get shellNavPlay;
+
+  /// No description provided for @shellNavBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get shellNavBoard;
+
+  /// No description provided for @pillLinkWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Wi‑Fi'**
+  String get pillLinkWifi;
+
+  /// No description provided for @pillLinkBle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth'**
+  String get pillLinkBle;
+
+  /// No description provided for @pillLinkConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get pillLinkConnecting;
+
+  /// No description provided for @pillLinkOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get pillLinkOffline;
+
+  /// No description provided for @pillLampOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Lamp'**
+  String get pillLampOn;
+
+  /// No description provided for @pillErrorPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Return the {piece} from {invalid} to {original}'**
+  String pillErrorPiece(String piece, String invalid, String original);
+
+  /// No description provided for @pillErrorSquares.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the piece from {invalid} back to {original}'**
+  String pillErrorSquares(String invalid, String original);
+
+  /// No description provided for @pillErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the piece back on its square'**
+  String get pillErrorGeneric;
+
+  /// No description provided for @piecePawn.
+  ///
+  /// In en, this message translates to:
+  /// **'pawn'**
+  String get piecePawn;
+
+  /// No description provided for @pieceKnight.
+  ///
+  /// In en, this message translates to:
+  /// **'knight'**
+  String get pieceKnight;
+
+  /// No description provided for @pieceBishop.
+  ///
+  /// In en, this message translates to:
+  /// **'bishop'**
+  String get pieceBishop;
+
+  /// No description provided for @pieceRook.
+  ///
+  /// In en, this message translates to:
+  /// **'rook'**
+  String get pieceRook;
+
+  /// No description provided for @pieceQueen.
+  ///
+  /// In en, this message translates to:
+  /// **'queen'**
+  String get pieceQueen;
+
+  /// No description provided for @pieceKing.
+  ///
+  /// In en, this message translates to:
+  /// **'king'**
+  String get pieceKing;
+
+  /// No description provided for @quickBoardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get quickBoardTitle;
+
+  /// No description provided for @quickLampTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Table lamp'**
+  String get quickLampTitle;
+
+  /// No description provided for @quickLampColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color and temperature'**
+  String get quickLampColor;
+
+  /// No description provided for @quickBrightness.
+  ///
+  /// In en, this message translates to:
+  /// **'LED brightness'**
+  String get quickBrightness;
+
+  /// No description provided for @quickGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'LED guidance'**
+  String get quickGuidance;
+
+  /// No description provided for @guideOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get guideOff;
+
+  /// No description provided for @guideErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors'**
+  String get guideErrors;
+
+  /// No description provided for @guideLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal moves'**
+  String get guideLegal;
+
+  /// No description provided for @guideFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full hints'**
+  String get guideFull;
+
+  /// No description provided for @quickConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get quickConnect;
+
+  /// No description provided for @quickSetupWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up Wi‑Fi'**
+  String get quickSetupWifi;
+
+  /// No description provided for @quickLinkLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get quickLinkLive;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app_providers.dart';
+import '../../../core/services/board_maintenance_service.dart';
 import '../../../core/localization/context_l10n.dart';
 import '../../../core/localization/locale_bridge.dart';
 import '../../../l10n/app_localizations.dart';
@@ -87,7 +88,7 @@ class _BoardDeviceFeaturesViewState
     setState(() => _isLoading = true);
     try {
       final env =
-          await ref.read(boardApiClientProvider).fetchBoardUISettings(baseUrl);
+          await ref.read(boardMaintenanceServiceProvider).fetchBoardUISettings(baseUrl);
       if (mounted) setState(() => _settings = env);
     } catch (e) {
       if (mounted) {
@@ -124,7 +125,7 @@ class _BoardDeviceFeaturesViewState
         }),
       );
       await ref
-          .read(boardApiClientProvider)
+          .read(boardMaintenanceServiceProvider)
           .postBoardUISettings(baseUrl, merged);
       if (mounted) {
         showAppSnackBar(context, strings.boardNvsSavedSnack);
@@ -536,7 +537,7 @@ class _DemoNvsSectionState extends ConsumerState<_DemoNvsSection> {
     );
     if (u == null || u.isEmpty) return;
     try {
-      final s = await ref.read(boardApiClientProvider).fetchDemoStatus(u);
+      final s = await ref.read(boardMaintenanceServiceProvider).fetchDemoStatus(u);
       if (mounted) {
         setState(() {
           _boardStat = s;
@@ -604,7 +605,7 @@ class _DemoNvsSectionState extends ConsumerState<_DemoNvsSection> {
           onPressed: _busy
               ? null
               : () =>
-                  _run((u) => ref.read(boardApiClientProvider).postDemoConfig(
+                  _run((u) => ref.read(boardMaintenanceServiceProvider).postDemoConfig(
                         u,
                         enabled: _enabled,
                         speedMs: _speedMs.round(),
@@ -616,7 +617,7 @@ class _DemoNvsSectionState extends ConsumerState<_DemoNvsSection> {
           onPressed: _busy
               ? null
               : () => _run(
-                  (u) => ref.read(boardApiClientProvider).postDemoStart(u)),
+                  (u) => ref.read(boardMaintenanceServiceProvider).postDemoStart(u)),
           child: Text(l10n.boardDemoStart),
         ),
       ],
@@ -677,7 +678,7 @@ class _LedGuidanceSectionState extends ConsumerState<_LedGuidanceSection> {
     setState(() => _busy = true);
     try {
       await ref
-          .read(boardApiClientProvider)
+          .read(boardMaintenanceServiceProvider)
           .postLedGuidanceLevel(baseUrl, _level);
       if (mounted) {
         final l10n = context.l10n;
@@ -779,7 +780,7 @@ class _GuidedCaptureSectionState extends ConsumerState<_GuidedCaptureSection> {
       _busy = true;
     });
     try {
-      await ref.read(boardApiClientProvider).postGuidedCaptureHints(baseUrl, v);
+      await ref.read(boardMaintenanceServiceProvider).postGuidedCaptureHints(baseUrl, v);
     } catch (e) {
       if (mounted) {
         final l10n = context.l10n;

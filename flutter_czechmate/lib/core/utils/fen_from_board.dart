@@ -3,6 +3,8 @@ import '../models/game_snapshot.dart';
 /// Creates a minimum FEN from `board[][]` (row 0 = rank 8) + stroke color.
 /// Castling/en-passant are heuristics — for a sandboxed `chess` library.
 String fenFromSnapshot(GameSnapshot snap) {
+  final real = snap.status.fen?.trim();
+  if (real != null && real.isNotEmpty) return real;
   final turn =
       snap.status.currentPlayer.toLowerCase().startsWith('b') ? 'b' : 'w';
   final placement = _placement(snap.board);

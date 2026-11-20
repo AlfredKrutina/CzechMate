@@ -8,21 +8,33 @@ class OpeningLineProgress {
     this.stars = 0,
     this.bestDrillErrors = 99,
     this.lastCompletedAt,
+    this.masteryPercent = 0,
+    this.successStreak = 0,
   });
 
   final int stars;
   final int bestDrillErrors;
   final String? lastCompletedAt;
 
+  /// Drill / timed / mirror score, 0–100.
+  final int masteryPercent;
+
+  /// Clean drill-like completions in a row.
+  final int successStreak;
+
   OpeningLineProgress copyWith({
     int? stars,
     int? bestDrillErrors,
     String? lastCompletedAt,
+    int? masteryPercent,
+    int? successStreak,
   }) {
     return OpeningLineProgress(
       stars: stars ?? this.stars,
       bestDrillErrors: bestDrillErrors ?? this.bestDrillErrors,
       lastCompletedAt: lastCompletedAt ?? this.lastCompletedAt,
+      masteryPercent: masteryPercent ?? this.masteryPercent,
+      successStreak: successStreak ?? this.successStreak,
     );
   }
 
@@ -31,6 +43,8 @@ class OpeningLineProgress {
       stars: (json['stars'] as num?)?.toInt() ?? 0,
       bestDrillErrors: (json['best_drill_errors'] as num?)?.toInt() ?? 99,
       lastCompletedAt: json['last_completed_at'] as String?,
+      masteryPercent: (json['mastery_percent'] as num?)?.toInt() ?? 0,
+      successStreak: (json['success_streak'] as num?)?.toInt() ?? 0,
     );
   }
 
@@ -38,7 +52,19 @@ class OpeningLineProgress {
         'stars': stars,
         'best_drill_errors': bestDrillErrors,
         if (lastCompletedAt != null) 'last_completed_at': lastCompletedAt,
+        'mastery_percent': masteryPercent,
+        'success_streak': successStreak,
       };
+}
+
+/// Drill score: each wrong try costs 25 points, a hint costs 15.
+abstract final class OpeningMastery {
+  static int percent({required int errors, required bool hinted}) {
+    final score = 100 - errors * 25 - (hinted ? 15 : 0);
+    if (score < 0) return 0;
+    if (score > 100) return 100;
+    return score;
+  }
 }
 
 class OpeningProgressRepository {
@@ -82,11 +108,14 @@ class OpeningProgressRepository {
     required String mode,
     int drillErrors = 0,
     bool timedSuccess = true,
+    bool hintUsed = false,
   }) async {
     final all = loadAll();
     final prev = all[lineId] ?? const OpeningLineProgress();
     var stars = prev.stars;
     var bestDrill = prev.bestDrillErrors;
+    var mastery = prev.masteryPercent;
+    var streak = prev.successStreak;
 
     switch (mode) {
       case 'learn':
@@ -110,10 +139,21 @@ class OpeningProgressRepository {
         break;
     }
 
+    if (mode == 'drill' || mode == 'timed' || mode == 'mirror') {
+      final failedTimed = mode == 'timed' && !timedSuccess;
+      mastery = failedTimed
+          ? 0
+          : OpeningMastery.percent(errors: drillErrors, hinted: hintUsed);
+      final clean = drillErrors == 0 && !hintUsed && !failedTimed;
+      streak = clean ? prev.successStreak + 1 : 0;
+    }
+
     final next = prev.copyWith(
       stars: stars,
       bestDrillErrors: bestDrill,
       lastCompletedAt: DateTime.now().toUtc().toIso8601String(),
+      masteryPercent: mastery,
+      successStreak: streak,
     );
     all[lineId] = next;
     await _saveAll(all);

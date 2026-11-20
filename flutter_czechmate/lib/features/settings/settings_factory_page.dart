@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_providers.dart';
+import '../../core/services/board_maintenance_service.dart';
 import '../../core/layout/form_factor.dart';
 import '../../core/localization/context_l10n.dart';
 import '../../core/utils/board_http_base_url.dart';
@@ -59,7 +60,7 @@ class SettingsFactoryPage extends ConsumerWidget {
                   if (baseUrl != null) {
                     try {
                       await ref
-                          .read(boardApiClientProvider)
+                          .read(boardMaintenanceServiceProvider)
                           .postFactoryReset(baseUrl);
                       if (context.mounted) {
                         showAppSnackBar(

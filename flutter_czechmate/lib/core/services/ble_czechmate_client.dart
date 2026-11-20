@@ -86,6 +86,19 @@ void _logBleOtaChunkWriteFailure(
   debugPrint(sb.toString());
 }
 
+/// IEEE CRC-32 (same as `esp_crc32_le(0, payload)`).
+int crc32Le(List<int> data) {
+  var crc = 0xFFFFFFFF;
+  for (final b in data) {
+    crc ^= b & 0xff;
+    for (var i = 0; i < 8; i++) {
+      final mask = -(crc & 1);
+      crc = (crc >> 1) ^ (0xEDB88320 & mask);
+    }
+  }
+  return (crc ^ 0xFFFFFFFF) & 0xFFFFFFFF;
+}
+
 /// BLE snapshot notify + chunk adding (`appendChunk` in Swift).
 class BleCzechmateClient {
   BluetoothDevice? _device;
@@ -101,8 +114,14 @@ class BleCzechmateClient {
   void Function(Object)? _onDisconnectError;
   final _assembler = _BleChunkAssembler();
 
-  /// One GATT write queue — less "prepare queue full" and less congestion on fast hints.
+  /// One GATT write queue — commands and OTA `OB` chunks share it.
   Future<void> _cmdWriteTail = Future<void>.value();
+  int _queueDepth = 0;
+  void Function(GameSnapshot snap)? _onSnapshot;
+  void Function(Object error)? _onStreamError;
+  void Function(List<int> raw)? _onNetworkNotify;
+  void Function(String token)? _onCommandToken;
+  bool _requestPairToken = false;
 
   final Map<int, Completer<Map<String, dynamic>>> _ackWaiters = {};
 
@@ -141,7 +160,13 @@ class BleCzechmateClient {
       await _device!.disconnect();
     }
     _device = null;
+    _onSnapshot = null;
+    _onStreamError = null;
+    _onNetworkNotify = null;
+    _onCommandToken = null;
+    _requestPairToken = false;
     _assembler.reset();
+    _queueDepth = 0;
     _cmdWriteTail = Future<void>.value();
   }
 
@@ -215,6 +240,11 @@ class BleCzechmateClient {
     await disconnect();
     _device = device;
     _onDisconnectError = onError;
+    _onSnapshot = onSnapshot;
+    _onStreamError = onError;
+    _onNetworkNotify = onNetworkNotify;
+    _onCommandToken = onCommandToken;
+    _requestPairToken = requestPairToken;
     try {
       connDebugLog('GAP device.connect()', 'timeout=15s');
       await device.connect(timeout: const Duration(seconds: 15));
@@ -278,61 +308,11 @@ class BleCzechmateClient {
           'skipped on iOS (shortened READ → notify only)',
         );
       }
-      await snapChar.setNotifyValue(true);
-      _valueSub = snapChar.onValueReceived.listen(
-        (List<int> raw) {
-          try {
-            final complete = _assembler.push(Uint8List.fromList(raw));
-            if (complete == null) return;
-            onSnapshot(GameSnapshotCodec.decodeBytes(complete));
-          } catch (e) {
-            onError(e);
-          }
-        },
-        onError: onError,
-      );
-      if (ackChar != null) {
-        await ackChar.setNotifyValue(true);
-        _ackSub = ackChar.onValueReceived.listen((raw) {
-          final token = commandTokenFromAck(raw);
-          if (token != null) {
-            connDebugLog('pairing token', 'cmd_ack paired');
-            onCommandToken?.call(token);
-            return;
-          }
-          final ack = BoardCommandAck.tryParse(raw);
-          final ackId = ack == null ? null : BoardCommandAck.idOf(ack);
-          if (ack != null && ackId != null) {
-            final waiter = _ackWaiters.remove(ackId);
-            if (waiter != null && !waiter.isCompleted) {
-              waiter.complete(ack);
-            }
-          }
-          if (AppEnvironment.staging) {
-            final text = utf8.decode(raw, allowMalformed: true);
-            if (text.contains('not_pairing') || text.contains('board_busy')) {
-              connDebugLog('pairing ack', text);
-            }
-          }
-        });
-        if (requestPairToken) {
-          unawaited(_pokePairToken());
-        }
-      }
-      final netChar = _networkChar;
-      if (netChar != null &&
-          onNetworkNotify != null &&
-          (netChar.properties.notify || netChar.properties.indicate)) {
-        await netChar.setNotifyValue(true);
-        _netSub = netChar.onValueReceived.listen(
-          onNetworkNotify,
-          onError: onError,
-        );
-      }
+      await _listenDataPlane();
       _attachDisconnectListener();
       connDebugLog(
         'GATT session ready',
-        'network notify=${netChar != null && onNetworkNotify != null}',
+        'network notify=${_networkChar != null && onNetworkNotify != null}',
       );
     } catch (e, st) {
       connDebugLog('GATT session FAILED', connBleErrorDetail(e));
@@ -380,8 +360,9 @@ class BleCzechmateClient {
     }
   }
 
-  /// Restores GATT after a line drop: UI sometimes keeps `bleGattConnected`, but
-  /// `device.isConnected` is false → `writeCharacteristic` reports fbp-code 6.
+  /// Restores GATT after a line drop and on every BLE fallback.
+  /// Re-subscribes snapshot (`…0002`), network (`…0004`) and cmd_ack (`…0005`).
+  /// Never GATT-READs the snapshot (iOS returns a truncated JSON slice).
   Future<void> ensureGattReadyForCommands() async {
     final d = _device;
     if (d == null) {
@@ -404,29 +385,137 @@ class BleCzechmateClient {
     final services = await _discoverServicesRobust(d);
     try {
       await d.requestMtu(517);
-    } catch (_) {}
+    } catch (e) {
+      connDebugLog('ensureGattReady requestMtu', connBleErrorDetail(e));
+    }
+    BluetoothCharacteristic? snapChar;
     BluetoothCharacteristic? cmdChar;
     BluetoothCharacteristic? netChar;
     BluetoothCharacteristic? ackChar;
     for (final svc in services) {
       if (!_uuidMatch(svc.uuid, czechmateServiceGuid)) continue;
       for (final c in svc.characteristics) {
+        if (_uuidMatch(c.uuid, snapshotCharacteristicGuid)) snapChar = c;
         if (_uuidMatch(c.uuid, commandCharacteristicGuid)) cmdChar = c;
         if (_uuidMatch(c.uuid, networkCharacteristicGuid)) netChar = c;
         if (_uuidMatch(c.uuid, commandAckCharacteristicGuid)) ackChar = c;
       }
     }
-    if (cmdChar == null) {
-      connDebugLog('ensureGattReady FAIL', 'cmd characteristic not found');
-      throw StateError('BLE command characteristic not found');
+    if (cmdChar == null || snapChar == null) {
+      connDebugLog(
+        'ensureGattReady FAIL',
+        'cmd=${cmdChar != null} snapshot=${snapChar != null} ack=${ackChar != null}',
+      );
+      throw StateError('BLE command or snapshot characteristic not found');
     }
+    _snapChar = snapChar;
     _cmdChar = cmdChar;
     _ackChar = ackChar;
-    if (netChar != null) {
-      _networkChar = netChar;
-    }
+    _networkChar = netChar;
+    await _listenDataPlane();
     _attachDisconnectListener();
-    connDebugLog('ensureGattReady OK', 'cmd+net reattached');
+    connDebugLog(
+      'ensureGattReady OK',
+      'snapshot+cmd+ack+net resubscribed ack=${ackChar != null} net=${netChar != null}',
+    );
+  }
+
+  Future<void> _listenDataPlane() async {
+    final onSnapshot = _onSnapshot;
+    final onError = _onStreamError;
+    if (onSnapshot == null || onError == null) {
+      throw StateError('BLE notify callbacks are not set');
+    }
+    await _valueSub?.cancel();
+    await _ackSub?.cancel();
+    await _netSub?.cancel();
+    _valueSub = null;
+    _ackSub = null;
+    _netSub = null;
+
+    final snapChar = _snapChar;
+    if (snapChar == null) {
+      throw StateError('BLE snapshot characteristic not found');
+    }
+    await snapChar.setNotifyValue(true);
+    _valueSub = snapChar.onValueReceived.listen(
+      (List<int> raw) {
+        try {
+          final complete = _assembler.push(Uint8List.fromList(raw));
+          if (complete == null) return;
+          onSnapshot(GameSnapshotCodec.decodeBytes(complete));
+        } catch (e) {
+          onError(e);
+        }
+      },
+      onError: onError,
+    );
+
+    final ackChar = _ackChar;
+    if (ackChar != null) {
+      await ackChar.setNotifyValue(true);
+      _ackSub = ackChar.onValueReceived.listen((raw) {
+        final token = commandTokenFromAck(raw);
+        if (token != null) {
+          connDebugLog('pairing token', 'cmd_ack paired');
+          _onCommandToken?.call(token);
+          return;
+        }
+        final ack = BoardCommandAck.tryParse(raw);
+        final ackId = ack == null ? null : BoardCommandAck.idOf(ack);
+        if (ack != null && ackId != null) {
+          final waiter = _ackWaiters.remove(ackId);
+          if (waiter != null && !waiter.isCompleted) {
+            waiter.complete(ack);
+          }
+        }
+        if (AppEnvironment.staging) {
+          final text = utf8.decode(raw, allowMalformed: true);
+          if (text.contains('not_pairing') || text.contains('board_busy')) {
+            connDebugLog('pairing ack', text);
+          }
+        }
+      }, onError: onError);
+      if (_requestPairToken) {
+        unawaited(_pokePairToken());
+      }
+    } else {
+      connDebugLog('gatt notify', 'cmd_ack characteristic missing');
+    }
+
+    final netChar = _networkChar;
+    final onNetwork = _onNetworkNotify;
+    if (netChar != null &&
+        onNetwork != null &&
+        (netChar.properties.notify || netChar.properties.indicate)) {
+      await netChar.setNotifyValue(true);
+      _netSub = netChar.onValueReceived.listen(onNetwork, onError: onError);
+    } else if (netChar == null) {
+      connDebugLog('gatt notify', 'network characteristic missing');
+    }
+  }
+
+  /// Serializes every GATT write, including OTA chunks. Re-entrant so a
+  /// transfer that already holds the queue can send `ota_ble_begin`.
+  Future<T> _runOnWriteQueue<T>(Future<T> Function() action) async {
+    if (_queueDepth > 0) {
+      return action();
+    }
+    final prev = _cmdWriteTail;
+    final done = Completer<void>();
+    _cmdWriteTail = done.future;
+    try {
+      try {
+        await prev;
+      } catch (e) {
+        connDebugLog('ble write queue', 'previous write failed: $e');
+      }
+      _queueDepth++;
+      return await action();
+    } finally {
+      _queueDepth--;
+      if (!done.isCompleted) done.complete();
+    }
   }
 
   /// OTA and other sensitive BLE commands require active link encryption (SMP) on the board.
@@ -492,41 +581,40 @@ class BleCzechmateClient {
   Future<void> _writeCmd(
     Map<String, dynamic> cmd, {
     bool waitForAck = true,
-  }) async {
-    if (_cmdChar == null) throw StateError('Not connected or missing cmdChar');
-    final stamped = BoardCommandPayload.stamp(cmd);
-    final id = (stamped['req'] as num?)?.toInt();
-    final bytes = utf8.encode(jsonEncode(stamped));
-    final prev = _cmdWriteTail;
-    final done = Completer<void>();
-    _cmdWriteTail = done.future;
-    await prev.catchError((_) {});
-    Completer<Map<String, dynamic>>? pending;
-    if (waitForAck && id != null && id != 0) {
-      pending = Completer<Map<String, dynamic>>();
-      _ackWaiters[id] = pending;
-    }
-    try {
-      await Future<void>.delayed(_kMinGapBetweenBleCmdWrites);
-      await _writeCmdBytesWithRetries(bytes);
-      if (pending != null && id != null) {
-        try {
-          final ack = await pending.future.timeout(
-            const Duration(milliseconds: 900),
-          );
-          if (ack['ok'] != true) {
-            throw BoardCommandRejected(ack['code']?.toString() ?? 'error');
-          }
-        } on TimeoutException {
-          _ackWaiters.remove(id);
-          onAckTimeout?.call();
-          throw BoardCommandAckTimeout(id);
-        }
+  }) {
+    return _runOnWriteQueue(() async {
+      if (_cmdChar == null) {
+        throw StateError('Not connected or missing cmdChar');
       }
-    } finally {
-      if (id != null) _ackWaiters.remove(id);
-      if (!done.isCompleted) done.complete();
-    }
+      final stamped = BoardCommandPayload.stamp(cmd);
+      final id = (stamped['req'] as num?)?.toInt();
+      final bytes = utf8.encode(jsonEncode(stamped));
+      Completer<Map<String, dynamic>>? pending;
+      if (waitForAck && id != null && id != 0) {
+        pending = Completer<Map<String, dynamic>>();
+        _ackWaiters[id] = pending;
+      }
+      try {
+        await Future<void>.delayed(_kMinGapBetweenBleCmdWrites);
+        await _writeCmdBytesWithRetries(bytes);
+        if (pending != null && id != null) {
+          try {
+            final ack = await pending.future.timeout(
+              const Duration(milliseconds: 900),
+            );
+            if (ack['ok'] != true) {
+              throw BoardCommandRejected(ack['code']?.toString() ?? 'error');
+            }
+          } on TimeoutException {
+            _ackWaiters.remove(id);
+            onAckTimeout?.call();
+            throw BoardCommandAckTimeout(id);
+          }
+        }
+      } finally {
+        if (id != null) _ackWaiters.remove(id);
+      }
+    });
   }
 
   Future<void> postSessionClaim({
@@ -592,6 +680,8 @@ class BleCzechmateClient {
   }
 
   Future<void> postUndo() async => await _writeCmd({'cmd': 'undo'});
+
+  Future<void> postDraw() async => await _writeCmd({'cmd': 'draw'});
 
   Future<void> postPromotion(String choice) async {
     await _writeCmd(BoardCommandPayload.blePromotion(choice));
@@ -702,9 +792,23 @@ class BleCzechmateClient {
   }
 
   /// Begin OTA stream over BLE (`ota_ble_begin`); after her chunky with magic `OB`.
-  Future<void> postOtaBleBegin(int sizeBytes) async {
-    await _writeCmd({'cmd': 'ota_ble_begin', 'size': sizeBytes});
+  /// `"crc": true` appends a 4-byte little-endian CRC32 trailer to each chunk.
+  Future<void> postOtaBleBegin(int sizeBytes, {bool crc = false}) async {
+    await _writeCmd(<String, dynamic>{
+      'cmd': 'ota_ble_begin',
+      'size': sizeBytes,
+      if (crc) 'crc': true,
+    });
   }
+
+  Future<void> postSessionRelease({required int epoch}) {
+    return _writeCmd(<String, dynamic>{
+      'cmd': 'session_release',
+      'epoch': epoch,
+    });
+  }
+
+  Future<void> postJson(Map<String, dynamic> cmd) => _writeCmd(cmd);
 
   Future<void> postOtaBleAbort() async {
     await _writeCmd({'cmd': 'ota_ble_abort'});
@@ -793,9 +897,10 @@ class BleCzechmateClient {
     final int singlePduPayload = mtu >= 27
         ? (mtu - 10).clamp(12, 400).toInt()
         : (mtu - 9).clamp(8, 400).toInt();
-    final int payloadMax = defaultTargetPlatform == TargetPlatform.iOS
+    var payloadMax = defaultTargetPlatform == TargetPlatform.iOS
         ? singlePduPayload.clamp(12, 236).toInt()
         : singlePduPayload.clamp(12, 500).toInt();
+    payloadMax -= 4;
     final chunkTotal = (len + payloadMax - 1) ~/ payloadMax;
     if (chunkTotal > 65535) {
       throw StateError('Firmware too large for BLE chunk protocol');
@@ -823,8 +928,9 @@ class BleCzechmateClient {
 
       while (offset < len) {
         try {
+          await _runOnWriteQueue(() async {
           if (!transferBegun) {
-            await postOtaBleBegin(len);
+            await postOtaBleBegin(len, crc: true);
             transferBegun = true;
             if (defaultTargetPlatform == TargetPlatform.iOS) {
               await Future<void>.delayed(const Duration(milliseconds: 140));
@@ -834,11 +940,15 @@ class BleCzechmateClient {
           while (offset < len) {
             final take =
                 payloadMax < len - offset ? payloadMax : len - offset;
-            final chunk = await raf.read(take);
+            final file = raf;
+            if (file == null) {
+              throw StateError('Firmware file is not open');
+            }
+            final chunk = await file.read(take);
             if (chunk.length != take) {
               throw StateError('Unexpected EOF reading firmware');
             }
-            final pkt = Uint8List(6 + chunk.length);
+            final pkt = Uint8List(6 + chunk.length + 4);
             pkt[0] = 0x4f;
             pkt[1] = 0x42;
             pkt[2] = idx & 0xff;
@@ -846,6 +956,12 @@ class BleCzechmateClient {
             pkt[4] = chunkTotal & 0xff;
             pkt[5] = (chunkTotal >> 8) & 0xff;
             pkt.setRange(6, 6 + chunk.length, chunk);
+            final crc = crc32Le(chunk);
+            final o = 6 + chunk.length;
+            pkt[o] = crc & 0xff;
+            pkt[o + 1] = (crc >> 8) & 0xff;
+            pkt[o + 2] = (crc >> 16) & 0xff;
+            pkt[o + 3] = (crc >> 24) & 0xff;
 
             for (var attempt = 0; attempt < 12; attempt++) {
               final wc = _cmdChar;
@@ -911,6 +1027,7 @@ class BleCzechmateClient {
               await Future<void>.delayed(Duration(milliseconds: chunkGapMs));
             }
           }
+          });
         } catch (e) {
           if (!transferBegun || !_isBleTransportDropped(e)) {
             try {

@@ -337,18 +337,4 @@ class BoardCommandPayload {
     if (ep != null) out.putIfAbsent('epoch', () => ep);
     return out;
   }
-
-  static Map<String, dynamic> sessionClaim({
-    required int epoch,
-    required String transport,
-  }) {
-    return stamp(
-      <String, dynamic>{
-        'cmd': 'session_claim',
-        'epoch': epoch,
-        'transport': transport,
-      },
-      epoch: epoch,
-    );
-  }
 }

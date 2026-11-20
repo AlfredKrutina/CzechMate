@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import '../../app_navigation.dart';
 import '../../app_providers.dart';
 import '../../core/localization/context_l10n.dart';
 import '../../core/models/board_timer_state.dart';
+import '../../core/models/game_snapshot.dart';
 import '../../core/models/puzzle_challenge_state.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_theme.dart';
@@ -20,11 +22,21 @@ import '../../core/widgets/pressable_scale.dart';
 import '../../core/widgets/session_error_panel.dart';
 import '../../l10n/app_localizations.dart';
 import '../analysis/move_eval_notifier.dart';
+import '../board_ui/board_ui_mapper.dart';
+import '../board_ui/board_ui_state.dart';
+import '../clock/tabletop_clock_screen.dart';
+import '../coach/ai_coach_sheet.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
-import 'board/chess_board_widget.dart';
+import '../share/share_from_snapshot.dart';
+import 'board/board_view.dart';
 import 'controls/game_more_sheet.dart';
 import 'controls/player_clock.dart';
+import 'controls/resign_action.dart';
+import 'widgets/focus_game_dock.dart';
+import 'widgets/game_launcher.dart';
+import 'widgets/launcher_copy.dart';
+import 'widgets/time_control_picker.dart';
 import 'live_activity_session_listener.dart';
 import 'report/game_end_report_screen.dart';
 import 'state/game_ui_notifier.dart';
@@ -86,6 +98,9 @@ class GameScreen extends ConsumerStatefulWidget {
 
 class _GameScreenState extends ConsumerState<GameScreen> {
   bool _hintBusy = false;
+  bool _engineBusy = false;
+  String? _engineSeenKey;
+  GameLaunchConfig _launch = const GameLaunchConfig();
 
   Future<void> _requestHint(
       BoardSessionState session, GameUiNotifier uiN) async {
@@ -117,6 +132,175 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     } finally {
       if (mounted) setState(() => _hintBusy = false);
     }
+  }
+
+  Future<void> _openLauncher() async {
+    final session = ref.read(boardSessionNotifierProvider);
+    final snap = session.snapshot;
+    final active = _hasActiveGame(session);
+    final config = await showGameLauncherSheet(
+      context,
+      initialConfig: _launch,
+      lastConfig: _launch,
+      hasActiveGame: active,
+      activePreview: active && snap != null ? _activePreview(session) : null,
+      onContinue: () {},
+      onLichessAccount: () {
+        if (!mounted) return;
+        showAppSnackBar(context, LauncherCopy.of(context).lichessUnavailable);
+      },
+    );
+    if (!mounted || config == null) return;
+    setState(() => _launch = config);
+    if (config.mode == GameLaunchMode.lichess) {
+      showAppSnackBar(context, LauncherCopy.of(context).lichessUnavailable);
+      return;
+    }
+    final sessionNow = ref.read(boardSessionNotifierProvider);
+    final connected = sessionNow.transport == BoardTransport.wifi ||
+        sessionNow.transport == BoardTransport.ble ||
+        sessionNow.transport == BoardTransport.mock;
+    if (!connected) {
+      showAppSnackBar(
+        context,
+        context.l10n.newGameConnectFirstSnack,
+        errorStyle: true,
+      );
+      return;
+    }
+    final time = _firmwareTime(config.time);
+    try {
+      await ref.read(boardSessionNotifierProvider.notifier).startNewGameWithTimeControl(
+            type: time.type,
+            customMinutes: time.minutes,
+            customIncrement: time.increment,
+          );
+      final prefs = ref.read(prefsRepositoryProvider);
+      if (config.time.isUnlimited) {
+        await prefs.setLastNewGameTimeControl('p:noTimeLimit');
+      } else {
+        final minutes = config.time.baseMinutes ?? 5;
+        await prefs.setLastNewGameTimeControl(
+          'c:$minutes:${config.time.incrementSeconds}',
+        );
+      }
+      final ui = ref.read(gameUiNotifierProvider);
+      if (config.playAsWhite == ui.boardFlipped) {
+        ref.read(gameUiNotifierProvider.notifier).toggleFlip();
+      }
+      _engineSeenKey = null;
+      if (!mounted) return;
+      showAppSnackBar(context, context.l10n.newGameStartedSnack);
+      if (config.tabletopClock) {
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const TabletopClockScreen(),
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        context.l10n.newGameErrorSnack(userFacingErrorSummary(context.l10n, e)),
+        errorStyle: true,
+      );
+    }
+  }
+
+  Future<void> _undo() async {
+    final ui = ref.read(gameUiNotifierProvider);
+    final uiN = ref.read(gameUiNotifierProvider.notifier);
+    final session = ref.read(boardSessionNotifierProvider);
+    if (ui.sandboxMode && ui.sandboxUndoStack.isNotEmpty) {
+      uiN.sandboxUndo();
+      return;
+    }
+    final review = ui.historyReviewMoveIndex;
+    if (review != null) {
+      uiN.setHistoryReviewIndex(review <= 0 ? null : review - 1, session.snapshot);
+      return;
+    }
+    if (session.transport == BoardTransport.wifi) {
+      if (!mounted) return;
+      showAppSnackBar(context, LauncherCopy.of(context).undoOnBoard);
+      return;
+    }
+    await runBoardCommandWithSnackBar(
+      context,
+      () => ref.read(boardSessionNotifierProvider.notifier).postUndo(),
+    );
+  }
+
+  Future<void> _offerDraw() async {
+    final copy = LauncherCopy.of(context);
+    final agreed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(copy.offerDrawTitle),
+        content: Text(copy.offerDrawBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(copy.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(copy.draw),
+          ),
+        ],
+      ),
+    );
+    if (agreed != true || !mounted) return;
+    await runBoardCommandWithSnackBar(
+      context,
+      () => ref.read(boardSessionNotifierProvider.notifier).postDraw(),
+      successMessage: LauncherCopy.of(context).drawSent,
+    );
+  }
+
+  Future<void> _maybeEngineMove() async {
+    final config = _launch;
+    if (config.mode != GameLaunchMode.stockfish || _engineBusy) return;
+    final session = ref.read(boardSessionNotifierProvider);
+    final snap = session.snapshot;
+    if (snap == null || snap.status.isGameFinished) return;
+    if (ref.read(gameUiNotifierProvider).sandboxMode) return;
+    final whiteToMove =
+        !snap.status.currentPlayer.toLowerCase().startsWith('b');
+    if (whiteToMove != !config.playAsWhite) return;
+    final key = '${snap.history.moves.length}|${snap.status.currentPlayer}';
+    if (_engineSeenKey == key) return;
+    _engineBusy = true;
+    _engineSeenKey = key;
+    try {
+      final depth = math
+          .max(2, math.min(12, ((config.stockfishElo - 400) / 200).round()));
+      final best = await ref.read(stockfishApiClientProvider).fetchBestMove(
+            fenFromSnapshot(snap),
+            depth: depth,
+          );
+      if (!mounted) return;
+      await ref.read(boardSessionNotifierProvider.notifier).postRemoteMove(
+            best.from,
+            best.to,
+          );
+    } catch (e) {
+      _engineSeenKey = null;
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        context.l10n.gameHintFailed(userFacingErrorSummary(context.l10n, e)),
+        errorStyle: true,
+      );
+    } finally {
+      _engineBusy = false;
+    }
+  }
+
+  void _openShare(GameSnapshot snap) {
+    final evals = ref.read(moveEvalNotifierProvider).entries;
+    unawaited(openShareStudio(context, snap, evals: evals));
   }
 
   void _registerListeners() {
@@ -176,6 +360,18 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         });
       },
     );
+
+    ref.listen(
+      boardSessionNotifierProvider.select((s) {
+        final snap = s.snapshot;
+        if (snap == null) return null;
+        return '${snap.history.moves.length}|${snap.status.currentPlayer}|${snap.status.isGameFinished}';
+      }),
+      (prev, next) {
+        if (next == null || _launch.mode != GameLaunchMode.stockfish) return;
+        unawaited(_maybeEngineMove());
+      },
+    );
   }
 
   @override
@@ -184,6 +380,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final session = ref.watch(boardSessionNotifierProvider);
     final tier = connectionTierOf(session);
     final hasBoard = session.snapshot != null;
+    final finished = session.snapshot != null && _gameFinished(session.snapshot!);
+    final sandbox = ref.watch(
+      gameUiNotifierProvider.select((s) => s.sandboxMode),
+    );
+    final canEnd = resignableSide(session, sandbox: sandbox) != null;
     final fade = AppMotion.resolve(context, AppMotion.crossFade);
 
     return Scaffold(
@@ -235,9 +436,50 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             : _EmptyBoardState(
                                 key: const ValueKey('empty'),
                                 busy: session.busy,
+                                onPlay: _openLauncher,
                               ),
                       ),
                     ),
+                    if (hasBoard && finished && session.snapshot != null)
+                      _ShareResultBar(
+                        onPressed: () => _openShare(session.snapshot!),
+                      ),
+                    if (hasBoard)
+                      FocusGameDock(
+                        onHint: () => _requestHint(
+                          session,
+                          ref.read(gameUiNotifierProvider.notifier),
+                        ),
+                        onUndo: () => unawaited(_undo()),
+                        onClockOrRotate: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const TabletopClockScreen(),
+                            ),
+                          );
+                        },
+                        onResign: canEnd
+                            ? () => unawaited(confirmAndResign(context, ref))
+                            : null,
+                        onOfferDraw: canEnd ? () => unawaited(_offerDraw()) : null,
+                        onPause: () {
+                          final timer =
+                              session.snapshot?.clock ?? session.timer;
+                          final paused = timer?.gamePaused ?? false;
+                          final commands =
+                              ref.read(boardSessionNotifierProvider.notifier);
+                          unawaited(runBoardCommandWithSnackBar(
+                            context,
+                            paused
+                                ? commands.postTimerResume
+                                : commands.postTimerPause,
+                          ));
+                        },
+                        onNewGame: () => unawaited(_openLauncher()),
+                        onCoach: () => unawaited(
+                          showAiCoachChatSheet(context, ref),
+                        ),
+                      ),
                   ],
                 ),
                 const Positioned(
@@ -532,10 +774,140 @@ class _ConnectionButton extends ConsumerWidget {
   }
 }
 
+bool _gameFinished(GameSnapshot snap) {
+  if (snap.status.isGameFinished) return true;
+  return BoardUiMapper.fromSnapshot(snap).boardState == BoardState.finished;
+}
+
+bool _hasActiveGame(BoardSessionState session) {
+  final snap = session.snapshot;
+  if (snap == null || _gameFinished(snap)) return false;
+  final name = snap.status.gameState.toLowerCase();
+  return name == 'active' ||
+      name == 'playing' ||
+      name == 'paused' ||
+      name == 'promotion' ||
+      snap.history.moves.isNotEmpty;
+}
+
+ActiveGamePreview _activePreview(BoardSessionState session) {
+  final snap = session.snapshot!;
+  final timer = snap.clock ?? session.timer;
+  String? clock(int ms) {
+    if (timer == null || !timer.isTimeControlEnabled) return null;
+    final total = (ms ~/ 1000).clamp(0, 24 * 3600);
+    final minutes = total ~/ 60;
+    final seconds = (total % 60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
+  }
+
+  return ActiveGamePreview(
+    fen: snap.status.fen ?? fenFromSnapshot(snap),
+    whiteToMove: !snap.status.currentPlayer.toLowerCase().startsWith('b'),
+    ply: snap.history.moves.length,
+    whiteClock: timer == null ? null : clock(timer.whiteTimeMs),
+    blackClock: timer == null ? null : clock(timer.blackTimeMs),
+  );
+}
+
+({int type, int? minutes, int? increment}) _firmwareTime(TimeControlChoice time) {
+  if (time.category == TimeControlCategory.custom) {
+    return (
+      type: 14,
+      minutes: time.baseMinutes ?? 5,
+      increment: time.incrementSeconds,
+    );
+  }
+  switch (time.label) {
+    case '1+0':
+      return (type: 1, minutes: null, increment: null);
+    case '2+1':
+      return (type: 3, minutes: null, increment: null);
+    case '3+0':
+      return (type: 4, minutes: null, increment: null);
+    case '3+2':
+      return (type: 5, minutes: null, increment: null);
+    case '5+0':
+      return (type: 6, minutes: null, increment: null);
+    case '10+0':
+      return (type: 8, minutes: null, increment: null);
+    case '15+10':
+      return (type: 10, minutes: null, increment: null);
+    case '30+0':
+      return (type: 11, minutes: null, increment: null);
+    case TimeControlChoice.unlimitedLabel:
+      return (type: 0, minutes: null, increment: null);
+    default:
+      return (
+        type: time.baseMinutes == null ? 0 : 14,
+        minutes: time.baseMinutes,
+        increment: time.incrementSeconds,
+      );
+  }
+}
+
+BoardUiState _liveBoardUi({
+  required GameSnapshot snap,
+  required bool flipped,
+  String? fenOverride,
+  String? promotionSquare,
+}) {
+  final base = BoardUiMapper.fromSnapshot(snap, flipped: flipped);
+  final nextFen = (fenOverride == null || fenOverride.trim().isEmpty)
+      ? base.fen
+      : fenOverride;
+  if (nextFen == base.fen && promotionSquare == null) return base;
+  return BoardUiState(
+    fen: nextFen,
+    boardState: promotionSquare == null
+        ? base.boardState
+        : BoardState.promotionPending,
+    liftedSquare: base.liftedSquare,
+    lastMove: base.lastMove,
+    guideOverlay: base.guideOverlay,
+    errorOverlay: base.errorOverlay,
+    setupDiff: base.setupDiff,
+    flipped: base.flipped,
+    orientation: base.orientation,
+    evaluation: base.evaluation,
+    whiteTimeMs: base.whiteTimeMs,
+    blackTimeMs: base.blackTimeMs,
+    capturedWhite: base.capturedWhite,
+    capturedBlack: base.capturedBlack,
+    promotionSquare: promotionSquare ?? base.promotionSquare,
+  );
+}
+
+class _ShareResultBar extends StatelessWidget {
+  const _ShareResultBar({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+      child: SizedBox(
+        width: double.infinity,
+        child: FilledButton.tonalIcon(
+          onPressed: onPressed,
+          icon: const Icon(Icons.ios_share_rounded),
+          label: Text(
+            LauncherCopy.of(context).shareResult,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _EmptyBoardState extends StatelessWidget {
-  const _EmptyBoardState({super.key, required this.busy});
+  const _EmptyBoardState({super.key, required this.busy, required this.onPlay});
 
   final bool busy;
+  final Future<void> Function() onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -596,6 +968,16 @@ class _EmptyBoardState extends StatelessWidget {
                           busy ? l10n.gameTopConnecting : l10n.gameFindBoard),
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  TextButton.icon(
+                    onPressed: busy ? null : () => unawaited(onPlay()),
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: Text(
+                      LauncherCopy.of(context).newGame,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -650,7 +1032,7 @@ class _TableLayout extends ConsumerWidget {
           height: side,
           child: Stack(
             children: [
-              _Board(side: side),
+              _Board(side: side, session: session),
               Positioned(
                 left: 8,
                 right: 8,
@@ -788,19 +1170,57 @@ class _TableLayout extends ConsumerWidget {
   }
 }
 
-class _Board extends StatelessWidget {
-  const _Board({required this.side});
+class _Board extends ConsumerWidget {
+  const _Board({required this.side, required this.session});
 
   final double side;
+  final BoardSessionState session;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final snap = session.snapshot;
+    if (snap == null) return SizedBox(width: side, height: side);
+    final ui = ref.watch(gameUiNotifierProvider);
+    final uiN = ref.read(gameUiNotifierProvider.notifier);
+    final board = _liveBoardUi(
+      snap: snap,
+      flipped: ui.boardFlipped,
+      fenOverride: uiN.presentationFen(snap),
+      promotionSquare: ui.pendingPromotionTo,
+    );
+    void snack(String msg) {
+      if (!context.mounted) return;
+      showAppSnackBar(context, msg, errorStyle: true);
+    }
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppTheme.radius),
       child: SizedBox(
         width: side,
         height: side,
-        child: const RepaintBoundary(child: ChessBoardWidget()),
+        child: RepaintBoundary(
+          child: BoardView(
+            state: board,
+            onSquareTap: (_) => uiN.noteBoardSquareTap(),
+            onPromotionSelect: (letter) {
+              final pending = ref.read(gameUiNotifierProvider);
+              if (pending.pendingPromotionFrom != null) {
+                unawaited(uiN.completePromotion(letter, snack));
+                return;
+              }
+              unawaited(runBoardCommandWithSnackBar(
+                context,
+                () => ref.read(boardSessionNotifierProvider.notifier).postPromotionChoice(
+                      letter,
+                      square: board.promotionSquare,
+                    ),
+              ));
+            },
+            onVirtualMove: (from, to) {
+              unawaited(uiN.acceptVirtualMove(from, to, session, snack));
+            },
+          ),
+        ),
       ),
     );
   }

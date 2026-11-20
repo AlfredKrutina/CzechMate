@@ -1632,6 +1632,22 @@ esp_err_t web_post_game_opening_handler(httpd_req_t *req) {
  * BLE game commands (move, new game, timers, virtual, tutorial, puzzle, opening).
  * @return ESP_ERR_NOT_FOUND when cmd is not handled here.
  */
+static bool tutorial_square_index(const char *s, uint8_t *out) {
+  char file;
+  if (s == NULL || out == NULL || s[0] == '\0' || s[1] == '\0' || s[2] != '\0') {
+    return false;
+  }
+  file = s[0];
+  if (file >= 'A' && file <= 'H') {
+    file = (char)(file - 'A' + 'a');
+  }
+  if (file < 'a' || file > 'h' || s[1] < '1' || s[1] > '8') {
+    return false;
+  }
+  *out = (uint8_t)((s[1] - '1') * 8 + (file - 'a'));
+  return true;
+}
+
 esp_err_t web_server_ble_game_command_dispatch(const char *cmd, char *buf) {
   if (strcmp(cmd, "move") == 0) {
     if (web_is_locked()) {
@@ -2128,6 +2144,98 @@ esp_err_t web_server_ble_game_command_dispatch(const char *cmd, char *buf) {
     }
     ESP_LOGW(TAG, "[BLE] puzzle dispatch failed: %s", esp_err_to_name(perr));
     return perr;
+  }
+
+  if (strcmp(cmd, "new_game_fen") == 0) {
+    if (web_is_locked()) {
+      return ESP_ERR_INVALID_STATE;
+    }
+    cJSON *root = cJSON_Parse(buf);
+    if (root == NULL) {
+      return ESP_FAIL;
+    }
+    cJSON *fj = cJSON_GetObjectItemCaseSensitive(root, "fen");
+    game_cmd_t new_cmd = {0};
+    new_cmd.kind = GCMD_NEW_GAME_FEN;
+    if (!cJSON_IsString(fj) || fj->valuestring == NULL ||
+        fj->valuestring[0] == '\0') {
+      cJSON_Delete(root);
+      return ESP_ERR_INVALID_ARG;
+    }
+    strncpy(new_cmd.u.fen.fen, fj->valuestring, sizeof(new_cmd.u.fen.fen) - 1);
+    cJSON_Delete(root);
+    game_fen_position_t parsed;
+    if (!game_parse_fen(new_cmd.u.fen.fen, &parsed)) {
+      return ESP_ERR_INVALID_ARG;
+    }
+    if (!game_submit(&new_cmd)) {
+      return ESP_ERR_TIMEOUT;
+    }
+    ESP_LOGI(TAG, "[BLE] new_game_fen queued");
+    return ESP_OK;
+  }
+
+  if (strcmp(cmd, "tutorial_step") == 0) {
+    if (web_is_locked()) {
+      return ESP_ERR_INVALID_STATE;
+    }
+    cJSON *root = cJSON_Parse(buf);
+    if (root == NULL) {
+      return ESP_FAIL;
+    }
+    game_cmd_t gcmd = {0};
+    gcmd.kind = GCMD_TUTORIAL_STEP;
+    gcmd.u.hint.from_sq = 255;
+    gcmd.u.hint.to_sq = 255;
+    cJSON *from = cJSON_GetObjectItemCaseSensitive(root, "from");
+    cJSON *to = cJSON_GetObjectItemCaseSensitive(root, "to");
+    cJSON *key = cJSON_GetObjectItemCaseSensitive(root, "message_key");
+    cJSON *zone = cJSON_GetObjectItemCaseSensitive(root, "zone");
+    uint8_t sq = 0;
+    if (cJSON_IsString(from) && from->valuestring != NULL &&
+        from->valuestring[0] != '\0') {
+      if (!tutorial_square_index(from->valuestring, &sq)) {
+        cJSON_Delete(root);
+        return ESP_ERR_INVALID_ARG;
+      }
+      gcmd.u.hint.from_sq = sq;
+    }
+    if (cJSON_IsString(to) && to->valuestring != NULL &&
+        to->valuestring[0] != '\0') {
+      if (!tutorial_square_index(to->valuestring, &sq)) {
+        cJSON_Delete(root);
+        return ESP_ERR_INVALID_ARG;
+      }
+      gcmd.u.hint.to_sq = sq;
+    }
+    if (cJSON_IsArray(zone)) {
+      cJSON *item = NULL;
+      cJSON_ArrayForEach(item, zone) {
+        if (gcmd.u.hint.zone_n >= 8) {
+          break;
+        }
+        if (!cJSON_IsString(item) || item->valuestring == NULL ||
+            !tutorial_square_index(item->valuestring, &sq)) {
+          cJSON_Delete(root);
+          return ESP_ERR_INVALID_ARG;
+        }
+        gcmd.u.hint.zone[gcmd.u.hint.zone_n++] = sq;
+      }
+    }
+    if (cJSON_IsString(key) && key->valuestring != NULL) {
+      strncpy(gcmd.u.hint.message_key, key->valuestring,
+              sizeof(gcmd.u.hint.message_key) - 1);
+    }
+    cJSON_Delete(root);
+    if (gcmd.u.hint.from_sq >= 64 && gcmd.u.hint.to_sq >= 64 &&
+        gcmd.u.hint.zone_n == 0) {
+      return ESP_ERR_INVALID_ARG;
+    }
+    if (!game_submit(&gcmd)) {
+      return ESP_ERR_TIMEOUT;
+    }
+    ESP_LOGI(TAG, "[BLE] tutorial_step queued");
+    return ESP_OK;
   }
 
   if (strcmp(cmd, "opening") == 0) {

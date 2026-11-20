@@ -10,6 +10,19 @@ SHELL_PLACEHOLDER_META: dict = {
     "gameTopTimeControl": {
         "placeholders": {"minutes": {"type": "int"}, "increment": {"type": "int"}}
     },
+    "pillErrorPiece": {
+        "placeholders": {
+            "piece": {"type": "String"},
+            "invalid": {"type": "String"},
+            "original": {"type": "String"},
+        }
+    },
+    "pillErrorSquares": {
+        "placeholders": {
+            "invalid": {"type": "String"},
+            "original": {"type": "String"},
+        }
+    },
 }
 
 SHELL_ROWS: list[tuple[str, str, str]] = [
@@ -129,4 +142,45 @@ SHELL_ROWS: list[tuple[str, str, str]] = [
     ("uiFlipBoard", "Flip board", "Otočit desku"),
     ("uiClearHint", "Clear hint", "Zhasnout nápovědu"),
     ("uiDisconnect", "Disconnect", "Odpojit"),
+    # —— Wave 4A shell: tabs, dynamic pill, quick board sheet ——
+    ("shellNavPlay", "Play", "Hrát"),
+    ("shellNavBoard", "Board", "Deska"),
+    ("pillLinkWifi", "Local Wi‑Fi", "Místní Wi‑Fi"),
+    ("pillLinkBle", "Bluetooth", "Bluetooth"),
+    ("pillLinkConnecting", "Connecting", "Připojuji se"),
+    ("pillLinkOffline", "Offline", "Offline"),
+    ("pillLampOn", "Lamp", "Lampa"),
+    (
+        "pillErrorPiece",
+        "Return the {piece} from {invalid} to {original}",
+        "Vrať {piece} z {invalid} na {original}",
+    ),
+    (
+        "pillErrorSquares",
+        "Move the piece from {invalid} back to {original}",
+        "Vrať figuru z {invalid} na {original}",
+    ),
+    (
+        "pillErrorGeneric",
+        "Put the piece back on its square",
+        "Vrať figuru na původní pole",
+    ),
+    ("piecePawn", "pawn", "pěšce"),
+    ("pieceKnight", "knight", "jezdce"),
+    ("pieceBishop", "bishop", "střelce"),
+    ("pieceRook", "rook", "věž"),
+    ("pieceQueen", "queen", "dámu"),
+    ("pieceKing", "king", "krále"),
+    ("quickBoardTitle", "Board", "Deska"),
+    ("quickLampTitle", "Table lamp", "Stolní lampa"),
+    ("quickLampColor", "Color and temperature", "Barva a teplota"),
+    ("quickBrightness", "LED brightness", "Jas LED"),
+    ("quickGuidance", "LED guidance", "LED vedení"),
+    ("guideOff", "Off", "Vypnuto"),
+    ("guideErrors", "Errors", "Chyby"),
+    ("guideLegal", "Legal moves", "Legální tahy"),
+    ("guideFull", "Full hints", "Plná nápověda"),
+    ("quickConnect", "Connect", "Připojit"),
+    ("quickSetupWifi", "Set up Wi‑Fi", "Nastavit Wi‑Fi"),
+    ("quickLinkLive", "Connected", "Připojeno"),
 ]

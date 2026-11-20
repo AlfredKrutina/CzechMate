@@ -374,6 +374,22 @@ esp_err_t web_server_build_game_snapshot_json_shared(char **out_json,
 esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len);
 
 /**
+ * Same dispatcher as BLE, without the SMP encryption gate.
+ * Wi-Fi entry is already gated by the session token. ws_fd receives cmd_ack.
+ */
+esp_err_t web_server_ws_command_dispatch(const char *json, size_t json_len,
+                                         int ws_fd);
+
+/** Text frame to one /ws client. No-op when WebSocket support is off. */
+void web_ws_send_text_fd(int fd, const char *msg);
+
+/** Discarded /ws frames and close events since boot. */
+uint32_t web_ws_drop_count(void);
+
+/** Re-evaluate Wi-Fi power save after a BLE link comes up or drops. */
+void web_server_note_ble_link(void);
+
+/**
  * App link dropped (WS close, BLE disconnect, AP station left).
  * One idle LED frame if the position is idle. No error palette, no heap buffer.
  */

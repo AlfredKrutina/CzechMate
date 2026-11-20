@@ -4,5 +4,5 @@
 idf_component_register(
     SRCS "ble_task.c" "ble_nimble_impl.c"
     INCLUDE_DIRS "include"
-    PRIV_REQUIRES bt esp_coex esp_timer game_hooks web_server_task transport_policy nvs_flash esp_app_format
+    PRIV_REQUIRES bt esp_coex esp_timer esp_wifi esp_system game_hooks web_server_task transport_policy nvs_flash esp_app_format
 )

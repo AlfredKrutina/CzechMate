@@ -183,6 +183,10 @@ class BoardApiClient {
   Future<void> postTimerReset(String baseUrl) =>
       _postEmpty(baseUrl, 'api/timer/reset', webLock: true);
 
+  /// `POST /api/game/draw`. The side on move agrees a draw.
+  Future<void> postDraw(String baseUrl) =>
+      _postEmpty(baseUrl, 'api/game/draw', webLock: true);
+
   Future<void> postNewGame(String baseUrl, {String? fen}) async {
     await _postStamped(
       baseUrl,

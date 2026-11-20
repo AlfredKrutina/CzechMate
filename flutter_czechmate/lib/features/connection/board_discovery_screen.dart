@@ -6,6 +6,7 @@ import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app_navigation.dart';
 import '../../app_providers.dart';
+import '../../core/services/board_maintenance_service.dart';
 import '../../core/constants/app_environment.dart';
 import '../../core/debug/connection_debug_log.dart';
 import '../../core/platform/flutter_blue_plus_host_supported.dart';
@@ -308,7 +309,7 @@ class _BoardDiscoveryScreenState extends ConsumerState<BoardDiscoveryScreen> {
       return;
     }
     try {
-      final token = await ref.read(boardApiClientProvider).postPair(url);
+      final token = await ref.read(boardMaintenanceServiceProvider).postPair(url);
       await prefs.setBoardCommandToken(token);
       connDebugLog('wifi pair', 'token saved for $url');
       if (!mounted) return;

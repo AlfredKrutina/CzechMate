@@ -52,7 +52,6 @@
  *
  * QUEUES - Receiving commands:
  * - game_command_queue -> Commands from game_submit() (web, BLE, squares, main)
- * - squares_event_queue -> UP/DN events from physical board
  *
  * QUEUES - Sending responses:
  * - response_queue -> Replies to commands (status, board...)
@@ -2014,11 +2013,19 @@ void game_task_start(void *pvParameters) {
     // BUG FIX 1: Automatic transition from WAITING_FOR_BOARD_SETUP to ACTIVE
     if (current_game_state == GAME_STATE_WAITING_FOR_BOARD_SETUP) {
       // If monitoring of the initial position is switched off, we go directly to ACTIVE
+      bool fen_setup = game_is_fen_setup_pending();
       bool should_check_position = starting_position_check_enabled;
-      bool position_ok = should_check_position ? game_is_board_in_starting_position() : true;
+      bool position_ok = fen_setup
+                             ? game_physical_matches_logical_board()
+                             : (should_check_position
+                                    ? game_is_board_in_starting_position()
+                                    : true);
       bool sensors_ready = game_snapshot_sensors_ready();
       
       if (sensors_ready && position_ok) {
+        if (fen_setup) {
+          game_clear_fen_setup_pending();
+        }
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
         game_force_clear_squares_guard();
 #endif

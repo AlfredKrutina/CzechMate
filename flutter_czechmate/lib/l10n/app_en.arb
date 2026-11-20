@@ -676,6 +676,11 @@
   },
   "settingsConnectionLearnMore": "How connecting works",
   "settingsDisconnect": "Disconnect",
+  "settingsForgetBoard": "Forget board",
+  "settingsForgetBoardConfirm": "This removes the saved board, tokens and last address from this phone. The board itself is not reset.",
+  "settingsForgetBoardDone": "Saved board forgotten.",
+  "firmwareSha256Mismatch": "Downloaded firmware does not match the manifest SHA-256.",
+  "firmwareDownloadUnverifiedSnack": "Firmware saved. The manifest had no SHA-256, so the file was not verified.",
   "settingsAdvanced": "Advanced",
   "settingsAdvancedConnectionSubtitle": "Default URL, connection mode, saved BLE",
   "settingsReconnectingBle": "Reconnecting Bluetooth to saved board…",
@@ -2380,6 +2385,43 @@
       }
     }
   },
+  "settingsBoardGroupConnectivity": "Connectivity",
+  "settingsBoardWifiNetworks": "Board Wi‑Fi networks",
+  "settingsBoardPairNew": "Pair a new board",
+  "settingsBoardGroupHome": "Smart home",
+  "settingsBoardGroupLight": "Lighting & LED",
+  "settingsBoardFineCalibration": "Fine calibration",
+  "settingsBoardGroupAi": "AI coach",
+  "settingsBoardGroupSystem": "System",
+  "settingsBoardIpFilter": "IP filter",
+  "settingsBoardIpFilterHint": "Third octets of LAN addresses to reject, separated by commas. Leave empty to turn the filter off.",
+  "settingsBoardIpFilterSaved": "IP filter saved.",
+  "settingsBoardWatch": "Watch integration",
+  "settingsLinkDiagTitle": "Link diagnostics",
+  "settingsLinkDiagLead": "Telemetry from the ESP32-C6, over BLE when there is no LAN and over /api/wifi/status when the board is on the network.",
+  "settingsLinkDiagWifiRssi": "Wi‑Fi STA",
+  "settingsLinkDiagBleRssi": "BLE RSSI",
+  "settingsLinkDiagPlane": "Transport phase",
+  "settingsLinkDiagBleInterval": "BLE interval",
+  "settingsLinkDiagDrops": "Dropouts",
+  "settingsLinkDiagHeap": "Free heap",
+  "settingsLinkDiagMinHeap": "Minimum heap",
+  "settingsLinkDiagSourceLan": "Read from the board over LAN.",
+  "settingsLinkDiagSourceBle": "Read from the board over BLE.",
+  "settingsLinkDiagSourceBoth": "LAN and BLE both answered. Each value is tagged with the source that supplied it.",
+  "settingsLinkDiagSourceNone": "The board has not sent link telemetry yet.",
+  "settingsLinkDiagChipLan": "LAN",
+  "settingsLinkDiagChipBle": "BLE",
+  "settingsLinkPlaneDisconnected": "Disconnected",
+  "settingsLinkPlaneBleConnecting": "BLE connecting",
+  "settingsLinkPlaneBleRealtime": "BLE realtime",
+  "settingsLinkPlaneLanProbing": "LAN probe",
+  "settingsLinkPlaneWifiData": "Wi‑Fi data",
+  "settingsLinkPlaneWifiSilent": "Wi‑Fi quiet",
+  "settingsLinkPlaneBleFallback": "BLE fallback",
+  "settingsLinkDiagUnitDbm": "dBm",
+  "settingsLinkDiagUnitMs": "ms",
+  "settingsLinkDiagUnitKib": "KiB",
   "navLearn": "Learn",
   "gameTopNoBoard": "No board",
   "gameTopConnecting": "Connecting…",
@@ -2497,5 +2539,56 @@
   "uiThemeLight": "Light",
   "uiFlipBoard": "Flip board",
   "uiClearHint": "Clear hint",
-  "uiDisconnect": "Disconnect"
+  "uiDisconnect": "Disconnect",
+  "shellNavPlay": "Play",
+  "shellNavBoard": "Board",
+  "pillLinkWifi": "Local Wi‑Fi",
+  "pillLinkBle": "Bluetooth",
+  "pillLinkConnecting": "Connecting",
+  "pillLinkOffline": "Offline",
+  "pillLampOn": "Lamp",
+  "pillErrorPiece": "Return the {piece} from {invalid} to {original}",
+  "@pillErrorPiece": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "invalid": {
+        "type": "String"
+      },
+      "original": {
+        "type": "String"
+      }
+    }
+  },
+  "pillErrorSquares": "Move the piece from {invalid} back to {original}",
+  "@pillErrorSquares": {
+    "placeholders": {
+      "invalid": {
+        "type": "String"
+      },
+      "original": {
+        "type": "String"
+      }
+    }
+  },
+  "pillErrorGeneric": "Put the piece back on its square",
+  "piecePawn": "pawn",
+  "pieceKnight": "knight",
+  "pieceBishop": "bishop",
+  "pieceRook": "rook",
+  "pieceQueen": "queen",
+  "pieceKing": "king",
+  "quickBoardTitle": "Board",
+  "quickLampTitle": "Table lamp",
+  "quickLampColor": "Color and temperature",
+  "quickBrightness": "LED brightness",
+  "quickGuidance": "LED guidance",
+  "guideOff": "Off",
+  "guideErrors": "Errors",
+  "guideLegal": "Legal moves",
+  "guideFull": "Full hints",
+  "quickConnect": "Connect",
+  "quickSetupWifi": "Set up Wi‑Fi",
+  "quickLinkLive": "Connected"
 }

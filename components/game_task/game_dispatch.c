@@ -389,6 +389,7 @@ void game_process_commands(void) {
         break;
 
       case GCMD_WEB_HINT:
+      case GCMD_TUTORIAL_STEP:
         game_process_web_hint(&cmd);
         break;
 

@@ -38,6 +38,10 @@ class _CoachChatPanelState extends ConsumerState<CoachChatPanel> {
   void initState() {
     super.initState();
     _ctrl.addListener(() => setState(() {}));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(coachChatProvider.notifier).refreshLiveContext();
+    });
   }
 
   @override
@@ -177,31 +181,43 @@ class _CoachChatPanelState extends ConsumerState<CoachChatPanel> {
         AnimatedLinearBusyStrip(busy: chat.busy, minHeight: 2),
         Expanded(
           child: chat.messages.isEmpty
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.school_outlined,
-                          size: widget.embedded ? 48 : 64,
-                          color: Theme.of(context)
-                              .colorScheme
-                              .primary
-                              .withValues(alpha: 0.45),
+              ? LayoutBuilder(
+                  builder: (context, constraints) {
+                    if (constraints.maxHeight < 48) {
+                      return const SizedBox.shrink();
+                    }
+                    final showIcon = constraints.maxHeight >= 120;
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (showIcon) ...[
+                              Icon(
+                                Icons.school_outlined,
+                                size: widget.embedded ? 40 : 64,
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .primary
+                                    .withValues(alpha: 0.45),
+                              ),
+                              const SizedBox(height: 8),
+                            ],
+                            Text(
+                              widget.embedded
+                                  ? l10n.coachEmptyPromptEmbedded
+                                  : l10n.coachEmptyPromptFullscreen,
+                              textAlign: TextAlign.center,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          widget.embedded
-                              ? l10n.coachEmptyPromptEmbedded
-                              : l10n.coachEmptyPromptFullscreen,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                      ],
-                    ),
-                  ),
+                      ),
+                    );
+                  },
                 )
               : LayoutBuilder(
                   builder: (context, constraints) {

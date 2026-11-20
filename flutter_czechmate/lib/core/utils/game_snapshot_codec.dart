@@ -7,9 +7,14 @@ import 'game_json_repair.dart';
 class GameSnapshotCodec {
   static GameSnapshot decodeRepairingAndNormalizing(String raw) {
     final repaired = GameJsonRepair.repairStatusString(raw);
-    final map = jsonDecode(repaired) as Map<String, dynamic>;
+    final decoded = jsonDecode(repaired);
+    if (decoded is! Map) {
+      throw const FormatException('snapshot is not a JSON object');
+    }
+    final map = Map<String, dynamic>.from(decoded);
     final snap = GameSnapshot.fromJson(map);
-    return snap.normalizingBoardRowsFromFirmwareExportIfNeeded();
+    final merged = snap.replacingStatus(snap.status.absorbingRootContract(map));
+    return merged.normalizingBoardRowsFromFirmwareExportIfNeeded();
   }
 
   static GameSnapshot decodeBytes(List<int> bytes) {

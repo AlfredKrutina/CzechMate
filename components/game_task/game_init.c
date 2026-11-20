@@ -487,7 +487,33 @@ bool game_finish_board_setup_tutorial_from_web(void) {
  * - Updates LED feedback
  * - Increase the number of games
  */
+static bool s_fen_setup_pending;
+
+bool game_is_fen_setup_pending(void) { return s_fen_setup_pending; }
+
+void game_clear_fen_setup_pending(void) { s_fen_setup_pending = false; }
+
+bool game_physical_matches_logical_board(void) {
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+  if (!hall_i2c_squares_readings_usable()) {
+    return false;
+  }
+#endif
+  uint8_t phys[64];
+  int sq;
+  squares_get_state(phys);
+  for (sq = 0; sq < 64; sq++) {
+    bool want = game_get_piece(sq / 8, sq % 8) != PIECE_EMPTY;
+    bool have = phys[sq] != 0;
+    if (want != have) {
+      return false;
+    }
+  }
+  return true;
+}
+
 void game_start_new_game(void) {
+  s_fen_setup_pending = false;
   ESP_LOGI(TAG, "Starting new game...");
   game_gesture_cancel_new_game_dwell();
   game_opening_cancel();
@@ -647,14 +673,20 @@ bool game_start_new_game_from_fen(const char *fen) {
   board_setup_tutorial_active = false;
 
   current_player = fen_player;
-  current_game_state = GAME_STATE_ACTIVE;
-  game_active = true;
-  (*game_state_game_start_time()) = esp_timer_get_time() / 1000;
-  (*game_state_last_move_time()) = (*game_state_game_start_time());
-  ha_game_report(HA_GAME_NEW, HA_REASON_NONE);
-
-  if (game_is_timer_active()) {
-    game_start_timer_move(fen_player == PLAYER_WHITE);
+  s_fen_setup_pending = !game_physical_matches_logical_board();
+  if (s_fen_setup_pending) {
+    current_game_state = GAME_STATE_WAITING_FOR_BOARD_SETUP;
+    game_active = false;
+    ESP_LOGW(TAG, "FEN loaded — physical occupancy differs, setup_required");
+  } else {
+    current_game_state = GAME_STATE_ACTIVE;
+    game_active = true;
+    (*game_state_game_start_time()) = esp_timer_get_time() / 1000;
+    (*game_state_last_move_time()) = (*game_state_game_start_time());
+    ha_game_report(HA_GAME_NEW, HA_REASON_NONE);
+    if (game_is_timer_active()) {
+      game_start_timer_move(fen_player == PLAYER_WHITE);
+    }
   }
 
   (*game_state_white_time_total()) = 0;
@@ -691,7 +723,9 @@ bool game_start_new_game_from_fen(const char *fen) {
 
   game_led_flush(); vTaskDelay(pdMS_TO_TICKS(100));
   game_task_wdt_reset_safe();
-  game_policy_highlight_movable_if_enabled();
+  if (!s_fen_setup_pending) {
+    game_policy_highlight_movable_if_enabled();
+  }
   game_task_wdt_reset_safe();
   game_bump_revision_and_notify();
   game_snapshot_persist_after_valid_move();

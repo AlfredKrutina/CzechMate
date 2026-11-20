@@ -166,6 +166,42 @@ void game_coach_hint_clear(void);
 void game_coach_hint_paint(void);
 bool game_coach_hint_is_set(void);
 
+#define GAME_LED_GUIDE_SOURCE 1
+#define GAME_LED_GUIDE_TARGET 2
+#define GAME_LED_GUIDE_ZONE 3
+#define GAME_LED_GUIDE_ERROR 4
+#define GAME_LED_GUIDE_SETUP 5
+
+/** One square inside an already open frame. breathe=0 uses a solid pixel. */
+typedef struct {
+  uint8_t square;
+  uint8_t role;
+  uint8_t r;
+  uint8_t g;
+  uint8_t b;
+  uint8_t breathe;
+  uint8_t floor;
+} game_led_guide_sq_t;
+
+typedef struct {
+  bool active;
+  char kind[16];
+  uint8_t from_sq;
+  uint8_t to_sq;
+  uint8_t zone[8];
+  uint8_t zone_n;
+  char message_key[24];
+} game_led_guide_info_t;
+
+/**
+ * Paint source, target, zone, error, or setup squares into the open frame.
+ * Does nothing when the frame is closed. Does not call led_task.
+ */
+void game_led_guide_squares(const char *kind, const char *message_key,
+                            const game_led_guide_sq_t *sq, uint8_t count);
+bool game_led_guide_info(game_led_guide_info_t *out);
+void game_led_guide_clear(void);
+
 /** Full-board color for ~300 ms, then [then] redraws the real picture. */
 void game_board_flash(uint8_t r, uint8_t g, uint8_t b, void (*then)(void));
 bool game_board_flash_active(void);

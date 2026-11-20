@@ -36,7 +36,8 @@ typedef enum {
   GCMD_MODE_OPENING,
   GCMD_MODE_TUTORIAL,
   GCMD_PROMOTION_CHOICE,
-  GCMD_WEB_HINT
+  GCMD_WEB_HINT,
+  GCMD_TUTORIAL_STEP
 } game_cmd_kind_t;
 
 typedef struct {
@@ -111,6 +112,9 @@ typedef struct {
   uint8_t clear; /* 1 = refresh idle board (hint clear) */
   uint8_t from_sq; /* 0-63, or 255 if omitted */
   uint8_t to_sq; /* 0-63 */
+  uint8_t zone[8];
+  uint8_t zone_n;
+  char message_key[24];
 } game_cmd_hint_fields_t;
 
 /**

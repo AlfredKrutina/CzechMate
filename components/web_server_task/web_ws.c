@@ -6,6 +6,7 @@
 #include "web_server_task.h"
 #include "web_server_internal.h"
 #include "board_api_auth.h"
+#include "cmd_wire.h"
 
 #include "esp_http_server.h"
 #include "esp_log.h"
@@ -15,13 +16,23 @@
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
 
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 static const char *TAG = "WEB_WS";
+static uint32_t s_ws_drops;
 
-#define WS_MOVE_FRAME_MAX 256
+static void ws_note_drop(void) {
+  __atomic_fetch_add(&s_ws_drops, 1, __ATOMIC_RELAXED);
+}
+
+uint32_t web_ws_drop_count(void) {
+  return __atomic_load_n(&s_ws_drops, __ATOMIC_RELAXED);
+}
+
+#define WS_MOVE_FRAME_MAX 1024
 static uint8_t s_ws_move_frame[WS_MOVE_FRAME_MAX];
 static SemaphoreHandle_t s_ws_move_frame_mutex;
 
@@ -66,7 +77,26 @@ static void ws_send_text(httpd_req_t *req, const char *msg) {
   frame.type = HTTPD_WS_TYPE_TEXT;
   frame.payload = (uint8_t *)msg;
   frame.len = strlen(msg);
-  (void)httpd_ws_send_frame(req, &frame);
+  if (httpd_ws_send_frame(req, &frame) != ESP_OK) {
+    ws_note_drop();
+  }
+}
+
+static void ws_ack_err(httpd_req_t *req, const char *text, const char *code) {
+  char cmd[40];
+  uint32_t id = 0;
+  char body[192];
+  cmd[0] = '\0';
+  if (text != NULL) {
+    (void)cmd_wire_json_string(text, "cmd", cmd, sizeof(cmd));
+    (void)cmd_wire_correlation_id(text, &id);
+  }
+  snprintf(body, sizeof(body),
+           "{\"channel\":\"cmd_ack\",\"cmd\":\"%s\",\"id\":%" PRIu32
+           ",\"ok\":false,\"code\":\"%s\"}",
+           cmd[0] != '\0' ? cmd : "unknown", id,
+           code != NULL ? code : "error");
+  ws_send_text(req, body);
 }
 
 static bool json_hex_field(const char *json, const char *key, uint8_t out[32]) {
@@ -102,31 +132,6 @@ static bool json_hex_field(const char *json, const char *key, uint8_t out[32]) {
   }
   return true;
 }
-
-static bool json_string_field(const char *json, const char *key, char *dst,
-                              size_t cap) {
-  char pattern[24];
-  snprintf(pattern, sizeof(pattern), "\"%s\"", key);
-  const char *p = strstr(json, pattern);
-  if (p == NULL || cap == 0) {
-    return false;
-  }
-  p = strchr(p, ':');
-  if (p == NULL) {
-    return false;
-  }
-  p++;
-  while (*p == ' ' || *p == '\t' || *p == '"') {
-    p++;
-  }
-  size_t n = 0;
-  while (p[n] != '\0' && p[n] != '"' && n + 1 < cap) {
-    dst[n] = p[n];
-    n++;
-  }
-  dst[n] = '\0';
-  return n > 0;
-}
 #endif
 
 #if CONFIG_HTTPD_WS_SUPPORT
@@ -137,6 +142,16 @@ static struct {
   uint8_t token[BOARD_PAIR_TOKEN_LEN];
   bool used;
 } s_ws_token[8];
+
+static int s_ws_clients;
+
+static void ws_clients_set(int n) {
+  if (n < 0) {
+    n = 0;
+  }
+  s_ws_clients = n;
+  cmd_wire_note_ws_session(n > 0);
+}
 
 static void ws_remember_token(int fd, const uint8_t token[BOARD_PAIR_TOKEN_LEN]) {
   int free_slot = -1;
@@ -181,6 +196,7 @@ esp_err_t web_ws_handler(httpd_req_t *req) {
      * on this same socket; the token is remembered for later command frames.
      * Snapshot push does not require it. */
     uint8_t token[BOARD_PAIR_TOKEN_LEN];
+    ws_clients_set(s_ws_clients + 1);
     if (ws_query_token(req, token)) {
       int fd = httpd_req_to_sockfd(req);
       ws_remember_token(fd, token);
@@ -208,6 +224,8 @@ esp_err_t web_ws_handler(httpd_req_t *req) {
     ws_forget_token(fd);
     board_pair_ws_release_fd(fd);
     web_game_on_client_drop();
+    ws_clients_set(s_ws_clients > 0 ? s_ws_clients - 1 : 0);
+    ws_note_drop();
     return ESP_OK;
   }
   if (ws_pkt.len == 0) {
@@ -243,56 +261,44 @@ esp_err_t web_ws_handler(httpd_req_t *req) {
               ws_query_token(req, token);
   int verdict = have ? board_pair_ws_command(token, fd) : BOARD_PAIR_CMD_NEED_TOKEN;
   if (verdict == BOARD_PAIR_CMD_NEED_TOKEN) {
-    ws_send_text(req,
-                 "{\"success\":false,\"error\":\"api_token_required\","
-                 "\"message\":\"Board command token required.\"}");
+    ws_ack_err(req, text, "api_token_required");
     xSemaphoreGive(s_ws_move_frame_mutex);
     return ESP_OK;
   }
   if (verdict == BOARD_PAIR_CMD_BUSY) {
-    ws_send_text(req,
-                 "{\"success\":false,\"error\":\"board_busy\","
-                 "\"message\":\"Board is connected to another device.\"}");
+    ws_ack_err(req, text, "board_busy");
     xSemaphoreGive(s_ws_move_frame_mutex);
     return ESP_OK;
   }
   if (web_is_locked()) {
-    ws_send_text(req,
-                 "{\"success\":false,\"error\":\"web_locked\","
-                 "\"message\":\"Web interface is locked.\"}");
+    ws_ack_err(req, text, "web_locked");
     xSemaphoreGive(s_ws_move_frame_mutex);
     return ESP_OK;
   }
-  char from[8];
-  char to[8];
-  char promo[4];
-  from[0] = to[0] = promo[0] = '\0';
-  bool is_move = json_string_field(text, "from", from, sizeof(from)) &&
-                 json_string_field(text, "to", to, sizeof(to));
-  if (!is_move) {
-    ws_send_text(req,
-                 "{\"success\":false,\"error\":\"unknown_command\","
-                 "\"message\":\"This socket accepts move commands.\"}");
-    xSemaphoreGive(s_ws_move_frame_mutex);
-    return ESP_OK;
+  char cmd_name[40];
+  cmd_name[0] = '\0';
+  if (!cmd_wire_json_string(text, "cmd", cmd_name, sizeof(cmd_name)) &&
+      strstr(text, "\"from\"") != NULL && text[0] == '{' &&
+      ws_pkt.len + 13 < WS_MOVE_FRAME_MAX) {
+    memmove(s_ws_move_frame + 13, s_ws_move_frame + 1, ws_pkt.len);
+    memcpy(s_ws_move_frame, "{\"cmd\":\"move\",", 13);
+    s_ws_move_frame[ws_pkt.len + 12] = '\0';
+    text = (const char *)s_ws_move_frame;
+    strncpy(cmd_name, "move", sizeof(cmd_name) - 1);
   }
-  (void)json_string_field(text, "promotion", promo, sizeof(promo));
-  char err[96];
-  bool async_ok = false;
-  esp_err_t qerr =
-      web_game_enqueue_move(from, to, promo, err, sizeof(err), &async_ok);
-  if (qerr == ESP_OK) {
-    ws_send_text(req, async_ok
-                          ? "{\"success\":true,\"message\":\"Move queued\"}"
-                          : "{\"success\":true,\"message\":\"Move processed\"}");
-  } else if (qerr == ESP_ERR_INVALID_ARG) {
-    char body[180];
+  uint32_t req_id = 0;
+  (void)cmd_wire_correlation_id(text, &req_id);
+  esp_err_t derr = web_server_ws_command_dispatch(text, strlen(text), fd);
+  if (!web_server_ble_dispatch_custom_ack_was_sent()) {
+    bool ok = false;
+    const char *code = cmd_wire_ack_code(derr, &ok);
+    char body[192];
     snprintf(body, sizeof(body),
-             "{\"success\":false,\"error\":\"illegal\",\"message\":\"%s\"}",
-             err[0] != '\0' ? err : "Illegal move");
+             "{\"channel\":\"cmd_ack\",\"cmd\":\"%s\",\"id\":%" PRIu32
+             ",\"ok\":%s,\"code\":\"%s\"}",
+             cmd_name[0] != '\0' ? cmd_name : "unknown", req_id,
+             ok ? "true" : "false", code);
     ws_send_text(req, body);
-  } else {
-    ws_send_text(req, "{\"success\":false,\"error\":\"queue\"}");
   }
   xSemaphoreGive(s_ws_move_frame_mutex);
   return ESP_OK;
@@ -350,11 +356,17 @@ void ws_broadcast_prepared(size_t len) {
     (void)web_server_task_wdt_reset_safe();
     esp_err_t err = httpd_ws_send_data(web_server_get_httpd_handle(), fds[i], &ws_pkt);
     if (err != ESP_OK) {
+      ws_note_drop();
       ESP_LOGD(TAG, "WS send fd %d: %s", fds[i], esp_err_to_name(err));
     }
   }
   board_pair_ws_prune(ws_fds, (int)(ws_count < WS_MAX_CLIENT_FDS ? ws_count
                                                                   : WS_MAX_CLIENT_FDS));
+  if (ws_count == 0 && s_ws_clients != 0) {
+    ws_clients_set(0);
+  } else if (ws_count > 0 && s_ws_clients == 0) {
+    ws_clients_set((int)ws_count);
+  }
   ESP_LOGD(TAG, "[STAGING] WS broadcast → %u WS client(s), %u B payload",
            (unsigned)ws_count, (unsigned)len);
 }
@@ -388,6 +400,25 @@ static void ws_broadcast_timer_cb(void *arg) {
 // ============================================================================
 // WEBSOCKET (snapshot push — same JSON as GET /api/game/snapshot)
 // ============================================================================
+
+void web_ws_send_text_fd(int fd, const char *msg) {
+#if CONFIG_HTTPD_WS_SUPPORT
+  if (fd < 0 || msg == NULL || web_server_get_httpd_handle() == NULL) {
+    return;
+  }
+  httpd_ws_frame_t frame;
+  memset(&frame, 0, sizeof(frame));
+  frame.type = HTTPD_WS_TYPE_TEXT;
+  frame.payload = (uint8_t *)msg;
+  frame.len = strlen(msg);
+  if (httpd_ws_send_data(web_server_get_httpd_handle(), fd, &frame) != ESP_OK) {
+    ws_note_drop();
+  }
+#else
+  (void)fd;
+  (void)msg;
+#endif
+}
 
 void web_server_websocket_init(void) {
 #if CONFIG_HTTPD_WS_SUPPORT

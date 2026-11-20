@@ -83,6 +83,7 @@ static void resignation_end_game(player_t loser) {
   // Run the victory animation for the winner
   player_t winner_player = (loser == PLAYER_WHITE) ? PLAYER_BLACK : PLAYER_WHITE;
   game_trigger_victory_animation(winner_player);
+  game_bump_revision_and_notify();
 
   if (resignation_state.active) {
     // Finalized cleanup (no cancel messages, do not restore king)

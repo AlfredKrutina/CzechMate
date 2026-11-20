@@ -1522,6 +1522,23 @@ command_result_t uart_cmd_status(const char *args) {
       uart_send_formatted("WiFi STA RSSI: disconnected");
     }
   }
+  {
+    int ble_rssi = 0;
+    int ble_interval_hundredths = 0;
+    uint32_t ble_drops = 0;
+    ble_task_link_quality(&ble_rssi, &ble_interval_hundredths, &ble_drops);
+    if (ble_task_link_up()) {
+      uart_send_formatted("BLE RSSI: %d dBm", ble_rssi);
+      uart_send_formatted("BLE interval: %d.%02d ms",
+                          ble_interval_hundredths / 100,
+                          ble_interval_hundredths % 100);
+    } else {
+      uart_send_formatted("BLE RSSI: disconnected");
+      uart_send_formatted("BLE interval: n/a");
+    }
+    uart_send_formatted("BLE drops: %lu", (unsigned long)ble_drops);
+    uart_send_formatted("WS drops: %lu", (unsigned long)web_ws_drop_count());
+  }
   uart_send_formatted("Free Heap: %zu bytes", esp_get_free_heap_size());
   uart_send_formatted("Minimum Free: %zu bytes",
                       esp_get_minimum_free_heap_size());

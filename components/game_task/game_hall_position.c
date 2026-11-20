@@ -26,6 +26,7 @@
 #include "position.h"
 #include "game_board_transition.h"
 #include "game_policy.h"
+#include "freertos_chess.h"
 
 #include "hall_i2c_squares.h"
 #include "squares_task.h"
@@ -75,6 +76,7 @@ static uint32_t s_end_since_ms;
 static uint32_t s_end_diff_since_ms;
 static bool s_chaos_match;
 static uint32_t s_chaos_match_since_ms;
+static bool s_pos_dirty;
 static bool s_castle_paint;
 static uint8_t s_castle_kh, s_castle_kt, s_castle_rh, s_castle_rt;
 /* Rook slid to the castle transit square and may still become a castle. */
@@ -1130,6 +1132,70 @@ static void hold_timer(void) {
   }
 }
 
+static void set_piece_lifted_locked(bool lifted, uint8_t row, uint8_t col,
+                                    piece_t piece) {
+  bool held = false;
+  if (game_mutex != NULL &&
+      xSemaphoreTake(game_mutex, pdMS_TO_TICKS(20)) == pdTRUE) {
+    held = true;
+  }
+  game_board_set_piece_lifted(lifted, row, col, piece);
+  if (held) {
+    xSemaphoreGive(game_mutex);
+  }
+}
+
+static void clear_restore_error_lock(void) {
+  if (!(*game_state_error_recovery_state()).waiting_for_move_correction) {
+    return;
+  }
+  game_stop_error_blink();
+  game_reset_error_recovery_state();
+}
+
+/* One missing piece, and at most one extra square, is an unambiguous piece. */
+static void arm_restore_error_lock(const uint8_t occ[64]) {
+  game_task_error_recovery_t *er = game_state_error_recovery_state();
+  hall_diff_t diff[HALL_POS_DIFF_CAP];
+  int n;
+  int missing_n = 0;
+  int extra_n = 0;
+  int missing_i = -1;
+  int extra_i = -1;
+  int i;
+  if (er->waiting_for_move_correction) {
+    return;
+  }
+  n = gather_diffs(occ, diff, HALL_POS_DIFF_CAP);
+  if (n > 0 && n <= HALL_POS_DIFF_CAP) {
+    for (i = 0; i < n; i++) {
+      if (diff[i].expect != PIECE_EMPTY && diff[i].occ == 0) {
+        missing_n++;
+        missing_i = i;
+      } else if (diff[i].expect == PIECE_EMPTY && diff[i].occ != 0) {
+        extra_n++;
+        extra_i = i;
+      }
+    }
+  }
+  game_policy_error_recovery_enter_lock();
+  er->has_invalid_piece = (missing_n == 1 && extra_n <= 1);
+  er->piece_type = PIECE_EMPTY;
+  er->error_count++;
+  if (missing_n == 1 && extra_n <= 1 && missing_i >= 0) {
+    er->piece_type = diff[missing_i].expect;
+    er->original_valid_row = (uint8_t)(diff[missing_i].sq / 8u);
+    er->original_valid_col = (uint8_t)(diff[missing_i].sq % 8u);
+  }
+  if (extra_n == 1 && missing_n <= 1 && extra_i >= 0) {
+    er->invalid_row = (uint8_t)(diff[extra_i].sq / 8u);
+    er->invalid_col = (uint8_t)(diff[extra_i].sq % 8u);
+  } else if (missing_n == 1 && missing_i >= 0) {
+    er->invalid_row = (uint8_t)(diff[missing_i].sq / 8u);
+    er->invalid_col = (uint8_t)(diff[missing_i].sq % 8u);
+  }
+}
+
 static void clear_partial_and_lift_state(void) {
   s_hint_n = 0;
   s_lift_sq = 255;
@@ -1138,7 +1204,7 @@ static void clear_partial_and_lift_state(void) {
   s_ep_paint = false;
   s_cap_paint = false;
   s_pending_valid = false;
-  game_board_set_piece_lifted(false, 0, 0, PIECE_EMPTY);
+  set_piece_lifted_locked(false, 0, 0, PIECE_EMPTY);
 }
 
 static void exit_chaos_restore(void) {
@@ -1189,7 +1255,7 @@ static void show_own_lift(uint8_t sq) {
     uint8_t col = (uint8_t)(sq % 8);
     piece_t piece = s_last_valid[row][col];
     game_board_on_lift_square(row, col);
-    game_board_set_piece_lifted(true, row, col, piece);
+    set_piece_lifted_locked(true, row, col, piece);
   }
   game_event_publish_lift_hints(sq);
   if (game_is_puzzle_active()) {
@@ -1218,22 +1284,27 @@ static void show_castle_partial(const uint8_t occ[64]) {
   }
   game_led_frame_begin(GAME_EVT_HINT_FADE_MS, false);
   game_hall_restore_guide_release();
-  if (occ[s_castle_rt] == 0) {
-    game_led_frame_breathe((uint8_t)(s_castle_rh / 8), (uint8_t)(s_castle_rh % 8),
-                           255, 255, 0, GAME_EVT_BREATHE_SQ, 48, 0, 0);
-    game_led_frame_sq((uint8_t)(s_castle_rt / 8), (uint8_t)(s_castle_rt % 8), 0,
-                      255, 0);
-  }
-  if (occ[s_castle_kt] == 0) {
-    game_led_frame_breathe((uint8_t)(s_castle_kh / 8), (uint8_t)(s_castle_kh % 8),
-                           255, 255, 0, GAME_EVT_BREATHE_SQ, 48, 0, 0);
-    if (game_policy_move_hints_castling_blue()) {
-      game_led_frame_sq((uint8_t)(s_castle_kt / 8), (uint8_t)(s_castle_kt % 8),
-                        0, 0, 255);
-    } else {
-      game_led_frame_sq((uint8_t)(s_castle_kt / 8), (uint8_t)(s_castle_kt % 8),
-                        0, 255, 0);
+  {
+    game_led_guide_sq_t g[4];
+    uint8_t n = 0;
+    if (occ[s_castle_rt] == 0) {
+      g[n++] = (game_led_guide_sq_t){s_castle_rh, GAME_LED_GUIDE_SOURCE, 255,
+                                     255, 0, 1, 48};
+      g[n++] = (game_led_guide_sq_t){s_castle_rt, GAME_LED_GUIDE_TARGET, 0, 255,
+                                     0, 0, 0};
     }
+    if (occ[s_castle_kt] == 0) {
+      g[n++] = (game_led_guide_sq_t){s_castle_kh, GAME_LED_GUIDE_SOURCE, 255,
+                                     255, 0, 1, 48};
+      if (game_policy_move_hints_castling_blue()) {
+        g[n++] = (game_led_guide_sq_t){s_castle_kt, GAME_LED_GUIDE_ZONE, 0, 0,
+                                       255, 0, 0};
+      } else {
+        g[n++] = (game_led_guide_sq_t){s_castle_kt, GAME_LED_GUIDE_TARGET, 0,
+                                       255, 0, 0, 0};
+      }
+    }
+    game_led_guide_squares("castle", "guide.castle", g, n);
   }
   game_led_frame_end();
 }
@@ -1249,8 +1320,11 @@ static void show_ep_partial(const uint8_t occ[64]) {
   game_event_post_led_ctrl(GAME_EVT_CTRL_TRAIL_CANCEL, 0, 0, 0, 0);
   game_led_frame_begin(0, false);
   game_hall_restore_guide_stop_leds();
-  game_led_frame_sq((uint8_t)(s_ep_victim / 8), (uint8_t)(s_ep_victim % 8), 255,
-                    80, 0);
+  {
+    game_led_guide_sq_t g = {s_ep_victim, GAME_LED_GUIDE_ERROR, 255, 80, 0, 0,
+                             0};
+    game_led_guide_squares("en_passant", "guide.en_passant", &g, 1);
+  }
   game_led_frame_end();
 }
 
@@ -1271,13 +1345,18 @@ static void show_capture_partial(void) {
   s_lift_shown = true;
   game_led_frame_begin(0, false);
   game_hall_restore_guide_stop_leds();
-  game_led_frame_sq((uint8_t)(s_cap_victim / 8), (uint8_t)(s_cap_victim % 8),
-                    255, 165, 0);
-  for (sq = 0; sq < 64; sq++) {
-    if (!legal_capture(sq, s_cap_victim)) {
-      continue;
+  {
+    game_led_guide_sq_t g[65];
+    uint8_t n = 0;
+    g[n++] = (game_led_guide_sq_t){s_cap_victim, GAME_LED_GUIDE_TARGET, 255, 165,
+                                   0, 0, 0};
+    for (sq = 0; sq < 64; sq++) {
+      if (!legal_capture(sq, s_cap_victim)) {
+        continue;
+      }
+      g[n++] = (game_led_guide_sq_t){sq, GAME_LED_GUIDE_ZONE, 255, 255, 0, 0, 0};
     }
-    game_led_frame_sq((uint8_t)(sq / 8), (uint8_t)(sq % 8), 255, 255, 0);
+    game_led_guide_squares("capture", "guide.capture", g, n);
   }
   game_led_frame_end();
 }
@@ -1305,6 +1384,18 @@ static void note_class(game_hall_pos_class_t kind) {
     game_led_frame_begin(0, false);
     game_led_frame_end();
   }
+  if (prev == GAME_HALL_POS_RESTORE && kind != GAME_HALL_POS_RESTORE) {
+    clear_restore_error_lock();
+  }
+  if (kind == GAME_HALL_POS_RESTORE && prev != GAME_HALL_POS_RESTORE) {
+    if (hall_i2c_squares_readings_usable()) {
+      uint8_t occ[64];
+      squares_get_state(occ);
+      arm_restore_error_lock(occ);
+    } else {
+      game_policy_error_recovery_enter_lock();
+    }
+  }
   if (kind == GAME_HALL_POS_PREVIOUS) {
     game_cmd_reply(
         "Previous position � takeback if it stays still.", false, NULL);
@@ -1321,7 +1412,6 @@ void game_hall_position_enter_chaos_restore(void) {
   }
   if ((*game_state_error_recovery_state()).waiting_for_move_correction) {
     game_stop_error_blink();
-    game_reset_error_recovery_state();
   }
   s_chaos_restore = true;
   s_chaos_match = false;
@@ -1473,7 +1563,8 @@ static void service_unchanged(uint32_t now_ms) {
       /* Snapshot cleared convert. A castle must not arm it again. */
       s_conv_armed = (convert || move_is_castle(&move)) ? false : arm_rook;
       s_castle_paint = false;
-      game_board_set_piece_lifted(false, 0, 0, PIECE_EMPTY);
+      set_piece_lifted_locked(false, 0, 0, PIECE_EMPTY);
+      clear_restore_error_lock();
       if (!(*game_state_promotion_state()).pending) {
         if (convert) {
           /* Undo clears the captured trail. Fade straight to the next hints. */
@@ -1507,7 +1598,6 @@ static void service_unchanged(uint32_t now_ms) {
     }
     if ((*game_state_error_recovery_state()).waiting_for_move_correction) {
       game_stop_error_blink();
-      game_reset_error_recovery_state();
     }
     if (game_hall_position_mismatch_count() > 4) {
       game_hall_position_enter_chaos_restore();
@@ -1555,7 +1645,8 @@ void game_hall_snapshot_last_valid(void) {
   clear_rook_convert();
   s_eq_contra_ms = 0;
   s_hint_n = 0;
-  game_board_set_piece_lifted(false, 0, 0, PIECE_EMPTY);
+  set_piece_lifted_locked(false, 0, 0, PIECE_EMPTY);
+  clear_restore_error_lock();
   capture_in_progress = false;
   memset(s_hint, 0, sizeof(s_hint));
   game_snapshot_publish_hall_empty();
@@ -1675,12 +1766,13 @@ static void service_chaos(void) {
     s_chaos_match_since_ms = now_ms;
   } else if ((uint32_t)(now_ms - s_chaos_match_since_ms) >= HALL_POS_STABLE_MS) {
     exit_chaos_restore();
+    clear_restore_error_lock();
     return;
   }
   game_hall_restore_guide_sync_play();
 }
 
-void game_hall_position_service(void) {
+static void hall_position_service_body(void) {
   uint8_t occ[64];
   uint8_t digest[8];
   chess_move_t legal;
@@ -1829,6 +1921,26 @@ void game_hall_position_service(void) {
   game_hall_consume_idle_repaint_pending(false);
   if (s_class == GAME_HALL_POS_RESTORE) {
     hold_timer();
+  }
+}
+
+void game_hall_position_service(void) {
+  game_hall_pos_class_t before;
+  bool chaos_before;
+  if (s_in_service) {
+    hall_position_service_body();
+    return;
+  }
+  before = s_class;
+  chaos_before = s_chaos_restore;
+  s_pos_dirty = false;
+  hall_position_service_body();
+  if (s_class != before || s_chaos_restore != chaos_before) {
+    s_pos_dirty = true;
+  }
+  if (s_pos_dirty) {
+    s_pos_dirty = false;
+    game_bump_revision_and_notify();
   }
 }
 

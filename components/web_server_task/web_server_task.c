@@ -97,6 +97,7 @@
  */
 
 #include "web_server_task.h"
+#include "ble_task.h"
 #include "cmd_wire.h"
 #include "sdkconfig.h"
 #if CONFIG_CHESS_ENABLE_WEB_SERVER
@@ -763,11 +764,28 @@ static void wifi_ap_user_apply_task(void *arg) {
 typedef struct {
   char ssid[33];
   char password[65];
+  int ws_fd;
+  uint32_t id;
+  bool has_id;
 } wifi_ble_prov_msg_t;
+
+static void prov_result_ack(const wifi_ble_prov_msg_t *m, esp_err_t err) {
+  if (m != NULL && m->ws_fd >= 0) {
+    bool ok = false;
+    const char *code = cmd_wire_ack_code(err, &ok);
+    char body[180];
+    snprintf(body, sizeof(body),
+             "{\"channel\":\"cmd_ack\",\"cmd\":\"wifi_sta_config\",\"id\":%" PRIu32
+             ",\"ok\":%s,\"code\":\"%s\"}",
+             m->has_id ? m->id : 0, ok ? "true" : "false", code);
+    web_ws_send_text_fd(m->ws_fd, body);
+    return;
+  }
+  ble_task_notify_command_result(err, "{\"cmd\":\"wifi_sta_config\"}");
+}
 
 static void wifi_ble_prov_task(void *arg) {
   wifi_ble_prov_msg_t *m = (wifi_ble_prov_msg_t *)arg;
-  const char ack_cmd[] = "{\"cmd\":\"wifi_sta_config\"}";
 
   if (m == NULL) {
     vTaskDelete(NULL);
@@ -778,7 +796,7 @@ static void wifi_ble_prov_task(void *arg) {
   esp_err_t err = wifi_save_config_to_nvs(m->ssid, m->password);
   if (err != ESP_OK) {
     ESP_LOGE(TAG, "BLE wifi_sta_config: NVS save failed %s", esp_err_to_name(err));
-    ble_task_notify_command_result(err, ack_cmd);
+    prov_result_ack(m, err);
     free(m);
     vTaskDelete(NULL);
     return;
@@ -791,7 +809,7 @@ static void wifi_ble_prov_task(void *arg) {
   } else {
     ESP_LOGW(TAG, "BLE wifi_sta_config: connect failed %s", esp_err_to_name(err));
   }
-  ble_task_notify_command_result(err, ack_cmd);
+  prov_result_ack(m, err);
   free(m);
   vTaskDelete(NULL);
 }
@@ -799,7 +817,26 @@ static void wifi_ble_prov_task(void *arg) {
 typedef struct {
   uint32_t id;
   bool has_id;
+  int ws_fd;
 } survey_ack_meta_t;
+
+static void survey_ack(const survey_ack_meta_t *meta, const char *json) {
+  if (json == NULL) {
+    return;
+  }
+  if (meta != NULL && meta->ws_fd >= 0) {
+    char stacked[1024];
+    const char *out = json;
+    if (meta->has_id && json[0] == '{' &&
+        cmd_wire_prefix_id(stacked, sizeof(stacked), json, meta->id, true)) {
+      out = stacked;
+    }
+    web_ws_send_text_fd(meta->ws_fd, out);
+    return;
+  }
+  cmd_wire_notify_with_id(json, meta != NULL ? meta->id : 0,
+                          meta != NULL && meta->has_id);
+}
 
 /** BLE wifi_survey: active scan of the surroundings, result via cmd_ack JSON (encrypted link). */
 static void wifi_ble_survey_task(void *arg) {
@@ -824,10 +861,9 @@ static void wifi_ble_survey_task(void *arg) {
   wifi_ap_record_t *records =
       (wifi_ap_record_t *)get_shared_buffer(rec_bytes);
   if (records == NULL) {
-    cmd_wire_notify_with_id(
-        "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"pool_busy\","
-        "\"cmd\":\"wifi_survey\",\"message\":\"buffer_pool\"}",
-        meta.id, meta.has_id);
+    survey_ack(&meta,
+               "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"pool_busy\","
+               "\"cmd\":\"wifi_survey\",\"message\":\"buffer_pool\"}");
     vTaskDelete(NULL);
     return;
   }
@@ -846,7 +882,7 @@ static void wifi_ble_survey_task(void *arg) {
              "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"scan_failed\","
              "\"cmd\":\"wifi_survey\",\"message\":\"scan_start\",\"esp\":%d}",
              (int)err);
-    cmd_wire_notify_with_id(buf, meta.id, meta.has_id);
+    survey_ack(&meta, buf);
     (void)release_shared_buffer((char *)records);
     vTaskDelete(NULL);
     return;
@@ -859,7 +895,7 @@ static void wifi_ble_survey_task(void *arg) {
              "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"scan_failed\","
              "\"cmd\":\"wifi_survey\",\"message\":\"get_ap_records\",\"esp\":%d}",
              (int)err);
-    cmd_wire_notify_with_id(buf, meta.id, meta.has_id);
+    survey_ack(&meta, buf);
     (void)release_shared_buffer((char *)records);
     vTaskDelete(NULL);
     return;
@@ -911,10 +947,9 @@ static void wifi_ble_survey_task(void *arg) {
 
   cJSON *root = cJSON_CreateObject();
   if (root == NULL) {
-    cmd_wire_notify_with_id(
-        "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"json\","
-        "\"cmd\":\"wifi_survey\",\"message\":\"root\",\"esp\":-1}",
-        meta.id, meta.has_id);
+    survey_ack(&meta,
+               "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"json\","
+               "\"cmd\":\"wifi_survey\",\"message\":\"root\",\"esp\":-1}");
     (void)release_shared_buffer((char *)records);
     vTaskDelete(NULL);
     return;
@@ -926,15 +961,19 @@ static void wifi_ble_survey_task(void *arg) {
   cJSON *arr = cJSON_CreateArray();
   if (arr == NULL) {
     cJSON_Delete(root);
-    cmd_wire_notify_with_id(
-        "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"json\","
-        "\"cmd\":\"wifi_survey\",\"message\":\"array\",\"esp\":-1}",
-        meta.id, meta.has_id);
+    survey_ack(&meta,
+               "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"json\","
+               "\"cmd\":\"wifi_survey\",\"message\":\"array\",\"esp\":-1}");
     (void)release_shared_buffer((char *)records);
     vTaskDelete(NULL);
     return;
   }
+  size_t survey_bytes = 160;
   for (int i = 0; i < out_n; i++) {
+    size_t add = strlen(uniq[i].ssid) + 28;
+    if (survey_bytes + add > 900) {
+      break;
+    }
     cJSON *o = cJSON_CreateObject();
     if (o == NULL) {
       continue;
@@ -942,21 +981,21 @@ static void wifi_ble_survey_task(void *arg) {
     cJSON_AddStringToObject(o, "ssid", uniq[i].ssid);
     cJSON_AddNumberToObject(o, "rssi", uniq[i].rssi);
     cJSON_AddItemToArray(arr, o);
+    survey_bytes += add;
   }
   cJSON_AddItemToObject(root, "networks", arr);
 
   char *printed = cJSON_PrintUnformatted(root);
   cJSON_Delete(root);
   if (printed == NULL) {
-    cmd_wire_notify_with_id(
-        "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"json\","
-        "\"cmd\":\"wifi_survey\",\"message\":\"print\",\"esp\":-1}",
-        meta.id, meta.has_id);
+    survey_ack(&meta,
+               "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"json\","
+               "\"cmd\":\"wifi_survey\",\"message\":\"print\",\"esp\":-1}");
     (void)release_shared_buffer((char *)records);
     vTaskDelete(NULL);
     return;
   }
-  cmd_wire_notify_with_id(printed, meta.id, meta.has_id);
+  survey_ack(&meta, printed);
   cJSON_free(printed);
   (void)release_shared_buffer((char *)records);
   vTaskDelete(NULL);
@@ -1562,6 +1601,30 @@ static esp_err_t wifi_sta_save_blocked_octets_csv(const char *csv_in) {
  * - Connecting and disconnecting the STA to the WiFi network
  * - Get IP address for STA
  */
+void web_server_note_ble_link(void) {
+  wifi_ps_type_t mode = WIFI_PS_NONE;
+  if (ble_task_link_up()) {
+    mode = WIFI_PS_MIN_MODEM;
+  } else if (!sta_connected) {
+    return;
+  }
+  esp_err_t ps = esp_wifi_set_ps(mode);
+#if CONFIG_ESP_COEX_SW_COEXIST_ENABLE
+  const int sw_coex = 1;
+#else
+  const int sw_coex = 0;
+#endif
+  if (ps != ESP_OK) {
+    ESP_LOGW(TAG, "wifi ps %s failed: %s (ble=%d sw_coex=%d)",
+             mode == WIFI_PS_NONE ? "NONE" : "MIN_MODEM", esp_err_to_name(ps),
+             (int)ble_task_link_up(), sw_coex);
+    return;
+  }
+  ESP_LOGI(TAG, "wifi ps %s (ble=%d sw_coex=%d)",
+           mode == WIFI_PS_NONE ? "NONE" : "MIN_MODEM", (int)ble_task_link_up(),
+           sw_coex);
+}
+
 static void wifi_event_handler(void *arg, esp_event_base_t event_base,
                                int32_t event_id, void *event_data) {
   // AP events - connection of the client to the hotspot
@@ -1639,11 +1702,9 @@ static void wifi_event_handler(void *arg, esp_event_base_t event_base,
     sta_connected = true;
     sta_connecting = false;
     sta_reconnect_delay_ms = STA_RECONNECT_DELAY_MIN_MS; // Reset backoff
-    /* Modem sleep drops the MQTT keepalive and the broker aborts the socket. */
-    esp_err_t ps = esp_wifi_set_ps(WIFI_PS_NONE);
-    if (ps != ESP_OK) {
-      ESP_LOGW(TAG, "STA: wifi power save off failed: %s", esp_err_to_name(ps));
-    }
+    /* NONE keeps MQTT alive. An active BLE link uses MIN_MODEM so the C6
+     * coexistence scheduler is not starved (CONFIG_ESP_COEX_SW_COEXIST_ENABLE). */
+    web_server_note_ble_link();
     czechmate_mdns_refresh_sta_txt();
     ble_task_push_network_info(); // Notify BLE clients about new IP
   } else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_LOST_IP) {
@@ -1742,6 +1803,11 @@ esp_err_t wifi_get_sta_status_json(char *buffer, size_t buffer_size) {
       (unsigned long long)(esp_timer_get_time() / 1000000ULL);
   const unsigned long cpu_mhz = (unsigned long)(esp_clk_cpu_freq() / 1000000);
   const unsigned tasks_count = (unsigned)uxTaskGetNumberOfTasks();
+  int ble_rssi = 0;
+  int ble_interval_hundredths = 0;
+  uint32_t ble_drops = 0;
+  ble_task_link_quality(&ble_rssi, &ble_interval_hundredths, &ble_drops);
+  const unsigned long ws_drops = (unsigned long)web_ws_drop_count();
 
   int len = snprintf(
       buffer, buffer_size,
@@ -1762,7 +1828,11 @@ esp_err_t wifi_get_sta_status_json(char *buffer, size_t buffer_size) {
       "\"min_free_heap\":%lu,"
       "\"uptime_sec\":%llu,"
       "\"cpu_mhz\":%lu,"
-      "\"tasks_count\":%u"
+      "\"tasks_count\":%u,"
+      "\"ble_rssi\":%d,"
+      "\"ble_interval_ms\":%d.%02d,"
+      "\"ble_drops\":%lu,"
+      "\"ws_drops\":%lu"
       "}",
       wifi_ap_ssid_effective, ap_ip_out, ap_clients_out,
       ap_on ? "true" : "false",
@@ -1772,7 +1842,9 @@ esp_err_t wifi_get_sta_status_json(char *buffer, size_t buffer_size) {
       blk_csv,
       mdns_host,
       web_locked ? "true" : "false",
-      free_heap, min_free_heap, uptime_sec, cpu_mhz, tasks_count);
+      free_heap, min_free_heap, uptime_sec, cpu_mhz, tasks_count,
+      ble_rssi, ble_interval_hundredths / 100, ble_interval_hundredths % 100,
+      (unsigned long)ble_drops, ws_drops);
 
   if (len < 0 || len >= (int)buffer_size) {
     ESP_LOGE(TAG, "Failed to create WiFi status JSON (buffer too small)");
@@ -2066,6 +2138,7 @@ bool web_server_ble_extract_cmd_for_ack(const char *json, char *cmd_out,
 
 
 static bool s_ble_dispatch_custom_ack_sent;
+static SemaphoreHandle_t s_cmd_dispatch_lock;
 
 bool web_server_ble_dispatch_custom_ack_was_sent(void) {
   return s_ble_dispatch_custom_ack_sent;
@@ -2092,12 +2165,15 @@ static void ble_dispatch_ack_needs_encryption(const char *cmd_literal) {
   s_ble_dispatch_custom_ack_sent = true;
 }
 
-esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
+static esp_err_t web_server_command_dispatch_impl(const char *json,
+                                                   size_t json_len,
+                                                   bool ble_smp_gate, int ws_fd) {
   s_ble_dispatch_custom_ack_sent = false;
+  cmd_wire_set_ack_fd(ws_fd);
   if (json == NULL || json_len == 0) {
     return ESP_ERR_INVALID_ARG;
   }
-  char buf[768];
+  static char buf[1024];
   size_t n = json_len < sizeof(buf) - 1 ? json_len : sizeof(buf) - 1;
   memcpy(buf, json, n);
   buf[n] = '\0';
@@ -2123,7 +2199,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return ESP_OK;
   }
   if (strcmp(cmd, "ota_start") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE ota_start: encrypted link required");
       ble_dispatch_ack_needs_encryption("ota_start");
       return ESP_ERR_INVALID_STATE;
@@ -2150,7 +2226,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return ota_err;
   }
   if (strcmp(cmd, "ota_ble_begin") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE ota_ble_begin: encrypted link required");
       ble_dispatch_ack_needs_encryption("ota_ble_begin");
       return ESP_ERR_INVALID_STATE;
@@ -2180,7 +2256,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return e;
   }
   if (strcmp(cmd, "ota_ble_abort") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE ota_ble_abort: encrypted link required");
       ble_dispatch_ack_needs_encryption("ota_ble_abort");
       return ESP_ERR_INVALID_STATE;
@@ -2193,7 +2269,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return e;
   }
   if (strcmp(cmd, "ota_ble_status") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE ota_ble_status: encrypted link required");
       ble_dispatch_ack_needs_encryption("ota_ble_status");
       return ESP_ERR_INVALID_STATE;
@@ -2209,7 +2285,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return ESP_OK;
   }
   if (strcmp(cmd, "factory_reset") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE factory_reset: encrypted link required");
       ble_dispatch_ack_needs_encryption("factory_reset");
       return ESP_ERR_INVALID_STATE;
@@ -2222,7 +2298,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return factory_reset_schedule();
   }
   if (strcmp(cmd, "wifi_survey") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE wifi_survey: encrypted link required");
       ble_dispatch_ack_needs_encryption("wifi_survey");
       return ESP_ERR_INVALID_STATE;
@@ -2232,6 +2308,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
       return ESP_ERR_NO_MEM;
     }
     cmd_wire_copy_request_id(&meta->id, &meta->has_id);
+    meta->ws_fd = cmd_wire_ack_fd();
     BaseType_t ok =
         xTaskCreate(wifi_ble_survey_task, "wifi_survey", 8192, meta, 5, NULL);
     if (ok != pdPASS) {
@@ -2244,7 +2321,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return ESP_OK;
   }
   if (strcmp(cmd, "wifi_sta_config") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE wifi_sta_config: encrypted link required");
       ble_dispatch_ack_needs_encryption("wifi_sta_config");
       return ESP_ERR_INVALID_STATE;
@@ -2281,6 +2358,8 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     }
     strncpy(msg->ssid, sj->valuestring, sizeof(msg->ssid) - 1);
     strncpy(msg->password, pwd, sizeof(msg->password) - 1);
+    msg->ws_fd = cmd_wire_ack_fd();
+    cmd_wire_copy_request_id(&msg->id, &msg->has_id);
     cJSON_Delete(root);
 
     BaseType_t ok =
@@ -2294,7 +2373,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return ESP_OK;
   }
   if (strcmp(cmd, "wifi_sta_ip_block") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE wifi_sta_ip_block: encrypted link required");
       ble_dispatch_ack_needs_encryption("wifi_sta_ip_block");
       return ESP_ERR_INVALID_STATE;
@@ -2322,7 +2401,7 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
     return ESP_OK;
   }
   if (strcmp(cmd, "wifi_ap_set") == 0) {
-    if (!ble_task_conn_is_encrypted()) {
+    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
       ESP_LOGW(TAG, "BLE wifi_ap_set: encrypted link required");
       ble_dispatch_ack_needs_encryption("wifi_ap_set");
       return ESP_ERR_INVALID_STATE;
@@ -2495,6 +2574,34 @@ esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
 
   ESP_LOGW(TAG, "BLE JSON: unknown cmd \"%s\"", cmd);
   return ESP_ERR_NOT_SUPPORTED;
+}
+
+static esp_err_t web_server_command_dispatch_locked(const char *json,
+                                                    size_t json_len,
+                                                    bool ble_smp_gate,
+                                                    int ws_fd) {
+  if (s_cmd_dispatch_lock == NULL) {
+    s_cmd_dispatch_lock = xSemaphoreCreateMutex();
+  }
+  if (s_cmd_dispatch_lock != NULL &&
+      xSemaphoreTake(s_cmd_dispatch_lock, pdMS_TO_TICKS(3000)) != pdTRUE) {
+    return ESP_ERR_TIMEOUT;
+  }
+  esp_err_t err =
+      web_server_command_dispatch_impl(json, json_len, ble_smp_gate, ws_fd);
+  if (s_cmd_dispatch_lock != NULL) {
+    xSemaphoreGive(s_cmd_dispatch_lock);
+  }
+  return err;
+}
+
+esp_err_t web_server_ble_command_dispatch(const char *json, size_t json_len) {
+  return web_server_command_dispatch_locked(json, json_len, true, -1);
+}
+
+esp_err_t web_server_ws_command_dispatch(const char *json, size_t json_len,
+                                         int ws_fd) {
+  return web_server_command_dispatch_locked(json, json_len, false, ws_fd);
 }
 
 static void czechmate_push_ble_ready(size_t len) {
@@ -2671,11 +2778,20 @@ void web_server_process_snapshot_notify_queue(void) {
   while (xQueueReceive(snapshot_notify_queue, &ping, 0) == pdTRUE) {
     s_snap_pending = true;
   }
+  TickType_t now = xTaskGetTickCount();
+  static uint32_t s_snap_sent_rev;
+  uint32_t rev = game_get_state_revision();
+  bool rev_changed = (rev != s_snap_sent_rev);
+  /* Quiet keepalive when nothing else asked for a snapshot. */
+  if (!s_snap_pending && s_snap_last_send != 0 &&
+      (now - s_snap_last_send) >= pdMS_TO_TICKS(3000)) {
+    s_snap_pending = true;
+  }
   if (!s_snap_pending) {
     return;
   }
-  TickType_t now = xTaskGetTickCount();
-  if (s_snap_last_send != 0 && (now - s_snap_last_send) < pdMS_TO_TICKS(250)) {
+  if (!rev_changed && s_snap_last_send != 0 &&
+      (now - s_snap_last_send) < pdMS_TO_TICKS(250)) {
     return;
   }
   /* Snapshot + WS sending can block for a long time (httpd send timeout) — no
@@ -2709,6 +2825,7 @@ void web_server_process_snapshot_notify_queue(void) {
   web_snapshot_buffer_release();
   s_snap_pending = false;
   s_snap_last_send = now;
+  s_snap_sent_rev = game_get_state_revision();
 }
 
 /** Strong implementation — overrides weak from game_hooks (WS + BLE, independent of

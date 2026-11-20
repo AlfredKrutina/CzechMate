@@ -78,10 +78,10 @@ static const char *TAG = "FREERTOS_CHESS";
 // QueueHandle_t led_command_queue = NULL;  //  REMOVED: Queue hell eliminated
 // QueueHandle_t led_status_queue = NULL;   //  REMOVED: Queue hell eliminated
 
-// Matrix event queues
-QueueHandle_t squares_event_queue = NULL;
+// Matrix command queue (squares_task reads scan/reset/test commands).
+// squares_event_queue and squares_response_queue were unused: hall events
+// go through game_submit(), and nothing ever read the response queue.
 QueueHandle_t squares_command_queue = NULL;
-QueueHandle_t squares_response_queue = NULL;
 
 // Button event queues
 QueueHandle_t button_event_queue = NULL;
@@ -94,10 +94,6 @@ QueueHandle_t uart_response_queue = NULL;
 // Game control queues
 QueueHandle_t game_command_queue = NULL;
 
-// Animation control queues
-QueueHandle_t animation_command_queue = NULL;
-QueueHandle_t animation_status_queue = NULL;
-
 // Screen saver control queues
 QueueHandle_t screen_saver_command_queue = NULL;
 QueueHandle_t screen_saver_status_queue = NULL;
@@ -106,8 +102,8 @@ QueueHandle_t screen_saver_status_queue = NULL;
 // QueueHandle_t matter_command_queue = NULL;
 // extern QueueHandle_t matter_status_queue;
 
-// Web server control queues
-QueueHandle_t web_command_queue = NULL;
+// Web server control queues.
+// web_command_queue was created but never sent or received.
 extern QueueHandle_t web_server_command_queue;
 extern QueueHandle_t web_server_status_queue;
 
@@ -408,20 +404,12 @@ esp_err_t chess_create_queues(void) {
   ESP_LOGI(TAG, "✅ LED system simplified. Free heap: %" PRIu32 " bytes",
            esp_get_free_heap_size());
 
-  // Matrix event queues
+  // Matrix command queue only. Event/response queues had no live consumer.
   ESP_LOGI(TAG, "🔄 Creating Matrix queues...");
-  ESP_LOGI(TAG, "  - Matrix Event Queue: %d items × %zu bytes",
-           SQUARES_QUEUE_SIZE, sizeof(squares_event_t));
-  SAFE_CREATE_QUEUE(squares_event_queue, SQUARES_QUEUE_SIZE,
-                    sizeof(squares_event_t), "Matrix Event Queue");
   ESP_LOGI(TAG, "  - Matrix Command Queue: %d items × %zu bytes",
            SQUARES_QUEUE_SIZE, sizeof(uint8_t));
   SAFE_CREATE_QUEUE(squares_command_queue, SQUARES_QUEUE_SIZE, sizeof(uint8_t),
                     "Matrix Command Queue");
-  ESP_LOGI(TAG, "  - Matrix Response Queue: %d items × %zu bytes",
-           SQUARES_QUEUE_SIZE, sizeof(game_response_t));
-  SAFE_CREATE_QUEUE(squares_response_queue, SQUARES_QUEUE_SIZE,
-                    sizeof(game_response_t), "Matrix Response Queue");
   ESP_LOGI(TAG, "✅ Matrix queues created. Free heap: %" PRIu32 " bytes",
            esp_get_free_heap_size());
 
@@ -500,18 +488,7 @@ esp_err_t chess_create_queues(void) {
     ESP_LOGI(TAG, "✓ Static queue: Game Event Queue");
   }
 
-  // Animation control queues
-  ESP_LOGI(TAG, "🔄 Creating Animation queues...");
-  ESP_LOGI(TAG, "  - Animation Command Queue: %d items × %zu bytes",
-           ANIMATION_QUEUE_SIZE, sizeof(led_command_t));
-  SAFE_CREATE_QUEUE(animation_command_queue, ANIMATION_QUEUE_SIZE,
-                    sizeof(led_command_t), "Animation Command Queue");
-  ESP_LOGI(TAG, "  - Animation Status Queue: %d items × %zu bytes",
-           ANIMATION_QUEUE_SIZE, sizeof(esp_err_t));
-  SAFE_CREATE_QUEUE(animation_status_queue, ANIMATION_QUEUE_SIZE,
-                    sizeof(esp_err_t), "Animation Status Queue");
-  ESP_LOGI(TAG, "✅ Animation queues created. Free heap: %" PRIu32 " bytes",
-           esp_get_free_heap_size());
+  // Animation command/status queues removed with the legacy animation_task.
 
   // Screen saver control queues
   ESP_LOGI(TAG, "🔄 Creating Screen Saver queues...");
@@ -540,10 +517,6 @@ esp_err_t chess_create_queues(void) {
 
   // Web server control queues
   ESP_LOGI(TAG, "🔄 Creating Web Server queues...");
-  ESP_LOGI(TAG, "  - Web Command Queue: %d items × %zu bytes",
-           WEB_SERVER_QUEUE_SIZE, sizeof(uint8_t));
-  SAFE_CREATE_QUEUE(web_command_queue, WEB_SERVER_QUEUE_SIZE, sizeof(uint8_t),
-                    "Web Command Queue");
   ESP_LOGI(TAG, "  - Web Server Command Queue: %d items × %zu bytes",
            WEB_SERVER_QUEUE_SIZE, sizeof(uint8_t));
   SAFE_CREATE_QUEUE(web_server_command_queue, WEB_SERVER_QUEUE_SIZE,
@@ -574,12 +547,10 @@ esp_err_t chess_create_queues(void) {
   ESP_LOGI(TAG, "========================================");
 
   bool queues_ok =
-      squares_event_queue && squares_command_queue && squares_response_queue &&
-      button_event_queue && button_command_queue && uart_command_queue &&
-      uart_response_queue && game_command_queue &&
-      animation_command_queue && animation_status_queue &&
+      squares_command_queue && button_event_queue && button_command_queue &&
+      uart_command_queue && uart_response_queue && game_command_queue &&
       screen_saver_command_queue && screen_saver_status_queue &&
-      web_command_queue && web_server_command_queue && web_server_status_queue;
+      web_server_command_queue && web_server_status_queue;
 #if CONFIG_CHESS_ENABLE_TEST_TASK
   queues_ok = queues_ok && test_command_queue;
 #endif
@@ -1158,29 +1129,8 @@ esp_err_t chess_led_button_feedback(uint8_t button_id, bool available) {
 }
 
 esp_err_t chess_squares_scan(void) {
-  // In simulation mode, simulate matrix scanning
+  /* Simulation stub. Live hall events enter the game through game_submit(). */
   ESP_LOGI(TAG, "Matrix Scan: Simulating 8x8 reed switch matrix");
-
-  // Simulate some matrix events
-  static uint32_t scan_count = 0;
-  scan_count++;
-
-  if (scan_count % 10 == 0) { // Every 10th scan
-    // Simulate a piece move
-    squares_event_t event = {.type = SQUARES_EVENT_MOVE_DETECTED,
-                            .from_square = (scan_count / 10) % 64,
-                            .to_square = ((scan_count / 10) + 1) % 64,
-                            .piece_type = (scan_count / 10) % 6 + 1,
-                            .timestamp = esp_timer_get_time() / 1000};
-
-    if (squares_event_queue != NULL) {
-      if (xQueueSend(squares_event_queue, &event, pdMS_TO_TICKS(100)) !=
-          pdTRUE) {
-        ESP_LOGW(TAG, "Failed to send matrix event to queue");
-      }
-    }
-  }
-
   return ESP_OK;
 }
 

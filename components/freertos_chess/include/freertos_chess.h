@@ -313,12 +313,8 @@ static inline bool chess_gpio_pin_is_stm32_nrst_output(int gpio_num) {
 // LED control queues - REMOVED: Prime LED calls are used instead
 // extern QueueHandle_t led_command_queue;  //  REMOVED: Queue hell eliminated
 // extern QueueHandle_t led_status_queue;   //  REMOVED: Queue hell eliminated
-/** @brief Queue for event matrix (piece lifted/placed) */
-extern QueueHandle_t squares_event_queue;
 /** @brief Queue for matrix commands (scan, reset, test) */
 extern QueueHandle_t squares_command_queue;
-/** @brief Queue for the response matrix (responses from the system) */
-extern QueueHandle_t squares_response_queue;
 /** @brief Queue for button events (press, release, long press) */
 extern QueueHandle_t button_event_queue;
 /** @brief Queue for button commands (reset, status, test) */
@@ -331,10 +327,6 @@ extern QueueHandle_t uart_response_queue;
 extern QueueHandle_t game_command_queue;
 /** @brief Session events for led_task (see game_events.h) */
 extern QueueHandle_t game_event_queue;
-/** @brief Queue for animation commands (start, stop, pause) */
-extern QueueHandle_t animation_command_queue;
-/** @brief Fronta pro animation status (stav animaci) */
-extern QueueHandle_t animation_status_queue;
 /** @brief Queue for screen saver commands (activate, deactivate) */
 extern QueueHandle_t screen_saver_command_queue;
 /** @brief Fronta pro screen saver status (stav screen saveru) */
@@ -343,8 +335,6 @@ extern QueueHandle_t screen_saver_status_queue;
 extern QueueHandle_t matter_command_queue;
 /** @brief Queue for matter status (DISABLED - Matter is not needed) */
 extern QueueHandle_t matter_status_queue;
-/** @brief Queue for web commands (start, stop, config) */
-extern QueueHandle_t web_command_queue;
 /** @brief Queue for web server commands (HTTP requests) */
 extern QueueHandle_t web_server_command_queue;
 /** @brief Fronta pro web server status (server state) */
@@ -626,8 +616,6 @@ extern TaskHandle_t button_task_handle;
 extern TaskHandle_t uart_task_handle;
 /** @brief Handle pro Game task */
 extern TaskHandle_t game_task_handle;
-/** @brief Handle pro Animation task */
-extern TaskHandle_t animation_task_handle;
 /** @brief Handle pro Screen Saver task */
 extern TaskHandle_t screen_saver_task_handle;
 /** @brief Handle pro Test task */
