@@ -1,4 +1,3 @@
-
 /**
  * @file game_task.c
  * @brief Game Task - chess logic and game-state management
@@ -54,7 +53,10 @@
  * - game_command_queue -> Commands from game_submit() (web, BLE, squares, main)
  *
  * QUEUES - Sending responses:
- * - response_queue -> Replies to commands (status, board...)
+ * - response_queue -> Replies to commands (status, board...). Text is copied
+ *   into `game_response_t.data` (63 bytes); longer stack buffers are truncated.
+ * @warning `suggestion_gives_check` applies a promotion with `POS_PROMO_NONE`,
+ * so the side does not change and a promotion that gives check is missed.
  * - game_event_queue -> LED scenes for led_task (game_task does not write the strip)
  *
  * MUTEXES - Protecting shared resources:
@@ -454,9 +456,9 @@ bool game_get_starting_position_check(void) {
 // ============================================================================
 
 /**
- * @brief Pesce graduation status
+ * @brief Promotion status
  *
- * Monitors whether graduation is possible and where the graduation dog is located.
+ * Monitors whether a promotion is waiting and which square holds the pawn.
  * It is used for controlling the LED indication of the buttons and processing the button event.
  */
 
@@ -988,6 +990,8 @@ void game_event_publish_lift_hints(uint8_t lift_sq) {
   if (lift_sq >= 64) {
     return;
   }
+  /* Lamp-off used to hide this frame until a late refresh painted it after the drop. */
+  game_led_wake_for_lift();
   if (game_led_guidance_show_destinations()) {
     valid_moves =
         game_get_available_moves(row, col, s_move_suggestions, 64);
@@ -1041,6 +1045,7 @@ void game_event_publish_lift_hints(uint8_t lift_sq) {
     }
   }
   game_event_post_pixels(s_lift_hint_pixels, n, NULL, 0, 0, false, lift_sq);
+  game_led_wake_commit_pending();
 }
 
 void game_show_move_suggestions(uint8_t row, uint8_t col) {
@@ -1112,6 +1117,11 @@ void game_show_move_suggestions(uint8_t row, uint8_t col) {
   }
 }
 
+/**
+ * @brief Return true when the move leaves the opponent in check. A promoting pawn is applied with POS_PROMO_NONE, so the side does not change and a promotion check is missed.
+ * @warning Promotion uses `POS_PROMO_NONE`, so a check is not detected.
+ * @note Called from `game_task`.
+ */
 static bool suggestion_gives_check(uint8_t from_row, uint8_t from_col,
                                    uint8_t to_row, uint8_t to_col,
                                    piece_t piece) {
@@ -1734,15 +1744,30 @@ void game_trigger_victory_animation(player_t winner) {
  * @brief Reset error recovery state completely
  */
 void game_reset_error_recovery_state(void) {
-  (*game_state_error_recovery_state()).has_invalid_piece = false;
-  (*game_state_error_recovery_state()).waiting_for_move_correction = false;
-  (*game_state_error_recovery_state()).error_count = 0;
-  (*game_state_error_recovery_state()).invalid_row = 0;
-  (*game_state_error_recovery_state()).invalid_col = 0;
-  (*game_state_error_recovery_state()).original_valid_row = 0;
-  (*game_state_error_recovery_state()).original_valid_col = 0;
-  (*game_state_error_recovery_state()).piece_type = PIECE_EMPTY;
+  game_task_error_recovery_t *er = game_state_error_recovery_state();
+  bool paused = game_timer_paused_by_error_recovery();
+  bool was = er->waiting_for_move_correction || paused ||
+             current_game_state == GAME_STATE_ERROR_RECOVERY ||
+             current_game_state == GAME_STATE_WAITING_FOR_RETURN;
+  er->has_invalid_piece = false;
+  er->waiting_for_move_correction = false;
+  er->error_count = 0;
+  er->invalid_row = 0;
+  er->invalid_col = 0;
+  er->original_valid_row = 0;
+  er->original_valid_col = 0;
+  er->piece_type = PIECE_EMPTY;
 
+  game_timer_resume_after_error_recovery();
+  if (current_game_state == GAME_STATE_ERROR_RECOVERY ||
+      current_game_state == GAME_STATE_WAITING_FOR_RETURN) {
+    current_game_state = GAME_STATE_ACTIVE;
+    game_active = true;
+  }
+  /* Resume bumps only when the clock was actually paused. */
+  if (was && !paused) {
+    game_bump_revision_and_notify();
+  }
   ESP_LOGI(TAG, "✅ Error recovery state reset");
 }
 
@@ -2014,20 +2039,34 @@ void game_task_start(void *pvParameters) {
     if (current_game_state == GAME_STATE_WAITING_FOR_BOARD_SETUP) {
       // If monitoring of the initial position is switched off, we go directly to ACTIVE
       bool fen_setup = game_is_fen_setup_pending();
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+      /* Same snapshot as the button path. Do not wait for readings_usable
+       * or a matrix edge; a matching rank pattern is the start position. */
+      bool should_check_position = true;
+      bool position_ok = fen_setup ? game_physical_matches_logical_board()
+                                   : game_is_board_in_starting_position();
+#else
       bool should_check_position = starting_position_check_enabled;
       bool position_ok = fen_setup
                              ? game_physical_matches_logical_board()
                              : (should_check_position
                                     ? game_is_board_in_starting_position()
                                     : true);
+#endif
       bool sensors_ready = game_snapshot_sensors_ready();
       
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+      if (position_ok) {
+#else
       if (sensors_ready && position_ok) {
+#endif
         if (fen_setup) {
           game_clear_fen_setup_pending();
         }
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
         game_force_clear_squares_guard();
+        game_hall_restore_guide_end_for_play();
+        game_led_wake_output();
 #endif
         // The board is ready (or guarding is off) - activate the game
         current_game_state = GAME_STATE_ACTIVE;
@@ -2072,6 +2111,8 @@ void game_task_start(void *pvParameters) {
           game_squares_guard_check_resync_after_restore();
           if (game_is_squares_guard_active()) {
             game_squares_guard_render_leds();
+          } else if (fen_setup) {
+            (void)game_hall_restore_guide_show_target();
           } else {
             game_show_missing_pieces_led();
           }

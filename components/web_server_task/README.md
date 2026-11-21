@@ -18,4 +18,4 @@ Game writes (`POST /api/move`, a command frame on `/ws`) require `Authorization:
 | POST | `/api/game/puzzle` | `{"action":"load","fen":"…","solution":["e2e4",…]}`, or `start`, `cancel` (`prepare` and `hint` still accepted). At most 12 plies. `start` on a mismatched matrix is 409 `physical_mismatch`. |
 | POST | `/api/game/resign` | `{"side":"white"}` or `{"side":"black"}`. 409 when no game is running, or puzzle / opening / setup owns the board, or the side is not on move. |
 
-BLE uses the same JSON with `"cmd":"puzzle"` or `"cmd":"resign"`. Czech behaviour note: [context/app/deska-a-aplikace.md](../../context/app/deska-a-aplikace.md).
+BLE uses the same JSON with `"cmd":"puzzle"` or `"cmd":"resign"`. The old Czech note now lives at `kos/docs_outdated/context/app/deska-a-aplikace.md`.

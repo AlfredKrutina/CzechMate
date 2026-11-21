@@ -4,6 +4,8 @@
  *
  * Hall only. board[][] stays the last legal position. Moves, takeback, and
  * restore are decided from that diff. Pickup and drop events do not commit.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Last legal position compared with the live Hall snapshot.
  */
 #ifndef GAME_HALL_POSITION_H
 #define GAME_HALL_POSITION_H
@@ -79,6 +81,13 @@ void game_hall_position_enter_chaos_restore(void);
 /** True while the scramble guide is waiting for the last legal position. */
 bool game_hall_position_in_chaos_restore(void);
 
+/** User clock command owns the pause. Do not resume it when a takeback hold ends. */
+void game_hall_note_user_clock_control(void);
+
 #endif /* CONFIG_CHESS_MATRIX_INPUT_I2C_HALL */
+
+#ifndef CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+static inline void game_hall_note_user_clock_control(void) {}
+#endif
 
 #endif /* GAME_HALL_POSITION_H */

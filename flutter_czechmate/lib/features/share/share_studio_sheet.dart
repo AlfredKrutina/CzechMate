@@ -1,29 +1,70 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/localization/context_l10n.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/fen_board_parser.dart';
+import '../game/report/export_board_preview.dart';
+import 'game_gif_exporter.dart';
 import 'game_share_metrics.dart';
+import 'share_pgn.dart';
 
-/// Swipeable Strava-style cards. Poster is 9:16, the others are 4:5.
+/// Swipeable Strava-style cards. Aspect is chosen separately.
 enum ShareCardTemplate { glass, obsidian, editorial, poster }
+
+/// Feed, portrait, or story frame for the share card and the replay.
+enum ShareCardAspect { square, portrait, story }
 
 /// Blocks the player can hide before the PNG export.
 enum ShareCardToggle {
+  /// The result and ECO value.
+  ///
+  /// One case of `ShareCardToggle`.
   resultAndEco,
+  /// The Elo and accuracy value.
+  ///
+  /// One case of `ShareCardToggle`.
   eloAndAccuracy,
+  /// The eval graph value.
+  ///
+  /// One case of `ShareCardToggle`.
   evalGraph,
+  /// The final position value.
+  ///
+  /// One case of `ShareCardToggle`.
   finalPosition,
+  /// The highlights value.
+  ///
+  /// One case of `ShareCardToggle`.
   highlights,
+  /// The time and length value.
+  ///
+  /// One case of `ShareCardToggle`.
   timeAndLength,
+  /// The watermark value.
+  ///
+  /// One case of `ShareCardToggle`.
   watermark,
 }
 
+/// Share game summary.
+///
+/// Public operations include `ShareGameSummary`.
 class ShareGameSummary {
+  /// Creates a `ShareGameSummary`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [whiteName],
+  /// [blackName], [result], [eco], [openingName], [timeControl], and 2 more
+  /// arguments.
   const ShareGameSummary({
     required this.whiteName,
     required this.blackName,
@@ -33,20 +74,93 @@ class ShareGameSummary {
     required this.timeControl,
     required this.length,
     required this.finalFen,
+    this.dateLabel = '',
+    this.pgnDate = '',
+    this.reasonLabel = '',
+    this.resultCode = '',
+    this.sans = const [],
+    this.whiteClock = '',
+    this.blackClock = '',
+    this.whiteCaptured = '',
+    this.blackCaptured = '',
+    this.lastFrom,
+    this.lastTo,
   });
 
+  /// The white name.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String whiteName;
+  /// The black name.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String blackName;
+  /// The result.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String result;
+  /// The ECO.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String eco;
+  /// The opening name.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String openingName;
+  /// The time control.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String timeControl;
+  /// The length.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Duration`.
   final Duration length;
+  /// The final FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String finalFen;
+
+  /// Local date, or empty.
+  final String dateLabel;
+
+  /// PGN `YYYY.MM.DD`, or empty.
+  final String pgnDate;
+
+  /// Localized end reason, such as mat or resignation.
+  final String reasonLabel;
+
+  /// `1-0`, `0-1`, `1/2-1/2`, or `*`.
+  final String resultCode;
+
+  /// SAN or UCI plies in order.
+  final List<String> sans;
+
+  /// Remaining white time, `m:ss`.
+  final String whiteClock;
+
+  /// Remaining black time, `m:ss`.
+  final String blackClock;
+
+  /// Pieces White has captured.
+  final String whiteCaptured;
+
+  /// Pieces Black has captured.
+  final String blackCaptured;
+
+  /// Last-move origin.
+  final String? lastFrom;
+
+  /// Last-move destination.
+  final String? lastTo;
 }
 
 /// Share Studio. PNG export captures the visible card through [RepaintBoundary].
 class ShareStudioSheet extends StatefulWidget {
+  /// Creates a `ShareStudioSheet`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [metrics],
+  /// [game], [onClose].
   const ShareStudioSheet({
     super.key,
     required this.metrics,
@@ -54,23 +168,52 @@ class ShareStudioSheet extends StatefulWidget {
     this.onClose,
   });
 
+  /// The metrics.
+  ///
+  /// Final field. The value is fixed after initialization. Type `GameShareMetrics`.
   final GameShareMetrics metrics;
+  /// The game.
+  ///
+  /// Final field. The value is fixed after initialization. Type `ShareGameSummary`.
   final ShareGameSummary game;
+  /// The on close.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback?`.
   final VoidCallback? onClose;
 
+  /// Fills the template for key.
+  ///
+  /// Takes [name]. Returns `ValueKey<String>`.
   static ValueKey<String> templateKey(ShareCardTemplate template) =>
       ValueKey('share-template-${template.name}');
 
+  /// Toggles key.
+  ///
+  /// Takes [name]. Returns `ValueKey<String>`.
   static ValueKey<String> toggleKey(ShareCardToggle toggle) =>
       ValueKey('share-toggle-${toggle.name}');
 
+  /// Sections key.
+  ///
+  /// Takes [name]. Returns `ValueKey<String>`.
   static ValueKey<String> sectionKey(ShareCardToggle toggle) =>
       ValueKey('share-section-${toggle.name}');
 
+  /// Dots key.
+  ///
+  /// Takes [index]. Returns `ValueKey<String>`.
   static ValueKey<String> dotKey(int index) => ValueKey('share-dot-$index');
 
+  /// The pages key.
+  ///
+  /// Compile-time constant. Type `Key`.
   static const Key pagesKey = Key('share-studio-pages');
 
+  /// Opens.
+  ///
+  /// Takes [context], [metrics], [game]. Returns `Future<void>`. Asynchronous. The
+  /// future completes when the work finishes, and uncaught errors propagate to the
+  /// caller. Changes the navigator stack.
   static Future<void> open(
     BuildContext context, {
     required GameShareMetrics metrics,
@@ -97,6 +240,7 @@ class ShareStudioSheet extends StatefulWidget {
     );
   }
 
+  /// Creates the mutable state paired with this widget.
   @override
   State<ShareStudioSheet> createState() => _ShareStudioSheetState();
 }
@@ -110,6 +254,12 @@ class _ShareStudioSheetState extends State<ShareStudioSheet> {
   final Set<ShareCardToggle> _on = {...ShareCardToggle.values};
   int _index = 0;
   bool _exporting = false;
+  ShareCardAspect _aspect = ShareCardAspect.portrait;
+  ShareBoardSkin _skin = ShareBoardSkin.wood;
+  bool _whiteBottom = true;
+  ShareGifTempo _tempo = ShareGifTempo.x1;
+  int _gifDone = 0;
+  int _gifTotal = 0;
 
   @override
   void dispose() {
@@ -126,6 +276,140 @@ class _ShareStudioSheetState extends State<ShareStudioSheet> {
     );
   }
 
+  double get _frameAspect {
+    return switch (_aspect) {
+      ShareCardAspect.square => 1,
+      ShareCardAspect.portrait => 4 / 5,
+      ShareCardAspect.story => 9 / 16,
+    };
+  }
+
+  ShareGifAspect get _gifAspect {
+    return switch (_aspect) {
+      ShareCardAspect.square => ShareGifAspect.square,
+      ShareCardAspect.portrait => ShareGifAspect.portrait,
+      ShareCardAspect.story => ShareGifAspect.stories,
+    };
+  }
+
+  (Color, Color) get _squareColors {
+    return switch (_skin) {
+      ShareBoardSkin.wood => (const Color(0xFFEED9B5), const Color(0xFFB58863)),
+      ShareBoardSkin.slate => (const Color(0xFFC5CED6), const Color(0xFF5C6B73)),
+    };
+  }
+
+  String _pgnText() {
+    final game = widget.game;
+    final code = game.resultCode.trim().isNotEmpty
+        ? game.resultCode
+        : game.result;
+    return buildSharePgn(
+      white: game.whiteName,
+      black: game.blackName,
+      result: code,
+      moves: game.sans,
+      eco: game.eco,
+      opening: game.openingName,
+      date: game.pgnDate,
+      timeControl: game.timeControl,
+    );
+  }
+
+  void _snack(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  Future<void> _exportGif() async {
+    if (_exporting) return;
+    final l10n = context.l10n;
+    if (widget.game.sans.isEmpty) {
+      _snack(l10n.shareStudioNoMoves);
+      return;
+    }
+    setState(() {
+      _exporting = true;
+      _gifDone = 0;
+      _gifTotal = widget.game.sans.length + 1;
+    });
+    try {
+      await GameGifExporter.share(
+        GameGifExportRequest(
+          sanMoves: widget.game.sans,
+          aspect: _gifAspect,
+          tempo: _tempo,
+          showEvalBar: _on.contains(ShareCardToggle.evalGraph),
+          showClosingCard: true,
+          whiteEvalCp: [
+            for (final point in widget.metrics.evalCurve) point.whiteCp,
+          ],
+          resultLabel: widget.game.resultCode.trim().isNotEmpty
+              ? widget.game.resultCode
+              : widget.game.result,
+          squarePixels: 28,
+          blackAtBottom: !_whiteBottom,
+          boardSkin: _skin,
+        ),
+        text: 'CzechMate',
+        onProgress: (done, total) {
+          if (!mounted) return;
+          setState(() {
+            _gifDone = done;
+            _gifTotal = total;
+          });
+        },
+      );
+    } catch (_) {
+      if (mounted) _snack(l10n.shareStudioGifFailed);
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  Future<void> _sharePgn() async {
+    if (_exporting) return;
+    final l10n = context.l10n;
+    if (widget.game.sans.isEmpty) {
+      _snack(l10n.shareStudioNoMoves);
+      return;
+    }
+    setState(() => _exporting = true);
+    try {
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/czechmate-game.pgn');
+      await file.writeAsBytes(utf8.encode(_pgnText()), flush: true);
+      if (!mounted) return;
+      await Share.shareXFiles(
+        <XFile>[
+          XFile(
+            file.path,
+            mimeType: 'application/x-chess-pgn',
+            name: 'czechmate-game.pgn',
+          ),
+        ],
+        text: l10n.sharePgnSubject,
+      );
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  Future<void> _copyPgn() async {
+    final l10n = context.l10n;
+    await Clipboard.setData(ClipboardData(text: _pgnText()));
+    if (!mounted) return;
+    _snack(l10n.shareStudioCopiedPgn);
+  }
+
+  Future<void> _copyFen() async {
+    final l10n = context.l10n;
+    await Clipboard.setData(ClipboardData(text: widget.game.finalFen));
+    if (!mounted) return;
+    _snack(l10n.shareStudioCopiedFen);
+  }
+
   Future<void> _exportPng() async {
     if (_exporting) return;
     setState(() => _exporting = true);
@@ -133,7 +417,7 @@ class _ShareStudioSheetState extends State<ShareStudioSheet> {
       final boundary =
           _boundaries[_index].currentContext?.findRenderObject();
       if (boundary is! RenderRepaintBoundary) return;
-      final raster = await boundary.toImage(pixelRatio: 2);
+      final raster = await boundary.toImage(pixelRatio: 3);
       if (!mounted) return;
       final data = await raster.toByteData(format: ui.ImageByteFormat.png);
       if (data == null || !mounted) return;
@@ -205,8 +489,7 @@ class _ShareStudioSheetState extends State<ShareStudioSheet> {
                     child: RepaintBoundary(
                       key: _boundaries[index],
                       child: AspectRatio(
-                        aspectRatio:
-                            template == ShareCardTemplate.poster ? 9 / 16 : 4 / 5,
+                        aspectRatio: _frameAspect,
                         child: _ShareCard(
                           key: ShareStudioSheet.templateKey(template),
                           template: template,
@@ -214,6 +497,8 @@ class _ShareStudioSheetState extends State<ShareStudioSheet> {
                           game: widget.game,
                           enabled: _on,
                           copy: copy,
+                          whiteBottom: _whiteBottom,
+                          squares: _squareColors,
                         ),
                       ),
                     ),
@@ -242,6 +527,48 @@ class _ShareStudioSheetState extends State<ShareStudioSheet> {
               flex: 4,
               child: Column(
                 children: [
+                  if (_exporting && _gifTotal > 0)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          LinearProgressIndicator(
+                            value: _gifTotal == 0
+                                ? null
+                                : (_gifDone / _gifTotal).clamp(0, 1),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            context.l10n.shareStudioGifWorking(
+                              _gifDone,
+                              _gifTotal,
+                            ),
+                            style: TextStyle(
+                              color: scheme.onSurfaceVariant,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  SizedBox(
+                    height: 42,
+                    child: _StudioChoices(
+                      l10n: context.l10n,
+                      template: ShareCardTemplate.values[_index],
+                      aspect: _aspect,
+                      skin: _skin,
+                      whiteBottom: _whiteBottom,
+                      tempo: _tempo,
+                      onTemplate: (template) => _go(template.index),
+                      onAspect: (value) => setState(() => _aspect = value),
+                      onSkin: (value) => setState(() => _skin = value),
+                      onWhiteBottom: (value) =>
+                          setState(() => _whiteBottom = value),
+                      onTempo: (value) => setState(() => _tempo = value),
+                    ),
+                  ),
                   Expanded(
                     child: ListView(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -249,6 +576,7 @@ class _ShareStudioSheetState extends State<ShareStudioSheet> {
                         for (final toggle in ShareCardToggle.values)
                           SwitchListTile(
                             key: ShareStudioSheet.toggleKey(toggle),
+                            visualDensity: VisualDensity.compact,
                             value: _on.contains(toggle),
                             activeThumbColor: AppPalette.gold,
                             title: Text(copy.toggleLabel(toggle)),
@@ -266,14 +594,42 @@ class _ShareStudioSheetState extends State<ShareStudioSheet> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: FilledButton.icon(
-                        onPressed: _exporting ? null : _exportPng,
-                        icon: const Icon(Icons.ios_share),
-                        label: Text(copy.sharePng),
-                      ),
+                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton.icon(
+                            onPressed: _exporting ? null : _exportPng,
+                            icon: const Icon(Icons.ios_share),
+                            label: Text(copy.sharePng),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            OutlinedButton(
+                              onPressed: _exporting ? null : _exportGif,
+                              child: Text(context.l10n.shareStudioShareGif),
+                            ),
+                            OutlinedButton(
+                              onPressed: _exporting ? null : _sharePgn,
+                              child: Text(context.l10n.shareStudioSharePgn),
+                            ),
+                            TextButton(
+                              onPressed: _exporting ? null : _copyPgn,
+                              child: Text(context.l10n.shareStudioCopyPgn),
+                            ),
+                            TextButton(
+                              onPressed: _exporting ? null : _copyFen,
+                              child: Text(context.l10n.shareStudioCopyFen),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -294,6 +650,8 @@ class _ShareCard extends StatelessWidget {
     required this.game,
     required this.enabled,
     required this.copy,
+    required this.whiteBottom,
+    required this.squares,
   });
 
   final ShareCardTemplate template;
@@ -301,6 +659,8 @@ class _ShareCard extends StatelessWidget {
   final ShareGameSummary game;
   final Set<ShareCardToggle> enabled;
   final _ShareCopy copy;
+  final bool whiteBottom;
+  final (Color, Color) squares;
 
   bool _has(ShareCardToggle toggle) => enabled.contains(toggle);
 
@@ -309,6 +669,12 @@ class _ShareCard extends StatelessWidget {
     final colors = _CardColors.of(template, game.result);
     final accuracy = metrics.accuracyPercent.toStringAsFixed(1);
     final showGraph = _has(ShareCardToggle.evalGraph);
+    final showBoard = _has(ShareCardToggle.finalPosition);
+    final l10n = context.l10n;
+    final clocks = [
+      if (game.whiteClock.isNotEmpty) game.whiteClock,
+      if (game.blackClock.isNotEmpty) game.blackClock,
+    ].join(' – ');
     return Container(
       decoration: colors.decoration,
       clipBehavior: Clip.antiAlias,
@@ -333,28 +699,80 @@ class _ShareCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    game.result,
-                    maxLines: 1,
-                    style: TextStyle(
-                      color: colors.ink,
-                      fontSize: template == ShareCardTemplate.poster ? 40 : 28,
-                      fontWeight: FontWeight.w700,
-                      height: 1,
-                      letterSpacing: -0.8,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${game.whiteName}  ·  ${game.blackName}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: colors.ink, fontSize: 13),
-                  ),
-                  Text(
                     '${game.eco}  ${game.openingName}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: colors.muted, fontSize: 12),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: colors.accent.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: colors.accent.withValues(alpha: 0.7),
+                            ),
+                          ),
+                          child: Text(
+                            game.result,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: colors.ink,
+                              fontSize: template == ShareCardTemplate.poster
+                                  ? 22
+                                  : 18,
+                              fontWeight: FontWeight.w800,
+                              height: 1,
+                            ),
+                          ),
+                        ),
+                      ),
+                      if (game.resultCode.isNotEmpty &&
+                          game.resultCode != game.result) ...[
+                        const SizedBox(width: 8),
+                        Text(
+                          game.resultCode,
+                          style: TextStyle(
+                            color: colors.accent,
+                            fontWeight: FontWeight.w800,
+                            fontFeatures: AppType.tabularFeatures,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(width: 8),
+                      Text(
+                        l10n.shareStudioMoveCount(metrics.moves.length),
+                        style: TextStyle(color: colors.muted, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                  if (game.reasonLabel.isNotEmpty &&
+                      game.reasonLabel != game.result)
+                    Text(
+                      game.reasonLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: colors.muted, fontSize: 12),
+                    ),
+                  if (game.dateLabel.isNotEmpty)
+                    Text(
+                      game.dateLabel,
+                      style: TextStyle(color: colors.muted, fontSize: 11),
+                    ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${game.whiteName}${_cap(game.whiteCaptured)}  ·  ${game.blackName}${_cap(game.blackCaptured)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: colors.ink, fontSize: 13),
                   ),
                 ],
               ),
@@ -395,40 +813,65 @@ class _ShareCard extends StatelessWidget {
               ),
             ),
           ],
-          if (showGraph)
+          if (showGraph || showBoard)
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: KeyedSubtree(
-                  key: ShareStudioSheet.sectionKey(ShareCardToggle.evalGraph),
-                  child: CustomPaint(
-                    painter: EvalCurvePainter(
-                      points: metrics.evalCurve,
-                      onLight: colors.light,
-                    ),
-                    child: const SizedBox.expand(),
-                  ),
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Column(
+                  children: [
+                    if (showGraph)
+                      Expanded(
+                        child: KeyedSubtree(
+                          key: ShareStudioSheet.sectionKey(
+                            ShareCardToggle.evalGraph,
+                          ),
+                          child: CustomPaint(
+                            painter: EvalCurvePainter(
+                              points: metrics.evalCurve,
+                              onLight: colors.light,
+                            ),
+                            child: const SizedBox.expand(),
+                          ),
+                        ),
+                      ),
+                    if (showBoard)
+                      Expanded(
+                        flex: showGraph ? 3 : 1,
+                        child: KeyedSubtree(
+                          key: ShareStudioSheet.sectionKey(
+                            ShareCardToggle.finalPosition,
+                          ),
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              final side = constraints.maxWidth <
+                                      constraints.maxHeight
+                                  ? constraints.maxWidth
+                                  : constraints.maxHeight;
+                              return Center(
+                                child: SizedBox(
+                                  width: side,
+                                  height: side,
+                                  child: ExportBoardPreview(
+                                    cells: boardFromPlacementFen(game.finalFen),
+                                    flip: !whiteBottom,
+                                    lightSquare: squares.$1,
+                                    darkSquare: squares.$2,
+                                    padding: 0,
+                                    highlightFrom: game.lastFrom,
+                                    highlightTo: game.lastTo,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             )
           else
             const Spacer(),
-          if (_has(ShareCardToggle.finalPosition)) ...[
-            KeyedSubtree(
-              key: ShareStudioSheet.sectionKey(ShareCardToggle.finalPosition),
-              child: SizedBox(
-                width: 96,
-                height: 96,
-                child: CustomPaint(
-                  painter: MiniBoardPainter(
-                    fen: game.finalFen,
-                    glass: colors.glass,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-          ],
           if (_has(ShareCardToggle.highlights))
             KeyedSubtree(
               key: ShareStudioSheet.sectionKey(ShareCardToggle.highlights),
@@ -447,7 +890,9 @@ class _ShareCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  '${game.timeControl}  ·  ${formatShareDuration(game.length)}',
+                  clocks.isEmpty
+                      ? '${game.timeControl}  ·  ${formatShareDuration(game.length)}'
+                      : '${game.timeControl}  ·  ${formatShareDuration(game.length)}  ·  $clocks',
                   style: TextStyle(color: colors.muted, fontSize: 12),
                 ),
               ),
@@ -469,6 +914,90 @@ class _ShareCard extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+String _cap(String glyphs) => glyphs.isEmpty ? '' : ' $glyphs';
+
+class _StudioChoices extends StatelessWidget {
+  const _StudioChoices({
+    required this.l10n,
+    required this.template,
+    required this.aspect,
+    required this.skin,
+    required this.whiteBottom,
+    required this.tempo,
+    required this.onTemplate,
+    required this.onAspect,
+    required this.onSkin,
+    required this.onWhiteBottom,
+    required this.onTempo,
+  });
+
+  final AppLocalizations l10n;
+  final ShareCardTemplate template;
+  final ShareCardAspect aspect;
+  final ShareBoardSkin skin;
+  final bool whiteBottom;
+  final ShareGifTempo tempo;
+  final ValueChanged<ShareCardTemplate> onTemplate;
+  final ValueChanged<ShareCardAspect> onAspect;
+  final ValueChanged<ShareBoardSkin> onSkin;
+  final ValueChanged<bool> onWhiteBottom;
+  final ValueChanged<ShareGifTempo> onTempo;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      children: [
+        _chip(l10n.shareStudioStyleGlass, template == ShareCardTemplate.glass,
+            () => onTemplate(ShareCardTemplate.glass)),
+        _chip(l10n.shareStudioStyleWood, template == ShareCardTemplate.poster,
+            () => onTemplate(ShareCardTemplate.poster)),
+        _chip(
+          l10n.shareStudioStyleMinimal,
+          template == ShareCardTemplate.editorial,
+          () => onTemplate(ShareCardTemplate.editorial),
+        ),
+        _chip(l10n.shareStudioAspectSquare, aspect == ShareCardAspect.square,
+            () => onAspect(ShareCardAspect.square)),
+        _chip(
+          l10n.shareStudioAspectPortrait,
+          aspect == ShareCardAspect.portrait,
+          () => onAspect(ShareCardAspect.portrait),
+        ),
+        _chip(l10n.shareStudioAspectStory, aspect == ShareCardAspect.story,
+            () => onAspect(ShareCardAspect.story)),
+        _chip(l10n.shareStudioBoardWood, skin == ShareBoardSkin.wood,
+            () => onSkin(ShareBoardSkin.wood)),
+        _chip(l10n.shareStudioBoardSlate, skin == ShareBoardSkin.slate,
+            () => onSkin(ShareBoardSkin.slate)),
+        _chip(l10n.shareStudioWhiteBottom, whiteBottom, () => onWhiteBottom(true)),
+        _chip(l10n.shareStudioBlackBottom, !whiteBottom,
+            () => onWhiteBottom(false)),
+        _chip(l10n.shareStudioTempoHalf, tempo == ShareGifTempo.x05,
+            () => onTempo(ShareGifTempo.x05)),
+        _chip(l10n.shareStudioTempoNormal, tempo == ShareGifTempo.x1,
+            () => onTempo(ShareGifTempo.x1)),
+        _chip(l10n.shareStudioTempoFast, tempo == ShareGifTempo.x2,
+            () => onTempo(ShareGifTempo.x2)),
+      ],
+    );
+  }
+
+  Widget _chip(String label, bool selected, VoidCallback onTap) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 6),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: selected,
+        visualDensity: VisualDensity.compact,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        onSelected: (_) => onTap(),
       ),
     );
   }
@@ -540,20 +1069,20 @@ class _CardColors {
         );
       case ShareCardTemplate.poster:
         return _CardColors(
-          ink: const Color(0xFFF2F4F7),
-          muted: const Color(0xFFA3A9B2),
-          accent: AppPalette.gold,
-          light: false,
+          ink: const Color(0xFF2A1A0C),
+          muted: const Color(0xFF6A4524),
+          accent: const Color(0xFF8A5A12),
+          light: true,
           glass: false,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            gradient: LinearGradient(
+            gradient: const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: <Color>[
-                glow.withValues(alpha: 0.40),
-                AppPalette.obsidian,
-                const Color(0xFF07090C),
+                Color(0xFFF3E0C2),
+                Color(0xFFD7A45A),
+                Color(0xFF8C5A2B),
               ],
             ),
           ),
@@ -577,13 +1106,29 @@ class _CardColors {
 
 /// Eval curve. The fill runs from the zero line through a green–gold–red ramp.
 class EvalCurvePainter extends CustomPainter {
+  /// Creates a `EvalCurvePainter`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [points],
+  /// [onLight].
   const EvalCurvePainter({required this.points, required this.onLight});
 
+  /// The points.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<EvalCurvePoint>`.
   final List<EvalCurvePoint> points;
+  /// The on light.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool onLight;
 
   static const double _cap = 600;
 
+  /// Paints.
+  ///
+  /// Takes [canvas], [size]. Synchronous. Returns immediately when `points.isEmpty
+  /// || size.width <= 0 || size.height <= 0`.
   @override
   void paint(Canvas canvas, Size size) {
     final zeroY = size.height / 2;
@@ -631,6 +1176,10 @@ class EvalCurvePainter extends CustomPainter {
     );
   }
 
+  /// Reports whether repaint.
+  ///
+  /// Takes [oldDelegate]. Returns `bool`. Returns immediately when
+  /// `oldDelegate.points[i] != points[i]`.
   @override
   bool shouldRepaint(EvalCurvePainter oldDelegate) {
     if (oldDelegate.onLight != onLight ||
@@ -646,11 +1195,24 @@ class EvalCurvePainter extends CustomPainter {
 
 /// Tiny final position. Pieces are discs so the card does not need a chess font.
 class MiniBoardPainter extends CustomPainter {
+  /// Creates a `MiniBoardPainter`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [fen], [glass].
   const MiniBoardPainter({required this.fen, required this.glass});
 
+  /// The FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String fen;
+  /// The glass.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool glass;
 
+  /// Paints.
+  ///
+  /// Takes [canvas], [size]. Synchronous.
   @override
   void paint(Canvas canvas, Size size) {
     final cell = size.shortestSide / 8;
@@ -695,11 +1257,17 @@ class MiniBoardPainter extends CustomPainter {
     return null;
   }
 
+  /// Reports whether repaint.
+  ///
+  /// Takes [oldDelegate]. Returns `bool`.
   @override
   bool shouldRepaint(MiniBoardPainter oldDelegate) =>
       oldDelegate.fen != fen || oldDelegate.glass != glass;
 }
 
+/// Formats share duration.
+///
+/// Takes [duration]. Returns `String`.
 String formatShareDuration(Duration duration) {
   final safe = duration.isNegative ? Duration.zero : duration;
   final hours = safe.inHours;

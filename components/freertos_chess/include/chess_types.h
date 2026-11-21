@@ -3,7 +3,7 @@
  * @brief ESP32-C6 Chess System v1.8.0 - Common type definition
  *
  * This header contains all common definitions of the used type
- * in the Sacha system. Prevents circular dependencies and provides
+ * in the chess system. Prevents circular dependencies and provides
  * consistent type definitions across all components.
  *
  * @author Alfred Krutina
@@ -43,26 +43,26 @@ extern "C" {
 // ============================================================================
 
 /**
- * @brief Chess figure types
+ * @brief Piece types
  *
- * Enumeration defining all types of chess pieces for both suits.
- * The value 0 means an empty field.
+ * Enumeration defining all types of chess pieces for both colors.
+ * The value 0 is an empty square.
  */
 typedef enum {
-  PIECE_EMPTY = 0, ///< Empty field (back figure)
-  // Bile figurines
-  PIECE_WHITE_PAWN = 1,   ///< Bily pesec
-  PIECE_WHITE_KNIGHT = 2, ///< Bily kun
-  PIECE_WHITE_BISHOP = 3, ///< Bily strelec
-  PIECE_WHITE_ROOK = 4,   ///< Bila vez
-  PIECE_WHITE_QUEEN = 5,  ///< Bila dama
-  PIECE_WHITE_KING = 6,   ///< They were kings
-  // Black figurines
-  PIECE_BLACK_PAWN = 7,   ///< Cerny pesec
-  PIECE_BLACK_KNIGHT = 8, ///< Cerny kun
-  PIECE_BLACK_BISHOP = 9, ///< Cerny strelec
-  PIECE_BLACK_ROOK = 10,  ///< Cerna vez
-  PIECE_BLACK_QUEEN = 11, ///< Cerna dama
+  PIECE_EMPTY = 0, ///< Empty square
+  // White pieces
+  PIECE_WHITE_PAWN = 1,   ///< White pawn
+  PIECE_WHITE_KNIGHT = 2, ///< White knight
+  PIECE_WHITE_BISHOP = 3, ///< White bishop
+  PIECE_WHITE_ROOK = 4,   ///< White rook
+  PIECE_WHITE_QUEEN = 5,  ///< White queen
+  PIECE_WHITE_KING = 6,   ///< White king
+  // Black pieces
+  PIECE_BLACK_PAWN = 7,   ///< Black pawn
+  PIECE_BLACK_KNIGHT = 8, ///< Black knight
+  PIECE_BLACK_BISHOP = 9, ///< Black bishop
+  PIECE_BLACK_ROOK = 10,  ///< Black rook
+  PIECE_BLACK_QUEEN = 11, ///< Black queen
   PIECE_BLACK_KING = 12   ///< Black King
 } piece_t;
 
@@ -71,7 +71,7 @@ typedef enum {
 // ============================================================================
 
 /**
- * @brief Sacha game states
+ * @brief chess game states
  *
  * An enumeration defining all possible chess game states since initialization
  * and until the end of the game and error handling.
@@ -80,23 +80,23 @@ typedef enum {
   GAME_STATE_IDLE = 0,              ///< Idle state (before initialization)
   GAME_STATE_INIT = 1,              ///< Initialize the game
   GAME_STATE_ACTIVE = 2,            ///< Active game
-  GAME_STATE_PAUSED = 3,            ///< Pozastavena hra
-  GAME_STATE_FINISHED = 4,          ///< Ukoncena hra
+  GAME_STATE_PAUSED = 3,            ///< Paused
+  GAME_STATE_FINISHED = 4,          ///< Finished
   GAME_STATE_ERROR = 5,             ///< Error condition
-  GAME_STATE_PLAYING = 6,           ///< Probihajici hra
-  GAME_STATE_PROMOTION = 7,         ///< Waiting for selection of graduation sand
+  GAME_STATE_PLAYING = 6,           ///< In progress
+  GAME_STATE_PROMOTION = 7,         ///< Waiting for a promotion choice
   GAME_STATE_ERROR_RECOVERY = 8,    ///< Error recovery (new state)
-  GAME_STATE_WAITING_FOR_RETURN = 9, ///< Waiting for the figurine to be returned to its place
-  GAME_STATE_WAITING_FOR_BOARD_SETUP = 10 ///< Waiting for the physical placement of the figures
+  GAME_STATE_WAITING_FOR_RETURN = 9, ///< Waiting for the lifted piece to be returned
+  GAME_STATE_WAITING_FOR_BOARD_SETUP = 10 ///< Waiting for the physical pieces to be placed
 } game_state_t;
 
 /**
- * @brief Definice hracu
+ * @brief Player colors
  *
- * Enumerace definujici obe barvy hracu v sach.
+ * The two colors in a chess game.
  */
 typedef enum {
-  PLAYER_WHITE = 0, ///< They were toys
+  PLAYER_WHITE = 0, ///< White
   PLAYER_BLACK = 1  ///< Black player
 } player_t;
 
@@ -106,117 +106,114 @@ typedef enum {
  * An enumeration defining all possible outcomes of the game, including a draw.
  */
 typedef enum {
-  RESULT_WHITE_WINS = 0,       ///< Bily vitezi
-  RESULT_BLACK_WINS = 1,       ///< Cerny vitezi
-  RESULT_DRAW_STALEMATE = 2,   ///< Remiza - pat (stalemate)
-  RESULT_DRAW_50_MOVE = 3,     ///< Tie - 50 turn rule
-  RESULT_DRAW_REPETITION = 4,  ///< Draw - repeat position
-  RESULT_DRAW_INSUFFICIENT = 5, ///< Remiza - nedostatecny material
-  RESULT_DRAW_AGREEMENT = 6     ///< Remiza dohodou
+  RESULT_WHITE_WINS = 0,       ///< White wins
+  RESULT_BLACK_WINS = 1,       ///< Black wins
+  RESULT_DRAW_STALEMATE = 2,   ///< Draw by stalemate
+  RESULT_DRAW_50_MOVE = 3,     ///< Draw by the fifty-move rule
+  RESULT_DRAW_REPETITION = 4,  ///< Draw by threefold repetition
+  RESULT_DRAW_INSUFFICIENT = 5, ///< Draw by insufficient material
+  RESULT_DRAW_AGREEMENT = 6     ///< Draw by agreement
 } game_result_type_t;
 
 /**
- * @brief Pull error types
+ * @brief Move error codes
  *
- * Enumeration defining all possible types of errors when performing a move.
- * Used for detailed error handling and displaying player predictions.
+ * Enumeration defining all possible reasons a move is refused.
+ * Used for detailed error handling and reports to the player.
  */
 typedef enum {
   MOVE_ERROR_NONE = 0,              ///< No error
-  MOVE_ERROR_INVALID_SYNTAX = 1,    ///< Invalid stroke syntax
-  MOVE_ERROR_INVALID_PARAMETER = 2, ///< Neplatny parameter
-  MOVE_ERROR_PIECE_NOT_FOUND = 3,   ///< Figure not found
-  MOVE_ERROR_INVALID_MOVE = 4,      ///< Neplatny tah
-  MOVE_ERROR_BLOCKED_PATH = 5,      ///< Blokovana cesta
-  MOVE_ERROR_CHECK_VIOLATION = 6,   ///< Tah by nechal krale v sachu
+  MOVE_ERROR_INVALID_SYNTAX = 1,    ///< Move text is not a square or UCI move
+  MOVE_ERROR_INVALID_PARAMETER = 2, ///< Invalid parameter
+  MOVE_ERROR_PIECE_NOT_FOUND = 3,   ///< Piece not found
+  MOVE_ERROR_INVALID_MOVE = 4,      ///< Illegal move
+  MOVE_ERROR_BLOCKED_PATH = 5,      ///< Path is blocked
+  MOVE_ERROR_CHECK_VIOLATION = 6,   ///< Move would leave the mover's king in check
   MOVE_ERROR_SYSTEM_ERROR = 7,      ///< System error
   // Other error types needed in game_task.c
-  MOVE_ERROR_NO_PIECE = 8,            ///< There is no figure on the source field
+  MOVE_ERROR_NO_PIECE = 8,            ///< Source square is empty
   MOVE_ERROR_WRONG_COLOR = 9,         ///< Wrong piece color (not on turn)
-  MOVE_ERROR_INVALID_PATTERN = 10,    ///< Neplatny vzor pohybu
-  MOVE_ERROR_KING_IN_CHECK = 11,      ///< The king is in the sack
+  MOVE_ERROR_INVALID_PATTERN = 10,    ///< Piece cannot move that way
+  MOVE_ERROR_KING_IN_CHECK = 11,      ///< King is in check
   MOVE_ERROR_CASTLING_BLOCKED = 12,   ///< Castling is blocked
-  MOVE_ERROR_EN_PASSANT_INVALID = 13, ///< Neplatny en passant
+  MOVE_ERROR_EN_PASSANT_INVALID = 13, ///< Illegal en passant
   MOVE_ERROR_DESTINATION_OCCUPIED =
-      14,                          ///< Target field is occupied by own piece
-  MOVE_ERROR_OUT_OF_BOUNDS = 15,   ///< Coordinates outside the box
+      14,                          ///< Destination holds a friendly piece
+  MOVE_ERROR_OUT_OF_BOUNDS = 15,   ///< Square is off the board
   MOVE_ERROR_GAME_NOT_ACTIVE = 16, ///< The game is not active
-  MOVE_ERROR_INVALID_MOVE_STRUCTURE = 17, ///< Invalid stroke structure
-  MOVE_ERROR_INVALID_COORDINATES = 18,    ///< Neplatne souradnice
-  MOVE_ERROR_ILLEGAL_MOVE = 19            ///< Nelegalni tah
+  MOVE_ERROR_INVALID_MOVE_STRUCTURE = 17, ///< Move record is incomplete
+  MOVE_ERROR_INVALID_COORDINATES = 18,    ///< Coordinates are not on the board
+  MOVE_ERROR_ILLEGAL_MOVE = 19            ///< Illegal move
 } move_error_t;
 
 // ============================================================================
-// DEFINITION OF GRADUATION
+// PROMOTION CHOICE
 // ============================================================================
 
 /**
- * @brief Pescu graduation choice types
+ * @brief Promotion piece
  *
- * When the sandbox reaches the end of the box, the player can choose
- * which figurine the dog wants to graduate to.
+ * Piece a pawn promotes to on the last rank.
  */
 typedef enum {
-  PROMOTION_QUEEN = 0,  ///< Promovat na damu
-  PROMOTION_ROOK = 1,   ///< Promovat na vez
-  PROMOTION_BISHOP = 2, ///< Promovat na strelce
-  PROMOTION_KNIGHT = 3  ///< Promovat na kone
+  PROMOTION_QUEEN = 0,  ///< Queen
+  PROMOTION_ROOK = 1,   ///< Rook
+  PROMOTION_BISHOP = 2, ///< Bishop
+  PROMOTION_KNIGHT = 3  ///< Knight
 } promotion_choice_t;
 
 // ============================================================================
-// STRUCTURES FOR SACH MOVES
+// MOVE RECORDS
 // ============================================================================
 
 /**
- * @brief The basic structure of a sach move
+ * @brief One committed move
  *
- * Contains minimal information about the move - source and target coordinates,
- * figure and any collected figure.
+ * Source, destination, moving piece, and any captured piece.
  */
 typedef struct {
-  uint8_t from_row;       ///< Zdrojovy radek (0-7)
-  uint8_t from_col;       ///< Zdrojovy sloupec (0-7)
-  uint8_t to_row;         ///< Cilovy radek (0-7)
-  uint8_t to_col;         ///< Cilovy sloupec (0-7)
-  piece_t piece;          ///< A figure that moves
-  piece_t captured_piece; ///< Collected figure (PIECE_EMPTY if there is none)
-  uint32_t timestamp;     ///< Stroke timestamp (in milliseconds)
+  uint8_t from_row;       ///< Source rank (0-7)
+  uint8_t from_col;       ///< Source file (0-7)
+  uint8_t to_row;         ///< Destination rank (0-7)
+  uint8_t to_col;         ///< Destination file (0-7)
+  piece_t piece;          ///< Piece that moves
+  piece_t captured_piece; ///< Captured piece, or `PIECE_EMPTY`
+  uint32_t timestamp;     ///< Timestamp in milliseconds
 } chess_move_t;
 
 /**
- * @brief Move types for extended sach logic
+ * @brief Special-move kind
  *
- * Defines special types of moves in chess (castling, en passant, promotion).
+ * Quiet, capture, castling, en passant, or promotion.
  */
 typedef enum {
-  MOVE_TYPE_NORMAL = 0,       ///< Normalni tah
-  MOVE_TYPE_CAPTURE = 1,      ///< Figures collected
+  MOVE_TYPE_NORMAL = 0,       ///< Quiet move
+  MOVE_TYPE_CAPTURE = 1,      ///< Capture
   MOVE_TYPE_CASTLE_KING = 2,  ///< Kingside castling
-  MOVE_TYPE_CASTLE_QUEEN = 3, ///< Queenside
+  MOVE_TYPE_CASTLE_QUEEN = 3, ///< Queenside castling
   MOVE_TYPE_EN_PASSANT = 4,   ///< En passant
-  MOVE_TYPE_PROMOTION = 5     ///< Graduation pesc
+  MOVE_TYPE_PROMOTION = 5     ///< Promotion
 } move_type_t;
 
 /**
- * @brief Expanded move structure for complete chess logic
+ * @brief Move plus rule flags
  *
- * Contains all information about the move including special features
- * such as graduation, chess, checkmate and pat.
+ * Move plus promotion, check, checkmate, and stalemate flags.
  */
 typedef struct {
-  uint8_t from_row;       ///< Zdrojovy radek (0-7)
-  uint8_t from_col;       ///< Zdrojovy sloupec (0-7)
-  uint8_t to_row;         ///< Cilovy radek (0-7)
-  uint8_t to_col;         ///< Cilovy sloupec (0-7)
-  piece_t piece;          ///< A figure that moves
-  piece_t captured_piece; ///< Figure collected
+  uint8_t from_row;       ///< Source rank (0-7)
+  uint8_t from_col;       ///< Source file (0-7)
+  uint8_t to_row;         ///< Destination rank (0-7)
+  uint8_t to_col;         ///< Destination file (0-7)
+  piece_t piece;          ///< Piece that moves
+  piece_t captured_piece; ///< Captured piece
   move_type_t move_type;  ///< Move type (normal, capture, castle, ...)
   promotion_choice_t
-      promotion_piece; ///< Graduation figure (if graduation)
-  uint32_t timestamp;  ///< Timestamp of stroke
-  bool is_check;       ///< Je to sach?
-  bool is_checkmate;   ///< Je to mat?
-  bool is_stalemate;   ///< Je to pat?
+      promotion_piece; ///< Promotion piece, when the move promotes
+  uint32_t timestamp;  ///< Timestamp in milliseconds
+  bool is_check;       ///< Move gives check
+  bool is_checkmate;   ///< Move is checkmate
+  bool is_stalemate;   ///< Move is stalemate
 } chess_move_extended_t;
 
 
@@ -253,21 +250,20 @@ typedef struct {
 } game_response_t;
 
 // ============================================================================
-// DEFINICE LED SYSTEMU
+// LED COMMANDS
 // ============================================================================
 
 /**
- * @brief LED display types
+ * @brief LED command opcode
  *
  * Complete list of all commands for controlling the LED system.
- * Contains basic commands, animations, error handling and advanced
- * sach animations. Some legacy values ​​are reserved.
+ * Pixels, animations, and error prompts. Some legacy numbers are reserved.
  */
 typedef enum {
-  LED_CMD_SET_PIXEL = 0,       ///< Nastav barvu jedne LED
+  LED_CMD_SET_PIXEL = 0,       ///< Set one LED
   LED_CMD_SET_ALL = 1,         ///< Set all LEDs to the same color
   LED_CMD_CLEAR = 2,           ///< Clear all LEDs
-  LED_CMD_SHOW_BOARD = 3,      ///< Show inbox
+  LED_CMD_SHOW_BOARD = 3,      ///< Show the board
   LED_CMD_BUTTON_FEEDBACK = 4, ///< Button feedback (availability of the button)
   LED_CMD_BUTTON_PRESS = 5,    ///< Button pressed
   LED_CMD_BUTTON_RELEASE = 6,  ///< Button released
@@ -278,57 +274,62 @@ typedef enum {
   LED_CMD_SQUARES_ON = 12,      ///< Turn on LED effects when scanning the matrix
 
   // Reserved legacy animation commands
-  LED_CMD_RESERVED_SLOT_13 = 13, ///< Rezervovano (legacy slot)
-  LED_CMD_RESERVED_SLOT_14 = 14, ///< Rezervovano (legacy slot)
-  LED_CMD_RESERVED_SLOT_15 = 15, ///< Rezervovano (legacy slot)
-  LED_CMD_RESERVED_SLOT_16 = 16, ///< Rezervovano (legacy slot)
-  LED_CMD_RESERVED_SLOT_17 = 17, ///< Rezervovano (legacy slot)
-  LED_CMD_RESERVED_SLOT_18 = 18, ///< Rezervovano (legacy slot)
+  LED_CMD_RESERVED_SLOT_13 = 13, ///< Reserved legacy opcode
+  LED_CMD_RESERVED_SLOT_14 = 14, ///< Reserved legacy opcode
+  LED_CMD_RESERVED_SLOT_15 = 15, ///< Reserved legacy opcode
+  LED_CMD_RESERVED_SLOT_16 = 16, ///< Reserved legacy opcode
+  LED_CMD_RESERVED_SLOT_17 = 17, ///< Reserved legacy opcode
+  LED_CMD_RESERVED_SLOT_18 = 18, ///< Reserved legacy opcode
 
-  // Advanced sach animations
+  // Check, mate, and end-game animations
   LED_CMD_ANIM_PLAYER_CHANGE = 19, ///< Player change animation (beams)
-  LED_CMD_ANIM_MOVE_PATH = 20,     ///< Stroke path animation
-  LED_CMD_ANIM_CASTLE = 21,        ///< Animace rosady
-  LED_CMD_ANIM_PROMOTE = 22,       ///< Graduation animation
-  LED_CMD_ANIM_ENDGAME = 23,       ///< Animace konce hry (vlny)
-  LED_CMD_ANIM_CHECK = 24,         ///< Animace sachu
-  LED_CMD_ANIM_CHECKMATE = 25,     ///< Animace matu
-  LED_CMD_RESERVED_SLOT_26 = 26,   ///< Rezervovano (legacy slot)
+  LED_CMD_ANIM_MOVE_PATH = 20,     ///< Move-path animation
+  LED_CMD_ANIM_CASTLE = 21,        ///< Castling animation
+  LED_CMD_ANIM_PROMOTE = 22,       ///< Promotion animation
+  LED_CMD_ANIM_ENDGAME = 23,       ///< End-game waves
+  LED_CMD_ANIM_CHECK = 24,         ///< Check animation
+  LED_CMD_ANIM_CHECKMATE = 25,     ///< Checkmate animation
+  LED_CMD_RESERVED_SLOT_26 = 26,   ///< Reserved legacy opcode
 
   // Commands for controlling components
-  LED_CMD_DISABLE = 25, ///< Vypni LED komponentu
-  LED_CMD_ENABLE = 26,  ///< Zapni LED komponentu
+  /**
+   * @warning Same numeric value as `LED_CMD_ANIM_CHECKMATE` (25).
+   * `LED_CMD_ENABLE` below aliases `LED_CMD_RESERVED_SLOT_26` (26).
+   * `led_task` has a case for checkmate, not for these names.
+   */
+  LED_CMD_DISABLE = 25, ///< Disable the LED driver (alias of checkmate; see file warning)
+  LED_CMD_ENABLE = 26,  ///< Enable the LED driver (alias of slot 26; see file warning)
 
   // Commands for LED button logic
   LED_CMD_BUTTON_PROMOTION_AVAILABLE =
-      27, ///< Set power key as available
+      27, ///< Promotion button available
   LED_CMD_BUTTON_PROMOTION_UNAVAILABLE =
-      28,                          ///< Set power key as unavailable
+      28,                          ///< Promotion button unavailable
   LED_CMD_BUTTON_SET_PRESSED = 29, ///< Set button as pressed
   LED_CMD_BUTTON_SET_RELEASED = 30, ///< Set button as released
 
   // Commands to integrate with game state
   LED_CMD_GAME_STATE_UPDATE = 31, ///< Update the LED according to the current state of the game
-  LED_CMD_HIGHLIGHT_PIECES = 32,  ///< Highlight figures that can move
+  LED_CMD_HIGHLIGHT_PIECES = 32,  ///< Highlight pieces that can move
   LED_CMD_HIGHLIGHT_MOVES = 33,   ///< Highlight the possible moves for the selected piece
   LED_CMD_CLEAR_HIGHLIGHTS = 34,  ///< Clear all highlights
   LED_CMD_PLAYER_CHANGE = 35,     ///< Game change animation
 
   // Error handling commands
   LED_CMD_ERROR_INVALID_MOVE = 36, ///< Show invalid move error
-  LED_CMD_ERROR_RETURN_PIECE = 37, ///< Prompt the user to return the figure
+  LED_CMD_ERROR_RETURN_PIECE = 37, ///< Ask the player to put the piece back
   LED_CMD_ERROR_RECOVERY = 38,     ///< Recovery from an error state
   LED_CMD_SHOW_LEGAL_MOVES =
-      39, ///< Display all legal moves for a piece type
+      39, ///< Show the legal moves of one piece
 
-  // Commands of the Enhanced Casting system
+  // Castling guidance
   LED_CMD_CASTLING_GUIDANCE =
-      40,                      ///< Show instructions for the rook (king/ rook position)
+      40,                      ///< Show the rook squares for castling
   LED_CMD_CASTLING_ERROR = 41, ///< Show castling error indication
   LED_CMD_CASTLING_CELEBRATION = 42, ///< Show castling completion celebration
   LED_CMD_CASTLING_TUTORIAL = 43,    ///< Show castling tutorial
-  LED_CMD_CASTLING_CLEAR = 44,       ///< Clear all dew indications
-  LED_CMD_HIGHLIGHT_HINT = 45,       ///< Zvyrazni napovedu (odkud/kam) - led_index=from, data=(uint8_t*)to_index
+  LED_CMD_CASTLING_CLEAR = 44,       ///< Clear castling LEDs
+  LED_CMD_HIGHLIGHT_HINT = 45,       ///< Hint pair: `led_index` is the source, `data` is the destination index
 
   LED_CMD_STATUS_ACTIVE = 97,   ///< Status display - active LED
   LED_CMD_STATUS_COMPACT = 98,  ///< Status display - compact output
@@ -340,11 +341,11 @@ typedef enum {
  * @brief The structure of the LED command
  *
  * This structure contains all the information necessary for execution
- * LED display (color, index, duration, etc.).
+ * one LED command (color, index, duration).
  */
 typedef struct {
-  led_command_type_t type;      ///< LED display type
-  uint8_t led_index;            ///< Index LED (0-72)
+  led_command_type_t type;      ///< Opcode
+  uint8_t led_index;            ///< LED index (0-72)
   uint8_t red;                  ///< Red component (0-255)
   uint8_t green;                ///< Green component (0-255)
   uint8_t blue;                 ///< Blue component (0-255)
@@ -354,7 +355,7 @@ typedef struct {
 } led_command_t;
 
 // ============================================================================
-// DEFINICE BUTTON SYSTEMU
+// BUTTON EVENTS
 // ============================================================================
 
 /**
@@ -365,8 +366,8 @@ typedef struct {
 typedef enum {
   BUTTON_EVENT_PRESS = 0,       ///< Button pressed
   BUTTON_EVENT_RELEASE = 1,     ///< Button released
-  BUTTON_EVENT_LONG_PRESS = 2,  ///< Dlouhe stisknuti (vice nez 1 sekunda)
-  BUTTON_EVENT_DOUBLE_PRESS = 3 ///< Dvojite stisknuti (do 300ms)
+  BUTTON_EVENT_LONG_PRESS = 2,  ///< Long press (more than 1 s)
+  BUTTON_EVENT_DOUBLE_PRESS = 3 ///< Double press (within 300 ms)
 } button_event_type_t;
 
 /**
@@ -383,18 +384,18 @@ typedef struct {
 } button_event_t;
 
 // ============================================================================
-// DEFINICE MATRIX SYSTEMU
+// MATRIX EVENTS
 // ============================================================================
 
 /**
  * @brief Event matrix types
  *
  * Defines all types of events that can be generated by the matrix task
- * when detecting the movement of figures.
+ * when a piece is lifted or placed.
  */
 typedef enum {
-  SQUARES_EVENT_PIECE_LIFTED = 0,  ///< Figure raised (reed switch open)
-  SQUARES_EVENT_PIECE_PLACED = 1,  ///< Figure placed (reed switch on)
+  SQUARES_EVENT_PIECE_LIFTED = 0,  ///< Piece lifted
+  SQUARES_EVENT_PIECE_PLACED = 1,  ///< Piece placed
   SQUARES_EVENT_MOVE_DETECTED = 2, ///< Complete move detected (lift + place)
   SQUARES_EVENT_ERROR = 3          ///< Detection error
 } squares_event_type_t;
@@ -406,14 +407,14 @@ typedef enum {
  */
 typedef struct {
   squares_event_type_t type; ///< Event type (lifted, placed, move detected)
-  uint8_t from_square;      ///< Zdrojove pole (0-63)
-  uint8_t to_square;        ///< Cilove pole (0-63)
-  piece_t piece_type;       ///< Figure type
+  uint8_t from_square;      ///< Source square (0-63)
+  uint8_t to_square;        ///< Destination square (0-63)
+  piece_t piece_type;       ///< Piece
   uint32_t timestamp;       ///< Event timestamp
-  uint8_t from_row;         ///< Zdrojovy radek (0-7)
-  uint8_t from_col;         ///< Zdrojovy sloupec (0-7)
-  uint8_t to_row;           ///< Cilovy radek (0-7)
-  uint8_t to_col;           ///< Cilovy sloupec (0-7)
+  uint8_t from_row;         ///< Source rank (0-7)
+  uint8_t from_col;         ///< Source file (0-7)
+  uint8_t to_row;           ///< Destination rank (0-7)
+  uint8_t to_col;           ///< Destination file (0-7)
 } squares_event_t;
 
 /**
@@ -424,7 +425,7 @@ typedef struct {
 typedef enum {
   SQUARES_CMD_SCAN = 0,      ///< Perform matrix scan
   SQUARES_CMD_RESET = 1,     ///< Reset matrix state
-  SQUARES_CMD_TEST = 2,      ///< Testuj matrix funkci
+  SQUARES_CMD_TEST = 2,      ///< Run a matrix self-test
   SQUARES_CMD_CALIBRATE = 3, ///< Calibrate matrix (sensitivity settings)
   SQUARES_CMD_DISABLE = 4,   ///< Turn off matrix scanning
   SQUARES_CMD_ENABLE = 5     ///< Enable matrix scanning
@@ -441,57 +442,56 @@ typedef struct {
 } squares_command_t;
 
 // ============================================================================
-// HARDWAROVE KONSTANTY
+// BOARD COUNTS
 // ============================================================================
 
-// LED systemove konstanty
-/** @brief Number of LEDs for the box (8x8 = 64) */
+// LED counts
+/** @brief Board LEDs (8x8 = 64) */
 #define CHESS_LED_COUNT_BOARD 64
 /** @brief Number of LEDs for buttons (8 promotion + 1 reset = 9) */
 #define CHESS_LED_COUNT_BUTTONS 9
-/** @brief Total number of LEDs (64 boxes + 9 buttons = 73) */
+/** @brief Board LEDs plus button LEDs (73) */
 #define CHESS_LED_COUNT_TOTAL (CHESS_LED_COUNT_BOARD + CHESS_LED_COUNT_BUTTONS)
-/** @brief Celkovy pocet LED v systemu (alias pro CHESS_LED_COUNT_TOTAL) */
+/** @brief Alias of `CHESS_LED_COUNT_TOTAL`. */
 #define CHESS_LED_COUNT 73 // Total number of LEDs (64 board + 9 buttons)
 
-// Button systemove konstanty
+// Button count
 /** @brief Number of buttons in the system (8 promotion + 1 reset = 9) */
 #define CHESS_BUTTON_COUNT 9
 
-// Matrix systemove konstanty
-/** @brief Velikost matrix (8x8 = 64 poli) */
+// Matrix size
+/** @brief Squares on the board (64). */
 #define CHESS_SQUARES_SIZE 64
 
-// Game konstanty
+// History cap
 /** @brief Maximum number of moves in history (200 moves) */
 #define MAX_MOVE_HISTORY 200
 
 /**
- * @brief Structure of draft draft for parsing
+ * @brief One suggested move
  *
- * This structure contains information about the proposed move, including early
- * and special features (capture, check, castling, en passant).
+ * A candidate move plus capture, check, castling, and en passant flags.
  */
 typedef struct {
-  uint8_t from_row;   ///< Zdrojovy radek (0-7)
-  uint8_t from_col;   ///< Zdrojovy sloupec (0-7)
-  uint8_t to_row;     ///< Cilovy radek (0-7)
-  uint8_t to_col;     ///< Cilovy sloupec (0-7)
-  piece_t piece;      ///< A figure that moves
-  bool is_capture;    ///< Je to sebrani?
-  bool is_check;      ///< Vyvola to sach?
-  bool is_castling;   ///< Is it dew?
-  bool is_en_passant; ///< Je to en passant?
-  int score;          ///< Move speed (for AI evaluation, higher = better)
+  uint8_t from_row;   ///< Source rank (0-7)
+  uint8_t from_col;   ///< Source file (0-7)
+  uint8_t to_row;     ///< Destination rank (0-7)
+  uint8_t to_col;     ///< Destination file (0-7)
+  piece_t piece;      ///< Piece that moves
+  bool is_capture;    ///< Capture
+  bool is_check;      ///< Gives check
+  bool is_castling;   ///< Castling
+  bool is_en_passant; ///< En passant
+  int score;          ///< Heuristic score (higher is better). Unused.
 } move_suggestion_t;
 
 // ============================================================================
-// DEKLARACE GAME UTILITY FUNKCI
+// PIECE HELPERS
 // ============================================================================
 
-// Predni deklarace utility funkci pro game task
+// Implemented in game_task.
 /**
- * @brief Verify if the position is valid on the inbox
+ * @brief Return true when the square is on the board
  * @param row Row (0-7)
  * @param col Column (0-7)
  * @return true if position is valid
@@ -499,31 +499,31 @@ typedef struct {
 bool game_is_valid_square(int row, int col);
 
 /**
- * @brief Check if the figure is your own (belongs to the current player)
- * @param piece The piece to verify
+ * @brief Return true when the piece belongs to `player`
+ * @param[in] piece Piece to test
  * @param player The player
- * @return true if the figure is owned
+ * @return true when the piece belongs to `player`
  */
 bool game_is_own_piece(piece_t piece, player_t player);
 
 /**
- * @brief Check if the figure is unfriendly
- * @param piece The piece to verify
+ * @brief Return true when the piece belongs to the opponent
+ * @param[in] piece Piece to test
  * @param player The player
- * @return true if the figure is enemy
+ * @return true when the piece is an enemy piece
  */
 bool game_is_enemy_piece(piece_t piece, player_t player);
 
 /**
- * @brief Simulates the move and checks if it would leave the king in check
+ * @brief Simulates the move and checks if it would leave the mover's king in check
  * @param move Move to simulate
  * @param player The player
- * @return true if the move would leave the king in check
+ * @return true if the move would leave the mover's king in check
  */
 bool game_simulate_move_check(chess_move_extended_t *move, player_t player);
 
 // ============================================================================
-// DEFINICE SYSTEMOVE KONFIGURACE
+// NVS CONFIG
 // ============================================================================
 
 /**
@@ -532,18 +532,18 @@ bool game_simulate_move_check(chess_move_extended_t *move, player_t player);
  * Contains all system settings that can be saved to NVS flash.
  */
 typedef struct {
-  bool verbose_mode; ///< Podrobny logovaci rezim (detailni vypisy)
+  bool verbose_mode; ///< Verbose log
   bool quiet_mode;   ///< Silent mode (minimum output)
   bool guided_capture_hints_enabled; ///< LED help guided capture
   /** In-game LED help level: 1-5 (5 = full). Controls NVS key led_guide_lvl. */
   uint8_t led_guidance_level;
-  uint8_t log_level; ///< Uroven logovania (ESP_LOG_ERROR, ESP_LOG_INFO, atd.)
+  uint8_t log_level; ///< ESP-IDF log level
   uint32_t command_timeout_ms; ///< Command timeout in milliseconds
   uint8_t brightness_level;    ///< Global LED brightness (0-100%)
   bool starting_position_check_enabled; ///< Start position monitoring (off by default)
 } system_config_t;
 
-// Predni deklarace konfiguracnich funkci
+// Implemented in config_manager.
 /**
  * @brief Initializes the config manager
  * @return ESP_OK on success
@@ -572,21 +572,21 @@ esp_err_t config_save_to_nvs(const system_config_t *config);
 esp_err_t config_apply_settings(const system_config_t *config);
 
 /**
- * @brief Stav animace pro LED efekty
+ * @brief One LED animation
  *
- * Obsahuje informace o probiha jici LED animaci (typ, snimky, barvy, atd.).
+ * Frame index, colors, and the squares the animation runs between.
  */
 typedef struct {
   bool is_active;                    ///< Is the animation active?
-  uint8_t animation_type;            ///< Typ animace
+  uint8_t animation_type;            ///< Animation id
   uint8_t current_frame;             ///< Current animation frame
-  uint8_t total_frames;              ///< Celkovy pocet snimku
-  uint32_t frame_duration_ms;        ///< Doba trvani jednoho snimku v ms
+  uint8_t total_frames;              ///< Frame count
+  uint32_t frame_duration_ms;        ///< Frame time in milliseconds
   uint32_t last_update_time;         ///< Timestamp of last update
-  uint8_t source_square;             ///< Zdrojove pole (0-63)
-  uint8_t target_square;             ///< Cilove pole (0-63)
-  uint8_t color_r, color_g, color_b; ///< Barvy animace (RGB)
-  bool interrupt_on_placement;       ///< Stop animation when placing figure?
+  uint8_t source_square;             ///< Source square (0-63)
+  uint8_t target_square;             ///< Destination square (0-63)
+  uint8_t color_r, color_g, color_b; ///< RGB color
+  bool interrupt_on_placement;       ///< Stop when a piece is placed
 } led_animation_state_t;
 
 #ifdef __cplusplus

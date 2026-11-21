@@ -1,6 +1,7 @@
 /**
  * @file uart_cli_panel.c
  * @brief STM32 ROM bootloader command. The rest of the old panel is not in the CLI.
+ * @details STM32 subcommands of the UART console. Hex payloads are parsed into a caller-sized buffer. A bad hex string returns length 0 and does not flash.
  */
 #include "uart_cli_panel.h"
 
@@ -36,6 +37,7 @@ static const char *skip_leading_ws(const char *s) {
   return s;
 }
 
+/** @brief Stm32 hex to bin. */
 static size_t stm32_hex_to_bin(const char *hex, uint8_t *out, size_t out_max) {
   size_t n = strlen(hex);
   if ((n % 2u) != 0u || n / 2u > out_max) {

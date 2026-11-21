@@ -438,6 +438,7 @@ static bool s_takeback = true;
 static int s_hint_limit = 0;
 static bool s_prefs_ready = false;
 
+/** @brief Config ui prefs parse hint. */
 static int config_ui_prefs_parse_hint(const char *json) {
   const char *p = strstr(json, "\"chessHintLimit\"");
   if (p == NULL) {
@@ -464,6 +465,7 @@ static int config_ui_prefs_parse_hint(const char *json) {
   return v;
 }
 
+/** @brief Config ui prefs apply json. */
 static void config_ui_prefs_apply_json(const char *json) {
   s_takeback =
       config_ui_prefs_parse_bool_key(json, "chessPhysicalTakeback", true);
@@ -471,6 +473,7 @@ static void config_ui_prefs_apply_json(const char *json) {
   s_prefs_ready = true;
 }
 
+/** @brief Config ui prefs note saved. */
 static void config_ui_prefs_note_saved(const char *json, size_t len) {
   if (len > CONFIG_UI_PREFS_MAX_BYTES) {
     len = CONFIG_UI_PREFS_MAX_BYTES;
@@ -480,6 +483,7 @@ static void config_ui_prefs_note_saved(const char *json, size_t len) {
   config_ui_prefs_apply_json(s_ui_prefs_json);
 }
 
+/** @brief Config ui prefs ensure. */
 static void config_ui_prefs_ensure(void) {
   if (s_prefs_ready) {
     return;

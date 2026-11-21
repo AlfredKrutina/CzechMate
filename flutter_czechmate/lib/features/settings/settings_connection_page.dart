@@ -18,9 +18,20 @@ import '../help/help_screen.dart';
 import 'firmware_update_availability.dart';
 import 'manual_connection_screen.dart';
 
+/// Settings connection page is a page in the settings or connection flow.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include
+/// `SettingsConnectionPage`, `createState`. The paired state is created by
+/// `createState` and disposed with the element.
 class SettingsConnectionPage extends ConsumerStatefulWidget {
+  /// Creates a `SettingsConnectionPage`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const SettingsConnectionPage({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<SettingsConnectionPage>`.
   @override
   ConsumerState<SettingsConnectionPage> createState() =>
       _SettingsConnectionPageState();

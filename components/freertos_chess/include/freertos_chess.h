@@ -10,7 +10,7 @@
  * @date 2026-05-04
  *
  * @details
- * This header is the central definition point for the entire Sacha system.
+ * Central pins, queue handles, mutexes, and stack sizes.
  * Contains all key constants, GPIO definitions, queue handles,
  * mutex handles, timer handles and system functions.
  *
@@ -43,29 +43,29 @@ extern "C" {
 #endif
 
 // ============================================================================
-// SYSTEMOVE INFORMACE O VERZI
+// Version
 // ============================================================================
 
-/** @brief The name of the sach system */
+/** @brief Chess system name */
 #define CHESS_SYSTEM_NAME "ESP32-C6 Chess System"
 /** @brief Chess system version (CMake can override -DCHESS_SYSTEM_VERSION=…) */
 #ifndef CHESS_SYSTEM_VERSION
 #define CHESS_SYSTEM_VERSION "1.8.0"
 #endif
-/** @brief Author of the sach system */
+/** @brief Chess system author */
 #define CHESS_SYSTEM_AUTHOR "Alfred Krutina"
 /** @brief Complete version string (CMake can override -DCHESS_VERSION_STRING=…) */
 #ifndef CHESS_VERSION_STRING
 #define CHESS_VERSION_STRING "ESP32-C6 Chess System v1.8.0"
 #endif
-/** @brief Datum sestaveni */
+/** @brief Build date (`__DATE__`) */
 #define CHESS_BUILD_DATE __DATE__
 
 // ============================================================================
-// GPIO PIN DEFINICE (ESP32-C6 Kompatibilni)
+// GPIO (ESP32-C6)
 // ============================================================================
 
-/** @brief Pin pro WS2812B LED data (GPIO7) */
+/** @brief WS2812B data pin (GPIO7) */
 #define LED_DATA_PIN GPIO_NUM_7 // WS2812B data line
 /** @brief Pin for status LED indicator (GPIO5 - safe pin) */
 #define STATUS_LED_PIN                                                         \
@@ -139,19 +139,19 @@ static inline bool chess_gpio_pin_is_stm32_nrst_output(int gpio_num) {
 }
 
 // Button definitions (time-multiplexed with matrix columns)
-/** @brief Graduation button on checker (shared with MATRIX_COL_0) */
+/** @brief Queen promotion button (shared with MATRIX_COL_0) */
 #define BUTTON_QUEEN MATRIX_COL_0 // A1 square + Button Queen
-/** @brief Graduation button per carriage (shared with MATRIX_COL_1) */
+/** @brief Rook promotion button (shared with MATRIX_COL_1) */
 #define BUTTON_ROOK MATRIX_COL_1 // B1 square + Button Rook
-/** @brief Shooter graduation button (shared with MATRIX_COL_2) */
+/** @brief Bishop promotion button (shared with MATRIX_COL_2) */
 #define BUTTON_BISHOP MATRIX_COL_2 // C1 square + Button Bishop
-/** @brief Horse graduation button (shared with MATRIX_COL_3) */
+/** @brief Knight promotion button (shared with MATRIX_COL_3) */
 #define BUTTON_KNIGHT MATRIX_COL_3 // D1 square + Button Knight
 
 // ============================================================================
-// NEPOUZIVANA MAKRA - ZAKOMENTOVANO
+// Unused macros
 // ============================================================================
-// POZOR: Nasledujici makra se NEPOUZIVAJI v kodu!
+// Unused promotion-button macros.
 // They were originally designed for the second set of promotion buttons, but the system
 // uses only 4 shared buttons (BUTTON_QUEEN, BUTTON_ROOK, BUTTON_BISHOP,
 // BUTTON_KNIGHT) which are common to both players. Field
@@ -161,13 +161,13 @@ static inline bool chess_gpio_pin_is_stm32_nrst_output(int gpio_num) {
 // #define BUTTON_PROMOTION_QUEEN MATRIX_COL_4 // E1 square + Promotion Queen
 // /** @brief Graduation button for row B (shared with MATRIX_COL_5) */
 // #define BUTTON_PROMOTION_ROOK MATRIX_COL_5 // F1 square + Promotion Rook
-// /** @brief Shooter B graduation button (shared with MATRIX_COL_6) */
+// /** @brief Unused bishop promotion button (shared with MATRIX_COL_6) */
 // #define BUTTON_PROMOTION_BISHOP MATRIX_COL_6 // G1 square + Promotion Bishop
 // /** @brief Graduation button for horse B (shared with MATRIX_COL_7) */
 // #define BUTTON_PROMOTION_KNIGHT MATRIX_COL_7 // H1 square + Promotion Knight
 
 // ============================================================================
-// SYSTEMOVE CASOVE KONSTANTY
+// Scan timing
 // ============================================================================
 
 // Time-multiplexing configuration (25ms total cycle - LED update removed)
@@ -190,7 +190,7 @@ static inline bool chess_gpio_pin_is_stm32_nrst_output(int gpio_num) {
  * 10-100ms) */
 #define LED_COMMAND_TIMEOUT_MS 500 // Safe timeout for commands
 /** @brief Timeout for LED mutex in milliseconds (200ms) */
-#define LED_MUTEX_TIMEOUT_MS 200 // Timeout pro mutex
+#define LED_MUTEX_TIMEOUT_MS 200 // Mutex timeout (ms)
 /** @brief Safe LED update interval in milliseconds (300ms = 3.3Hz for
  * human eye) */
 #define LED_HARDWARE_UPDATE_MS                                                 \
@@ -208,14 +208,14 @@ static inline bool chess_gpio_pin_is_stm32_nrst_output(int gpio_num) {
 #define LED_MUTEX_SAFE_TIMEOUT pdMS_TO_TICKS(LED_MUTEX_TIMEOUT_MS)
 
 // ============================================================================
-// VELIKOSTI FRONT
+// Queue depths
 // ============================================================================
 
 /** @brief Matrix: events when scanning 8x8 (enough depth for burst). */
 #define SQUARES_QUEUE_SIZE 8
 /** @brief Button: events from ISR (rare). */
 #define BUTTON_QUEUE_SIZE 5
-/** @brief UART: commands/responses (sizeof(game_response_t) ~ 328 B per item). */
+/** @brief UART: commands/responses (item is `game_response_t` (64-byte text)). */
 #define UART_QUEUE_SIZE 10
 /** @brief Game: fast moves from web/matrix (24 × game_cmd_t; previously 50). */
 #define GAME_QUEUE_SIZE 24
@@ -227,10 +227,10 @@ static inline bool chess_gpio_pin_is_stm32_nrst_output(int gpio_num) {
 #define TEST_COMMAND_QUEUE_SIZE 16
 /** @brief UART output queue(item = sizeof(uart_message_t), uart_queue_message.h). */
 #define UART_OUTPUT_QUEUE_LENGTH 20
-/** @brief Velikost animation fronty (5 prvku, snizeno z 8 na 5, jednoduche
- * animace) */
+/** @brief Animation queue depth (5). Reduced from 8 for simple
+ * animations) */
 #define ANIMATION_QUEUE_SIZE 5 // Reduced from 8 to 5 (simple animations)
-/** @brief Velikost screen saver fronty (3 prvky, nezmeneno, jiz minimalni) */
+/** @brief Screen-saver queue depth (3) */
 #define SCREEN_SAVER_QUEUE_SIZE 3 // Unchanged (already minimal)
 /** @brief Web server queue size (10 elements, reduced from 15 to 10, streaming
  *reduces needs) */
@@ -239,7 +239,7 @@ static inline bool chess_gpio_pin_is_stm32_nrst_output(int gpio_num) {
 // #define MATTER_QUEUE_SIZE 10     // DISABLED - Matter not needed
 
 // ============================================================================
-// VELIKOSTI STACKU A PRIORITY TASKU
+// Stack sizes and task priorities
 // ============================================================================
 
 /** @brief LED: WS2812 + animation logic (measure high-water mark before reducing). */
@@ -254,29 +254,29 @@ static inline bool chess_gpio_pin_is_stm32_nrst_output(int gpio_num) {
 #define CHESS_WIFI_HEAP_FLOOR_BYTES (20 * 1024)
 /** Largest block still required for a WiFi mgmt alloc (assoc req was 252 B). */
 #define CHESS_WIFI_LARGEST_FLOOR_BYTES (4 * 1024)
-/** @brief Velikost stacku Animation tasku (2KB, snizeno z 3KB, jednoduche
- * animace) */
+/** @brief Animation-task stack (2 KB), reduced from 3 KB; simple
+ * animations) */
 #define ANIMATION_TASK_STACK_SIZE                                              \
   (2 * 1024) // 2KB (reduced from 3KB - simple animations)
-/** @brief Velikost stacku Screen Saver tasku (2KB, snizeno z 3KB, jednoduche
+/** @brief Screen-saver task stack (2 KB), reduced from 3 KB; simple
  * vzory) */
 #define SCREEN_SAVER_TASK_STACK_SIZE                                           \
   (2 * 1024) // 2KB (reduced from 3KB - simple patterns)
-/** @brief Velikost stacku Test tasku (4KB, zvyseno z 2KB pro prevenci stack
+/** @brief Test-task stack (4 KB), raised from 2 KB to avoid a stack
  * overflow) */
 #define TEST_TASK_STACK_SIZE                                                   \
   (4 * 1024) // 4KB (increased from 2KB to prevent stack overflow)
 // #define MATTER_TASK_STACK_SIZE (8 * 1024)       // DISABLED - Matter not
 // needed
-/** @brief Velikost stacku Web Server tasku (20KB, zvyseno pro WiFi/HTTP server
+/** @brief Web-server stack (20 KB), raised for the Wi-Fi/HTTP server
  * stabilitu + HTML handling) */
 #define WEB_SERVER_TASK_STACK_SIZE                                             \
   (20 * 1024) // 20KB (increased for WiFi/HTTP server stability + HTML handling)
-/** @brief Velikost stacku Reset Button tasku (2KB - nezmeneno) */
+/** @brief Reset-button task stack (2 KB) */
 #define RESET_BUTTON_TASK_STACK_SIZE (2 * 1024) // 2KB (unchanged)
-/** @brief Velikost stacku Promotion Button tasku (2KB - nezmeneno) */
+/** @brief Promotion-button task stack (2 KB) */
 #define PROMOTION_BUTTON_TASK_STACK_SIZE (2 * 1024) // 2KB (unchanged)
-/** @brief Velikost stacku HA Light tasku (8KB) */
+/** @brief HA-light task stack (8 KB) */
 #define HA_LIGHT_TASK_STACK_SIZE (8 * 1024) // 8KB
 
 // Priority tasku
@@ -329,7 +329,7 @@ extern QueueHandle_t game_command_queue;
 extern QueueHandle_t game_event_queue;
 /** @brief Queue for screen saver commands (activate, deactivate) */
 extern QueueHandle_t screen_saver_command_queue;
-/** @brief Fronta pro screen saver status (stav screen saveru) */
+/** @brief Screen-saver status queue */
 extern QueueHandle_t screen_saver_status_queue;
 /** @brief Queue for matter commands (DISABLED - Matter is not needed) */
 extern QueueHandle_t matter_command_queue;
@@ -337,7 +337,7 @@ extern QueueHandle_t matter_command_queue;
 extern QueueHandle_t matter_status_queue;
 /** @brief Queue for web server commands (HTTP requests) */
 extern QueueHandle_t web_server_command_queue;
-/** @brief Fronta pro web server status (server state) */
+/** @brief Web-server status queue */
 extern QueueHandle_t web_server_status_queue;
 /** @brief Queue for test commands (run, status, reset) */
 extern QueueHandle_t test_command_queue;
@@ -368,7 +368,7 @@ extern TimerHandle_t squares_scan_timer;
 /** @brief Timer for periodic button scanning */
 extern TimerHandle_t button_scan_timer;
 // extern TimerHandle_t led_update_timer;  //  REMOVED: No longer needed
-/** @brief Timer pro periodicke kontroly zdravi systemu */
+/** @brief Periodic health-check timer */
 extern TimerHandle_t system_health_timer;
 
 // Reed row/column arrays lived with the V1 multiplex. See kos/v1-reed/firmware.
@@ -378,9 +378,9 @@ extern TimerHandle_t system_health_timer;
 // ============================================================================
 
 /**
- * @brief Initializes the sach system
+ * @brief Initialize queues, mutexes, and GPIO
  *
- * This function initializes the entire sach system including hardware, queue,
+ * This function initializes the queues, mutexes, and GPIO,
  * mutex and timer. It calls all necessary initialization functions.
  *
  * @return ESP_OK on success, error code on failure
@@ -535,10 +535,9 @@ esp_err_t chess_squares_get_status(uint8_t *status);
 // ============================================================================
 
 /**
- * @brief Vypise systemove informace
+ * @brief Log version, GPIO, queue depths, and task priorities
  *
- * Vypise informace o verzi systemu, konfiguraci GPIO pinu,
- * velikostech front a priority tasku.
+ * Log-only. Safe after `chess_system_init`.
  */
 void chess_print_system_info(void);
 
@@ -603,30 +602,30 @@ bool is_demo_mode_enabled(void);
   } while (0)
 
 // ============================================================================
-// EXTERNI TASK HANDLES (pro pristup z uart_task.c a dalsich modulu)
+// Task handles. uart_task and other modules may read them.
 // ============================================================================
 
-/** @brief Handle pro LED task */
+/** @brief LED task handle */
 extern TaskHandle_t led_task_handle;
-/** @brief Handle pro Matrix task */
+/** @brief Matrix task handle */
 extern TaskHandle_t squares_task_handle;
-/** @brief Handle pro Button task */
+/** @brief Button task handle */
 extern TaskHandle_t button_task_handle;
-/** @brief Handle pro UART task */
+/** @brief UART task handle */
 extern TaskHandle_t uart_task_handle;
-/** @brief Handle pro Game task */
+/** @brief Game task handle */
 extern TaskHandle_t game_task_handle;
-/** @brief Handle pro Screen Saver task */
+/** @brief Screen-saver task handle */
 extern TaskHandle_t screen_saver_task_handle;
-/** @brief Handle pro Test task */
+/** @brief Test task handle */
 extern TaskHandle_t test_task_handle;
 /** @brief Handle for Matter task (DISABLED - Matter is not needed) */
 extern TaskHandle_t matter_task_handle;
-/** @brief Handle pro Web Server task */
+/** @brief Web-server task handle */
 extern TaskHandle_t web_server_task_handle;
-/** @brief Handle pro Reset Button task */
+/** @brief Reset-button task handle */
 extern TaskHandle_t reset_button_task_handle;
-/** @brief Handle pro Promotion Button task */
+/** @brief Promotion-button task handle */
 extern TaskHandle_t promotion_button_task_handle;
 
 #ifdef __cplusplus

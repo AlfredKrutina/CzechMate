@@ -39,11 +39,11 @@ extern "C" {
 #endif
 
 // ============================================================================
-// PRIORITY ANIMACI
+// Animation priorities
 // ============================================================================
 
 /**
- * @brief Priority levels pro animace
+ * @brief Priority of one running animation
  * 
  * Higher number = higher priority; animations interrupt lower priorities.
  */
@@ -53,7 +53,7 @@ typedef enum {
     ANIM_PRIORITY_MEDIUM = 20,       ///< Medium priority
     ANIM_PRIORITY_HIGH = 30,         ///< High priority
     ANIM_PRIORITY_CRITICAL = 50,     ///< Critical animations (highest priority)
-    // Aliases pro kompatibilitu
+    // Aliases kept for existing callers
     ANIM_PRIORITY_AMBIENT = 10,      ///< Alias pro LOW
     ANIM_PRIORITY_GAME = 20,         ///< Alias pro MEDIUM
     ANIM_PRIORITY_INTERACTION = 30,  ///< Alias pro HIGH
@@ -61,11 +61,11 @@ typedef enum {
 } animation_priority_t;
 
 // ============================================================================
-// TYPY ANIMACI
+// Animation types
 // ============================================================================
 
 /**
- * @brief Typy animaci v unified systemu
+ * @brief Animation kinds owned by this manager
  */
 typedef enum {
     // Basic game animations (PRIORITY_GAME)
@@ -81,7 +81,7 @@ typedef enum {
     ANIM_TYPE_PROMOTION,         ///< Graduation
     ANIM_TYPE_CONFIRMATION,      ///< Potvrzeni
     
-    // Endgame animace
+    // Endgame animations
     ANIM_TYPE_ENDGAME_WAVE,      ///< Vlna vitezstvi
     ANIM_TYPE_ENDGAME_CIRCLES,   ///< Expandujici kruhy
     ANIM_TYPE_ENDGAME_CASCADE,   ///< Kaskadove padani
@@ -93,11 +93,11 @@ typedef enum {
 } animation_type_t;
 
 // ============================================================================
-// KONFIGURACNI STRUKTURY
+// Configuration structures
 // ============================================================================
 
 /**
- * @brief Konfigurace animation manageru
+ * @brief Animation-manager configuration
  */
 typedef struct {
     uint8_t max_concurrent_animations;    ///< Maximalni pocet soucasne bezicich animaci
@@ -108,14 +108,14 @@ typedef struct {
 } animation_config_t;
 
 // ============================================================================
-// STRUKTURA ANIMACE
+// Animation object
 // ============================================================================
 
-// Forward declaration pro kruhovou referenci v update_func
+// Forward declaration. update_func points back at this struct.
 typedef struct animation_state_struct animation_state_t;
 
 /**
- * @brief Struktura animace
+ * @brief One running animation
  */
 struct animation_state_struct {
     uint32_t id;                       ///< Unikatni ID animace
@@ -222,11 +222,11 @@ uint32_t animation_start(animation_type_t type,
 /**
  * @brief Run a simple animation on a single field
  * 
- * @param type Typ animace
+ * @param[in] type Animation kind.
  * @param row Radek
  * @param col Sloupec
- * @param duration_ms Delka animace
- * @return ID animace
+ * @param[in] duration_ms Length in milliseconds. 0 runs until stopped.
+ * @return Animation id, or a negative value when the pool is full.
  */
 uint32_t animation_start_simple(animation_type_t type, 
                                 uint8_t row, uint8_t col,
@@ -335,15 +335,15 @@ bool animation_is_active(uint32_t animation_id);
 uint8_t animation_get_active_count(void);
 
 /**
- * @brief Pocet animaci s danou prioritou
+ * @brief Count animations at one priority
  * 
  * @param priority Priority
- * @return Pocet animaci
+ * @return How many animations match.
  */
 uint8_t animation_get_count_by_priority(animation_priority_t priority);
 
 /**
- * @brief Vypis status animaci
+ * @brief Print the animation-manager status
  */
 void animation_print_status(void);
 

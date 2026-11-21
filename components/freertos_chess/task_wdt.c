@@ -1,6 +1,8 @@
 /**
  * @file task_wdt.c
  * @brief Shared Task Watchdog reset helpers.
+ *
+ * @details freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Shared Task Watchdog reset helpers.
  */
 
 #include "task_wdt.h"

@@ -1,6 +1,7 @@
 /**
  * @file ble_task.c
  * @brief BLE layer — NimBLE when CONFIG_BT_ENABLED (see ble_nimble_impl.c).
+ * @details ble_task_init() starts the NimBLE host. It does not create a separate FreeRTOS task named BLE.
  *
  * The separate FreeRTOS task "BLE" is not in this file — the guest runs in the task
  * created from nimble_port_freertos_init(ble_host_task) in ble_nimble_stack_init().

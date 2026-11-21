@@ -17,15 +17,38 @@ int _colorChannelByte(double normalized) =>
 
 /// Color + label for presets (Hue-like scenes).
 class BoardLampPreset {
+  /// Creates a `BoardLampPreset`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [label], [r], [g],
+  /// [b], [icon].
   const BoardLampPreset(this.label, this.r, this.g, this.b, this.icon);
 
+  /// The label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String label;
+  /// The r.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int r;
+  /// The g.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int g;
+  /// The b.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int b;
+  /// The icon.
+  ///
+  /// Final field. The value is fixed after initialization. Type `IconData`.
   final IconData icon;
 }
 
+/// Boards lamp presets.
+///
+/// Takes [lampPresetAmber], [light_mode_outlined]. Returns `List<BoardLampPreset>`.
 List<BoardLampPreset> boardLampPresets(AppLocalizations l10n) => [
       BoardLampPreset(l10n.lampPresetWarmWhite, 255, 214, 170,
           Icons.wb_incandescent_outlined),
@@ -227,8 +250,14 @@ class _GlowSquaresPainter extends CustomPainter {
 
 /// Hue-like studio for board lamp — color selection, brightness, preview, presets.
 class BoardLampStudioPanel extends ConsumerStatefulWidget {
+  /// Creates a `BoardLampStudioPanel`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const BoardLampStudioPanel({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<BoardLampStudioPanel>`.
   @override
   ConsumerState<BoardLampStudioPanel> createState() =>
       _BoardLampStudioPanelState();

@@ -13,8 +13,12 @@ import '../../core/widgets/glass_snackbar.dart';
 
 /// Player profile — display name, avatar (preset icons or gallery photo), puzzle Elo, activity.
 class UserProfileScreen extends ConsumerStatefulWidget {
+  /// Creates a `UserProfileScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const UserProfileScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<UserProfileScreen> createState() => _UserProfileScreenState();
 }

@@ -1,6 +1,7 @@
 /**
  * @file button_gesture.c
  * @brief Debounced one-button gestures for SW1 on the V2 hall PCB.
+ * @details Poll from the button task only. The gesture queue is depth-limited; a full queue drops the event. Do not call GPIO or the queue from the NimBLE host.
  *
  * Short click is a press shorter than 400 ms. A second press inside 400 ms
  * that is held becomes power-off (it wins over a triple-click and over
@@ -53,10 +54,12 @@ static uint32_t s_lock_ms;
 static bool s_latched;
 static bool s_gpio_ready;
 
+/** @brief Gesture now ms. */
 static uint32_t gesture_now_ms(void) {
   return (uint32_t)(esp_timer_get_time() / 1000);
 }
 
+/** @brief Gesture emit. */
 static void gesture_emit(gesture_event_t id, const char *staging) {
   if (s_latched) {
     return;
@@ -76,6 +79,7 @@ static void gesture_emit(gesture_event_t id, const char *staging) {
   s_lock_ms = gesture_now_ms();
 }
 
+/** @brief Gesture on press. */
 static void gesture_on_press(uint32_t now) {
   if (s_phase == GS_LOCK || s_phase == GS_SWALLOW || s_phase == GS_WAIT_UP ||
       s_phase == GS_DOWN_IDLE || s_phase == GS_DOWN_SEQ) {
@@ -90,6 +94,7 @@ static void gesture_on_press(uint32_t now) {
   s_phase = GS_DOWN_IDLE;
 }
 
+/** @brief Gesture on release. */
 static void gesture_on_release(uint32_t now) {
   if (led_gesture_anim_busy() || s_phase == GS_LOCK) {
     led_gesture_note_release();

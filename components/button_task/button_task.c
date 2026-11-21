@@ -105,7 +105,7 @@
 static const char *TAG = "BUTTON_TASK";
 
 // ============================================================================
-// LOKALNI PROMENNE A KONSTANTY
+// Local variables and constants
 // ============================================================================
 
 // Button configuration
@@ -126,7 +126,7 @@ static uint8_t button_press_count[CHESS_BUTTON_COUNT] = {
 static bool button_long_press_sent[CHESS_BUTTON_COUNT] = {
     false}; // Udalost dlouheho stisku odeslana
 
-// Stav tasku
+// Task state
 static bool task_running = false;
 static bool simulation_mode = false; // Zmeneno na false pro realny hardware
 

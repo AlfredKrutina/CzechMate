@@ -5,6 +5,8 @@
  * JSON keys and Kconfig stay matrix_guard_* / CONFIG_CHESS_MATRIX_*. This module
  * only decides pause, LED layers, and resync. It does not merge reed GPIO with
  * Hall I2C.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Pause play when the physical board disagrees with the logical position.
  */
 #ifndef GAME_SQUARES_GUARD_H
 #define GAME_SQUARES_GUARD_H

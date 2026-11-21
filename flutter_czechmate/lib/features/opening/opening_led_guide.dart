@@ -2,6 +2,11 @@ import 'opening_catalog_repository.dart';
 
 /// One ply of the core repertoire: SAN, why it is played, LED zone (max 8).
 class OpeningPlyGuide {
+  /// Creates a `OpeningPlyGuide`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [san], [whyCs],
+  /// [whyEn], [zone].
   const OpeningPlyGuide({
     required this.san,
     required this.whyCs,
@@ -9,16 +14,34 @@ class OpeningPlyGuide {
     required this.zone,
   });
 
+  /// The san.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String san;
+  /// The why cs.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String whyCs;
+  /// The why en.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String whyEn;
+  /// The zone.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> zone;
 
+  /// Whies.
+  ///
+  /// Takes [locale]. Returns `String`.
   String why(String locale) => locale.startsWith('cs') ? whyCs : whyEn;
 }
 
 /// Core repertoire from the training plan, layered on the JSON catalog.
 abstract final class OpeningLedGuide {
+  /// The ids.
+  ///
+  /// Compile-time constant.
   static const ids = <String>[
     'italian_giuoco_white',
     'ruy_lopez_classical_white',
@@ -49,12 +72,19 @@ abstract final class OpeningLedGuide {
     return key.length <= 23 ? key : key.substring(0, 23);
   }
 
+  /// Ofs.
+  ///
+  /// Takes [lineId], [ply]. Returns `OpeningPlyGuide?`. Returns immediately when
+  /// `row == null || ply < 0 || ply >= row.length`.
   static OpeningPlyGuide? of(String lineId, int ply) {
     final row = _lines[lineId];
     if (row == null || ply < 0 || ply >= row.length) return null;
     return row[ply];
   }
 
+  /// Fors line.
+  ///
+  /// Takes [id], [ply]. Returns `OpeningPlyGuide?`.
   static OpeningPlyGuide? forLine(OpeningLine line, int ply) => of(line.id, ply);
 
   static const _lines = <String, List<OpeningPlyGuide>>{

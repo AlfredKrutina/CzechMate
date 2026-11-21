@@ -1,11 +1,13 @@
 /**
  * @file board_pair_policy.c
  * @brief Commander seat and the three token slots. See board_pair_policy.h.
+ * @details Pure functions. token_eq() compares in constant time (OR of differences). The book is not thread-safe; board_api_auth.c holds s_pair_mu around it.
  */
 #include "board_pair_policy.h"
 
 #include <string.h>
 
+/** @brief Token empty. */
 static bool token_empty(const uint8_t token[BOARD_PAIR_TOKEN_LEN]) {
   uint8_t acc = 0;
   for (int i = 0; i < BOARD_PAIR_TOKEN_LEN; i++) {
@@ -14,6 +16,7 @@ static bool token_empty(const uint8_t token[BOARD_PAIR_TOKEN_LEN]) {
   return acc == 0;
 }
 
+/** @brief Token eq. */
 static bool token_eq(const uint8_t *a, const uint8_t *b) {
   uint8_t diff = 0;
   for (int i = 0; i < BOARD_PAIR_TOKEN_LEN; i++) {
@@ -111,6 +114,7 @@ int board_pair_book_find_token(const board_pair_book_t *book,
   return found;
 }
 
+/** @brief Slot is ble commander. */
 static bool slot_is_ble_commander(const board_pair_book_t *book, int slot) {
   if (!book->ble_up || slot < 0 || slot >= BOARD_PAIR_SLOT_COUNT) {
     return false;

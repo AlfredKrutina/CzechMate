@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,7 @@ import '../../../core/widgets/app_modal_sheet.dart';
 import '../../../core/widgets/glass_snackbar.dart';
 import '../../../core/utils/phone_wifi_info.dart';
 import '../../../core/utils/user_facing_error_message.dart';
+import '../../../core/services/ble_czechmate_client.dart';
 import '../board_session_notifier.dart';
 import '../board_session_state.dart';
 import 'board_wifi_provision_fields.dart';
@@ -46,6 +49,8 @@ class _BoardWifiProvisionSheetBodyState
   bool _sendBusy = false;
   bool? _surveyVisible;
   String? _compareSsid;
+  String? _surveyError;
+  List<BleWifiSurveyNetwork> _surveyNets = const [];
 
   @override
   void initState() {
@@ -82,34 +87,48 @@ class _BoardWifiProvisionSheetBodyState
     setState(() {
       _scanBusy = true;
       _surveyVisible = null;
+      _surveyError = null;
+      _surveyNets = const [];
     });
+    final l10n = context.l10n;
     try {
       final r = await ref
           .read(boardSessionNotifierProvider.notifier)
-          .fetchWifiSurveyOverBle();
+          .fetchWifiSurveyOverBle()
+          .timeout(const Duration(seconds: 8));
       if (!mounted) return;
       if (!r.ok) {
-        setState(() => _surveyVisible = null);
+        setState(() {
+          _surveyVisible = null;
+          _surveyError = l10n.boardWifiProvisionSurveyFailed;
+        });
         showAppSnackBar(
           context,
-          context.l10n.boardWifiProvisionSurveyFailed,
+          l10n.boardWifiProvisionSurveyFailed,
           errorStyle: true,
         );
         return;
       }
       final surveySsid = _ssidForSurveyCompare;
       setState(() {
+        _surveyNets = r.networks;
+        _surveyError = r.networks.isEmpty ? l10n.boardWifiSurveyEmpty : null;
         _surveyVisible =
             surveySsid.isNotEmpty ? r.hasSsid(surveySsid) : false;
       });
+    } on TimeoutException {
+      if (!mounted) return;
+      setState(() => _surveyError = l10n.boardWifiProvisionSurveyFailed);
+      showAppSnackBar(
+        context,
+        l10n.boardWifiProvisionSurveyFailed,
+        errorStyle: true,
+      );
     } catch (e) {
       if (mounted) {
-        final l10n = context.l10n;
-        showAppSnackBar(
-          context,
-          userFacingErrorSummary(l10n, e),
-          errorStyle: true,
-        );
+        final msg = userFacingErrorSummary(l10n, e);
+        setState(() => _surveyError = msg);
+        showAppSnackBar(context, msg, errorStyle: true);
       }
     } finally {
       if (mounted) setState(() => _scanBusy = false);
@@ -228,6 +247,31 @@ class _BoardWifiProvisionSheetBodyState
               denseSubtitle: true,
               showSectionHeader: false,
             ),
+            if (_surveyError != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _surveyError!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            if (_surveyNets.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final net in _surveyNets)
+                      ActionChip(
+                        label: Text('${net.ssid} (${net.rssi})'),
+                        onPressed: () {
+                          setState(() => _ssid.text = net.ssid);
+                        },
+                      ),
+                  ],
+                ),
+              ),
             if (session.bleStaConnected)
               Padding(
                 padding: const EdgeInsets.only(top: 12),

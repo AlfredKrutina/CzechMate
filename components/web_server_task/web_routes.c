@@ -1,6 +1,7 @@
 /**
  * @file web_routes.c
  * @brief HTTP URI handler registration (extracted from web_server_task.c).
+ * @details Binds URI strings to handlers. Called once when the HTTP server starts, from the web server task.
  */
 
 #include "web_routes.h"

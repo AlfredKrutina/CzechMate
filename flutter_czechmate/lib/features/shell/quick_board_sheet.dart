@@ -19,6 +19,9 @@ import 'pill_link.dart';
 /// 1 off, 2 first hint step, 3 legal + movable, 4–5 full help.
 enum QuickLedGuide { off, errors, legal, full }
 
+/// Quicks LED guide to level.
+///
+/// Takes [guide]. Returns `int`.
 int quickLedGuideToLevel(QuickLedGuide guide) {
   switch (guide) {
     case QuickLedGuide.off:
@@ -32,6 +35,9 @@ int quickLedGuideToLevel(QuickLedGuide guide) {
   }
 }
 
+/// Quicks LED guide from level.
+///
+/// Takes [level]. Returns `QuickLedGuide`.
 QuickLedGuide quickLedGuideFromLevel(int? level) {
   switch (level ?? 5) {
     case <= 1:
@@ -45,6 +51,10 @@ QuickLedGuide quickLedGuideFromLevel(int? level) {
   }
 }
 
+/// Shows quick board sheet.
+///
+/// Takes [context]. Returns `Future<void>`. Asynchronous. The future completes when
+/// the work finishes, and uncaught errors propagate to the caller.
 Future<void> showQuickBoardSheet(BuildContext context) {
   return showAppModalBottomSheet<void>(
     context: context,
@@ -77,9 +87,18 @@ String _cool(AppLocalizations l10n) => l10n.lampPresetCoolWhite;
 String _amber(AppLocalizations l10n) => l10n.lampPresetAmber;
 String _blue(AppLocalizations l10n) => l10n.lampPresetCalmBlue;
 
+/// Quick board sheet is a modal sheet.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include `QuickBoardSheet`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class QuickBoardSheet extends ConsumerStatefulWidget {
+  /// Creates a `QuickBoardSheet`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const QuickBoardSheet({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<QuickBoardSheet> createState() => _QuickBoardSheetState();
 }
@@ -88,6 +107,7 @@ class _QuickBoardSheetState extends ConsumerState<QuickBoardSheet> {
   double? _bright;
   bool _dragging = false;
   bool? _lampOverride;
+  QuickLedGuide? _guideOverride;
   bool _busy = false;
 
   bool _canCommand(BoardSessionState session) {
@@ -126,7 +146,11 @@ class _QuickBoardSheetState extends ConsumerState<QuickBoardSheet> {
     final lampOn = _lampOverride ?? (status?.lightState == true);
     final remoteBright = (status?.brightness ?? 40).toDouble().clamp(0, 100);
     final bright = _dragging ? (_bright ?? remoteBright) : remoteBright;
-    final guide = quickLedGuideFromLevel(status?.ledGuidanceLevel);
+    final remoteGuide = quickLedGuideFromLevel(status?.ledGuidanceLevel);
+    if (_guideOverride != null && _guideOverride == remoteGuide) {
+      _guideOverride = null;
+    }
+    final guide = _guideOverride ?? remoteGuide;
     final link = pillLinkFor(plane);
     final live = link == PillLink.wifi || link == PillLink.ble;
     final r = status?.lightR ?? 255;
@@ -273,9 +297,18 @@ class _QuickBoardSheetState extends ConsumerState<QuickBoardSheet> {
               ],
               onChanged: (next) {
                 AppHaptics.selection();
-                _run(() => ref
-                    .read(boardSessionNotifierProvider.notifier)
-                    .setBoardLedGuidance(quickLedGuideToLevel(next)));
+                final previous = _guideOverride;
+                setState(() => _guideOverride = next);
+                _run(() async {
+                  try {
+                    await ref
+                        .read(boardSessionNotifierProvider.notifier)
+                        .setBoardLedGuidance(quickLedGuideToLevel(next));
+                  } catch (e) {
+                    if (mounted) setState(() => _guideOverride = previous);
+                    rethrow;
+                  }
+                });
               },
             ),
             const SizedBox(height: 16),
@@ -284,20 +317,76 @@ class _QuickBoardSheetState extends ConsumerState<QuickBoardSheet> {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 8),
-            FilledButton(
+            OutlinedButton.icon(
               onPressed: _busy
                   ? null
                   : () {
-                      AppHaptics.medium();
-                      Navigator.of(context).pop();
-                      if (live) {
-                        showBoardWifiProvisionSheet(context);
-                      } else {
-                        pushBoardDiscoveryRoute(context);
-                      }
+                      AppHaptics.light();
+                      final nav = Navigator.of(context, rootNavigator: true);
+                      final host = nav.overlay?.context;
+                      nav.pop();
+                      if (host == null) return;
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (!host.mounted) return;
+                        pushBoardDiscoveryRoute(host);
+                      });
                     },
-              child: Text(live ? l10n.quickSetupWifi : l10n.quickConnect),
+              icon: const Icon(Icons.bluetooth_searching_rounded, size: 18),
+              label: Text(l10n.quickPairSwitchBoard),
             ),
+            const SizedBox(height: 8),
+            if (session.staWifiReady)
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.quickWifiStatus(
+                        session.bleStaSsid!.trim(),
+                        session.bleStaIp!.trim(),
+                      ),
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () {
+                            AppHaptics.light();
+                            final nav = Navigator.of(context, rootNavigator: true);
+                            final host = nav.overlay?.context;
+                            nav.pop();
+                            if (host == null) return;
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (!host.mounted) return;
+                              showBoardWifiProvisionSheet(host);
+                            });
+                          },
+                    child: Text(l10n.quickWifiChange),
+                  ),
+                ],
+              )
+            else
+              FilledButton(
+                onPressed: _busy
+                    ? null
+                    : () {
+                        AppHaptics.medium();
+                        final openWifi = live;
+                        final nav = Navigator.of(context, rootNavigator: true);
+                        final host = nav.overlay?.context;
+                        nav.pop();
+                        if (host == null) return;
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (!host.mounted) return;
+                          if (openWifi) {
+                            showBoardWifiProvisionSheet(host);
+                          } else {
+                            pushBoardDiscoveryRoute(host);
+                          }
+                        });
+                      },
+                child: Text(live ? l10n.quickSetupWifi : l10n.quickConnect),
+              ),
             if (!can)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
@@ -328,24 +417,38 @@ class _ColorDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final checkOnLight =
+        ThemeData.estimateBrightnessForColor(color) == Brightness.light;
     return Semantics(
       button: true,
+      selected: selected,
       label: tooltip,
       child: GestureDetector(
         onTap: onTap,
-        child: Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: selected
-                  ? Theme.of(context).colorScheme.onSurface
-                  : AppPalette.hairline(Theme.of(context).brightness),
-              width: selected ? 2 : 1,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: color,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: selected
+                      ? Theme.of(context).colorScheme.primary
+                      : AppPalette.hairline(Theme.of(context).brightness),
+                  width: selected ? 3 : 1,
+                ),
+              ),
             ),
-          ),
+            if (selected)
+              Icon(
+                Icons.check_rounded,
+                size: 20,
+                color: checkOnLight ? Colors.black87 : Colors.white,
+              ),
+          ],
         ),
       ),
     );
@@ -421,7 +524,7 @@ class _Seg extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           child: Text(
             label,
-            maxLines: 2,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(

@@ -1,6 +1,7 @@
 /**
  * @file board_api_auth.c
- * @brief NVS API token + Bearer kontrola pro admin HTTP endpointy.
+ * @brief NVS API token and Bearer check for admin HTTP endpoints.
+ * @details NVS token and the pairing book. pair_lock() times out after 250 ms. HTTP checks run on the httpd worker. Do not call NVS from the NimBLE host while holding the pair mutex across a flash write if the host stack is tight.
  */
 #include "board_api_auth.h"
 
@@ -30,6 +31,7 @@ static bool s_loaded;
 
 static esp_err_t board_pair_slots_init(void);
 
+/** @brief Ct memeq. */
 static bool ct_memeq(const uint8_t *a, const uint8_t *b, size_t n) {
   uint8_t d = 0;
   for (size_t i = 0; i < n; i++) {
@@ -38,6 +40,7 @@ static bool ct_memeq(const uint8_t *a, const uint8_t *b, size_t n) {
   return d == 0;
 }
 
+/** @brief Hex nibble. */
 static int hex_nibble(char c) {
   if (c >= '0' && c <= '9') {
     return (int)(c - '0');
@@ -51,6 +54,7 @@ static int hex_nibble(char c) {
   return -1;
 }
 
+/** @brief Parse hex32. */
 static bool parse_hex32(const char *hex, uint8_t *out32) {
   if (hex == NULL) {
     return false;
@@ -139,6 +143,7 @@ esp_err_t board_api_auth_rotate_token(void) {
 }
 
 #if CONFIG_CHESS_ENABLE_WEB_SERVER
+/** @brief Bearer matches request. */
 static bool bearer_matches_request(httpd_req_t *req) {
   if (!s_loaded || req == NULL) {
     return false;
@@ -203,6 +208,7 @@ static SemaphoreHandle_t s_pair_mu;
 static bool s_pair_ready;
 static int64_t s_wifi_lease_until_us;
 
+/** @brief Pair lock. */
 static bool pair_lock(void) {
   if (s_pair_mu == NULL) {
     return false;
@@ -210,12 +216,14 @@ static bool pair_lock(void) {
   return xSemaphoreTake(s_pair_mu, pdMS_TO_TICKS(250)) == pdTRUE;
 }
 
+/** @brief Pair unlock. */
 static void pair_unlock(void) {
   if (s_pair_mu != NULL) {
     xSemaphoreGive(s_pair_mu);
   }
 }
 
+/** @brief Slot store. */
 static void slot_store(const board_pair_slot_t *slot, uint8_t blob[44]) {
   memset(blob, 0, 44);
   blob[0] = slot->kind;
@@ -225,6 +233,7 @@ static void slot_store(const board_pair_slot_t *slot, uint8_t blob[44]) {
   memcpy(blob + 40, &slot->seq, sizeof(slot->seq));
 }
 
+/** @brief Slot load. */
 static void slot_load(board_pair_slot_t *slot, const uint8_t blob[44]) {
   memset(slot, 0, sizeof(*slot));
   slot->kind = blob[0];
@@ -237,6 +246,7 @@ static void slot_load(board_pair_slot_t *slot, const uint8_t blob[44]) {
   }
 }
 
+/** @brief Persist book locked. */
 static void persist_book_locked(void) {
   nvs_handle_t h;
   if (nvs_open(PAIR_NVS_NS, NVS_READWRITE, &h) != ESP_OK) {
@@ -264,6 +274,7 @@ static void token_to_hex(const uint8_t token[BOARD_PAIR_TOKEN_LEN], char *out,
   }
 }
 
+/** @brief Expire wifi lease locked. */
 static void expire_wifi_lease_locked(void) {
   if (s_pair_book.wifi_fd >= 0) {
     return;
@@ -275,6 +286,7 @@ static void expire_wifi_lease_locked(void) {
   }
 }
 
+/** @brief Arm wifi lease locked. */
 static void arm_wifi_lease_locked(void) {
   if (s_pair_book.wifi_fd >= 0) {
     s_wifi_lease_until_us = 0;
@@ -298,6 +310,7 @@ static esp_err_t issue_locked(uint8_t kind, uint8_t addr_type,
   return ESP_OK;
 }
 
+/** @brief Board pair slots init. */
 static esp_err_t board_pair_slots_init(void) {
   board_pair_book_init(&s_pair_book);
   if (s_pair_mu == NULL) {
@@ -388,6 +401,7 @@ void board_pair_on_ble_down(void) {
 }
 
 #if CONFIG_CHESS_ENABLE_WEB_SERVER
+/** @brief Read bearer. */
 static bool read_bearer(httpd_req_t *req, uint8_t out[BOARD_PAIR_TOKEN_LEN]) {
   if (req == NULL || out == NULL) {
     return false;
@@ -501,6 +515,7 @@ esp_err_t board_pair_http_handler(httpd_req_t *req) {
   }
   char hex[65];
   esp_err_t e = board_pair_issue_wifi(hex, sizeof(hex));
+  ble_task_publish_pairing_result(e == ESP_OK);
   ble_task_finish_pairing_window();
   if (e != ESP_OK) {
     httpd_resp_set_status(req, "500 Internal Server Error");

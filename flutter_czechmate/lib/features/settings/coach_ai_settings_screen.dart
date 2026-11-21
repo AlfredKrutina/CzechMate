@@ -21,6 +21,10 @@ const _kGemmaPresetModels = [
   'gemma-3-27b-it',
 ];
 
+/// Coaches ai nav subtitle.
+///
+/// Takes [l10n], [chain]. Returns `String`. Returns immediately when
+/// `chain.isEmpty`.
 String coachAiNavSubtitle(
     AppLocalizations l10n, List<CoachAiProviderId> chain) {
   if (chain.isEmpty) return l10n.settingsCoachSubtitleOfflineTips;
@@ -29,8 +33,14 @@ String coachAiNavSubtitle(
 
 /// Coach / AI credentials and provider priority — full-screen settings route.
 class CoachAiSettingsScreen extends ConsumerStatefulWidget {
+  /// Creates a `CoachAiSettingsScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const CoachAiSettingsScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<CoachAiSettingsScreen>`.
   @override
   ConsumerState<CoachAiSettingsScreen> createState() =>
       _CoachAiSettingsScreenState();
@@ -52,6 +62,7 @@ class _CoachAiSettingsScreenState extends ConsumerState<CoachAiSettingsScreen> {
   late final TextEditingController _coachAzureDeployment;
   late final TextEditingController _coachAzureApiVersion;
   List<CoachAiProviderId> _coachPriority = [];
+  bool _showBackups = false;
   String _gemmaPresetChoice = _kGemmaPresetModels.first;
   List<String> _azureModelIds = const [];
   bool _azureModelsLoading = false;
@@ -332,6 +343,287 @@ class _CoachAiSettingsScreenState extends ConsumerState<CoachAiSettingsScreen> {
     );
   }
 
+  void _selectActive(String storage) {
+    setState(() {
+      if (storage.isEmpty) {
+        _coachPriority = [];
+        return;
+      }
+      final id = CoachAiProviderId.tryParse(storage);
+      if (id == null) return;
+      final rest = [for (final provider in _coachPriority) if (provider != id) provider];
+      _coachPriority = [id, ...rest];
+    });
+  }
+
+  Future<void> _addBackup(AppLocalizations l10n) async {
+    if (_coachPriority.length > 1) {
+      setState(() => _showBackups = true);
+    }
+    final available = [
+      for (final id in CoachAiProviderId.values)
+        if (!_coachPriority.contains(id)) id,
+    ];
+    if (available.isEmpty || !mounted) return;
+    final picked = await showDialog<CoachAiProviderId>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(l10n.settingsCoachAddBackup),
+        children: [
+          for (final id in available)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, id),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Text(id.shortLabel),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (!mounted || picked == null) return;
+    setState(() {
+      if (_coachPriority.isEmpty) {
+        _coachPriority = [picked];
+      } else {
+        _coachPriority = [..._coachPriority, picked];
+        _showBackups = true;
+      }
+    });
+  }
+
+  List<Widget> _fieldsFor(AppLocalizations l10n, CoachAiProviderId id) {
+    switch (id) {
+      case CoachAiProviderId.openai:
+        return [
+          TextField(
+            controller: _coachKey,
+            decoration: _coachOutlineDecoration().copyWith(
+              labelText: l10n.settingsCoachOpenAiFieldLabel,
+              hintText: l10n.settingsCoachOpenAiKeyHint,
+              suffixIcon: IconButton(
+                tooltip: l10n.settingsCoachOpenAiKeyTooltip,
+                icon: const Icon(Icons.help_outline),
+                onPressed: () => _openCoachDocUrl(
+                  Uri.parse('https://platform.openai.com/api-keys'),
+                ),
+              ),
+            ),
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+          ),
+          _coachFieldLabel(context, l10n.settingsCoachModelIdLabel),
+          TextField(
+            controller: _coachOpenAiModel,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachOpenAiModelHint,
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: Text(l10n.settingsCoachOpenAiKeysButton),
+              onPressed: () => _openCoachDocUrl(
+                Uri.parse('https://platform.openai.com/api-keys'),
+              ),
+            ),
+          ),
+        ];
+      case CoachAiProviderId.azureFoundry:
+        return [
+          _coachFieldLabel(context, l10n.settingsCoachBaseUrlLabel),
+          TextField(
+            controller: _coachAzureBase,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachAzureFoundryBaseHint,
+              helperText: l10n.settingsCoachAzureFoundryBaseHelper,
+            ),
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+          ),
+          _coachFieldLabel(context, l10n.settingsCoachApiKeyLabel),
+          TextField(
+            controller: _coachAzureKey,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachAzureFoundryKeyHint,
+            ),
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+          ),
+          _azureModelPicker(l10n),
+          _coachFieldLabel(
+            context,
+            l10n.settingsCoachAzureFoundryApiVersionLabel,
+          ),
+          TextField(
+            controller: _coachAzureApiVersion,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachAzureFoundryApiVersionHint,
+            ),
+            autocorrect: false,
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: Text(l10n.settingsCoachAzureFoundryDocsButton),
+              onPressed: () => _openCoachDocUrl(
+                Uri.parse(
+                  'https://learn.microsoft.com/azure/ai-foundry/openai/latest',
+                ),
+              ),
+            ),
+          ),
+        ];
+      case CoachAiProviderId.googleGemini:
+        return [
+          _coachFieldLabel(context, l10n.settingsCoachApiKeyLabel),
+          TextField(
+            controller: _coachGeminiKey,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachPasteGoogleKeyHint,
+              helperText: l10n.settingsCoachGoogleKeyHelper,
+            ),
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+          ),
+          _coachFieldLabel(context, l10n.settingsCoachModelIdLabel),
+          DropdownButtonFormField<String>(
+            isExpanded: true,
+            initialValue: _gemmaPresetChoice == '__custom__'
+                ? '__custom__'
+                : (_kGemmaPresetModels.contains(_gemmaPresetChoice)
+                    ? _gemmaPresetChoice
+                    : '__custom__'),
+            decoration: _coachOutlineDecoration(),
+            items: [
+              ..._kGemmaPresetModels.map(
+                (model) => DropdownMenuItem(value: model, child: Text(model)),
+              ),
+              DropdownMenuItem(
+                value: '__custom__',
+                child: Text(l10n.settingsCoachCustomModel),
+              ),
+            ],
+            onChanged: (v) {
+              if (v == null) return;
+              setState(() {
+                _gemmaPresetChoice = v;
+                if (v != '__custom__') {
+                  _coachGemmaModelCustom.text = v;
+                }
+              });
+            },
+          ),
+          if (_gemmaPresetChoice == '__custom__') ...[
+            _coachFieldLabel(context, l10n.settingsCoachCustomModelId),
+            TextField(
+              controller: _coachGemmaModelCustom,
+              decoration: _coachOutlineDecoration(
+                hintText: l10n.settingsCoachCustomModelHint,
+              ),
+            ),
+          ],
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: Text(l10n.settingsCoachGoogleKeyButton),
+              onPressed: () => _openCoachDocUrl(
+                Uri.parse('https://aistudio.google.com/app/apikey'),
+              ),
+            ),
+          ),
+        ];
+      case CoachAiProviderId.groq:
+        return [
+          _coachFieldLabel(context, l10n.settingsCoachApiKeyLabel),
+          TextField(
+            controller: _coachGroqKey,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachGroqKeyHint,
+            ),
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+          ),
+          _coachFieldLabel(context, l10n.settingsCoachModelIdLabel),
+          TextField(
+            controller: _coachGroqModel,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachGroqModelHint,
+              helperText: l10n.settingsCoachGroqModelHelper,
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: Text(l10n.settingsCoachGroqConsoleButton),
+              onPressed: () => _openCoachDocUrl(
+                Uri.parse('https://console.groq.com/keys'),
+              ),
+            ),
+          ),
+        ];
+      case CoachAiProviderId.xaiGrok:
+        return [
+          _coachFieldLabel(context, l10n.settingsCoachApiKeyLabel),
+          TextField(
+            controller: _coachXaiKey,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachXaiKeyHint,
+            ),
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+          ),
+          _coachFieldLabel(context, l10n.settingsCoachModelIdLabel),
+          TextField(
+            controller: _coachXaiModel,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachXaiModelHint,
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: Text(l10n.settingsCoachXaiConsoleButton),
+              onPressed: () => _openCoachDocUrl(
+                Uri.parse('https://console.x.ai/'),
+              ),
+            ),
+          ),
+        ];
+      case CoachAiProviderId.ollama:
+        return [
+          _coachFieldLabel(context, l10n.settingsCoachOpenAiBaseLabel),
+          TextField(
+            controller: _coachOllamaBase,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachOllamaBaseHint,
+              helperText: l10n.settingsCoachOllamaUrlHelper,
+            ),
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+          ),
+          _coachFieldLabel(context, l10n.settingsCoachModelNameLabel),
+          TextField(
+            controller: _coachOllamaModel,
+            decoration: _coachOutlineDecoration(
+              hintText: l10n.settingsCoachOllamaModelHint,
+            ),
+            autocorrect: false,
+          ),
+        ];
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(prefsRepositoryProvider);
@@ -345,481 +637,81 @@ class _CoachAiSettingsScreenState extends ConsumerState<CoachAiSettingsScreen> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
             children: [
               Text(
-                l10n.settingsCoachPriorityIntro,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  TextButton(
-                    onPressed: () => setState(() => _coachPriority = []),
-                    child: Text(l10n.settingsCoachOfflineOnly),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.settingsCoachPriorityTopLabel,
-                style: Theme.of(context).textTheme.labelLarge,
-              ),
-              const SizedBox(height: 4),
-              if (_coachPriority.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    l10n.settingsCoachNoCloudProviders,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                  ),
-                )
-              else
-                ReorderableListView(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  onReorder: (oldIndex, newIndex) {
-                    setState(() {
-                      if (newIndex > oldIndex) newIndex -= 1;
-                      final id = _coachPriority.removeAt(oldIndex);
-                      _coachPriority.insert(newIndex, id);
-                    });
-                  },
-                  children: [
-                    ..._coachPriority.asMap().entries.map((entry) {
-                      final index = entry.key;
-                      final id = entry.value;
-                      return ListTile(
-                        key: ValueKey('${id.storageValue}_$index'),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 4,
-                          vertical: 10,
-                        ),
-                        leading: const Icon(Icons.drag_handle),
-                        title: Text(id.shortLabel),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.close, size: 20),
-                          onPressed: () => setState(
-                            () => _coachPriority.removeAt(index),
-                          ),
-                          tooltip: l10n.settingsCoachRemoveFromChain,
-                        ),
-                      );
-                    }),
-                  ],
-                ),
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  l10n.settingsCoachAddProvider,
-                  style: Theme.of(context).textTheme.labelLarge,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final id in CoachAiProviderId.values)
-                    if (!_coachPriority.contains(id))
-                      ActionChip(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 10,
-                        ),
-                        label: Text('+ ${id.shortLabel}'),
-                        onPressed: () => setState(() => _coachPriority.add(id)),
-                      ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Builder(
-                builder: (context) {
-                  final theme = Theme.of(context);
-                  final cs = theme.colorScheme;
-                  final level = prefs.coachUserLevel.clamp(1, 4);
-                  String levelLabel(int lv) => switch (lv) {
-                        1 => l10n.settingsCoachLevelBeginner,
-                        2 => l10n.settingsCoachLevelIntermediate,
-                        3 => l10n.settingsCoachLevelAdvanced,
-                        _ => l10n.settingsCoachLevelExpert,
-                      };
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        l10n.settingsCoachExplanationLevel,
-                        style: theme.textTheme.titleSmall
-                            ?.copyWith(fontWeight: FontWeight.w600),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.settingsCoachExplanationLevelSubtitle,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: cs.onSurfaceVariant,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            width: 76,
-                            child: Text(
-                              l10n.settingsCoachLevelBeginner,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: cs.onSurfaceVariant,
-                              ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          Expanded(
-                            child: Slider(
-                              value: level.toDouble(),
-                              min: 1,
-                              max: 4,
-                              divisions: 3,
-                              label: levelLabel(level),
-                              onChanged: (x) {
-                                final v = x.round().clamp(1, 4);
-                                prefs.setCoachUserLevel(v).then((_) {
-                                  if (mounted) setState(() {});
-                                });
-                              },
-                            ),
-                          ),
-                          SizedBox(
-                            width: 76,
-                            child: Text(
-                              l10n.settingsCoachLevelExpert,
-                              textAlign: TextAlign.end,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: cs.onSurfaceVariant,
-                              ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Center(
-                        child: Text(
-                          levelLabel(level),
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: cs.primary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-              Text(
-                l10n.settingsCoachCredentialsHeader,
+                l10n.settingsCoachActiveProvider,
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 8),
-              ExpansionTile(
-                tilePadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
+              DropdownButtonFormField<String>(
+                key: ValueKey(
+                  'coach-active-${_coachPriority.isEmpty ? '' : _coachPriority.first.storageValue}',
                 ),
-                childrenPadding: EdgeInsets.zero,
-                title: Text(l10n.settingsCoachOpenAiProvider),
-                initiallyExpanded:
-                    _coachPriority.contains(CoachAiProviderId.openai),
-                children: [
-                  _coachExpansionFields([
-                    TextField(
-                      controller: _coachKey,
-                      decoration: _coachOutlineDecoration().copyWith(
-                        labelText: l10n.settingsCoachOpenAiFieldLabel,
-                        hintText: l10n.settingsCoachOpenAiKeyHint,
-                        suffixIcon: IconButton(
-                          tooltip: l10n.settingsCoachOpenAiKeyTooltip,
-                          icon: const Icon(Icons.help_outline),
-                          onPressed: () => _openCoachDocUrl(
-                            Uri.parse('https://platform.openai.com/api-keys'),
-                          ),
-                        ),
-                      ),
-                      obscureText: true,
-                      autocorrect: false,
-                      enableSuggestions: false,
+                isExpanded: true,
+                initialValue: _coachPriority.isEmpty
+                    ? ''
+                    : _coachPriority.first.storageValue,
+                decoration: _coachOutlineDecoration(),
+                items: [
+                  DropdownMenuItem(
+                    value: '',
+                    child: Text(l10n.settingsCoachOfflineOnly),
+                  ),
+                  for (final id in CoachAiProviderId.values)
+                    DropdownMenuItem(
+                      value: id.storageValue,
+                      child: Text(id.shortLabel),
                     ),
-                    _coachFieldLabel(context, l10n.settingsCoachModelIdLabel),
-                    TextField(
-                      controller: _coachOpenAiModel,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachOpenAiModelHint,
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        icon: const Icon(Icons.open_in_new, size: 18),
-                        label: Text(l10n.settingsCoachOpenAiKeysButton),
-                        onPressed: () => _openCoachDocUrl(
-                          Uri.parse('https://platform.openai.com/api-keys'),
-                        ),
-                      ),
-                    ),
-                  ]),
                 ],
+                onChanged: (value) {
+                  if (value == null) return;
+                  _selectActive(value);
+                },
               ),
-              ExpansionTile(
-                tilePadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
+              const SizedBox(height: 8),
+              if (_coachPriority.isEmpty)
+                Text(
+                  l10n.settingsCoachNoCloudProviders,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                )
+              else ...[
+                Text(
+                  l10n.settingsCoachCredentialsHeader,
+                  style: Theme.of(context).textTheme.titleSmall,
                 ),
-                childrenPadding: EdgeInsets.zero,
-                title: Text(l10n.settingsCoachAzureFoundryTitle),
-                initiallyExpanded:
-                    _coachPriority.contains(CoachAiProviderId.azureFoundry),
-                children: [
-                  _coachExpansionFields([
-                    _coachFieldLabel(context, l10n.settingsCoachBaseUrlLabel),
-                    TextField(
-                      controller: _coachAzureBase,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachAzureFoundryBaseHint,
-                        helperText: l10n.settingsCoachAzureFoundryBaseHelper,
-                      ),
-                      keyboardType: TextInputType.url,
-                      autocorrect: false,
-                    ),
-                    _coachFieldLabel(context, l10n.settingsCoachApiKeyLabel),
-                    TextField(
-                      controller: _coachAzureKey,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachAzureFoundryKeyHint,
-                      ),
-                      obscureText: true,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                    ),
-                    _azureModelPicker(l10n),
-                    _coachFieldLabel(
-                      context,
-                      l10n.settingsCoachAzureFoundryApiVersionLabel,
-                    ),
-                    TextField(
-                      controller: _coachAzureApiVersion,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachAzureFoundryApiVersionHint,
-                      ),
-                      autocorrect: false,
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        icon: const Icon(Icons.open_in_new, size: 18),
-                        label: Text(l10n.settingsCoachAzureFoundryDocsButton),
-                        onPressed: () => _openCoachDocUrl(
-                          Uri.parse(
-                            'https://learn.microsoft.com/azure/ai-foundry/openai/latest',
-                          ),
-                        ),
-                      ),
-                    ),
-                  ]),
-                ],
+                _coachExpansionFields(
+                  _fieldsFor(l10n, _coachPriority.first),
+                ),
+              ],
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  onPressed: () => _addBackup(l10n),
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.settingsCoachAddBackup),
+                ),
               ),
-              ExpansionTile(
-                tilePadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                childrenPadding: EdgeInsets.zero,
-                title: Text(l10n.settingsCoachGoogleAiStudio),
-                initiallyExpanded:
-                    _coachPriority.contains(CoachAiProviderId.googleGemini),
-                children: [
-                  _coachExpansionFields([
-                    _coachFieldLabel(context, l10n.settingsCoachApiKeyLabel),
-                    TextField(
-                      controller: _coachGeminiKey,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachPasteGoogleKeyHint,
-                        helperText: l10n.settingsCoachGoogleKeyHelper,
+              if (_showBackups)
+                for (var i = 1; i < _coachPriority.length; i++) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _coachPriority[i].shortLabel,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
                       ),
-                      obscureText: true,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                    ),
-                    _coachFieldLabel(context, l10n.settingsCoachModelIdLabel),
-                    DropdownButtonFormField<String>(
-                      isExpanded: true,
-                      initialValue: _gemmaPresetChoice == '__custom__'
-                          ? '__custom__'
-                          : (_kGemmaPresetModels.contains(_gemmaPresetChoice)
-                              ? _gemmaPresetChoice
-                              : '__custom__'),
-                      decoration: _coachOutlineDecoration(),
-                      items: [
-                        ..._kGemmaPresetModels.map(
-                          (id) => DropdownMenuItem(value: id, child: Text(id)),
-                        ),
-                        DropdownMenuItem(
-                          value: '__custom__',
-                          child: Text(l10n.settingsCoachCustomModel),
-                        ),
-                      ],
-                      onChanged: (v) {
-                        if (v == null) return;
-                        setState(() {
-                          _gemmaPresetChoice = v;
-                          if (v != '__custom__') {
-                            _coachGemmaModelCustom.text = v;
-                          }
-                        });
-                      },
-                    ),
-                    if (_gemmaPresetChoice == '__custom__') ...[
-                      _coachFieldLabel(
-                          context, l10n.settingsCoachCustomModelId),
-                      TextField(
-                        controller: _coachGemmaModelCustom,
-                        decoration: _coachOutlineDecoration(
-                          hintText: l10n.settingsCoachCustomModelHint,
-                        ),
+                      IconButton(
+                        tooltip: l10n.settingsCoachRemoveFromChain,
+                        icon: const Icon(Icons.close),
+                        onPressed: () =>
+                            setState(() => _coachPriority.removeAt(i)),
                       ),
                     ],
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        icon: const Icon(Icons.open_in_new, size: 18),
-                        label: Text(l10n.settingsCoachGoogleKeyButton),
-                        onPressed: () => _openCoachDocUrl(
-                          Uri.parse('https://aistudio.google.com/app/apikey'),
-                        ),
-                      ),
-                    ),
-                  ]),
+                  ),
+                  _coachExpansionFields(_fieldsFor(l10n, _coachPriority[i])),
                 ],
-              ),
-              ExpansionTile(
-                tilePadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                childrenPadding: EdgeInsets.zero,
-                title: Text(l10n.settingsCoachGroqTitle),
-                initiallyExpanded:
-                    _coachPriority.contains(CoachAiProviderId.groq),
-                children: [
-                  _coachExpansionFields([
-                    _coachFieldLabel(context, l10n.settingsCoachApiKeyLabel),
-                    TextField(
-                      controller: _coachGroqKey,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachGroqKeyHint,
-                      ),
-                      obscureText: true,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                    ),
-                    _coachFieldLabel(context, l10n.settingsCoachModelIdLabel),
-                    TextField(
-                      controller: _coachGroqModel,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachGroqModelHint,
-                        helperText: l10n.settingsCoachGroqModelHelper,
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        icon: const Icon(Icons.open_in_new, size: 18),
-                        label: Text(l10n.settingsCoachGroqConsoleButton),
-                        onPressed: () => _openCoachDocUrl(
-                          Uri.parse('https://console.groq.com/keys'),
-                        ),
-                      ),
-                    ),
-                  ]),
-                ],
-              ),
-              ExpansionTile(
-                tilePadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                childrenPadding: EdgeInsets.zero,
-                title: Text(l10n.settingsCoachXaiTitle),
-                initiallyExpanded:
-                    _coachPriority.contains(CoachAiProviderId.xaiGrok),
-                children: [
-                  _coachExpansionFields([
-                    _coachFieldLabel(context, l10n.settingsCoachApiKeyLabel),
-                    TextField(
-                      controller: _coachXaiKey,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachXaiKeyHint,
-                      ),
-                      obscureText: true,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                    ),
-                    _coachFieldLabel(context, l10n.settingsCoachModelIdLabel),
-                    TextField(
-                      controller: _coachXaiModel,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachXaiModelHint,
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        icon: const Icon(Icons.open_in_new, size: 18),
-                        label: Text(l10n.settingsCoachXaiConsoleButton),
-                        onPressed: () => _openCoachDocUrl(
-                          Uri.parse('https://console.x.ai/'),
-                        ),
-                      ),
-                    ),
-                  ]),
-                ],
-              ),
-              ExpansionTile(
-                tilePadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                childrenPadding: EdgeInsets.zero,
-                title: Text(l10n.settingsCoachOllamaTitle),
-                initiallyExpanded:
-                    _coachPriority.contains(CoachAiProviderId.ollama),
-                children: [
-                  _coachExpansionFields([
-                    _coachFieldLabel(
-                        context, l10n.settingsCoachOpenAiBaseLabel),
-                    TextField(
-                      controller: _coachOllamaBase,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachOllamaBaseHint,
-                        helperText: l10n.settingsCoachOllamaUrlHelper,
-                      ),
-                      keyboardType: TextInputType.url,
-                      autocorrect: false,
-                    ),
-                    _coachFieldLabel(context, l10n.settingsCoachModelNameLabel),
-                    TextField(
-                      controller: _coachOllamaModel,
-                      decoration: _coachOutlineDecoration(
-                        hintText: l10n.settingsCoachOllamaModelHint,
-                      ),
-                      autocorrect: false,
-                    ),
-                  ]),
-                ],
-              ),
               const SizedBox(height: 12),
               FilledButton.tonal(
                 onPressed: () async {

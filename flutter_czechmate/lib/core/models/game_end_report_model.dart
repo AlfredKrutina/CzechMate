@@ -1,14 +1,24 @@
 import '../utils/game_end_report_timing.dart';
 import 'game_snapshot.dart';
 
+/// Winner shown on the end-of-game report.
 enum GameResultState {
+  /// `gameEnd.winner` is `white`, case-insensitive.
   whiteWon,
+
+  /// `gameEnd.winner` is `black`, case-insensitive.
   blackWon,
+
+  /// The game ended and the winner is neither `white` nor `black`.
   draw,
+
+  /// No ended [GameEndStatus], including a finished game that only set a reason.
   unknown
 }
 
+/// Numbers and labels for the end-of-game report screen.
 class GameEndReportModel {
+  /// Stores already-computed report fields. Does not recompute them.
   GameEndReportModel({
     required this.result,
     required this.reason,
@@ -20,15 +30,44 @@ class GameEndReportModel {
     required this.capturedValueBlack,
   });
 
+  /// Winner bucket. See [GameResultState].
   final GameResultState result;
+
+  /// English reason such as `Checkmate`, `Stalemate`, or the firmware string.
+  ///
+  /// Not localized. Falls back to `Unknown result`, `Game over`, or `Finished`.
   final String reason;
+
+  /// Seconds from the first move timestamp to the last, rounded.
+  ///
+  /// Zero when fewer than two moves have usable timestamps. Timestamps are
+  /// milliseconds since boot (`esp_timer_get_time() / 1000`).
   final int durationSec;
+
+  /// Mean seconds charged to White between consecutive move timestamps.
   final double whiteAvgMoveSec;
+
+  /// Mean seconds charged to Black between consecutive move timestamps.
   final double blackAvgMoveSec;
+
+  /// `history.moves.length`, including moves that had no timestamp.
   final int totalMoves;
+
+  /// Material White captured, pawn = 1, knight/bishop = 3, rook = 5, queen = 9.
   final int capturedValueWhite;
+
+  /// Material Black captured, same scale as [capturedValueWhite].
   final int capturedValueBlack;
 
+  /// Builds a report from [snap] without mutating it.
+  ///
+  /// Result comes only from `status.gameEnd` when `ended` is true. A finished
+  /// game without that object keeps [GameResultState.unknown] and sets
+  /// [reason] from the checkmate or stalemate flags. Think-time averages use
+  /// the gap before each move from index 1 onward; odd indexes are added to
+  /// White and even indexes to Black. A non-positive duration falls back to
+  /// the sum of plausible ply deltas from [GameEndReportTiming]. Kings are
+  /// ignored in the capture totals. Synchronous and does not throw.
   static GameEndReportModel fromSnapshot(GameSnapshot snap) {
     GameResultState res = GameResultState.unknown;
     String rsn = 'Unknown result';

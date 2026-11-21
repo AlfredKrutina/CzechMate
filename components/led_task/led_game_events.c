@@ -1,6 +1,7 @@
 /**
  * @file led_game_events.c
  * @brief Draw session game events on the board LEDs.
+ * @details Translates game events into LED commands on the LED task. Must not block on game_task.
  */
 
 #include "game_events.h"
@@ -16,6 +17,7 @@
 
 static uint8_t s_error_led = 255U;
 
+/** @brief Apply restore. */
 static void apply_restore(const game_event_t *ev) {
   switch (ev->restore_op) {
   case GAME_EVT_RESTORE_OP_APPLY:
@@ -74,6 +76,7 @@ static void paint_square(uint8_t square, uint8_t r, uint8_t g, uint8_t b,
   led_target_set(chess_pos_to_led_index(row, col), r, g, b, mode);
 }
 
+/** @brief Apply hints. */
 static void apply_hints(const game_event_t *ev) {
   uint8_t i;
   bool required = (ev->flags & GAME_EVT_HINT_REQUIRED_STEP) != 0;
@@ -139,6 +142,7 @@ static void apply_hints(const game_event_t *ev) {
   }
 }
 
+/** @brief Apply board anim. */
 static void apply_board_anim(const game_event_t *ev) {
   static uint8_t to_led;
   led_command_t cmd = {0};
@@ -172,6 +176,7 @@ static void apply_board_anim(const game_event_t *ev) {
   }
 }
 
+/** @brief Apply led ctrl. */
 static void apply_led_ctrl(const game_event_t *ev) {
   switch (ev->flags) {
   case GAME_EVT_CTRL_STOP_ENDGAME:
@@ -233,6 +238,7 @@ static void apply_led_ctrl(const game_event_t *ev) {
   }
 }
 
+/** @brief Apply move rejected. */
 static void apply_move_rejected(const game_event_t *ev) {
   if (ev->flags & 2U) {
     if (s_error_led < 64U) {
@@ -262,6 +268,7 @@ static void apply_move_rejected(const game_event_t *ev) {
   }
 }
 
+/** @brief Apply check. */
 static void apply_check(const game_event_t *ev) {
   led_command_t check_cmd = {.type = LED_CMD_ANIM_CHECK,
                              .led_index = ev->from,
@@ -269,6 +276,7 @@ static void apply_check(const game_event_t *ev) {
   led_execute_command_new(&check_cmd);
 }
 
+/** @brief Apply game end. */
 static void apply_game_end(const game_event_t *ev) {
   led_command_t end_cmd = {.type = LED_CMD_ANIM_ENDGAME,
                            .led_index = ev->from,

@@ -4,6 +4,10 @@ class OpeningFeedbackL10n {
 
   static bool _cs(String locale) => locale.startsWith('cs');
 
+  /// Moves label.
+  ///
+  /// Takes [locale], [playerPlyIndex], [playerPlyTotal], [from], [to], [feedback],
+  /// and 7 more arguments. Returns `String`.
   static String moveLabel({
     required String locale,
     required int playerPlyIndex,
@@ -50,13 +54,24 @@ class OpeningFeedbackL10n {
       case 'complete':
         return _cs(locale) ? 'Linie dokončena.' : 'Line complete.';
       case 'mistake_hint':
+        final hintArrow = _arrow(from, to);
+        if (hintArrow == null) {
+          return _cs(locale)
+              ? 'Po 3 chybách — správný tah.'
+              : 'After 3 errors — correct move.';
+        }
         return _cs(locale)
-            ? 'Po 3 chybách — správný tah: $from → $to'
-            : 'After 3 errors — correct move: $from → $to';
+            ? 'Po 3 chybách — správný tah: $hintArrow'
+            : 'After 3 errors — correct move: $hintArrow';
       case 'opponent_turn':
+        final oppFrom = _algebraic(from);
+        final oppTo = _algebraic(to);
+        if (oppFrom == null || oppTo == null) {
+          return _cs(locale) ? 'Tah soupeře.' : 'Opponent move.';
+        }
         return _cs(locale)
-            ? 'Tah soupeře — zvedni z $from a polož na $to'
-            : 'Opponent move — pick up from $from and place on $to';
+            ? 'Tah soupeře — zvedni z $oppFrom a polož na $oppTo'
+            : 'Opponent move — pick up from $oppFrom and place on $oppTo';
       case 'wrong':
         return drillLike
             ? (_cs(locale) ? 'Chyba' : 'Wrong')
@@ -77,12 +92,71 @@ class OpeningFeedbackL10n {
               ? 'Tah ${playerPlyIndex + 1}/$playerPlyTotal'
               : 'Move ${playerPlyIndex + 1}/$playerPlyTotal';
         }
+        final arrow = _arrow(from, to);
+        if (arrow == null) {
+          return _cs(locale) ? 'Táhni na desce' : 'Play on the board';
+        }
         return _cs(locale)
-            ? 'Táhni na desce: $from → $to'
-            : 'Play on the board: $from → $to';
+            ? 'Táhni na desce: $arrow'
+            : 'Play on the board: $arrow';
     }
   }
 
+  /// Board squares for the lesson card. Confirmed squares win; otherwise the
+  /// move comes from the line so the card never waits on `? → ?`.
+  static ({String from, String to}) moveSquares({
+    required String? expectedFrom,
+    required String? expectedTo,
+    required List<String> lineUci,
+    required List<int> playerPlyIndices,
+    required int playerPlyIndex,
+    required int? statusPly,
+    required bool opponentTurn,
+  }) {
+    final knownFrom = _algebraic(expectedFrom);
+    final knownTo = _algebraic(expectedTo);
+    if (knownFrom != null && knownTo != null) {
+      return (from: knownFrom, to: knownTo);
+    }
+    final int? ply;
+    if (opponentTurn && statusPly != null) {
+      ply = statusPly;
+    } else if (playerPlyIndex >= 0 &&
+        playerPlyIndex < playerPlyIndices.length) {
+      ply = playerPlyIndices[playerPlyIndex];
+    } else {
+      ply = statusPly;
+    }
+    if (ply != null && ply >= 0 && ply < lineUci.length) {
+      final uci = lineUci[ply].trim().toLowerCase();
+      if (uci.length >= 4) {
+        final from = _algebraic(uci.substring(0, 2));
+        final to = _algebraic(uci.substring(2, 4));
+        if (from != null && to != null) return (from: from, to: to);
+      }
+    }
+    return (from: knownFrom ?? '', to: knownTo ?? '');
+  }
+
+  static String? _algebraic(String? raw) {
+    final t = raw?.trim().toLowerCase() ?? '';
+    if (t.length < 2) return null;
+    final file = t.codeUnitAt(0);
+    final rank = t.codeUnitAt(1);
+    if (file < 97 || file > 104 || rank < 49 || rank > 56) return null;
+    return t.substring(0, 2);
+  }
+
+  static String? _arrow(String from, String to) {
+    final f = _algebraic(from);
+    final t = _algebraic(to);
+    if (f == null || t == null) return null;
+    return '$f → $t';
+  }
+
+  /// Opponents mode hint.
+  ///
+  /// Takes [locale], [opponentMode]. Returns `String?`.
   static String? opponentModeHint(String locale, String opponentMode) {
     if (opponentMode == 'physical') {
       return _cs(locale)
@@ -97,6 +171,9 @@ class OpeningFeedbackL10n {
     return null;
   }
 
+  /// Modes label.
+  ///
+  /// Takes [locale], [mode]. Returns `String`.
   static String modeLabel(String locale, String mode) {
     switch (mode) {
       case 'drill':

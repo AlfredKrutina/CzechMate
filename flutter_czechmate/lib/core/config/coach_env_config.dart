@@ -6,9 +6,16 @@ import 'package:flutter/foundation.dart';
 ///
 /// Settings (SharedPreferences) always win when non-empty. Never logs secret values.
 abstract final class CoachEnvConfig {
+  /// Env / dart-define name for the Foundry resource base URL.
   static const baseUrlKey = 'AZURE_FOUNDRY_BASE_URL';
+
+  /// Env / dart-define name for the Foundry API key. Never log the value.
   static const apiKeyKey = 'AZURE_FOUNDRY_API_KEY';
+
+  /// Env / dart-define name for the Foundry deployment (model) name.
   static const deploymentKey = 'AZURE_FOUNDRY_DEPLOYMENT';
+
+  /// Env / dart-define name for the Foundry API version query parameter.
   static const apiVersionKey = 'AZURE_FOUNDRY_API_VERSION';
 
   static final Map<String, String> _fileEnv = {};
@@ -38,15 +45,22 @@ abstract final class CoachEnvConfig {
     }
   }
 
+  /// Foundry base URL from a loaded env file, else from `--dart-define`.
+  ///
+  /// Null when both sources are missing or blank. File values win. Read after
+  /// [load]; a read before [load] sees only the compile-time define.
   static String? get azureFoundryBaseUrl =>
       _resolve(baseUrlKey, const String.fromEnvironment(baseUrlKey));
 
+  /// Foundry API key. Same precedence as [azureFoundryBaseUrl]. Do not log it.
   static String? get azureFoundryApiKey =>
       _resolve(apiKeyKey, const String.fromEnvironment(apiKeyKey));
 
+  /// Foundry deployment name. Same precedence as [azureFoundryBaseUrl].
   static String? get azureFoundryDeployment =>
       _resolve(deploymentKey, const String.fromEnvironment(deploymentKey));
 
+  /// Foundry API version. Same precedence as [azureFoundryBaseUrl].
   static String? get azureFoundryApiVersion =>
       _resolve(apiVersionKey, const String.fromEnvironment(apiVersionKey));
 

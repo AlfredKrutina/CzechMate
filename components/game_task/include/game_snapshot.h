@@ -1,6 +1,8 @@
 /**
  * @file game_snapshot.h
  * @brief NVS game snapshot save/load and boot restore logic.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. NVS game snapshot save/load and boot restore logic.
  */
 
 #ifndef GAME_SNAPSHOT_H

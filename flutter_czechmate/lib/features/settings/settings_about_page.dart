@@ -1,10 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../app_providers.dart';
 import '../../core/layout/form_factor.dart';
@@ -12,9 +10,18 @@ import '../../core/widgets/glass_snackbar.dart';
 import '../../core/localization/context_l10n.dart';
 import 'app_update_banner.dart';
 
+/// Settings about page is a page in the settings or connection flow.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include `SettingsAboutPage`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class SettingsAboutPage extends ConsumerStatefulWidget {
+  /// Creates a `SettingsAboutPage`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const SettingsAboutPage({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<SettingsAboutPage> createState() => _SettingsAboutPageState();
 }
@@ -122,91 +129,12 @@ class _SettingsAboutPageState extends ConsumerState<SettingsAboutPage> {
             const SizedBox(height: 12),
             Card(
               margin: EdgeInsets.zero,
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.lock_outline),
-                    title: Text(l10n.settingsPrivacyTitle),
-                    subtitle: Text(l10n.settingsPrivacyBody),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.cloud_outlined),
-                    title: Text(l10n.settingsIcloudTitle),
-                    subtitle: Text(l10n.settingsIcloudBody),
-                  ),
-                ],
+              child: ListTile(
+                leading: const Icon(Icons.lock_outline),
+                title: Text(l10n.settingsPrivacyTitle),
+                subtitle: Text(l10n.settingsPrivacyBody),
               ),
             ),
-            const SizedBox(height: 8),
-            SwitchListTile(
-              secondary: const Icon(Icons.live_tv_outlined),
-              title: Text(l10n.settingsLiveActivityTitle),
-              subtitle: Text(l10n.settingsLiveActivitySubtitle),
-              value: prefs.liveActivityEnabled,
-              onChanged: (v) async {
-                if (v &&
-                    !kIsWeb &&
-                    defaultTargetPlatform == TargetPlatform.android) {
-                  await Permission.notification.request();
-                }
-                await prefs.setLiveActivityEnabled(v);
-                if (v &&
-                    !kIsWeb &&
-                    defaultTargetPlatform == TargetPlatform.iOS) {
-                  final allowed = await ref
-                      .read(liveActivityServiceProvider)
-                      .iosLiveActivitiesAllowedByUser();
-                  if (!allowed && context.mounted) {
-                    showAppSnackBar(
-                      context,
-                      l10n.settingsLiveActivityIosDisabledSnack,
-                    );
-                  }
-                }
-                if (!v) {
-                  await ref.read(liveActivityServiceProvider).endAll();
-                }
-                setState(() {});
-              },
-            ),
-            if (!kIsWeb &&
-                (defaultTargetPlatform == TargetPlatform.iOS ||
-                    defaultTargetPlatform == TargetPlatform.android))
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Text(
-                  l10n.settingsHomeScreenWidgetHint,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: cs.onSurfaceVariant,
-                      ),
-                ),
-              ),
-            if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
-              SwitchListTile(
-                secondary: const Icon(Icons.watch_outlined),
-                title: Text(l10n.settingsWearMirrorTitle),
-                subtitle: Text(l10n.settingsWearMirrorSubtitle),
-                value: prefs.wearDataLayerMirrorEnabled,
-                onChanged: (v) async {
-                  if (v) {
-                    await Permission.notification.request();
-                  }
-                  await prefs.setWearDataLayerMirrorEnabled(v);
-                  setState(() {});
-                },
-              ),
-            if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS)
-              SwitchListTile(
-                secondary: const Icon(Icons.watch_outlined),
-                title: Text(l10n.settingsWatchMirrorTitle),
-                subtitle: Text(l10n.settingsWatchMirrorSubtitle),
-                value: prefs.watchCompanionMirrorEnabled,
-                onChanged: (v) async {
-                  await prefs.setWatchCompanionMirrorEnabled(v);
-                  setState(() {});
-                },
-              ),
           ],
         ),
       ),

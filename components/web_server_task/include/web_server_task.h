@@ -14,11 +14,11 @@
  *
  * @details
  * Web Server Task manages WiFi Access Point and HTTP server for remote
- * control of the sach system. The user can connect to a WiFi hotspot
+ * control of the chess system. The user can connect to a WiFi hotspot
  * "ESP32-CzechMate" (or ESP32-CzechMate_1...) and control the game via a web browser.
  *
  * WiFi configuration:
- * - SSID: ESP32-CzechMate or ESP32-CzechMate_N (car according to surrounding boards)
+ * - SSID: ESP32-CzechMate or ESP32-CzechMate_N (suffix chosen from nearby boards)
  * - Password: 12345678
  * - IP: 192.168.4.1
  * - Channel: 1
@@ -26,7 +26,7 @@
  *
  * HTTP Endpoints:
  * - GET / - Main page with web interface
- * - GET /api/board - Current state of the inbox (JSON)
+ * - GET /api/board - Current board state (JSON)
  * - GET /api/status - Game status (JSON)
  * - GET /api/history - Pull history (JSON)
  * - GET /api/captured - Captured figures (JSON)
@@ -66,13 +66,13 @@ extern "C" {
  */
 typedef enum {
   WEB_CMD_START_SERVER, ///< Start web server
-  WEB_CMD_STOP_SERVER,  ///< Zastav web server
-  WEB_CMD_GET_STATUS,   ///< Ziskej status serveru
-  WEB_CMD_SET_CONFIG    ///< Nastav konfiguraci serveru
+  WEB_CMD_STOP_SERVER,  ///< Stop the web server
+  WEB_CMD_GET_STATUS,   ///< Read the server status
+  WEB_CMD_SET_CONFIG    ///< Apply the server configuration
 } web_command_type_t;
 
 // ============================================================================
-// PROTOTYPY FUNKCI
+// Function prototypes
 // ============================================================================
 
 /**
@@ -119,7 +119,7 @@ esp_err_t web_server_enqueue_command(web_command_type_t cmd);
 void web_server_start(void);
 
 /**
- * @brief Zastav web server
+ * @brief Stop the web server
  *
  * Stop HTTP server and WiFi AP.
  */
@@ -135,7 +135,7 @@ void web_server_get_status(void);
 /**
  * @brief Set the web server configuration
  *
- * Zmeni konfiguraci serveru (port, max klientu, SSL).
+ * Changes the server settings (port, max clients, SSL).
  */
 void web_server_set_config(void);
 
@@ -226,7 +226,7 @@ uint32_t web_server_get_uptime(void);
 void web_server_log_request(const char *method, const char *path);
 
 /**
- * @brief Zaloguj chybu web serveru
+ * @brief Log a web server error
  *
  * @param error_message Chybova zprava
  */
@@ -249,9 +249,9 @@ void web_server_set_port(uint16_t port);
 void web_server_set_max_clients(uint32_t max_clients);
 
 /**
- * @brief Zapni/vypni SSL
+ * @brief Enable or disable SSL
  *
- * @param enable true pro zapnuti SSL (HTTPS)
+ * @param enable true to enable SSL (HTTPS)
  */
 void web_server_enable_ssl(bool enable);
 
@@ -265,7 +265,7 @@ void web_server_enable_ssl(bool enable);
 bool web_server_is_task_running(void);
 
 /**
- * @brief Zastav web server task
+ * @brief Stop the web server task
  *
  * Ukonci web server task a uvolni prostredky.
  */
@@ -332,7 +332,7 @@ bool web_is_locked(void);
 esp_err_t web_lock_set(bool locked);
 
 /**
- * @brief Nacte lock status from NVS
+ * @brief Load the lock flag from NVS
  *
  * @return ESP_OK on success, error code on failure
  */
@@ -389,6 +389,9 @@ uint32_t web_ws_drop_count(void);
 /** Re-evaluate Wi-Fi power save after a BLE link comes up or drops. */
 void web_server_note_ble_link(void);
 
+/** Next snapshot notify must be a full document (new WS or BLE client). */
+void web_server_note_full_snapshot_needed(void);
+
 /**
  * App link dropped (WS close, BLE disconnect, AP station left).
  * One idle LED frame if the position is idle. No error palette, no heap buffer.
@@ -443,10 +446,10 @@ bool wifi_ap_is_broadcasting(void);
 const char *wifi_ap_effective_ssid(void);
 
 // ============================================================================
-// EXTERNI PROMENNE
+// External variables
 // ============================================================================
 
-/** @brief Fronta pro web server status */
+/** @brief Queue carrying web server status. */
 extern QueueHandle_t web_server_status_queue;
 /** @brief Queue for web server commands */
 extern QueueHandle_t web_server_command_queue;

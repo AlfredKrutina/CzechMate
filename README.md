@@ -1,161 +1,114 @@
 # CzechMate
 
-**Product site:** [alfredkrutina.github.io/CzechMate/downloads.html](https://alfredkrutina.github.io/CzechMate/downloads.html)
+Smart physical chessboard. The live firmware is **Hall I2C** on **ESP32-C6** (project `esp32_chess_v24`, version **1.8.0**). The Flutter client lives in `flutter_czechmate/` (package `czechmate`, version **1.8.0+7**). The reed-matrix V1 prototype is archived under `kos/v1-reed` and is not linked into the live image.
 
-Smart physical chess — real pieces, lights on the squares, and an app that teaches. Firmware on ESP32-C6 is Hall I2C. Flutter client is in `flutter_czechmate/`.
+Product page: [alfredkrutina.github.io/CzechMate/downloads.html](https://alfredkrutina.github.io/CzechMate/downloads.html). Release binaries: [GitHub Releases](https://github.com/AlfredKrutina/CzechMate/releases/latest).
 
-**Firmware in this repo:** **1.8.0**, live build is **Hall** (I2C). Occupancy, piece type, and color come from the Hall pair. The reed **V1** prototype is archived in [kos/v1-reed](kos/v1-reed) and is not linked. Sensing limits: [rozpoznani-figur-2026-10-23.md](context/firmware/rozpoznani-figur-2026-10-23.md). Wiring: [WIRING_ESP_STM4.md](context/hardware/WIRING_ESP_STM4.md).
+## Repository map
 
-**Download the app:** same [product page](https://alfredkrutina.github.io/CzechMate/downloads.html) · binaries on [GitHub Releases](https://github.com/AlfredKrutina/CzechMate/releases/latest). **Windows:** no BLE scan — connect via Wi‑Fi URL ([docs/flutter/README.md](docs/flutter/README.md)). **iOS / iPad** support is in progress.
-
-*Checkmate from Czechia*
-
-**Docs:** [docs/README.md](docs/README.md) · [REPO_LAYOUT.md](context/firmware/REPO_LAYOUT.md) · [TROUBLESHOOTING.md](context/firmware/TROUBLESHOOTING.md)
-
----
-
-## About
-
-CzechMate is one stack: FreeRTOS firmware, physical sensing, LED feedback, board web UI, and a Flutter app. You play on a real board; the system tracks the position, lights legal / hint squares, and can coach through the phone.
-
-Longer notes (history, license): [PROJECT_NOTES.md](context/firmware/PROJECT_NOTES.md).
-
----
+| Path | Role |
+|------|------|
+| `main/` | ESP-IDF entry: task creation, boot, STM32 auto-flash hook |
+| `components/` | Firmware components (game, BLE, web, LEDs, Hall, chess rules, HA) |
+| `flutter_czechmate/` | Flutter app (BLE, HTTP, WebSocket) |
+| `docs/` | Protocol, firmware architecture, Flutter architecture, code audit |
+| `context/` | Hardware notes, wiring, sensing limits |
+| `kos/` | Archived V1 reed tree. Not part of the live build |
+| `sdkconfig.defaults*` | IDF profiles (`hall_v2`, `hall_pcb`, `ble_only`, gameplay) |
 
 ## Features
 
-| Area | What you get |
-|------|----------------|
-| Piece sensing | Hall pairs over I2C. The firmware reports occupancy, piece type, and color. Limits of that recognition are in `context/firmware/rozpoznani-figur-2026-10-23.md`. Reed V1 is archived in `kos/v1-reed`. |
-| LEDs | 73× WS2812B (64 squares + 9 near the buttons) — moves, check, mate, errors, teaching animations |
-| Chess rules | Castling, en passant, promotion, check, mate |
-| Clients | Flutter app (BLE on mobile, Wi‑Fi on desktop), board web UI, UART console |
-| Training | Stockfish bot, ELO, hints, move evaluation, AI coach |
-| Updates | Firmware OTA from the app / board web / Wi‑Fi — no cable to the chip for routine updates |
-| Home | MQTT light for Home Assistant (`ha_light_task`) |
+| Area | Behaviour in this tree |
+|------|------------------------|
+| Sensing | Hall pairs over I2C (`squares_task` / `hall_i2c_squares`). Occupancy, piece type, and colour. Limits: `context/firmware/rozpoznani-figur-2026-10-23.md`. |
+| LEDs | SK6812/WS2812 chain. Square map starts at **e1 = LED 0**. Moves, check, mate, errors, teaching. `game_led_guide_squares` paints a guide frame; `game_led_wake_output` returns the strip to game mode. |
+| Rules | `chess_core`: castling, en passant, promotion, check, mate, stalemate. History cap 200 plies. |
+| Board state | Wire `board_state`: `idle`, `setup_required`, `playing`, `tutorial`, `error_recovery`, `promotion_pending`, `paused`, `finished`. `setup_required` wins over an overlapping tutorial flag. |
+| Clients | Flutter (BLE on phone, Wi-Fi on desktop), HTTP `/api/`, WebSocket `/ws`, UART 115200. |
+| Training | Opening trainer, puzzles, Stockfish-backed hints via `CloudHybridChessEngine`, AI coach chat. |
+| Clock | Firmware timer JSON plus Flutter `TabletopClockScreen`. Error recovery can pause the clock (`paused_by_error_recovery`). |
+| Share | `ShareStudio` exports the position, report, and chart. |
+| Updates | HTTP(S) URL OTA and BLE `OB` chunks with optional CRC32. Encrypted BLE link required for OTA chunks and credential commands. |
+| Home | MQTT RGB lamp (`ha_light_task`). Default broker `homeassistant.local:1883`, NVS namespace `mqtt_config`, discovery prefix `homeassistant`. |
 
----
+Windows builds do not scan BLE. Connect with a Wi-Fi base URL. iOS and iPad BLE scan filters the advertised service UUID on the client.
 
-## Hardware
+## Toolchain
 
-Hardware documentation is split by generation:
-- **V1 (reed matrix prototype, archived):** [kos/v1-reed/hardware/v1-reed-matrix/README.md](kos/v1-reed/hardware/v1-reed-matrix/README.md)
-- **V2 Hall board:** [WIRING_ESP_STM4.md](context/hardware/WIRING_ESP_STM4.md) and [HARDWARE_VERSIONS.md](context/hardware/HARDWARE_VERSIONS.md). There is no `hardware/v2-hall-stm32/README.md` in the tree.
-- **Comparison:** [HARDWARE_VERSIONS.md](context/hardware/HARDWARE_VERSIONS.md) · **V2 wiring:** [WIRING_ESP_STM4.md](context/hardware/WIRING_ESP_STM4.md)
+Verified command shape for **ESP-IDF 5.5.1** (NimBLE host API used in `ble_nimble_impl.c` matches IDF 5.5; `ble_hs_sched()` is not in that public API) and **Flutter 3.41+** (Dart SDK constraint in `pubspec.yaml` is `>=3.4.0 <4.0.0`).
 
-### V1 pin map (archived, not initialized)
-
-The live image does not multiplex these pins. GPIO23 is the V2 gesture button. GPIO15 is STM32 NRST on the Hall board.
-
-```
-LED Data:        GPIO7
-Matrix Rows:     GPIO10,11,18,19,20,21,22,23
-Matrix Columns:  GPIO0,1,2,3,6,4,16,17
-Status LED:      GPIO5
-Reset Button:    GPIO15
-```
-
----
-
-## Architecture
-
-FreeRTOS multitasking — priorities, queues, mutexes: [TASK_COMMUNICATION.md](context/firmware/TASK_COMMUNICATION.md). Diagrams: [context/diagrams/README.md](context/diagrams/README.md).
-
-| Task / runtime | Priority | Stack |
-|----------------|----------|-------|
-| `led_task` | 7 | 8 KB |
-| `squares_task` | 6 | 4 KB |
-| `button_task` | 5 | 3 KB |
-| `game_task` | 4 | 6 KB |
-| `uart_task`, `web_server_task`, `ha_light_task` | 3 | 5–20 KB |
-| `test_task` (menuconfig) | 1 | 4 KB |
-| **NimBLE host** | ESP-IDF | BLE via `ble_task_init()` |
-
-`animation_task` is **disabled** — animations run in `led_task` / `unified_animation_manager`.
-
-```mermaid
-%%{init: {'theme':'dark','themeVariables':{'clusterBkg':'#0f172a','lineColor':'#94a3b8','primaryTextColor':'#f1f5f9','titleColor':'#f8fafc'}}}%%
-flowchart LR
-  subgraph IN["Inputs"]
-    MT[matrix]:::t
-    BTN[button]:::t
-    SER[uart]:::t
-    WEB[web]:::t
-    BLE[BLE dispatch]:::b
-  end
-  GQ[(game_command_queue)]:::q
-  BQ[(button_event_queue)]:::q
-  GT[game_task]:::g
-  MT --> GQ
-  SER --> GQ
-  WEB --> GQ
-  BLE --> GQ
-  BTN --> BQ
-  GQ --> GT
-  BQ --> GT
-  GT --> URQ[(uart_response_queue)]:::q --> SER
-
-  classDef t fill:#14532d,stroke:#4ade80,stroke-width:2px,color:#bbf7d0
-  classDef b fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#e0e7ff
-  classDef q fill:#7c2d12,stroke:#fb923c,stroke-width:2px,color:#fed7aa
-  classDef g fill:#1e3a8a,stroke:#38bdf8,stroke-width:2px,color:#e0f2fe
-```
-
-Components under `components/`: [REPO_LAYOUT.md](context/firmware/REPO_LAYOUT.md).
-
----
-
-## Build & flash
+Firmware:
 
 ```bash
-. $IDF_PATH/export.sh
-idf.py menuconfig    # optional
+. "$IDF_PATH/export.sh"          # ESP-IDF 5.5.1
+idf.py set-target esp32c6
 idf.py build
 idf.py -p PORT flash
 idf.py -p PORT monitor
 ```
 
-**Hall V2 profile:** `sdkconfig.defaults.hall_v2` — see [WIRING_ESP_STM4.md](context/hardware/WIRING_ESP_STM4.md).
+Hall V2 defaults: start from `sdkconfig.defaults.hall_v2` (see `context/hardware/WIRING_ESP_STM4.md`). Optional: `idf.py menuconfig`.
 
-**Home Assistant:** MQTT RGB light — default broker `homeassistant.local:1883`, NVS namespace `mqtt_config`.
+`idf.py build` reports `IDF Version: $IDF_VERSION` from the top-level `CMakeLists.txt`. The flashed app version is `PROJECT_VERSION` **1.8.0** unless `-DCHESS_OTA_TEST_OLD_VER=ON` (bench image reports 1.1.1).
 
----
+Flutter:
 
-## Usage
+```bash
+cd flutter_czechmate
+flutter --version                # 3.41 or newer
+flutter pub get
+flutter run
+flutter test
+dart doc
+```
+
+Doxygen (C API, `main/` and `components/` only):
+
+```bash
+doxygen Doxyfile
+# HTML: doxygen/html/index.html
+# Warnings: doxygen/doxygen_warnings.log
+```
+
+## Runtime sketch
+
+Priorities and stacks are the macros in `components/freertos_chess/include/freertos_chess.h`. `create_system_tasks()` in `main/main.c` creates the tasks. `animation_task` is not created; animations run inside `led_task`.
+
+| Task | Priority | Stack |
+|------|----------|-------|
+| `led_task` | 7 | 8 KiB |
+| `squares_task` | 6 | 4 KiB |
+| `button_task` | 5 | 3 KiB |
+| `game_task` | 4 | 6 KiB |
+| `uart_task` | 3 | 5 KiB |
+| `web_server_task` | 3 | 20 KiB |
+| `ha_light_task` | 3 | 8 KiB |
+| `test_task` (menuconfig) | 1 | 4 KiB |
+| NimBLE host | ESP-IDF | `CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE` (8192 in the current notes) |
+
+Commands from UART, HTTP, and BLE land on `game_command_queue` (depth 24). Button edges use `button_event_queue`. UART replies use `uart_response_queue`. Session LED events use `game_event_queue`. `game_mutex` covers the chess session.
+
+## Channels
 
 | Channel | How |
 |---------|-----|
-| **UART** | 115200 baud — `help`, `move e2e4`, `board`, `reset` |
-| **Web** | `http://<IP>/` after Wi‑Fi (IP in the log) |
-| **Flutter** | `cd flutter_czechmate && flutter pub get && flutter run` |
-| **Releases** | [GitHub Releases](https://github.com/AlfredKrutina/CzechMate/releases) |
+| UART | 115200. `help`, `move e2e4`, `board`, `reset`. |
+| Web | `http://<sta-ip>/` or AP `http://192.168.4.1/`. Live data: `GET /api/game/snapshot` and `WS /ws`. |
+| BLE | Service `A0B40001-9267-4AB6-BDCC-E8336F8A8D9E`. Snapshot notifies are `CM` chunks. OTA payload writes are `OB` chunks. |
+| Flutter | `cd flutter_czechmate && flutter pub get && flutter run`. |
 
-**Physical play:** lift a piece → LED on the source square; place → validation. Green = OK, red = error, blue = check.
-
-**Bot / training on the web:** Stockfish (chess-api.com), ELO 1–8, hints, color-coded move quality.
-
----
+Physical play: lift a piece (source square lights), place it (rules check). Green accepts, red is an error, blue is check.
 
 ## Documentation
 
 | Document | Contents |
 |----------|----------|
-| [docs/README.md](docs/README.md) | Documentation index |
-| [kos/v1-reed/hardware/v1-reed-matrix/README.md](kos/v1-reed/hardware/v1-reed-matrix/README.md) | Archived V1 reed board. Not the live firmware. |
-| [context/hardware/WIRING_ESP_STM4.md](context/hardware/WIRING_ESP_STM4.md) | Hall board wiring and STM32 boot |
-| [context/diagrams/README.md](context/diagrams/README.md) | Mermaid / SVG architecture diagrams |
-| [docs/flutter/README.md](docs/flutter/README.md) | Flutter client app |
-| [context/firmware/ota_architecture.md](context/firmware/ota_architecture.md) | Firmware OTA channels |
-| [context/firmware/REPO_LAYOUT.md](context/firmware/REPO_LAYOUT.md) | Repository inventory |
-| [context/firmware/TROUBLESHOOTING.md](context/firmware/TROUBLESHOOTING.md) | Debugging & diagnostics |
-| [context/firmware/PROJECT_NOTES.md](context/firmware/PROJECT_NOTES.md) | Version history, license |
-| [gh-pages-ready/README.md](gh-pages-ready/README.md) | Product site deployment |
+| [docs/PROTOCOL.md](docs/PROTOCOL.md) | GATT UUIDs, `CM`/`OB`, snapshot JSON, BLE vs `/ws`, coexistence, OTA |
+| [docs/FIRMWARE_ARCHITECTURE.md](docs/FIRMWARE_ARCHITECTURE.md) | Tasks, queues, mutexes, heap, Hall, LED guide, MQTT |
+| [docs/FLUTTER_ARCHITECTURE.md](docs/FLUTTER_ARCHITECTURE.md) | Riverpod, `BoardUiState`, connection plane, engine, coach, clock, share |
+| [docs/CODE_AUDIT_BUGS.md](docs/CODE_AUDIT_BUGS.md) | Open defects checked against the current tree |
+| [docs/README.md](docs/README.md) | Doc index |
+| <a href="context/hardware/WIRING_ESP_STM4.md">context/hardware/WIRING_ESP_STM4.md</a> | Hall board wiring and STM32 boot |
+| <a href="context/firmware/TROUBLESHOOTING.md">context/firmware/TROUBLESHOOTING.md</a> | Bring-up |
 
-**Doxygen:** `./scripts/docs/generate_docs.sh` → `doxygen/html/index.html`  
-**Diagrams:** `./scripts/render_docs.sh`
-
-**V2 forms:** [pre-order](https://docs.google.com/forms/d/18ns5uSUSzr5zcHsiZwD1HWfY15xBa-folmE-oH86BsY/viewform) · [survey](https://docs.google.com/forms/d/e/1FAIpQLSck_q6sjN1nnUs9aV2CsY0MyPNo9puLcncW603iEJz6BMLjPw/viewform)
-
----
-
-**README version:** 1.8.0 · **2026**
+**README version:** 1.8.0 · firmware ESP-IDF 5.5.1 · Flutter 3.41+

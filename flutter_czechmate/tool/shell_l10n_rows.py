@@ -23,6 +23,12 @@ SHELL_PLACEHOLDER_META: dict = {
             "original": {"type": "String"},
         }
     },
+    "quickWifiStatus": {
+        "placeholders": {
+            "ssid": {"type": "String"},
+            "ip": {"type": "String"},
+        }
+    },
 }
 
 SHELL_ROWS: list[tuple[str, str, str]] = [
@@ -165,6 +171,11 @@ SHELL_ROWS: list[tuple[str, str, str]] = [
         "Put the piece back on its square",
         "Vrať figuru na původní pole",
     ),
+    (
+        "pillErrorAlignPieces",
+        "Align the pieces on the marked squares",
+        "Srovnej figurky na vyznačených polích",
+    ),
     ("piecePawn", "pawn", "pěšce"),
     ("pieceKnight", "knight", "jezdce"),
     ("pieceBishop", "bishop", "střelce"),
@@ -176,11 +187,30 @@ SHELL_ROWS: list[tuple[str, str, str]] = [
     ("quickLampColor", "Color and temperature", "Barva a teplota"),
     ("quickBrightness", "LED brightness", "Jas LED"),
     ("quickGuidance", "LED guidance", "LED vedení"),
-    ("guideOff", "Off", "Vypnuto"),
+    ("guideOff", "Off", "Vyp."),
     ("guideErrors", "Errors", "Chyby"),
-    ("guideLegal", "Legal moves", "Legální tahy"),
-    ("guideFull", "Full hints", "Plná nápověda"),
+    ("guideLegal", "Moves", "Tahy"),
+    ("guideFull", "Full", "Plné"),
     ("quickConnect", "Connect", "Připojit"),
     ("quickSetupWifi", "Set up Wi‑Fi", "Nastavit Wi‑Fi"),
+    ("quickWifiChange", "Change", "Změnit"),
+    ("quickWifiStatus", "Wi‑Fi: {ssid} ({ip})", "Wi‑Fi: {ssid} ({ip})"),
     ("quickLinkLive", "Connected", "Připojeno"),
+    ("settingsIpFilterSave", "Save IP filter", "Uložit IP filtr"),
+    (
+        "settingsHallRestDoneTitle",
+        "Measurement complete",
+        "Měření dokončeno",
+    ),
+    (
+        "settingsHallRestDoneBody",
+        "The empty board has been measured. You can put the pieces back.",
+        "Prázdná deska je změřená. Můžeš na ni vrátit figury.",
+    ),
+    ("settingsCoachActiveProvider", "Active provider", "Aktivní poskytovatel"),
+    (
+        "settingsCoachAddBackup",
+        "Add a backup provider",
+        "Přidat záložního poskytovatele",
+    ),
 ]

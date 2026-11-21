@@ -1,8 +1,16 @@
-/// Parity `OpeningECO.swift` — simple offline opening name by FEN prefix.
+/// Offline opening title looked up from a few FEN prefixes.
+///
+/// Mirrors the iOS `OpeningECO` helper. The constructor is private; call
+/// [OpeningEco.titleForFen].
 class OpeningEco {
   OpeningEco._();
 
-  /// Returns the start name or `null` — just a few common patterns.
+  /// English opening title for [fen], or null when no pattern matches.
+  ///
+  /// Only the piece-placement field is inspected. The string is lowercased
+  /// first, so white and black pieces are not distinguished. A standard
+  /// `1. e4` position therefore matches the Englund pattern. Empty input and
+  /// unrecognized placements return null. Does not throw.
   static String? titleForFen(String fen) {
     final t = fen.trim().toLowerCase();
     final parts = t.split(RegExp(r'\s+'));

@@ -6,9 +6,21 @@ import 'endgame_catalog.dart';
 import 'endgame_progress_repository.dart';
 import 'endgame_trainer_screen.dart';
 
+/// Endgame catalog screen is a full-screen route.
+///
+/// Extends `ConsumerWidget`. Public operations include `EndgameCatalogScreen`,
+/// `build`. Flutter rebuilds it when the configuration or a watched provider
+/// changes.
 class EndgameCatalogScreen extends ConsumerWidget {
+  /// Creates a `EndgameCatalogScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const EndgameCatalogScreen({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change. Changes the navigator stack.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cs = Localizations.localeOf(context).languageCode.startsWith('cs');

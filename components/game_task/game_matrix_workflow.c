@@ -1,6 +1,8 @@
 /**
  * @file game_matrix_workflow.c
  * @brief Matrix-driven LED workflow, promotion command, movable highlights.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Matrix-driven LED workflow, promotion command, movable highlights.
  */
 
 #include "game_board_transition.h"
@@ -139,11 +141,11 @@ void game_process_promotion_command(const game_cmd_t *cmd) {
 }
 
 /**
- * @brief Performs graduation pesce on the selected figure
+ * @brief Performs a pawn promotion on the selected piece
  *
- * @param choice Choose figures for graduation (PROMOTION_QUEEN, PROMOTION_ROOK,
+ * @param choice Promotion piece (PROMOTION_QUEEN, PROMOTION_ROOK,
  * PROMOTION_BISHOP, PROMOTION_KNIGHT)
- * @return true if the graduation was successful, false if it failed
+ * @return true true when the promotion is applied
  *
  * @details
  * The function searches for a fish on the square board and raises it to the selected piece:
@@ -153,7 +155,7 @@ void game_process_promotion_command(const game_cmd_t *cmd) {
  * Process:
  * 1. Conversion of choice to the type of figure according to the color of the toy
  * 2. Search the fish plate on the power board
- * 3. Replaced pesce with a raised figure
+ * 3. Replaced the pawn with the chosen piece
  *
  * @note CRITICAL FIX in v2.4.1:
  * - BUG #10: Row indexing was REVERSED!

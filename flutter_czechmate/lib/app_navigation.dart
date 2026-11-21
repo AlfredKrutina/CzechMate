@@ -8,9 +8,21 @@ import 'features/connection/board_discovery_screen.dart';
 /// Bottom navigation order. Analysis is a second layer of Play, not a tab.
 class AppMainTab {
   AppMainTab._();
+  /// The game.
+  ///
+  /// Compile-time constant. Type `int`.
   static const int game = 0;
+  /// The train.
+  ///
+  /// Compile-time constant. Type `int`.
   static const int train = 1;
+  /// The settings.
+  ///
+  /// Compile-time constant. Type `int`.
   static const int settings = 2;
+  /// The count.
+  ///
+  /// Compile-time constant. Type `int`.
   static const int count = 3;
 }
 
@@ -26,6 +38,10 @@ Future<void> pushBoardDiscoveryRoute(
   );
 }
 
+/// Pushes the analysis screen.
+///
+/// Uses a `MaterialPageRoute` whose builder returns `AnalysisScreen`. The future
+/// completes when that route is popped. Takes [context].
 Future<void> pushAnalysisRoute(BuildContext context) {
   return Navigator.of(context).push<void>(
     MaterialPageRoute<void>(builder: (_) => const AnalysisScreen()),

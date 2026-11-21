@@ -1,6 +1,8 @@
 /**
  * @file game_snapshot.c
  * @brief NVS persistence for game state and boot tracker.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. NVS persistence for game state and boot tracker.
  */
 
 #include "game_snapshot.h"
@@ -201,6 +203,7 @@ static bool s_clock_held = false;
 static game_session_snap_t s_session_snap;
 static SemaphoreHandle_t s_session_snap_mutex;
 
+/** @brief Helper `game_session_snap_mode`. @note Called from `game_task`. */
 static uint8_t game_session_snap_mode(void) {
   if (game_is_squares_guard_active()) {
     return 4;
@@ -217,6 +220,7 @@ static uint8_t game_session_snap_mode(void) {
   return 0;
 }
 
+/** @brief Helper `game_session_snap_fill_pos_from_logic`. @note Called from `game_task`. */
 static void game_session_snap_fill_pos_from_logic(const position_t *logic) {
   if (logic == NULL) {
     return;
@@ -311,6 +315,7 @@ piece_t game_session_snap_piece(int row, int col) {
   return piece;
 }
 
+/** @brief Helper `game_crc32_simple`. @note Called from `game_task`. */
 static uint32_t game_crc32_simple(const uint8_t *data, size_t len) {
   uint32_t h = 2166136261u;
   if (data == NULL) {
@@ -323,6 +328,7 @@ static uint32_t game_crc32_simple(const uint8_t *data, size_t len) {
   return h;
 }
 
+/** @brief Helper `game_snapshot_fill_board`. @note Called from `game_task`. */
 static void game_snapshot_fill_board(uint8_t out_board[64]) {
   const position_t *pos;
   if (out_board == NULL) {
@@ -339,6 +345,7 @@ static void game_snapshot_fill_board(uint8_t out_board[64]) {
   }
 }
 
+/** @brief Helper `game_snapshot_apply_board`. @note Called from `game_task`. */
 static void game_snapshot_apply_board(const uint8_t in_board[64]) {
   if (in_board == NULL) {
     return;
@@ -372,6 +379,7 @@ void game_snapshot_reset_failure_flags(void) {
   snapshot_restore_failed = false;
 }
 
+/** @brief Helper `game_snapshot_side_mode_active`. @note Called from `game_task`. */
 static bool game_snapshot_side_mode_active(void) {
   return game_is_opening_trainer_active() ||
          game_is_opening_trainer_setup_active() || (*game_state_puzzle_active()) ||
@@ -397,6 +405,7 @@ void game_snapshot_publish_hall_empty(void) {
 #endif
 }
 
+/** @brief Helper `game_snapshot_hold_clocks`. @note Called from `game_task`. */
 static void game_snapshot_hold_clocks(uint32_t white_ms, uint32_t black_ms) {
   if (!game_is_timer_active()) {
     s_clock_held = false;
@@ -408,6 +417,7 @@ static void game_snapshot_hold_clocks(uint32_t white_ms, uint32_t black_ms) {
                   current_game_state == GAME_STATE_PLAYING);
 }
 
+/** @brief Helper `game_snapshot_mark_active_from_state`. @note Called from `game_task`. */
 static void game_snapshot_mark_active_from_state(void) {
   game_active = (current_game_state == GAME_STATE_ACTIVE ||
                  current_game_state == GAME_STATE_PLAYING ||
@@ -415,6 +425,7 @@ static void game_snapshot_mark_active_from_state(void) {
                  (*game_state_promotion_state()).pending);
 }
 
+/** @brief Helper `game_snapshot_v2_sane`. @note Called from `game_task`. */
 static bool game_snapshot_v2_sane(const game_snapshot_v2_t *snap) {
   if (snap == NULL || snap->current_player > PLAYER_BLACK) {
     return false;
@@ -433,6 +444,7 @@ static bool game_snapshot_v2_sane(const game_snapshot_v2_t *snap) {
   return true;
 }
 
+/** @brief Helper `game_snapshot_v2_crc_ok`. @note Called from `game_task`. */
 static bool game_snapshot_v2_crc_ok(const game_snapshot_v2_t *snap, size_t len) {
   if (snap == NULL || len != sizeof(*snap) ||
       snap->version != GAME_SNAPSHOT_VERSION_V2) {
@@ -443,12 +455,14 @@ static bool game_snapshot_v2_crc_ok(const game_snapshot_v2_t *snap, size_t len) 
   return crc == snap->crc32 && game_snapshot_v2_sane(snap);
 }
 
+/** @brief Helper `game_snapshot_load_v2_key`. @note Called from `game_task`. */
 static bool game_snapshot_load_v2_key(const char *key, game_snapshot_v2_t *out) {
   size_t len = sizeof(*out);
   esp_err_t ret = config_load_blob_from_nvs(key, out, &len);
   return ret == ESP_OK && game_snapshot_v2_crc_ok(out, len);
 }
 
+/** @brief Helper `game_snapshot_apply_v2`. @note Called from `game_task`. */
 static void game_snapshot_apply_v2(const game_snapshot_v2_t *snap) {
   game_snapshot_apply_board(snap->board);
   current_player = (player_t)snap->current_player;
@@ -543,6 +557,7 @@ static void game_snapshot_apply_v2(const game_snapshot_v2_t *snap) {
   game_session_snap_refresh();
 }
 
+/** @brief Helper `game_snapshot_fill_v2`. @note Called from `game_task`. */
 static void game_snapshot_fill_v2(game_snapshot_v2_t *snap, uint32_t seq) {
   memset(snap, 0, sizeof(*snap));
   snap->version = GAME_SNAPSHOT_VERSION_V2;
@@ -629,6 +644,7 @@ static void game_snapshot_fill_v2(game_snapshot_v2_t *snap, uint32_t seq) {
   snap->crc32 = game_crc32_simple(((const uint8_t *)snap) + 8, sizeof(*snap) - 8);
 }
 
+/** @brief Helper `game_save_snapshot_to_nvs`. @note Called from `game_task`. */
 static esp_err_t game_save_snapshot_to_nvs(void) {
   /* Static: three v2 blobs do not fit on the 6 KB game task stack. */
   static game_snapshot_v2_t slot_a;
@@ -694,6 +710,7 @@ bool game_snapshot_nvs_has_valid(void) {
   return false;
 }
 
+/** @brief Helper `game_load_snapshot_from_nvs`. @note Called from `game_task`. */
 static esp_err_t game_load_snapshot_from_nvs(void) {
   static game_snapshot_v2_t slot_a;
   static game_snapshot_v2_t slot_b;
@@ -795,6 +812,7 @@ static esp_err_t game_load_snapshot_from_nvs(void) {
   return ESP_ERR_NOT_FOUND;
 }
 
+/** @brief Helper `game_boot_tracker_update_on_move`. @note Called from `game_task`. */
 static void game_boot_tracker_update_on_move(void) {
   game_boot_tracker_t trk = {0};
   size_t len = sizeof(trk);
@@ -814,6 +832,7 @@ static void game_boot_tracker_update_on_move(void) {
   (void)config_save_blob_to_nvs(CONFIG_NVS_KEY_BOOT_TRACKER, &trk, sizeof(trk));
 }
 
+/** @brief Helper `game_boot_tracker_should_force_new_game`. @note Called from `game_task`. */
 static bool game_boot_tracker_should_force_new_game(void) {
   time_t now = time(NULL);
   const bool wall_time_ok = (now >= 1700000000);

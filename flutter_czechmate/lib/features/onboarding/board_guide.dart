@@ -5,6 +5,11 @@ import '../../l10n/app_localizations.dart';
 
 /// One step of the board guide (onboarding chapter + Help/Settings entry).
 class BoardGuideStep {
+  /// Creates a `BoardGuideStep`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [id], [icon],
+  /// [title], [body], [mediaBasePath].
   const BoardGuideStep({
     required this.id,
     required this.icon,
@@ -13,9 +18,21 @@ class BoardGuideStep {
     required this.mediaBasePath,
   });
 
+  /// The ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String id;
+  /// The icon.
+  ///
+  /// Final field. The value is fixed after initialization. Type `IconData`.
   final IconData icon;
+  /// Calls the function for.
+  ///
+  /// Takes [l10n]. Returns `String`.
   final String Function(AppLocalizations l10n) title;
+  /// Calls the function for.
+  ///
+  /// Takes [l10n]. Returns `String`.
   final String Function(AppLocalizations l10n) body;
 
   /// Path without extension. The slot shows `<base>.webp`, else `<base>.png`.
@@ -113,6 +130,11 @@ String? resolveGuideMedia(String basePath, Set<String> bundled) {
 /// Title, short text and a fixed 16:9 media slot. Side by side on wide
 /// windows, stacked on phones.
 class BoardGuideStepView extends StatelessWidget {
+  /// Creates a `BoardGuideStepView`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [step],
+  /// [index], [count].
   const BoardGuideStepView({
     super.key,
     required this.step,
@@ -120,10 +142,22 @@ class BoardGuideStepView extends StatelessWidget {
     required this.count,
   });
 
+  /// The step.
+  ///
+  /// Final field. The value is fixed after initialization. Type `BoardGuideStep`.
   final BoardGuideStep step;
+  /// The index.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int index;
+  /// The count.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int count;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -206,15 +240,29 @@ class BoardGuideStepView extends StatelessWidget {
 /// Fixed 16:9 frame. Shows the bundled Blender export when present, else a
 /// quiet surface with the step icon (never a broken-image glyph).
 class BoardGuideMediaSlot extends StatelessWidget {
+  /// Creates a `BoardGuideMediaSlot`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [step],
+  /// [semanticLabel].
   const BoardGuideMediaSlot({
     super.key,
     required this.step,
     required this.semanticLabel,
   });
 
+  /// The step.
+  ///
+  /// Final field. The value is fixed after initialization. Type `BoardGuideStep`.
   final BoardGuideStep step;
+  /// The semantic label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String semanticLabel;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`. Returns immediately when `path == null`.
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;

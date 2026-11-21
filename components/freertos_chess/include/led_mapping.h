@@ -11,6 +11,8 @@
  * - LEDs 16-31: h5 g5 f5 e5 e6 f6 g6 h6 h7 g7 f7 e7 e8 f8 g8 h8
  * - LEDs 32-47: d8 d7 d6 d5 c5 c6 c7 c8 b8 b7 b6 b5 a5 a6 a7 a8
  * - LEDs 48-63: a4 b4 c4 d4 d3 c3 b3 a3 a2 b2 c2 d2 d1 c1 b1 a1
+ *
+ * @details Maps ranks and files onto the quadrant LED chain. Index 0 is e1. @warning `chess_pos_to_led_index` and `chess_notation_to_led_index` return 0 when the input is invalid, which is also the LED for e1. Callers cannot tell an error from e1. `led_index_to_chess_pos` writes a1 (0,0) on a bad index.
  */
 
 #ifndef LED_MAPPING_H
@@ -27,23 +29,23 @@ extern "C" {
 // ============================================================================
 
 /**
- * @brief Converts the box position to an LED index
+ * @brief Square to LED index
  * 
- * This function converts the coordinates of the box (row, column) to an LED index
+ * This function converts the rank and file to an LED index
  * in serpentine layout.
  * 
- * @param row Drawer row (0-7, where 0 = rank 1, 7 = rank 8)
- * @param col Inbox column (0-7, where 0 = file a, 7 = file h)
- * @return LED index (0-63) for the position on the box
+ * @param[in] row Rank index (0 = rank 1)
+ * @param[in] col File index (0 = file a)
+ * @return LED index 0-63. @warning Invalid input returns 0, which is e1.
  * 
  * @note The function automatically handles invalid inputs and logs the error
  */
 uint8_t chess_pos_to_led_index(uint8_t row, uint8_t col);
 
 /**
- * @brief Converts the LED index to the box position
+ * @brief LED index to square
  * 
- * This function converts the LED index to the coordinates of the box (row, column)
+ * This function converts the LED index to the rank and file
  * in serpentine layout.
  * 
  * @param led_index LED index (0-63)
@@ -55,12 +57,12 @@ uint8_t chess_pos_to_led_index(uint8_t row, uint8_t col);
 void led_index_to_chess_pos(uint8_t led_index, uint8_t* row, uint8_t* col);
 
 /**
- * @brief Converts Sach notation to LED index
+ * @brief Algebraic square to LED index
  * 
- * This function converts Sachian notation (eg "e2", "a8") to an LED index
- * I will use the serpentine layout.
+ * This function converts algebraic notation ("e2", "a8") to an LED index
+ * Uses the quadrant serpentine.
  * 
- * @param notation Sacha notation in "e2" format (letter a-h, numbers 1-8)
+ * @param[in] notation Algebraic square. Not retained.
  * @return LED index (0-63) for the given notation, or 0 on error
  * 
  * @note The function automatically handles invalid inputs and logs the error

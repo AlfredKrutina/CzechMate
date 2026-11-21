@@ -1,6 +1,7 @@
 /**
  * @file uart_task_internal.h
  * @brief Internal API between uart_task.c and sibling source files.
+ * @details Shared by uart_task.c and the command modules. Colored writes go straight to the console. Not for use from NimBLE or httpd.
  */
 
 #ifndef UART_TASK_INTERNAL_H
@@ -15,6 +16,11 @@ extern uint32_t error_count;
 extern uint32_t last_command_time;
 extern bool color_enabled;
 
+/**
+ * @brief Reset the task watchdog only when the UART task is the caller.
+ * @return ESP_OK when reset or when the caller is some other task.
+ * @note Other tasks are not subscribed; calling esp_task_wdt_reset() there logs an error.
+ */
 esp_err_t uart_task_wdt_reset_safe(void);
 
 #define SAFE_WDT_RESET() uart_task_wdt_reset_safe()
@@ -40,10 +46,30 @@ esp_err_t uart_task_wdt_reset_safe(void);
 #define COLOR_DEBUG COLOR_MAGENTA
 #define COLOR_HELP COLOR_BLUE COLOR_BOLD
 
+/**
+ * @brief Write one line in an ANSI color.
+ * @param[in] message Text. NULL is ignored.
+ * @note Console output. Keep it off the NimBLE host stack when the line is large.
+ */
 void uart_send_colored_line(const char *color, const char *message);
 void uart_send_error(const char *message);
+/**
+ * @brief Write one green line.
+ * @param[in] message Text. NULL is ignored.
+ * @note Console output. Keep it off the NimBLE host stack when the line is large.
+ */
 void uart_send_success(const char *message);
+/**
+ * @brief Write one yellow line.
+ * @param[in] message Text. NULL is ignored.
+ * @note Console output. Keep it off the NimBLE host stack when the line is large.
+ */
 void uart_send_warning(const char *message);
+/**
+ * @brief Write one cyan line.
+ * @param[in] message Text. NULL is ignored.
+ * @note Console output. Keep it off the NimBLE host stack when the line is large.
+ */
 void uart_send_info(const char *message);
 void uart_send_formatted(const char *format, ...);
 void uart_send_line(const char *str);

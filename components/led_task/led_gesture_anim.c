@@ -1,6 +1,7 @@
 /**
  * @file led_gesture_anim.c
  * @brief Wave, new-game sweep, shutdown power symbol, and pairing pulse.
+ * @details Frame stepper for the gesture button. Called from the LED tick. Completion is reported back through the button queue.
  *
  * Pictures and glyphs are chess coordinates: row 0 is rank 1, col 0 is the
  * a-file, and a square's slot is row * 8 + col. The strip index is only the
@@ -60,7 +61,11 @@ static bool s_pair_hold;
 static bool s_pair_captured;
 static bool s_pair_yield;
 static bool s_pair_stop;
+static bool s_pair_outro;
+static bool s_pair_outro_ok;
 static uint8_t s_pair_step;
+static uint8_t s_pair_outro_step;
+static uint8_t s_pair_outro_fade;
 static uint16_t s_snake_q8;
 static uint8_t s_pair_amount;
 static uint8_t s_hold_level;
@@ -81,6 +86,7 @@ static uint32_t s_pair_acc;
 static uint32_t s_snake_acc;
 static uint32_t s_hold_acc;
 
+/** @brief Gesture sample dt. */
 static void gesture_sample_dt(void) {
   uint32_t now = (uint32_t)(esp_timer_get_time() / 1000);
   uint32_t dt;
@@ -97,6 +103,7 @@ static void gesture_sample_dt(void) {
   s_dt_ms = dt;
 }
 
+/** @brief Frame steps. */
 static uint32_t frame_steps(uint32_t *acc) {
   uint32_t n;
   *acc += s_dt_ms;
@@ -105,12 +112,14 @@ static uint32_t frame_steps(uint32_t *acc) {
   return n;
 }
 
+/** @brief Post result. */
 static void post_result(led_gesture_result_t result) {
   s_result = result;
   s_phase = PH_IDLE;
   s_release = false;
 }
 
+/** @brief Paint. */
 static void paint(uint8_t index, uint32_t rgb) {
   led_set_pixel_internal(index, (uint8_t)((rgb >> 16) & 0xFFu),
                          (uint8_t)((rgb >> 8) & 0xFFu),
@@ -122,10 +131,12 @@ static uint8_t sq_of(uint8_t row, uint8_t col) {
   return (uint8_t)((row << 3) | col);
 }
 
+/** @brief Paint square. */
 static void paint_square(uint8_t row, uint8_t col, uint32_t rgb) {
   paint(chess_pos_to_led_index(row, col), rgb);
 }
 
+/** @brief Paint squares. */
 static void paint_squares(const uint32_t squares[64]) {
   for (uint8_t row = 0; row < 8; row++) {
     for (uint8_t col = 0; col < 8; col++) {
@@ -154,6 +165,7 @@ static uint32_t visible_rgb(uint32_t state) {
   return (r << 16) | (g << 8) | b;
 }
 
+/** @brief Capture board. */
 static void capture_board(void) {
   uint32_t all[73];
   memset(all, 0, sizeof(all));
@@ -167,12 +179,15 @@ static void capture_board(void) {
   s_have_old = true;
 }
 
+/** @brief Begin phase. */
 static bool begin_phase(phase_t phase, bool keep_release) {
   bool ok = false;
   taskENTER_CRITICAL(&s_mux);
   if (s_phase == PH_IDLE) {
-    if (s_pair_hold && s_pair_captured) {
+    if (s_pair_captured && (s_pair_hold || s_pair_outro)) {
       s_pair_yield = true;
+      s_pair_hold = false;
+      s_pair_outro = false;
     }
     s_phase = phase;
     if (!keep_release) {
@@ -199,16 +214,19 @@ static int dist2_half(uint8_t row, uint8_t col) {
   return dx * dx + dy * dy;
 }
 
+/** @brief Smoothstep u8. */
 static uint8_t smoothstep_u8(uint8_t x) {
   uint32_t v = (uint32_t)x;
   uint32_t s = (v * v * (765U - 2U * v)) / (255U * 255U);
   return (uint8_t)s;
 }
 
+/** @brief Lerp u8. */
 static uint8_t lerp_u8(uint8_t a, uint8_t b, uint8_t t) {
   return (uint8_t)(((uint32_t)a * (255U - t) + (uint32_t)b * t) / 255U);
 }
 
+/** @brief Lerp rgb. */
 static uint32_t lerp_rgb(uint32_t a, uint32_t b, uint8_t t) {
   return ((uint32_t)lerp_u8((uint8_t)((a >> 16) & 0xFFu),
                             (uint8_t)((b >> 16) & 0xFFu), t)
@@ -219,6 +237,7 @@ static uint32_t lerp_rgb(uint32_t a, uint32_t b, uint8_t t) {
          (uint32_t)lerp_u8((uint8_t)(a & 0xFFu), (uint8_t)(b & 0xFFu), t);
 }
 
+/** @brief Tick wave. */
 static void tick_wave(void) {
   if (!s_have_old) {
     capture_board();
@@ -311,6 +330,7 @@ static void snake_square(uint8_t step, uint8_t *row, uint8_t *col) {
 #define SNAKE_Q8_END (64u * 256u + SWEEP_BEHIND_Q8)
 #define SNAKE_Q8_FWD 680u
 
+/** @brief Snake q8 delta. */
 static uint32_t snake_q8_delta(void) {
   uint32_t num = s_snake_acc + s_dt_ms * SNAKE_Q8_FWD;
   uint32_t step = num / GESTURE_FRAME_MS;
@@ -318,6 +338,7 @@ static uint32_t snake_q8_delta(void) {
   return step;
 }
 
+/** @brief Sweep glow. */
 static uint8_t sweep_glow(int dist_q8) {
   int reach = (dist_q8 >= 0) ? SWEEP_AHEAD_Q8 : SWEEP_BEHIND_Q8;
   int ad = dist_q8 < 0 ? -dist_q8 : dist_q8;
@@ -342,6 +363,7 @@ static void paint_new_game_sweep(uint16_t q8) {
   }
 }
 
+/** @brief Sweep button rgb. */
 static uint32_t sweep_button_rgb(uint16_t q8, bool reverse) {
   unsigned board = 64u * 256u;
   unsigned level;
@@ -357,6 +379,7 @@ static uint32_t sweep_button_rgb(uint16_t q8, bool reverse) {
   return lerp_rgb(0, SWEEP_CREST, smoothstep_u8((uint8_t)level));
 }
 
+/** @brief Tick snake forward. */
 static void tick_snake_forward(void) {
   if (!s_have_old) {
     capture_board();
@@ -386,6 +409,7 @@ static void tick_snake_forward(void) {
   }
 }
 
+/** @brief Tick snake reverse. */
 static void tick_snake_reverse(void) {
   if (s_button_held) {
     taskENTER_CRITICAL(&s_mux);
@@ -491,6 +515,7 @@ static uint8_t shut_glyph_level(uint8_t row, uint8_t col, uint8_t frame) {
   return 0;
 }
 
+/** @brief Shut intro. */
 static uint8_t shut_intro(uint8_t frame) {
   if (frame >= SHUT_FADE) {
     return 255;
@@ -498,6 +523,7 @@ static uint8_t shut_intro(uint8_t frame) {
   return smoothstep_u8((uint8_t)((unsigned)frame * 255u / (SHUT_FADE - 1u)));
 }
 
+/** @brief Paint shutdown. */
 static void paint_shutdown(uint8_t frame) {
   uint8_t intro = shut_intro(frame);
   for (uint8_t row = 0; row < 8; row++) {
@@ -515,6 +541,7 @@ static void paint_shutdown(uint8_t frame) {
   }
 }
 
+/** @brief Shutdown button rgb. */
 static uint32_t shutdown_button_rgb(uint8_t frame) {
   if (frame >= SHUT_STEM_END) {
     return 0;
@@ -527,6 +554,7 @@ static uint32_t shutdown_button_rgb(uint8_t frame) {
   return lerp_rgb(0, SHUT_RED, shut_intro(frame));
 }
 
+/** @brief Tick shutdown. */
 static void tick_shutdown(void) {
   if (!s_have_old) {
     capture_board();
@@ -589,6 +617,22 @@ static uint32_t pair_rgb(uint8_t amount) {
   return (r << 16) | (g << 8) | b;
 }
 
+/** Bright green with a warm highlight. amount is 0..140. */
+static uint32_t pair_ok_rgb(uint8_t amount) {
+  unsigned r = 90u + ((110u * (unsigned)amount) / 140u);
+  unsigned g = 150u + ((105u * (unsigned)amount) / 140u);
+  unsigned b = 28u + ((24u * (unsigned)amount) / 140u);
+  return (r << 16) | (g << 8) | b;
+}
+
+/** Orange-red. amount is 0..140. */
+static uint32_t pair_fail_rgb(uint8_t amount) {
+  unsigned r = 150u + ((105u * (unsigned)amount) / 140u);
+  unsigned g = 28u + ((72u * (unsigned)amount) / 140u);
+  unsigned b = 8u + ((10u * (unsigned)amount) / 140u);
+  return (r << 16) | (g << 8) | b;
+}
+
 /** Dark rune, the inverse of the field, so the mark reads as ink. */
 static uint32_t pair_logo_rgb(uint8_t amount) {
   unsigned b = 6u + ((24u * (unsigned)amount) / 140u);
@@ -633,6 +677,51 @@ static void tick_pair_hold(void) {
   }
 }
 
+/** One breath of the result color, then the saved board. Same curve as the pulse. */
+#define PAIR_OUTRO_STEPS 96u
+
+static void tick_pair_outro(void) {
+  uint8_t tri;
+  uint8_t shaped;
+  uint8_t amount;
+  uint8_t fade;
+  uint32_t overlay;
+  uint32_t add;
+  uint32_t next;
+  if (!s_pair_captured || !s_have_old) {
+    s_pair_outro = false;
+    s_pair_captured = false;
+    return;
+  }
+  if (s_pair_outro_step >= PAIR_OUTRO_STEPS) {
+    restore_board();
+    s_pair_captured = false;
+    s_pair_outro = false;
+    s_pair_amount = 0;
+    s_pair_outro_fade = 255;
+    return;
+  }
+  tri = s_pair_outro_step < 48 ? s_pair_outro_step
+                              : (uint8_t)(96 - s_pair_outro_step);
+  shaped = smoothstep_u8((uint8_t)((unsigned)tri * 255u / 48u));
+  amount = (uint8_t)((unsigned)shaped * 140u / 255u);
+  s_pair_amount = amount;
+  fade = smoothstep_u8((uint8_t)((unsigned)s_pair_outro_step * 255u /
+                                 (PAIR_OUTRO_STEPS - 1u)));
+  s_pair_outro_fade = fade;
+  overlay = s_pair_outro_ok ? pair_ok_rgb(amount) : pair_fail_rgb(amount);
+  for (uint8_t row = 0; row < 8; row++) {
+    for (uint8_t col = 0; col < 8; col++) {
+      uint8_t sq = sq_of(row, col);
+      paint_square(row, col, lerp_rgb(overlay, s_old[sq], fade));
+    }
+  }
+  add = frame_steps(&s_pair_acc);
+  next = (uint32_t)s_pair_outro_step + add;
+  s_pair_outro_step = (next >= PAIR_OUTRO_STEPS) ? (uint8_t)PAIR_OUTRO_STEPS
+                                                : (uint8_t)next;
+}
+
 bool led_gesture_anim_busy(void) { return s_phase != PH_IDLE; }
 
 bool led_gesture_snake_active(void) {
@@ -641,6 +730,7 @@ bool led_gesture_snake_active(void) {
 
 static bool s_hold_lit;
 
+/** @brief Hold step. */
 static void hold_step(uint8_t target) {
   uint32_t num = s_hold_acc + s_dt_ms * 48U;
   uint32_t step = num / GESTURE_FRAME_MS;
@@ -683,6 +773,7 @@ bool led_gesture_button_down(void) {
 
 static void hold_restore(void) { s_hold_lit = false; }
 
+/** @brief Hold preview. */
 static void hold_preview(void) {
   if (s_phase != PH_IDLE) {
     return;
@@ -713,6 +804,7 @@ static void hold_preview(void) {
   hold_step(255);
 }
 
+/** @brief Paint gesture button. */
 static void paint_gesture_button(void) {
   if (s_btn_leave_dark) {
     paint(GESTURE_BUTTON_LED, 0);
@@ -741,8 +833,15 @@ static void paint_gesture_button(void) {
     uint8_t frame = (s_shut_back || s_step == 0) ? s_step : (uint8_t)(s_step - 1);
     color = shutdown_button_rgb(frame);
     own = true;
-  } else if (s_pair_hold && s_pair_captured && s_phase == PH_IDLE) {
-    color = pair_rgb(s_pair_amount);
+  } else if ((s_pair_hold || s_pair_outro) && s_pair_captured &&
+             s_phase == PH_IDLE) {
+    if (s_pair_outro) {
+      uint32_t overlay = s_pair_outro_ok ? pair_ok_rgb(s_pair_amount)
+                                         : pair_fail_rgb(s_pair_amount);
+      color = lerp_rgb(overlay, s_btn_rgb, s_pair_outro_fade);
+    } else {
+      color = pair_rgb(s_pair_amount);
+    }
     own = true;
   } else if (s_hold_level > 0) {
     color = lerp_rgb(s_btn_rgb, 0xFF6600u, smoothstep_u8(s_hold_level));
@@ -791,6 +890,8 @@ void led_gesture_anim_tick(void) {
   if (yield && s_pair_captured) {
     restore_board();
     s_pair_captured = false;
+    s_pair_hold = false;
+    s_pair_outro = false;
     s_have_old = false;
   }
   if (stop && s_pair_captured && s_phase == PH_IDLE) {
@@ -815,7 +916,9 @@ void led_gesture_anim_tick(void) {
   default:
     break;
   }
-  if (s_pair_hold && s_phase == PH_IDLE && !stop) {
+  if (s_pair_outro && s_phase == PH_IDLE && !stop) {
+    tick_pair_outro();
+  } else if (s_pair_hold && s_phase == PH_IDLE && !stop) {
     tick_pair_hold();
   }
   hold_preview();
@@ -844,8 +947,10 @@ bool led_gesture_start_wave(const uint32_t new_colors[64], bool inward,
     taskEXIT_CRITICAL(&s_mux);
     return false;
   }
-  if (s_pair_hold && s_pair_captured) {
+  if (s_pair_captured && (s_pair_hold || s_pair_outro)) {
     s_pair_yield = true;
+    s_pair_hold = false;
+    s_pair_outro = false;
   }
   memcpy(s_new, new_colors, sizeof(s_new));
   s_cover = cover_rgb;
@@ -894,9 +999,11 @@ bool led_gesture_start_shutdown(void) {
 
 bool led_gesture_start_pair_pulse(void) {
   taskENTER_CRITICAL(&s_mux);
+  s_pair_outro = false;
   s_pair_hold = true;
   s_pair_step = 0;
   s_pair_acc = 0;
+  s_pair_outro_step = 0;
   if (s_phase != PH_IDLE) {
     s_pair_captured = false;
   }
@@ -904,13 +1011,20 @@ bool led_gesture_start_pair_pulse(void) {
   return true;
 }
 
-void led_gesture_stop_pair_pulse(void) {
+void led_gesture_stop_pair_pulse(bool success) {
   taskENTER_CRITICAL(&s_mux);
+  bool can_outro = s_pair_captured && s_have_old && s_phase == PH_IDLE;
   s_pair_hold = false;
   s_pair_yield = false;
-  if (s_pair_captured && s_phase == PH_IDLE) {
-    s_pair_stop = true;
+  s_pair_stop = false;
+  if (can_outro) {
+    s_pair_outro = true;
+    s_pair_outro_ok = success;
+    s_pair_outro_step = 0;
+    s_pair_outro_fade = 0;
+    s_pair_acc = 0;
   } else {
+    s_pair_outro = false;
     s_pair_captured = false;
   }
   taskEXIT_CRITICAL(&s_mux);

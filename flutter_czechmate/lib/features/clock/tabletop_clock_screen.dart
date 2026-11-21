@@ -13,23 +13,42 @@ import '../../core/models/game_status_models.dart';
 import '../../core/theme/app_theme.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
+import '../game/widgets/launcher_copy.dart';
 
 /// Screen wakelock. The default talks to [WakelockPlus]; tests inject a fake.
 abstract class TabletopWakelock {
+  /// Creates a `TabletopWakelock`.
+  ///
+  /// Can be a compile-time constant when every argument is constant.
   const TabletopWakelock();
 
+  /// Enables.
+  ///
+  /// Returns `Future<void>`. Asynchronous. The future completes when the work
+  /// finishes, and uncaught errors propagate to the caller.
   Future<void> enable();
 
+  /// Disables.
+  ///
+  /// Returns `Future<void>`. Asynchronous. The future completes when the work
+  /// finishes, and uncaught errors propagate to the caller.
   Future<void> disable();
 }
 
 /// Enables the real wakelock and swallows missing plugins (tests, desktop).
 class WakelockPlusGate extends TabletopWakelock {
+  /// Creates a `WakelockPlusGate`.
+  ///
+  /// Can be a compile-time constant when every argument is constant.
   const WakelockPlusGate();
 
+  /// Enables.
+  /// finishes, and uncaught errors propagate to the caller.
   @override
   Future<void> enable() => _guard(WakelockPlus.enable);
 
+  /// Disables.
+  /// finishes, and uncaught errors propagate to the caller.
   @override
   Future<void> disable() => _guard(WakelockPlus.disable);
 
@@ -48,6 +67,12 @@ enum TabletopPressure { calm, amber, crimson }
 /// One sample of the clock, either from the board or from an offline game.
 @immutable
 class TabletopClockFeed {
+  /// Creates a `TabletopClockFeed`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [whiteMs],
+  /// [blackMs], [whiteToMove], [moveCount], [connected], [paused], and 3 more
+  /// arguments.
   const TabletopClockFeed({
     required this.whiteMs,
     required this.blackMs,
@@ -57,16 +82,52 @@ class TabletopClockFeed {
     required this.paused,
     required this.expired,
     required this.ticking,
+    this.sampledAt,
+    this.timeControlEnabled = true,
+    this.recoveryPause = false,
   });
 
+  /// The white in milliseconds.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int whiteMs;
+  /// The black in milliseconds.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int blackMs;
+  /// The white to move.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool whiteToMove;
+  /// The move count.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int moveCount;
+  /// The connected.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool connected;
+  /// The paused.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool paused;
+  /// The expired.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool expired;
+  /// The ticking.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool ticking;
+
+  /// Wall time of the board sample. Local tenths count down from here.
+  final DateTime? sampledAt;
+
+  /// False when the board has no time control, so `0:00.0` is not a flag.
+  final bool timeControlEnabled;
+
+  /// `error_recovery` / `paused_by_error_recovery` holds the clock.
+  final bool recoveryPause;
 
   @override
   bool operator ==(Object other) =>
@@ -78,8 +139,13 @@ class TabletopClockFeed {
       other.connected == connected &&
       other.paused == paused &&
       other.expired == expired &&
-      other.ticking == ticking;
+      other.ticking == ticking &&
+      other.timeControlEnabled == timeControlEnabled &&
+      other.recoveryPause == recoveryPause;
 
+  /// The hash code.
+  ///
+  /// Returns `int`.
   @override
   int get hashCode => Object.hash(
         whiteMs,
@@ -90,6 +156,8 @@ class TabletopClockFeed {
         paused,
         expired,
         ticking,
+        timeControlEnabled,
+        recoveryPause,
       );
 }
 
@@ -121,41 +189,76 @@ String formatTabletopMs(int ms) {
   return '$minutes:$seconds';
 }
 
+/// Time since the last board sample: age already elapsed when the sample was
+/// applied, plus frames since that anchor. Frame time is what `pump` advances.
+Duration tabletopElapsed({
+  required Duration frameNow,
+  required Duration anchorFrame,
+  required Duration sampleLag,
+}) {
+  final frameDelta = frameNow - anchorFrame;
+  final elapsed = sampleLag + (frameDelta.isNegative ? Duration.zero : frameDelta);
+  return elapsed.isNegative ? Duration.zero : elapsed;
+}
+
+/// Remaining time after [elapsed]. Paused and idle clocks stay on [sampleMs].
+int interpolateTabletopMs({
+  required int sampleMs,
+  required Duration elapsed,
+  required bool counting,
+}) {
+  final base = math.max(0, sampleMs);
+  if (!counting) return base;
+  final delta = elapsed.inMilliseconds;
+  if (delta <= 0) return base;
+  return math.max(0, base - delta);
+}
+
 /// Clock sample from a [GameStatus] and the optional millisecond timer.
 ///
-/// Timer milliseconds win over `white_time` / `black_time` (those are seconds).
-/// The side to move prefers the timer when the board sent one, otherwise
-/// [GameStatus.currentPlayer].
+/// Remaining time comes only from [timer]. `white_time` / `black_time` on the
+/// status are accumulated think time (`white_time_total`), not time left.
+/// Until a timer or snapshot clock arrives the feed stays at 0 with
+/// [TabletopClockFeed.timeControlEnabled] false. The side to move prefers the
+/// timer when the board sent one, otherwise [GameStatus.currentPlayer].
 TabletopClockFeed? tabletopFeedFromStatus({
   GameStatus? status,
   BoardTimerState? timer,
   bool connected = false,
+  DateTime? sampledAt,
 }) {
   if (status == null && timer == null) return null;
-  final whiteMs = timer != null
-      ? timer.whiteTimeMs
-      : (status!.whiteTime ?? 0) * 1000;
-  final blackMs = timer != null
-      ? timer.blackTimeMs
-      : (status!.blackTime ?? 0) * 1000;
+  final whiteMs = timer?.whiteTimeMs ?? 0;
+  final blackMs = timer?.blackTimeMs ?? 0;
   final whiteToMove = timer?.isWhiteTurn ??
       status!.currentPlayer.toLowerCase().startsWith('w');
   final paused = timer?.gamePaused ??
       status!.gameState.toLowerCase() == 'paused';
   final expired = timer?.timeExpired ?? false;
   final finished = status?.isGameFinished ?? false;
+  final gameState = status?.gameState.toLowerCase() ?? '';
+  final recovery = status?.boardRuntime == BoardRuntimeState.errorRecovery ||
+      status?.isErrorRecoveryActive == true ||
+      gameState.contains('error_recovery');
+  final enabled = timer?.isTimeControlEnabled ?? false;
   final ticking = timer != null
-      ? timer.timerRunning && !timer.gamePaused && !timer.timeExpired
-      : status!.isTimerRunning && !paused && !finished;
+      ? timer.timerRunning && !timer.gamePaused && !timer.timeExpired && !recovery
+      : status!.isTimerRunning && !paused && !finished && !recovery;
   return TabletopClockFeed(
     whiteMs: math.max(0, whiteMs),
     blackMs: math.max(0, blackMs),
     whiteToMove: whiteToMove,
-    moveCount: status?.moveCount ?? timer?.totalMoves ?? 0,
+      moveCount: math.max(
+        status?.moveCount ?? 0,
+        timer?.totalMoves ?? 0,
+      ),
     connected: connected,
-    paused: paused,
-    expired: expired,
+    paused: paused || recovery,
+    expired: expired && !recovery,
     ticking: ticking && !finished,
+    sampledAt: sampledAt,
+    timeControlEnabled: enabled,
+    recoveryPause: recovery,
   );
 }
 
@@ -165,6 +268,7 @@ TabletopClockFeed? tabletopFeedFromSession(BoardSessionState session) {
     status: session.snapshot?.status,
     timer: session.timer ?? session.snapshot?.clock,
     connected: session.transport != BoardTransport.none,
+    sampledAt: session.snapshotReceivedAt,
   );
 }
 
@@ -174,6 +278,11 @@ TabletopClockFeed? tabletopFeedFromSession(BoardSessionState session) {
 /// [offline] false to watch [boardSessionNotifierProvider], or set [offline]
 /// for a standalone clock with no board.
 class TabletopClockScreen extends StatelessWidget {
+  /// Creates a `TabletopClockScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [offline],
+  /// [status], [timer], [boardConnected], [initialWhite], and 5 more arguments.
   const TabletopClockScreen({
     super.key,
     this.offline = false,
@@ -188,19 +297,52 @@ class TabletopClockScreen extends StatelessWidget {
     this.wakelock = const WakelockPlusGate(),
   });
 
+  /// The offline.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool offline;
+  /// The status.
+  ///
+  /// Final field. The value is fixed after initialization. Type `GameStatus?`.
   final GameStatus? status;
+  /// The timer.
+  ///
+  /// Final field. The value is fixed after initialization. Type `BoardTimerState?`.
   final BoardTimerState? timer;
+  /// The board connected.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool boardConnected;
+  /// The initial white.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Duration`.
   final Duration initialWhite;
+  /// The initial black.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Duration`.
   final Duration initialBlack;
+  /// The white starts.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool whiteStarts;
+  /// The initially running.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool initiallyRunning;
+  /// The on back.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback?`.
   final VoidCallback? onBack;
+  /// The wakelock.
+  ///
+  /// Final field. The value is fixed after initialization. Type `TabletopWakelock`.
   final TabletopWakelock wakelock;
 
   bool get _followSession => !offline && status == null && timer == null;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     if (_followSession) {
@@ -260,6 +402,15 @@ class _BoardLinkedTabletop extends ConsumerWidget {
       initiallyRunning: initiallyRunning,
       onBack: onBack,
       wakelock: wakelock,
+      onApplyTime: (type, {int? minutes, int? increment}) {
+        return ref
+            .read(boardSessionNotifierProvider.notifier)
+            .startNewGameWithTimeControl(
+              type: type,
+              customMinutes: minutes,
+              customIncrement: increment,
+            );
+      },
       onPauseChanged: (paused) {
         if (!context.mounted) return Future<void>.value();
         final notifier = ref.read(boardSessionNotifierProvider.notifier);
@@ -279,6 +430,7 @@ class _TabletopClock extends StatefulWidget {
     required this.onBack,
     required this.wakelock,
     this.onPauseChanged,
+    this.onApplyTime,
   });
 
   final TabletopClockFeed? feed;
@@ -289,6 +441,13 @@ class _TabletopClock extends StatefulWidget {
   final VoidCallback? onBack;
   final TabletopWakelock wakelock;
   final Future<void> Function(bool paused)? onPauseChanged;
+
+  /// Sends a time control to the board. Null on a standalone clock.
+  final Future<void> Function(
+    int type, {
+    int? minutes,
+    int? increment,
+  })? onApplyTime;
 
   @override
   State<_TabletopClock> createState() => _TabletopClockState();
@@ -303,6 +462,8 @@ class _TabletopClockState extends State<_TabletopClock>
   late final Ticker _ticker;
   late final AnimationController _pulse;
   Duration _elapsed = Duration.zero;
+  Duration _anchorFrame = Duration.zero;
+  Duration _sampleLag = Duration.zero;
 
   late int _whiteMs;
   late int _blackMs;
@@ -319,6 +480,13 @@ class _TabletopClockState extends State<_TabletopClock>
   bool _lowTimeHapticSent = false;
   bool _wantPulse = false;
   bool _pulseQueued = false;
+  late bool _manualTouch;
+  bool _timeControlEnabled = true;
+  bool _recoveryPause = false;
+  String _preset = '5+0';
+  int _customMinutes = 10;
+  int _customIncrement = 0;
+  String? _setupError;
 
   @override
   void initState() {
@@ -328,6 +496,9 @@ class _TabletopClockState extends State<_TabletopClock>
       duration: const Duration(milliseconds: 900),
     );
     _ticker = createTicker(_onTick);
+    _manualTouch = widget.feed == null;
+    _timeControlEnabled = widget.initialWhite > Duration.zero ||
+        widget.initialBlack > Duration.zero;
     _whiteMs = math.max(0, widget.initialWhite.inMilliseconds);
     _blackMs = math.max(0, widget.initialBlack.inMilliseconds);
     _whiteActive = widget.whiteStarts;
@@ -366,12 +537,17 @@ class _TabletopClockState extends State<_TabletopClock>
   void _reseedOffline() {
     if (_ticker.isActive) _ticker.stop();
     _elapsed = Duration.zero;
+    _anchorFrame = Duration.zero;
+    _sampleLag = Duration.zero;
     _whiteMs = math.max(0, widget.initialWhite.inMilliseconds);
     _blackMs = math.max(0, widget.initialBlack.inMilliseconds);
     _whiteActive = widget.whiteStarts;
     _paused = !widget.initiallyRunning;
     _boardTicking = true;
     _expired = false;
+    _timeControlEnabled = widget.initialWhite > Duration.zero ||
+        widget.initialBlack > Duration.zero;
+    _recoveryPause = false;
     _connected = false;
     _moveCount = 0;
     _holdingTurn = false;
@@ -400,24 +576,54 @@ class _TabletopClockState extends State<_TabletopClock>
     }
   }
 
+  bool get _manualRunning =>
+      _manualTouch && !_paused && !_expired && _timeControlEnabled && !_showSetup;
+
+  bool get _showRecoveryWarning => _recoveryPause && !_manualRunning;
+
   void _applyFeed(TabletopClockFeed feed) {
+    if (_manualRunning) {
+      _connected = feed.connected;
+      _recoveryPause = feed.recoveryPause;
+      _moveCount = feed.moveCount;
+      _boardTicking = true;
+      if (_displayMs(_whiteActive) >= 10000) _lowTimeHapticSent = false;
+      return;
+    }
     final advanced = _hasBoardSample &&
         (feed.moveCount != _moveCount || feed.whiteToMove != _boardTurn);
+    final samePhase = _hasBoardSample &&
+        feed.ticking == _boardTicking &&
+        feed.paused == _paused &&
+        feed.whiteToMove == _boardTurn &&
+        feed.expired == _expired;
+    final driftMs = _hasBoardSample ? _sampleDriftMs(feed) : 1 << 30;
+    final keepLocal = samePhase && driftMs < 250;
+
     _hasBoardSample = true;
     _boardTurn = feed.whiteToMove;
-    _whiteMs = math.max(0, feed.whiteMs);
-    _blackMs = math.max(0, feed.blackMs);
-    _elapsed = Duration.zero;
-    if (_ticker.isActive) _ticker.stop();
     _connected = feed.connected;
-    _expired = feed.expired;
-    _boardTicking = feed.ticking && !feed.expired;
+    _timeControlEnabled = feed.timeControlEnabled;
+    _recoveryPause = feed.recoveryPause;
+    _expired = feed.expired && !feed.recoveryPause;
+    _boardTicking = feed.ticking && !feed.expired && !feed.recoveryPause;
     _moveCount = feed.moveCount;
+    if (!keepLocal) {
+      _whiteMs = math.max(0, feed.whiteMs);
+      _blackMs = math.max(0, feed.blackMs);
+      // Current ticker frame, not Duration.zero. Zeroing elapsed restarts
+      // the ticker and subtracts sample lag a second time.
+      _anchorFrame = _elapsed;
+      _sampleLag = _lagSince(feed.sampledAt);
+    }
     if (!_holdingTurn || advanced) {
       _whiteActive = feed.whiteToMove;
       _holdingTurn = false;
     }
-    if (_pauseHold == null) {
+    if (feed.recoveryPause && !_manualTouch) {
+      _paused = true;
+      _pauseHold = null;
+    } else if (_pauseHold == null) {
       _paused = feed.paused;
     } else if (feed.paused == _pauseHold) {
       _pauseHold = null;
@@ -425,17 +631,39 @@ class _TabletopClockState extends State<_TabletopClock>
     if (_displayMs(_whiteActive) >= 10000) _lowTimeHapticSent = false;
   }
 
+  int _sampleDriftMs(TabletopClockFeed feed) {
+    final whiteSample = feed.whiteMs < 0 ? 0 : feed.whiteMs;
+    final blackSample = feed.blackMs < 0 ? 0 : feed.blackMs;
+    final whiteDrift = (_displayMs(true) - whiteSample).abs();
+    final blackDrift = (_displayMs(false) - blackSample).abs();
+    return whiteDrift > blackDrift ? whiteDrift : blackDrift;
+  }
+
   bool get _counting =>
       !_paused && !_expired && _boardTicking && _storedActiveMs > 0;
 
   int get _storedActiveMs => _whiteActive ? _whiteMs : _blackMs;
 
+  Duration _lagSince(DateTime? sampledAt) {
+    if (sampledAt == null) return Duration.zero;
+    final lateBy = DateTime.now().difference(sampledAt);
+    return lateBy.isNegative ? Duration.zero : lateBy;
+  }
+
+  Duration _shownElapsed() {
+    return tabletopElapsed(
+      frameNow: _elapsed,
+      anchorFrame: _anchorFrame,
+      sampleLag: _sampleLag,
+    );
+  }
+
   int _displayMs(bool white) {
-    var ms = white ? _whiteMs : _blackMs;
-    if (white == _whiteActive && !_paused && !_expired && _boardTicking) {
-      ms -= _elapsed.inMilliseconds;
-    }
-    return math.max(0, ms);
+    return interpolateTabletopMs(
+      sampleMs: white ? _whiteMs : _blackMs,
+      elapsed: _shownElapsed(),
+      counting: white == _whiteActive && _counting,
+    );
   }
 
   void _syncTicker() {
@@ -443,12 +671,16 @@ class _TabletopClockState extends State<_TabletopClock>
       if (_ticker.isActive) _ticker.stop();
       return;
     }
-    if (!_ticker.isActive) _ticker.start();
+    if (!_ticker.isActive) {
+      _elapsed = Duration.zero;
+      _anchorFrame = Duration.zero;
+      _ticker.start();
+    }
   }
 
   void _commitElapsed() {
-    if (!_paused && !_expired && _boardTicking && _elapsed > Duration.zero) {
-      final delta = _elapsed.inMilliseconds;
+    if (!_paused && !_expired && _boardTicking && _shownElapsed() > Duration.zero) {
+      final delta = _shownElapsed().inMilliseconds;
       if (_whiteActive) {
         _whiteMs = math.max(0, _whiteMs - delta);
       } else {
@@ -456,6 +688,8 @@ class _TabletopClockState extends State<_TabletopClock>
       }
     }
     _elapsed = Duration.zero;
+    _anchorFrame = Duration.zero;
+    _sampleLag = Duration.zero;
     if (_ticker.isActive) _ticker.stop();
   }
 
@@ -490,6 +724,7 @@ class _TabletopClockState extends State<_TabletopClock>
 
   /// Tap means that side has moved: the opponent's clock starts.
   void _onHalfTap(bool whiteHalf) {
+    if (!_manualTouch || _showSetup) return;
     _commitElapsed();
     setState(() {
       _whiteActive = !whiteHalf;
@@ -506,6 +741,7 @@ class _TabletopClockState extends State<_TabletopClock>
     setState(() {
       _paused = next;
       _pauseHold = next;
+      if (_manualTouch && !next) _boardTicking = true;
     });
     _syncTicker();
     final callback = widget.onPauseChanged;
@@ -541,8 +777,110 @@ class _TabletopClockState extends State<_TabletopClock>
     });
   }
 
+  bool get _showSetup =>
+      !_expired && !_timeControlEnabled && _whiteMs == 0 && _blackMs == 0;
+
+  ({int type, int minutes, int increment, bool custom}) _presetSpec() {
+    return switch (_preset) {
+      '1+0' => (type: 1, minutes: 1, increment: 0, custom: false),
+      '3+0' => (type: 4, minutes: 3, increment: 0, custom: false),
+      '5+0' => (type: 6, minutes: 5, increment: 0, custom: false),
+      '10+0' => (type: 8, minutes: 10, increment: 0, custom: false),
+      '15+10' => (type: 10, minutes: 15, increment: 10, custom: false),
+      _ => (
+          type: 14,
+          minutes: _customMinutes,
+          increment: _customIncrement,
+          custom: true,
+        ),
+    };
+  }
+
+  Future<void> _pickCustom() async {
+    final minutes = TextEditingController(text: '$_customMinutes');
+    final increment = TextEditingController(text: '$_customIncrement');
+    final copy = LauncherCopy.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(copy.custom),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: minutes,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: copy.minutes),
+            ),
+            TextField(
+              controller: increment,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: copy.increment),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(copy.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(copy.startClock),
+          ),
+        ],
+      ),
+    );
+    final nextMinutes = int.tryParse(minutes.text.trim()) ?? _customMinutes;
+    final nextIncrement = int.tryParse(increment.text.trim()) ?? _customIncrement;
+    minutes.dispose();
+    increment.dispose();
+    if (ok != true || !mounted) return;
+    setState(() {
+      _preset = 'custom';
+      _customMinutes = nextMinutes.clamp(1, 180);
+      _customIncrement = nextIncrement.clamp(0, 60);
+    });
+  }
+
+  Future<void> _startChosenControl() async {
+    final spec = _presetSpec();
+    final apply = widget.onApplyTime;
+    if (apply != null) {
+      try {
+        await apply(
+          spec.type,
+          minutes: spec.custom ? spec.minutes : null,
+          increment: spec.custom ? spec.increment : null,
+        );
+      } catch (error) {
+        if (!mounted) return;
+        setState(() => _setupError = '$error');
+        return;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _whiteMs = spec.minutes * 60000;
+      _blackMs = spec.minutes * 60000;
+      _timeControlEnabled = true;
+      _expired = false;
+      _paused = false;
+      _pauseHold = false;
+      _boardTicking = true;
+      _whiteActive = true;
+      if (_ticker.isActive) _ticker.stop();
+      _elapsed = Duration.zero;
+      _anchorFrame = Duration.zero;
+      _sampleLag = Duration.zero;
+      _setupError = null;
+    });
+    _syncTicker();
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_showSetup) return _setupScaffold();
     final landscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
     final reduce = MediaQuery.disableAnimationsOf(context);
@@ -658,6 +996,148 @@ class _TabletopClockState extends State<_TabletopClock>
     );
   }
 
+  Widget _setupScaffold() {
+    final copy = LauncherCopy.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    const presets = ['1+0', '3+0', '5+0', '10+0', '15+10'];
+    return Scaffold(
+      backgroundColor: scheme.surface,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  key: const Key('tabletop-back'),
+                  tooltip: context.l10n.gameReturnLive,
+                  onPressed: _back,
+                  icon: const Icon(Icons.grid_view_rounded),
+                ),
+              ),
+              if (_showRecoveryWarning) _recoveryLine(),
+              const Spacer(),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final label in presets) _presetChip(label),
+                  _presetChip(
+                    copy.custom,
+                    value: 'custom',
+                    onTap: () => unawaited(_pickCustom()),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              _modeSwitch(compact: false),
+              if (_setupError != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _setupError!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: scheme.error),
+                ),
+              ],
+              const SizedBox(height: 16),
+              FilledButton(
+                key: const Key('tabletop-start'),
+                onPressed: () => unawaited(_startChosenControl()),
+                child: Text(copy.startClock),
+              ),
+              const Spacer(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _presetChip(String label, {String? value, VoidCallback? onTap}) {
+    final id = value ?? label;
+    return ChoiceChip(
+      label: Text(label),
+      selected: _preset == id,
+      onSelected: (_) {
+        if (onTap != null) {
+          onTap();
+          return;
+        }
+        setState(() => _preset = id);
+      },
+    );
+  }
+
+  Widget _recoveryLine() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Text(
+        LauncherCopy.of(context).timePausedReturnPiece,
+        key: const ValueKey('tabletop-recovery'),
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: AppPalette.recovery,
+              fontWeight: FontWeight.w700,
+            ),
+      ),
+    );
+  }
+
+  Widget _modeSwitch({required bool compact}) {
+    final copy = LauncherCopy.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    Widget choice({
+      required bool manual,
+      required String label,
+      required String keyName,
+    }) {
+      final selected = _manualTouch == manual;
+      return Expanded(
+        child: TextButton(
+          key: Key(keyName),
+          style: TextButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            backgroundColor: selected ? scheme.primaryContainer : null,
+            foregroundColor:
+                selected ? scheme.onPrimaryContainer : scheme.onSurface,
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+            minimumSize: const Size(0, 32),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
+          onPressed: () => setState(() => _manualTouch = manual),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: TextStyle(
+              fontSize: compact ? 11 : 13,
+              fontWeight: FontWeight.w700,
+              height: 1.05,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Row(
+      children: [
+        choice(
+          manual: false,
+          label: copy.clockAutoBoard,
+          keyName: 'tabletop-mode-auto',
+        ),
+        choice(
+          manual: true,
+          label: copy.clockManualTouch,
+          keyName: 'tabletop-mode-manual',
+        ),
+      ],
+    );
+  }
+
   Widget _bar(bool landscape) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
@@ -696,6 +1176,11 @@ class _TabletopClockState extends State<_TabletopClock>
         icon: const Icon(Icons.grid_view_rounded),
       ),
     ];
+    final controls = Flex(
+      direction: landscape ? Axis.vertical : Axis.horizontal,
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: children,
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         color: scheme.surfaceContainer,
@@ -705,12 +1190,17 @@ class _TabletopClockState extends State<_TabletopClock>
         ),
       ),
       child: SizedBox(
-        width: landscape ? 76 : double.infinity,
-        height: landscape ? double.infinity : 64,
-        child: Flex(
-          direction: landscape ? Axis.vertical : Axis.horizontal,
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: children,
+        width: landscape ? 128 : double.infinity,
+        height: landscape ? double.infinity : (_showRecoveryWarning ? 148 : 112),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          child: Column(
+            children: [
+              if (_showRecoveryWarning) _recoveryLine(),
+              _modeSwitch(compact: landscape),
+              if (landscape) Expanded(child: controls) else SizedBox(height: 48, child: controls),
+            ],
+          ),
         ),
       ),
     );

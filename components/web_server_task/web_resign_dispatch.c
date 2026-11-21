@@ -1,6 +1,7 @@
 /**
  * @file web_resign_dispatch.c
  * @brief App resignation for HTTP (POST /api/game/resign) and BLE ({"cmd":"resign"}).
+ * @details Resign for POST /api/game/resign and BLE {"cmd":"resign"}. An explicit side is refused when the other side is to move.
  *
  * Body (both transports): optional {"side":"white"|"black"}. Without "side"
  * the side on move resigns. With "side" the board refuses when the other
@@ -42,6 +43,7 @@ static const char *resign_error_code(game_resign_result_t r) {
   }
 }
 
+/** @brief Resign refuse. */
 static esp_err_t resign_refuse(const char *err_code, const char **out_error) {
   ESP_LOGW(TAG, "resign refused: %s", err_code);
   if (out_error != NULL) {

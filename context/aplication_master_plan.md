@@ -12,8 +12,18 @@ Tvým úkolem je provést **hloubkový, nekompromisní refaktoring komunikace, s
 2. **Nedotknutelné hardwarové komponenty:** Ve složce `components/`[span_0](start_span)[span_0](end_span) NESMÍŠ zasahovat do nízkoúrovňového skenování Hall senzorů (`squares_task`) ani do nízkoúrovňového driveru diod (`led_task`)[span_1](start_span)[span_1](end_span). Do hry a LED zasahuj výhradně přes existující stabilní kontrakt: `game_submit` / `game_command_queue` a kreslicí rozhraní `game_led_frame_*` / `led_set_*`.
 3. **Úklid mrtvého kódu (až po schválení seznamu):** Mrtvé soubory, nepoužívané obrazovky, osiřelé FreeRTOS fronty a slepé cesty v repu nenechávej. Destruktivní mazání proběhne až poté, co uživatel schválí konkrétní seznam souborů.
 4. **Zákaz tichého polykání chyb:** Nepiš prázdné `catch (_) {}` ani nehlídané `unawaited(...)` u kritických síťových/BLE operací (`session_claim`, subscribe notifikací, MTU, OTA). Každá chyba musí vést buď ke změně stavu stavového automatu, nebo ke strukturovanému logu s diagnostikou.
-5. **Využívej ověřené knihovny (nevynalézej kolo):** Pro šachovou validaci/PGN/FEN, grafy, animace, sdílení a export obrázků na straně Flutteru používej moderní, aktivně udržované balíky kompatibilní s Dart SDK `>=3.4.0` a s permisivní licencí (MIT, BSD-2/3, Apache-2.0). V `pubspec.yaml` zůstává `chess: ^0.8.1` (MIT + BSD-2-Clause). **`dartchess` je GPL-3.0 a do proprietární aplikace nesmí.** `fl_chart` (MIT) a `gal` (BSD-3-Clause) jsou povolené: nejdřív je přidej do `pubspec.yaml`, pak teprve importuj. Už přítomné balíky (`wakelock_plus`, `share_plus`, `path_provider`, `image`) využij napřímo. `flutter_blue_plus` drž na řadě 1.x (`^1.32.12`, poslední 1.35.x je BSD-3-Clause). Řada 2.x má vlastní licenci s povinnou komerční licencí pro for-profit použití a nesmí se zvednout bez zakoupené licence. První fáze sdílení jsou Strava-like PNG karty a animovaný GIF/WebP replay (balík `image`, nebo jiný ověřený balík po `flutter pub get` na iOS i Androidu). Nativní MP4 export je volitelná navazující fáze mimo kritickou cestu Vlny 6. Licenční brána je v §0.5.
+5. **Využívej ověřené knihovny (nevynalézej kolo):** Pro šachovou validaci/PGN/FEN, grafy, animace, sdílení a export obrázků na straně Flutteru používej moderní, aktivně udržované balíky kompatibilní s Dart SDK `>=3.4.0` a s permisivní licencí (MIT, BSD-2/3, Apache-2.0). V `pubspec.yaml` zůstává `chess: ^0.8.1` (BSD-2-Clause / MIT). **`dartchess` je GPL-3.0 a do proprietární aplikace nesmí.** `fl_chart` nepřidávej — eval křivku kreslí vlastní `CustomPainter` (§0.5). `gal` (BSD-3-Clause) je povolený: nejdřív ho přidej do `pubspec.yaml`, pak teprve importuj. Už přítomné balíky (`wakelock_plus`, `share_plus`, `path_provider`, `image`) využij napřímo. `flutter_blue_plus` drž na řadě 1.x (`^1.32.12`, poslední 1.35.x je BSD-3-Clause). Řada 2.x má vlastní licenci s povinnou komerční licencí pro for-profit použití a nesmí se zvednout bez zakoupené licence. První fáze sdílení jsou Strava-like PNG karty a animovaný GIF/WebP replay (balík `image`, nebo jiný ověřený balík po `flutter pub get` na iOS i Androidu). Nativní MP4 export je volitelná navazující fáze mimo kritickou cestu Vlny 6. Pět uzamčených rozhodnutí (chess-openings, Fathom, `chess`, `fl_chart`, lokální Stockfish) je v §0.5.
 6. **Pracovní postup a ověřovací brány:** Sub-agenty používej jen na výslovný pokyn uživatele. Když je povolí, mají přísně oddělené vlastnictví souborů (dva agenti nikdy neupravují stejný soubor). Destruktivní mazání proběhne až po schválení seznamu souborů. Každá vlna končí QA kontrolou: `idf.py build` (firmware) a `flutter analyze` + `flutter test` (Flutter). Dokud testy a build nejsou zelené, nepokračuj do další vlny.
+
+### 0.5 Zamčené knihovny a datové zdroje
+
+Těchto pět rozhodnutí je uzamčených. Neměň je bez výslovného souhlasu majitele projektu.
+
+1. **`lichess-org/chess-openings` (CC0-1.0) — POUŽÍT.** Zdroj ECO databáze a linií zahájení. Klon bez vnořeného gitu leží v `third_party/chess-openings/`. Interaktivní dialogy a LED zóny (`zone`) jsou naše vlastní; z repa bereme názvy, ECO kódy a tahové linie.
+2. **`jdart1/Fathom` — NEPOUŽÍVAT.** Online máme Lichess Syzygy Tablebase API. Offline stačí lokální engine. Fathom do repa ani do buildu nepřidávej.
+3. **`chess: ^0.8.1` (BSD-2-Clause / MIT) — PONECHAT.** Šachová validace, PGN a FEN zůstávají na tomto balíku. Nepřepisuj je na GPL `dartchess`.
+4. **`fl_chart` — NEPŘIDÁVAT.** Eval křivku pro obrazovku i off-screen PNG/GIF Share Studio vykresli jednotně vlastním `CustomPainter`em. Do `pubspec.yaml` ho nepřidávej.
+5. **Lokální Stockfish — POUŽÍT pro vývoj a prototyp.** Striktně ho izoluj za obecné UCI rozhraní `LocalChessEngine`, aby šel před komerčním vydáním vyměnit za MIT/Apache engine na jednom místě. Zbytek aplikace volá jen `LocalChessEngine`, nikdy Stockfish napřímo.
 
 ---
 
@@ -192,7 +202,7 @@ Až půjde BLE bez LAN, stejný JSON jako `/api/wifi/status` má jet i network c
 ### 4.1 Aktivní herní obrazovka (Focus Game Screen) & Oddělené `BoardUiState`
 - **Čistá separace pro budoucí 3D/2.5D:** Vytvoř neměnný datový model `BoardUiState` (`fen`, `boardState`, `liftedSquare`, `lastMove`, `guideOverlay`, `errorOverlay`, `setupDiff`, `orientation`, `evaluation`, `clocks`, `captured`). `BoardView` z něj pouze čte stav a zároveň přijímá vstupní callbacky `onSquareTap`, `onPromotionSelect` a `onVirtualMove`, aby šly hrát tahy, volit proměnu a virtuální tahy. V budoucnu půjde šachovnici vyměnit za izometrický 2.5D/3D widget bez zásahu do logiky, pokud nový widget dodrží stejný stav a stejné callbacky.
 - **Spodní 4-tlačítkový dok (vše časté na 1 klepnutí):**
-  1. **Nápověda (LED):** Zavolá Stockfish na aktuální pravý `fen` a rozsvítí nejlepší tah přímo na fyzické desce (`hint_highlight`) + ukáže jej v UI.
+  1. **Nápověda (LED):** Zavolá lokální engine přes `LocalChessEngine` (§0.5) na aktuální pravý `fen` a rozsvítí nejlepší tah přímo na fyzické desce (`hint_highlight`) + ukáže jej v UI.
   2. **Zpět (Undo):** Pošle `undo` do desky a přepne vizuální vedení pro fyzické vrácení figury.
   3. **Hodiny / Otočit:** Otevře celoobrazovkový **Tabletop Clock Mode** (u hry na čas) nebo otočí orientaci desky.
   4. **AI Coach / Menu (`•••`):** Otevře kontextový AI Chat sheet nebo akce (*Vzdát*, *Remíza*, *Pauza*, *Nová hra*).
@@ -213,7 +223,7 @@ Když hráč položí telefon vedle fyzické šachovnice na stůl (buď ručním
 
 ### 4.3 Interaktivní výuka Zahájení (Openings Trainer Flow)
 Oprav současný polofunkční stav a vybuduj plnohodnotný, spolehlivý tréninkový tok:
-1. **Katalog zahájení (rozšiřitelný strukturovaný dataset v Dartu/JSON):** Základní repertoár pro bílé i černé (např. Italská hra, Španělská / Ruy Lopez, Sicilská obrana, Francouzská, Caro-Kann, Dámský gambit, Londýnský systém, Královská indická) — každá varianta má název, ECO kód, barvu hráče, seznam hlavních tahů (SAN/UCI), krátké strategické vysvětlení každého tahu a klíčová pole (`zone`) pro LED vizualizaci.
+1. **Katalog zahájení:** ECO databáze a tahové linie pocházejí z `lichess-org/chess-openings` (**CC0-1.0**, `third_party/chess-openings/`, §0.5). Nad nimi postav vlastní interaktivní dialogy a LED zóny. Základní repertoár pro bílé i černé (např. Italská hra, Španělská / Ruy Lopez, Sicilská obrana, Francouzská, Caro-Kann, Dámský gambit, Londýnský systém, Královská indická) — každá varianta má název a ECO kód z této databáze, barvu hráče, seznam hlavních tahů (SAN/UCI), naše krátké strategické vysvětlení každého tahu a naše klíčová pole (`zone`) pro LED vizualizaci.
 2. **Dva režimy průchodu:**
    - **Režim „Naučit se“ (Guided):** Deska je v režimu `tutorial`. U každého tahu hráče aplikace pošle řádný příkaz `tutorial_step` (`from`, `to`, `zone`, `message_key`). Příkaz projde `cmd_wire.c` / `game_dispatch.c` / `game_led_direct.c` i při otevřeném tréninku a fyzická deska rozsvítí tah i kontrolovaná pole. Není to alias `GCMD_WEB_HINT`. Spodní karta vysvětlí *proč* se tah hraje (s tlačítkem *„Zeptat se AI trenéra hlouběji“*). Po zahrání tahu na fyzické desce aplikace automaticky ukáže tah soupeře (LED navedou hráče k posunu soupeřovy figury).
    - **Režim „Procvičit“ (Test / Drill):** Deska tah hráče předem nerozsvítí. Hráč musí tah zahrát z paměti. Špatný tah vyvolá jemnou korekci na LED (vrat figurku zpět) a nabídne 1-klik nápovědu. Po dokončení linie se uloží **Mastery %** a série úspěchů.
@@ -257,7 +267,7 @@ Po každé dohrané partii (i u libovolné partie v historii) nabídni tlačítk
      - **Přesnost hry (%)** (standardní převod z Average Centipawn Loss).
      - **Odhadované výkonnostní Elo (Estimated Performance Rating)** z přesnosti a kvality tahů.
      - **Klasifikace tahů:** Skvělé (`!!`), Nejlepší, Nepřesnosti (`?!`), Chyby (`?`), Hrubky (`??`).
-     - **Graf průběhu převahy (Eval Curve)** vykreslený přes `fl_chart` s barevným přechodem.
+     - **Graf průběhu převahy (Eval Curve)** vykreslený jednotně vlastním `CustomPainter`em (obrazovka i off-screen PNG/GIF). `fl_chart` nepřidávej (§0.5).
    - **Plná customizace (toggles před exportem):** Uživatel si jedním klepnutím zapíná/vypíná jednotlivé prvky na kartě:
      - `[x]` Výsledek & jméno zahájení (ECO)
      - `[x]` Odhadované Elo & Přesnost %
@@ -353,7 +363,7 @@ Postupuj striktně v tomto pořadí. Sub-agenty nespouštěj sám od sebe — je
 
 ### VLNA 6: Flutter — Strava-like PNG karty, GIF/WebP replay a finální polish
 - **Analytics & Strava PNG karty:**
-  - Výpočet Accuracy %, Estimated Performance Elo, klasifikace tahů (`!!`, `?!`, `?`, `??`) a eval křivky nad analýzou partie. `fl_chart` přidej vědomě (v `pubspec.yaml` dnes není).
+  - Výpočet Accuracy %, Estimated Performance Elo, klasifikace tahů (`!!`, `?!`, `?`, `??`) a eval křivky nad analýzou partie. Eval křivku pro obrazovku i off-screen PNG/GIF kresli jedním `CustomPainter`em. `fl_chart` nepřidávej (§0.5).
   - Share Studio se 4 přepínatelnými PNG šablonami (včetně průhledného Glass Overlay), přepínači viditelných statistik, sdílením (`share_plus`) a uložením do galerie. `gal` přidej vědomě.
 - **Animovaný replay GIF/WebP:**
   - Off-screen snímky (`PictureRecorder` / `Canvas`) tahů, eval lišty, značek kvality a závěrečné karty.

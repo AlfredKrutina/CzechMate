@@ -42,7 +42,7 @@ extern "C" {
 #endif
 
 // ============================================================================
-// PROTOTYPY TASK FUNKCI
+// Task prototypes
 // ============================================================================
 
 /**
@@ -105,7 +105,7 @@ void squares_detect_complete_move(uint8_t from_square, uint8_t to_square);
 // ============================================================================
 
 /**
- * @brief Converts an array number to Sach notation
+ * @brief Convert a square index to chess notation
  * 
  * @param square Square number (0-63)
  * @param[out] notation Output buffer for notation (min. 3 characters)
@@ -113,28 +113,28 @@ void squares_detect_complete_move(uint8_t from_square, uint8_t to_square);
 void squares_square_to_notation(uint8_t square, char* notation);
 
 /**
- * @brief Converts Saxon notation to array number
+ * @brief Convert chess notation to a square index
  * 
- * @param notation Sach's notation (eg "e2")
- * @return Field number (0-63)
+ * @param[in] notation Chess notation, for example "e2".
+ * @return Square index 0-63, or 255 when notation is invalid.
  */
 uint8_t squares_notation_to_square(const char* notation);
 
 /**
  * @brief List the current state of the matrix
  * 
- * Prints an 8x8 matrix with the current state of all fields (0 = empty, 1 = figure).
+ * Prints an 8x8 matrix (0 = empty, 1 = piece).
  */
 void squares_print_state(void);
 
 /**
- * @brief Simulate a pull in a matrix
+ * @brief Simulate a piece transfer on the matrix
  * 
- * For testing - simulates picking up pieces from one square
- * and placed on another field.
+ * For testing - simulates lifting a piece from one square
+ * and placing it on another square.
  * 
- * @param from Source's Sach notation (eg "e2")
- * @param to Cila's Sacha notation (eg "e4")
+ * @param[in] from Source square in chess notation, for example "e2".
+ * @param[in] to Destination square in chess notation, for example "e4".
  */
 void squares_simulate_move(const char* from, const char* to);
 

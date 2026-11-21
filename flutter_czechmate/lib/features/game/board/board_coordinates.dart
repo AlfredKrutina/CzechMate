@@ -27,6 +27,15 @@ class BoardGeometry {
   /// [clipRadius] is the corner radius the host clips the board with; corner
   /// labels are pushed inside that arc.
   factory BoardGeometry.forSide(double side, {double clipRadius = 0}) {
+    if (side <= 0 || !side.isFinite) {
+      return const BoardGeometry._(
+        side: 0,
+        gutter: 0,
+        fontSize: 8,
+        inset: 0,
+        clipRadius: 0,
+      );
+    }
     final sq = side / 8;
     if (sq >= kInSquareCoordinateMinSquare) {
       return BoardGeometry._(
@@ -47,15 +56,42 @@ class BoardGeometry {
     );
   }
 
+  /// The side.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double side;
+  /// The gutter.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double gutter;
+  /// The font size.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double fontSize;
+  /// The inset.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double inset;
+  /// The clip radius.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double clipRadius;
 
+  /// The labels in gutter.
+  ///
+  /// Returns `bool`.
   bool get labelsInGutter => gutter > 0;
+  /// The board side.
+  ///
+  /// Returns `double`.
   double get boardSide => side - gutter;
+  /// The square.
+  ///
+  /// Returns `double`.
   double get square => boardSide / 8;
+  /// The board rect.
+  ///
+  /// Returns `Rect`.
   Rect get boardRect => Rect.fromLTWH(gutter, 0, boardSide, boardSide);
 
   /// Top inset of the rank label in the top-left corner square, so its glyph
@@ -103,6 +139,9 @@ Color effectiveSquareColor({
   return c;
 }
 
+/// Contrasts ratio.
+///
+/// Takes [a], [b]. Returns `double`.
 double contrastRatio(Color a, Color b) {
   final la = a.computeLuminance();
   final lb = b.computeLuminance();
@@ -126,6 +165,11 @@ Color boardCoordinateInk(Color background) {
 /// File letters along the screen-bottom row and rank numbers along the
 /// screen-left column, for either orientation (chess.com / diagram convention).
 class BoardCoordinatesLayer extends StatelessWidget {
+  /// Creates a `BoardCoordinatesLayer`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [geometry],
+  /// [flipped], [themeColors], [marks].
   const BoardCoordinatesLayer({
     super.key,
     required this.geometry,
@@ -134,11 +178,27 @@ class BoardCoordinatesLayer extends StatelessWidget {
     this.marks = const [],
   });
 
+  /// The geometry.
+  ///
+  /// Final field. The value is fixed after initialization. Type `BoardGeometry`.
   final BoardGeometry geometry;
+  /// The flipped.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool flipped;
+  /// The theme colors.
+  ///
+  /// Final field. The value is fixed after initialization. Type `BoardStyleColors`.
   final BoardStyleColors themeColors;
+  /// The marks.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<BoardSquareMark>`.
   final List<BoardSquareMark> marks;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final g = geometry;

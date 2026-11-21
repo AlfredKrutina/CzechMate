@@ -1,6 +1,8 @@
 /**
  * @file game_timer.c
  * @brief Timer system integration wrappers and timeout handling.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Timer system integration wrappers and timeout handling.
  */
 
 #include "game_task.h"
@@ -13,10 +15,53 @@
 
 #include "../../timer_system/include/timer_system.h"
 
+#include "game_hall_position.h"
+
 #include "esp_log.h"
 #include "esp_timer.h"
 
 static const char *TAG = "GAME_TIMER";
+static bool s_paused_by_error_recovery;
+
+static bool timer_clock_is_counting(void) {
+  chess_timer_t st;
+  if (timer_get_state(&st) != ESP_OK) {
+    return false;
+  }
+  return st.config.type != TIME_CONTROL_NONE && st.timer_running &&
+         !st.game_paused;
+}
+
+void game_timer_pause_for_error_recovery(void) {
+  if (s_paused_by_error_recovery || !timer_clock_is_counting()) {
+    return;
+  }
+  if (game_pause_timer() != ESP_OK) {
+    return;
+  }
+  s_paused_by_error_recovery = true;
+  ESP_LOGI(TAG, "Clock paused by error recovery");
+  game_bump_revision_and_notify();
+}
+
+void game_timer_resume_after_error_recovery(void) {
+  if (!s_paused_by_error_recovery) {
+    return;
+  }
+  s_paused_by_error_recovery = false;
+  (void)game_resume_timer();
+  ESP_LOGI(TAG, "Clock resumed after error recovery");
+  game_bump_revision_and_notify();
+}
+
+bool game_timer_paused_by_error_recovery(void) {
+  return s_paused_by_error_recovery;
+}
+
+void game_timer_note_user_clock_control(void) {
+  s_paused_by_error_recovery = false;
+  game_hall_note_user_clock_control();
+}
 
 // ============================================================================
 // TIMER SYSTEM INTEGRATION IMPLEMENTATION
@@ -93,6 +138,7 @@ esp_err_t game_resume_timer(void) {
 }
 
 esp_err_t game_reset_timer(void) {
+  s_paused_by_error_recovery = false;
   esp_err_t ret = timer_reset();
   if (ret == ESP_OK) {
     ESP_LOGI(TAG, "Timer reset");
@@ -162,11 +208,19 @@ esp_err_t game_process_timer_command(const game_cmd_t *cmd) {
   } break;
 
   case GCMD_TIMER_PAUSE:
+    game_timer_note_user_clock_control();
     ret = game_pause_timer();
+    if (ret == ESP_OK) {
+      game_bump_revision_and_notify();
+    }
     break;
 
   case GCMD_TIMER_RESUME:
+    game_timer_note_user_clock_control();
     ret = game_resume_timer();
+    if (ret == ESP_OK) {
+      game_bump_revision_and_notify();
+    }
     break;
 
   case GCMD_TIMER_RESET:

@@ -181,8 +181,7 @@ void main() {
     expect(virtualTo, 'e4');
   });
 
-  testWidgets('error recovery pulses, points back and names the piece',
-      (tester) async {
+  testWidgets('error recovery pulses and points back', (tester) async {
     await _pump(
       tester,
       const BoardUiState(
@@ -198,14 +197,14 @@ void main() {
       ),
     );
 
-    expect(find.text('Vrať pěšce z E5 na E2'), findsOneWidget);
+    expect(find.text('Vrať pěšce z E5 na E2'), findsNothing);
     expect(find.byKey(const ValueKey('error-arrow')), findsOneWidget);
     final before = _errorFill(tester);
     await tester.pump(const Duration(milliseconds: 350));
     expect(_errorFill(tester), isNot(before));
   });
 
-  testWidgets('setup required paints missing, extra and the overlay',
+  testWidgets('setup required paints missing and extra squares',
       (tester) async {
     await _pump(
       tester,
@@ -218,10 +217,8 @@ void main() {
 
     expect(find.byKey(const ValueKey('highlight-missing-e2')), findsOneWidget);
     expect(find.byKey(const ValueKey('highlight-extra-a7')), findsOneWidget);
-    expect(find.byKey(const ValueKey('setup-overlay')), findsOneWidget);
-    expect(find.byKey(const ValueKey('setup-missing-e2')), findsOneWidget);
-    expect(find.byKey(const ValueKey('setup-extra-a7')), findsOneWidget);
-    expect(find.text('Rozestavení figurek'), findsOneWidget);
+    expect(find.byKey(const ValueKey('setup-overlay')), findsNothing);
+    expect(find.text('Rozestavení figurek'), findsNothing);
   });
 
   testWidgets('promotion pending selects a piece', (tester) async {

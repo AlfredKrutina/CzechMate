@@ -1,6 +1,8 @@
 /**
  * @file game_init.c
  * @brief Game reset, new game, board setup tutorial, and state revision.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Game reset, new game, board setup tutorial, and state revision.
  */
 
 #include "game_physical_undo.h"
@@ -58,10 +60,13 @@ bool *game_state_board_setup_tutorial_active(void) { return &s_board_setup_tutor
 // GAME INITIALIZATION FUNCTIONS
 // ============================================================================
 
+#if !CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
 /** Matrix samples when checking the default position (reed contacts often "knock"). */
 #define GAME_START_POS_MATRIX_SAMPLES 5
 #define GAME_START_POS_MAJORITY_VOTES 3
+#endif
 
+/** @brief Helper `game_board_starting_occupancy_matches`. @note Called from `game_task`. */
 static bool game_board_starting_occupancy_matches(const uint8_t state[64]) {
   for (int row = 2; row < 6; row++) {
     for (int col = 0; col < 8; col++) {
@@ -87,6 +92,8 @@ static bool game_board_starting_occupancy_matches(const uint8_t state[64]) {
   return true;
 }
 
+#if !CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+/** @brief Helper `game_log_first_startpos_mismatch`. @note Called from `game_task`. */
 static void game_log_first_startpos_mismatch(const uint8_t state[64]) {
   char sq[4];
   for (int row = 2; row < 6; row++) {
@@ -129,19 +136,21 @@ static void game_log_first_startpos_mismatch(const uint8_t state[64]) {
     }
   }
 }
+#endif /* !CONFIG_CHESS_MATRIX_INPUT_I2C_HALL */
 
 /**
  * @brief Checks if board is physically in starting position (occupancy only)
  *
- * Uses RAW SENSOR DATA from Matrix Task. Rows 0–1 and 6–7 full, 2–5 empty.
- * More samples + majority voting due to reed noise when completing the tutorial.
+ * Rows 0–1 and 6–7 full, 2–5 empty. Hall uses one published snapshot from
+ * squares_get_state(). That read does not take game_mutex and does not wait
+ * for a matrix edge or a settled piece identity.
  */
 bool game_is_board_in_starting_position(void) {
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
-  if (!hall_i2c_squares_readings_usable()) {
-    return false;
-  }
-#endif
+  uint8_t occ[64];
+  squares_get_state(occ);
+  return game_board_starting_occupancy_matches(occ);
+#else
   uint8_t votes[64] = {0};
 
   for (int s = 0; s < GAME_START_POS_MATRIX_SAMPLES; s++) {
@@ -165,15 +174,8 @@ bool game_is_board_in_starting_position(void) {
     return false;
   }
 
-#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
-  if (!game_hall_logic_matches_stable_sensors(stable)) {
-    ESP_LOGW(TAG,
-             "starting position: Hall type/color mismatch vs logic board");
-    return false;
-  }
-#endif
-
   return true;
+#endif
 }
 
 /**
@@ -221,6 +223,7 @@ uint32_t game_get_state_revision(void) { return (*game_state_game_state_revision
  */
 void game_reset_game(void) {
   ESP_LOGI(TAG, "Resetting game...");
+  game_coach_hint_clear();
   game_hall_hand_reset();
 
   // Stop resignation timer if it is running (silent cleanup, game resets)
@@ -392,11 +395,13 @@ void game_apply_empty_logical_board_after_full_reset(void) {
   game_check_promotion_needed();
 }
 
+/** @brief Handle lift. @note Called from `game_task`. */
 static void tutorial_on_lift(const position_t *pos, uint8_t square) {
   (void)pos;
   (void)square;
 }
 
+/** @brief Handle drop. @note Called from `game_task`. */
 static void tutorial_on_drop(const position_t *pos, uint8_t from, uint8_t to,
                              bool has_from) {
   (void)pos;
@@ -406,6 +411,7 @@ static void tutorial_on_drop(const position_t *pos, uint8_t from, uint8_t to,
   game_mode_reject_drop();
 }
 
+/** @brief Handle move applied. @note Called from `game_task`. */
 static void tutorial_on_move_applied(const position_t *pos, position_move_t mv) {
   (void)pos;
   (void)mv;
@@ -421,6 +427,7 @@ static const game_mode_t s_tutorial_mode = {
 };
 
 void game_enter_board_setup_tutorial(void) {
+  game_led_wake_output();
   /* Preserve opening config while user aligns physical board (setup_phase). */
   if (!game_is_opening_trainer_setup_active()) {
     game_opening_cancel();
@@ -430,6 +437,8 @@ void game_enter_board_setup_tutorial(void) {
   game_apply_empty_logical_board_after_full_reset();
   board_setup_tutorial_active = true;
   game_mode_set(&s_tutorial_mode);
+  game_refresh_leds();
+  game_led_wake_commit_pending();
   STAGING_LOGI(TAG,
                "board_setup_tutorial: entered (empty logical, guard bypass)");
 }
@@ -475,12 +484,12 @@ bool game_finish_board_setup_tutorial_from_web(void) {
 /**
  * @brief Start a new game
  *
- * This function will start a new chess game. Initializes the inbox,
+ * This function will start a new chess game. Initializes the board,
  * resets all states and prepares the game for play.
  *
  * @details
  * Features:
- * - Initializes the inbox to the default state
+ * - Initializes the board to the start position
  * - Resets all game states
  * - Set the first game to WHITE
  * - Stop all animations
@@ -514,6 +523,7 @@ bool game_physical_matches_logical_board(void) {
 
 void game_start_new_game(void) {
   s_fen_setup_pending = false;
+  game_led_wake_output();
   ESP_LOGI(TAG, "Starting new game...");
   game_gesture_cancel_new_game_dwell();
   game_opening_cancel();
@@ -540,20 +550,30 @@ void game_start_new_game(void) {
   game_reset_timer();
   ESP_LOGI(TAG, "Timer reset for new game");
 
-  // BUG FIX 1: Checking the physical board before activating the game (only if watchdog is on)
-  if ((*game_state_starting_position_check_enabled()) && !game_is_board_in_starting_position()) {
+  /* Hall always checks the published occupancy. The menu flag still gates reed.
+   * Type/color is not required: it stays wrong until a piece is lifted. */
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+  if (!game_is_board_in_starting_position())
+#else
+  if ((*game_state_starting_position_check_enabled()) && !game_is_board_in_starting_position())
+#endif
+  {
     // The board is not physically ready - go to waiting state
     current_game_state = GAME_STATE_WAITING_FOR_BOARD_SETUP;
     game_active = false;
     
     // LED indication: red flashing of missing fields
     game_show_missing_pieces_led();
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+    game_hall_restore_guide_sync();
+#endif
     
     // Notify web
     game_bump_revision_and_notify();
     
     ESP_LOGW(TAG, "Board not in starting position - waiting for physical setup");
     game_snapshot_persist_after_valid_move();
+    game_led_wake_commit_pending();
     return;
   }
 
@@ -622,12 +642,16 @@ void game_start_new_game(void) {
   game_led_flush(); vTaskDelay(pdMS_TO_TICKS(100));
   game_task_wdt_reset_safe();
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
-  /* Opening guide, or yellow the moment the pieces already match the start. */
-  game_hall_restore_guide_sync();
+  /* Ranks already match. Do not wait for a Hall edge or the 150 ms guide settle. */
+  game_hall_restore_guide_end_for_play();
+  game_force_clear_squares_guard();
+  game_led_wake_output();
+  game_policy_highlight_movable_if_enabled();
 #endif
   game_task_wdt_reset_safe();
   game_bump_revision_and_notify();
   game_snapshot_persist_after_valid_move();
+  game_led_wake_commit_pending();
 }
 
 bool game_start_new_game_from_fen(const char *fen) {
@@ -643,6 +667,7 @@ bool game_start_new_game_from_fen(const char *fen) {
   }
 
   ESP_LOGI(TAG, "Starting new game from FEN...");
+  game_led_wake_output();
   game_gesture_cancel_new_game_dwell();
   game_opening_cancel();
   game_puzzle_cancel();
@@ -662,6 +687,7 @@ bool game_start_new_game_from_fen(const char *fen) {
   player_t fen_player = PLAYER_WHITE;
   if (!game_load_position_from_fen(fen, &fen_player)) {
     ESP_LOGE(TAG, "FEN rejected after reset");
+    game_led_wake_commit_pending();
     return false;
   }
 
@@ -725,10 +751,14 @@ bool game_start_new_game_from_fen(const char *fen) {
   game_task_wdt_reset_safe();
   if (!s_fen_setup_pending) {
     game_policy_highlight_movable_if_enabled();
+  } else {
+    game_hall_restore_guide_force_resync();
+    (void)game_hall_restore_guide_show_target();
   }
   game_task_wdt_reset_safe();
   game_bump_revision_and_notify();
   game_snapshot_persist_after_valid_move();
+  game_led_wake_commit_pending();
   return true;
 }
 

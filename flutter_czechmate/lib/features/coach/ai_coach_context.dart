@@ -13,6 +13,10 @@ final aiCoachModeOverrideProvider = StateProvider<AiCoachMode?>((ref) => null);
 final aiCoachEngineHintProvider =
     StateProvider<AiCoachEngineHint?>((ref) => null);
 
+/// Reads ai coach live context.
+///
+/// Takes [ref]. Returns `AiCoachLiveContext`. Dependencies are read when this body
+/// runs and are not subscribed for rebuilds.
 AiCoachLiveContext readAiCoachLiveContext(Ref ref) {
   final snap = ref.read(boardSessionNotifierProvider).snapshot;
   final eval = ref.read(moveEvalNotifierProvider);

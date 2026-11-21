@@ -43,7 +43,7 @@ extern "C" {
  * @param to_row Target rows (0-7)
  * @param to_col Target column (0-7)
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_show_move_direct(uint8_t from_row, uint8_t from_col, uint8_t to_row, uint8_t to_col);
 
@@ -52,10 +52,10 @@ void game_show_move_direct(uint8_t from_row, uint8_t from_col, uint8_t to_row, u
  * 
  * Displays a gentle pulsating yellow-orange animation at the raised figure position.
  * 
- * @param row Row of figurines (0-7)
- * @param col Column of the figure (0-7)
+ * @param[in] row Rank index (0-7)
+ * @param[in] col File index (0-7)
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_show_piece_lift_direct(uint8_t row, uint8_t col);
 
@@ -67,7 +67,7 @@ void game_show_piece_lift_direct(uint8_t row, uint8_t col);
  * @param row Error row (0-7)
  * @param col Error column (0-7)
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_show_error_direct(uint8_t row, uint8_t col);
 
@@ -76,31 +76,31 @@ void game_show_error_direct(uint8_t row, uint8_t col);
  * 
  * Clears all LED highlights on the box (save button).
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_clear_highlights_direct(void);
 
 /**
  * @brief Show game state with prime LED calls
  * 
- * Displays the current position of all pieces on the chest with the help of LEDs.
- * White figures = white color, black figures = blue color.
+ * Displays the current position of all pieces on the board through led_task.
+ * White pieces are white, black pieces are blue.
  * 
- * @param board Pointer to the inbox state array (64 elements)
+ * @param[in] board 64 pieces, rank-major. Not retained.
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_show_state_direct(piece_t *board);
 
 /**
- * @brief Display sach with prime LED calls
+ * @brief Show check through led_task
  * 
- * Displays a red flashing LED on the king position in chess.
+ * Flash the king square red.
  * 
  * @param king_row King row (0-7)
  * @param king_col King column (0-7)
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_show_check_direct(uint8_t king_row, uint8_t king_col);
 
@@ -112,19 +112,19 @@ void game_show_check_direct(uint8_t king_row, uint8_t king_col);
  * @param king_row King row (0-7)
  * @param king_col King column (0-7)
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_show_checkmate_direct(uint8_t king_row, uint8_t king_col);
 
 /**
- * @brief Show graduation with prime LED calls
+ * @brief Show a promotion through led_task
  * 
  * Displays a gold-white flashing animation at the position of the graduated sand.
  * 
  * @param row Graduation row (0-7)
  * @param col Graduation column (0-7)
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_show_promotion_direct(uint8_t row, uint8_t col);
 
@@ -137,12 +137,12 @@ void game_show_promotion_direct(uint8_t row, uint8_t col);
  * @param king_from_col Source king column (0-7)
  * @param king_to_row Target rows of the king (0-7)
  * @param king_to_col Target column of the king (0-7)
- * @param rook_from_row Source rows rook (0-7)
- * @param rook_from_col Source column of rook (0-7)
- * @param rook_to_row Target rook rows (0-7)
- * @param rook_to_col Destination column of rook (0-7)
+ * @param rook_from_row Rook source rank (0-7)
+ * @param rook_from_col Rook source file (0-7)
+ * @param rook_to_row Rook destination rank (0-7)
+ * @param rook_to_col Rook destination file (0-7)
  * 
- * @note PRIME CALLS - no queue
+ * @note Posts one game event. Does not write pixels here.
  */
 void game_show_castling_direct(uint8_t king_from_row, uint8_t king_from_col, 
                                uint8_t king_to_row, uint8_t king_to_col,
@@ -151,19 +151,90 @@ void game_show_castling_direct(uint8_t king_from_row, uint8_t king_from_col,
 
 /** Accumulate one board picture, then post a single game event. */
 void game_led_frame_begin(uint16_t fade_ms, bool patch);
+/**
+ * @brief Return true between frame begin and frame end.
+ * @return true while squares are being accumulated.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_led_frame_is_open(void);
+/**
+ * @brief Add one square to the open LED frame.
+ * @param[in] row Rank index, 0 = rank 1.
+ * @param[in] col File index, 0 = file a.
+ * @param[in] r Red, 0..255.
+ * @param[in] g Green, 0..255.
+ * @param[in] b Blue, 0..255.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_led_frame_sq(uint8_t row, uint8_t col, uint8_t r, uint8_t g, uint8_t b);
+/**
+ * @brief Add a breathing square to the open LED frame.
+ * @param[in] row Rank index, 0 = rank 1.
+ * @param[in] col File index, 0 = file a.
+ * @param[in] r Red, 0..255.
+ * @param[in] g Green, 0..255.
+ * @param[in] b Blue, 0..255.
+ * @param[in] mode Mode vtable. Not copied; the caller keeps it alive. NULL clears.
+ * @param[in] floor Minimum breathe brightness.
+ * @param[in] period_ms Breathe period in milliseconds.
+ * @param[in] phase_ms Breathe phase in milliseconds.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_led_frame_breathe(uint8_t row, uint8_t col, uint8_t r, uint8_t g,
                             uint8_t b, uint8_t mode, uint8_t floor,
                             uint16_t period_ms, uint16_t phase_ms);
+/**
+ * @brief Post the accumulated frame as one game event.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_led_frame_end(void);
+/**
+ * @brief Set one LED in the direct frame, including button LEDs.
+ * @param[in] led LED index. Board LEDs are 0..63.
+ * @param[in] r Red, 0..255.
+ * @param[in] g Green, 0..255.
+ * @param[in] b Blue, 0..255.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_led_paint_led(uint8_t led, uint8_t r, uint8_t g, uint8_t b);
+/**
+ * @brief Post the direct frame now.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_led_flush(void);
+
+/**
+ * Drop lamp-off, standby blackout, and a zero lamp level so the next frame
+ * is visible. The caller paints; game_led_wake_commit_pending() pushes it.
+ */
+void game_led_wake_output(void);
+
+/**
+ * Lift hints must be visible while the lamp is off. An active lamp stays.
+ * The caller paints; game_led_wake_commit_pending() pushes the frame.
+ */
+void game_led_wake_for_lift(void);
+
+/** If a wake is still waiting, ask the LED task to commit the frame now. */
+void game_led_wake_commit_pending(void);
+/**
+ * @brief Clear board LEDs in the direct frame.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_led_clear_board(void);
 
 /** Stored app hint. Painted into an already open LED frame. */
 void game_coach_hint_clear(void);
+/**
+ * @brief Paint the stored app hint into the open frame.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_coach_hint_paint(void);
+/**
+ * @brief Return true when an app hint is stored.
+ * @return true when a hint is waiting to be painted.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_coach_hint_is_set(void);
 
 #define GAME_LED_GUIDE_SOURCE 1
@@ -199,12 +270,31 @@ typedef struct {
  */
 void game_led_guide_squares(const char *kind, const char *message_key,
                             const game_led_guide_sq_t *sq, uint8_t count);
+/**
+ * @brief Copy the active guide into the caller's struct.
+ * @param[out] out Caller-owned output.
+ * @return false when no guide is active. `out` is caller-owned.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_led_guide_info(game_led_guide_info_t *out);
+/**
+ * @brief Drop the active move guide.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_led_guide_clear(void);
 
 /** Full-board color for ~300 ms, then [then] redraws the real picture. */
 void game_board_flash(uint8_t r, uint8_t g, uint8_t b, void (*then)(void));
+/**
+ * @brief Return true while the full-board flash is on.
+ * @return true during the flash.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_board_flash_active(void);
+/**
+ * @brief Finish the flash and run its redraw callback when the time is up.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_board_flash_poll(void);
 
 #ifdef __cplusplus

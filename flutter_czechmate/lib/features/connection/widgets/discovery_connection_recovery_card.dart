@@ -5,13 +5,24 @@ import '../../../l10n/app_localizations.dart';
 
 /// Compact checklist after a failed connection attempt from discovery flows.
 class DiscoveryConnectionRecoveryCard extends StatelessWidget {
+  /// Creates a `DiscoveryConnectionRecoveryCard`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [l10n],
+  /// [onDismiss].
   const DiscoveryConnectionRecoveryCard({
     super.key,
     required this.l10n,
     required this.onDismiss,
   });
 
+  /// The l10n.
+  ///
+  /// Final field. The value is fixed after initialization. Type `AppLocalizations`.
   final AppLocalizations l10n;
+  /// The on dismiss.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback`.
   final VoidCallback onDismiss;
 
   static Widget _bullet(BuildContext context, String text) {
@@ -28,6 +39,9 @@ class DiscoveryConnectionRecoveryCard extends StatelessWidget {
     );
   }
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

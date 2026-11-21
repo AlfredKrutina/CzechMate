@@ -1,6 +1,8 @@
 /**
  * @file game_required_step.c
  * @brief Keeps mandatory-step LEDs alive and times out stuck latches.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Keeps mandatory-step LEDs alive and times out stuck latches.
  */
 
 #include "game_required_step.h"
@@ -28,6 +30,7 @@ static uint32_t s_step_since_ms;
 static uint32_t s_last_repost_ms;
 static bool s_timeout_armed;
 
+/** @brief Helper `add_px`. @note Called from `game_task`. */
 static void add_px(game_evt_hint_pixel_t *px, uint8_t *n, uint8_t row,
                    uint8_t col, uint8_t r, uint8_t g, uint8_t b) {
   if (*n >= GAME_EVT_HINT_MAX || row >= 8 || col >= 8) {
@@ -40,6 +43,7 @@ static void add_px(game_evt_hint_pixel_t *px, uint8_t *n, uint8_t row,
   (*n)++;
 }
 
+/** @brief Helper `guided_attacker_lifted`. @note Called from `game_task`. */
 static bool guided_attacker_lifted(void) {
   if (!guided_capture_state.active || !piece_lifted ||
       lifted_piece == PIECE_EMPTY) {
@@ -55,6 +59,7 @@ static bool guided_attacker_lifted(void) {
   return false;
 }
 
+/** @brief Build pixels. @note Called from `game_task`. */
 static uint8_t build_pixels(game_evt_hint_pixel_t *px) {
   uint8_t n = 0;
 
@@ -123,6 +128,7 @@ void game_required_step_clear(void) {
   game_event_post_required_step_clear();
 }
 
+/** @brief Arm idle timer. @note Called from `game_task`. */
 static void arm_idle_timer(void) {
   if (!s_timeout_armed) {
     s_step_since_ms = (uint32_t)(esp_timer_get_time() / 1000);
@@ -141,6 +147,7 @@ void game_required_step_refresh(void) {
   game_event_post_required_step_guide(px, n, 180U);
 }
 
+/** @brief Helper `timeout_abandon`. @note Called from `game_task`. */
 static void timeout_abandon(void) {
   ESP_LOGW(TAG, "mandatory step idle timeout — entering restore");
   if (capture_in_progress) {

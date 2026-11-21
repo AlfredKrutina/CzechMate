@@ -1,6 +1,7 @@
 /**
  * @file hall_i2c_squares.h
  * @brief I2C Hall occupancy for the 64 squares, plus an uncalibrated piece-ID POC.
+ * @details Public Hall scan API. The 64-square image is published under the squares mutex. Callers that only read the published image must use the locked getters.
  *
  * Occupancy (0/1) is the product scan path used by squares_task. Piece type and
  * color are a separate proof-of-concept ported from HAL_czechmate_POC. Those

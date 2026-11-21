@@ -8,6 +8,10 @@ import '../../core/widgets/glass_snackbar.dart';
 import '../../l10n/app_localizations.dart';
 import '../game/state/game_ui_notifier.dart';
 
+/// Moves text.
+///
+/// Takes [m]. Returns `String`. Returns immediately when `s != null &&
+/// s.isNotEmpty`. Returns immediately when `m.from != null && m.to != null`.
 String moveText(GameHistoryMove m) {
   final s = m.san?.trim();
   if (s != null && s.isNotEmpty) return s;
@@ -15,6 +19,10 @@ String moveText(GameHistoryMove m) {
   return '—';
 }
 
+/// Grades for entry.
+///
+/// Takes [entries], [globalIndex]. Returns `MoveGrade?`. Returns immediately when
+/// `e.moveIndex1Based == ply`.
 MoveGrade? gradeForEntry(List<MoveEvalHistoryEntry> entries, int globalIndex) {
   final ply = globalIndex + 1;
   for (final e in entries) {
@@ -23,6 +31,9 @@ MoveGrade? gradeForEntry(List<MoveEvalHistoryEntry> entries, int globalIndex) {
   return null;
 }
 
+/// Grades tint.
+///
+/// Takes [g], [cs]. Returns `Color`.
 Color gradeTint(MoveGrade? g, ColorScheme cs) {
   switch (g) {
     case MoveGrade.best:
@@ -42,6 +53,11 @@ Color gradeTint(MoveGrade? g, ColorScheme cs) {
 
 /// Classic scoresheet: move number, White, Black — tap jumps to Play with board replay.
 class AnalysisScoresheetTable extends ConsumerWidget {
+  /// Creates a `AnalysisScoresheetTable`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [moves],
+  /// [evals], [snap], [l10n].
   const AnalysisScoresheetTable({
     super.key,
     required this.moves,
@@ -50,9 +66,23 @@ class AnalysisScoresheetTable extends ConsumerWidget {
     required this.l10n,
   });
 
+  /// The moves.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<GameHistoryMove>`.
   final List<GameHistoryMove> moves;
+  /// The evals.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<MoveEvalHistoryEntry>`.
   final List<MoveEvalHistoryEntry> evals;
+  /// The snap.
+  ///
+  /// Final field. The value is fixed after initialization. Type `GameSnapshot`.
   final GameSnapshot snap;
+  /// The l10n.
+  ///
+  /// Final field. The value is fixed after initialization. Type `AppLocalizations`.
   final AppLocalizations l10n;
 
   void _jump(BuildContext context, WidgetRef ref, int historyIndex) {
@@ -69,6 +99,9 @@ class AnalysisScoresheetTable extends ConsumerWidget {
     focusPlayTab(ref, context);
   }
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cs = Theme.of(context).colorScheme;

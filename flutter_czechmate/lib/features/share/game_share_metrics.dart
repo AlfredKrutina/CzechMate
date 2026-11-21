@@ -3,7 +3,13 @@ import 'dart:math' as math;
 /// Lichess accuracy curve. [acplCentipawns] is divided by 10 so the
 /// exponent, published for a win-percent drop, tracks centipawn loss.
 const double kLichessAccuracyScale = 103.1668100711649;
+/// The lichess accuracy decay.
+///
+/// Compile-time constant. Type `double`.
 const double kLichessAccuracyDecay = 0.04354415386753951;
+/// The lichess accuracy offset.
+///
+/// Compile-time constant. Type `double`.
 const double kLichessAccuracyOffset = 3.166924740191411;
 
 /// Mate-scale evals are clipped before ACPL so one mate does not drown the game.
@@ -11,26 +17,65 @@ const double kShareEvalCapCp = 1000;
 
 /// Quality nudges on top of the accuracy-to-Elo anchors.
 const int kBrilliantElo = 15;
+/// The best Elo.
+///
+/// Compile-time constant. Type `int`.
 const int kBestElo = 2;
+/// The inaccuracy Elo.
+///
+/// Compile-time constant. Type `int`.
 const int kInaccuracyElo = -8;
+/// The mistake Elo.
+///
+/// Compile-time constant. Type `int`.
 const int kMistakeElo = -18;
+/// The blunder Elo.
+///
+/// Compile-time constant. Type `int`.
 const int kBlunderElo = -40;
 
 /// `brilliant !!`, `best`, `inaccuracy ?!`, `mistake ?`, `blunder ??`.
 enum ShareMoveClass {
+  /// The brilliant value.
+  ///
+  /// One case of `ShareMoveClass`.
   brilliant('!!'),
+  /// The best value.
+  ///
+  /// One case of `ShareMoveClass`.
   best(''),
+  /// The inaccuracy value.
+  ///
+  /// One case of `ShareMoveClass`.
   inaccuracy('?!'),
+  /// The mistake value.
+  ///
+  /// One case of `ShareMoveClass`.
   mistake('?'),
+  /// The blunder value.
+  ///
+  /// One case of `ShareMoveClass`.
   blunder('??');
 
+  /// Creates a `ShareMoveClass`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [mark].
   const ShareMoveClass(this.mark);
+  /// The mark.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String mark;
 }
 
 /// One ply handed to the local share metrics. Evals are white's point of view,
 /// in centipawns (positive = white is better).
 class ShareMoveSample {
+  /// Creates a `ShareMoveSample`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [san],
+  /// [whiteMoved], [evalBeforeWhiteCp], [evalAfterWhiteCp], [sacrificesMaterial].
   const ShareMoveSample({
     required this.san,
     required this.whiteMoved,
@@ -39,30 +84,66 @@ class ShareMoveSample {
     this.sacrificesMaterial = false,
   });
 
+  /// The san.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String san;
+  /// The white moved.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool whiteMoved;
+  /// The eval before white cp.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double?`.
   final double? evalBeforeWhiteCp;
+  /// The eval after white cp.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double?`.
   final double? evalAfterWhiteCp;
 
   /// Engine-best sacrifice: material goes down while the eval holds.
   final bool sacrificesMaterial;
 }
 
+/// Eval curve point.
+///
+/// Public operations include `EvalCurvePoint`, `hashCode`.
 class EvalCurvePoint {
+  /// Creates a `EvalCurvePoint`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [ply], [whiteCp].
   const EvalCurvePoint({required this.ply, required this.whiteCp});
 
+  /// The ply.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int ply;
+  /// The white cp.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double whiteCp;
 
   @override
   bool operator ==(Object other) =>
       other is EvalCurvePoint && other.ply == ply && other.whiteCp == whiteCp;
 
+  /// The hash code.
+  ///
+  /// Returns `int`.
   @override
   int get hashCode => Object.hash(ply, whiteCp);
 }
 
+/// Classified share move.
+///
+/// Public operations include `ClassifiedShareMove`.
 class ClassifiedShareMove {
+  /// Creates a `ClassifiedShareMove`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [san],
+  /// [whiteMoved], [classification], [centipawnLoss].
   const ClassifiedShareMove({
     required this.san,
     required this.whiteMoved,
@@ -70,13 +151,34 @@ class ClassifiedShareMove {
     this.centipawnLoss,
   });
 
+  /// The san.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String san;
+  /// The white moved.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool whiteMoved;
+  /// The classification.
+  ///
+  /// Final field. The value is fixed after initialization. Type `ShareMoveClass`.
   final ShareMoveClass classification;
+  /// The centipawn loss.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double?`.
   final double? centipawnLoss;
 }
 
+/// Game share metrics.
+///
+/// Public operations include `GameShareMetrics`, `GameShareMetrics.fromMoves`.
 class GameShareMetrics {
+  /// Creates a `GameShareMetrics`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [acplCentipawns],
+  /// [accuracyPercent], [performanceElo], [brilliant], [best], [inaccuracy], and 4
+  /// more arguments.
   const GameShareMetrics({
     required this.acplCentipawns,
     required this.accuracyPercent,
@@ -90,17 +192,53 @@ class GameShareMetrics {
     required this.moves,
   });
 
+  /// The ACPL centipawns.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double acplCentipawns;
+  /// The accuracy percent.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double accuracyPercent;
+  /// The performance Elo.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int performanceElo;
+  /// The brilliant.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int brilliant;
+  /// The best.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int best;
+  /// The inaccuracy.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int inaccuracy;
+  /// The mistake.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int mistake;
+  /// The blunder.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int blunder;
+  /// The eval curve.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<EvalCurvePoint>`.
   final List<EvalCurvePoint> evalCurve;
+  /// The moves.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<ClassifiedShareMove>`.
   final List<ClassifiedShareMove> moves;
 
+  /// Creates `GameShareMetrics` with `GameShareMetrics.fromMoves`.
+  ///
+  /// Factory constructor. It may return a cached instance or a subtype. Takes
+  /// [samples].
   factory GameShareMetrics.fromMoves(List<ShareMoveSample> samples) {
     final classified = <ClassifiedShareMove>[];
     final curve = <EvalCurvePoint>[];

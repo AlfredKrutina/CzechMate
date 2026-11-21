@@ -155,8 +155,14 @@ class BoardCommandPayload {
   static Map<String, dynamic> bleSetupTutorial(String action) =>
       bleWrap('setup_tutorial', setupTutorial(action));
 
-  static Map<String, dynamic> bleOpening(Map<String, dynamic> body) =>
-      bleWrap('opening', body);
+  static Map<String, dynamic> bleOpening(Map<String, dynamic> body) {
+    final compact = Map<String, dynamic>.from(body);
+    if (compact['start_fen'] ==
+        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1') {
+      compact.remove('start_fen');
+    }
+    return bleWrap('opening', compact);
+  }
 
   /// `POST /api/game/puzzle` and BLE `{"cmd":"puzzle",...}`.
   /// [solution] is solver-first: solver move, opponent reply, solver move…

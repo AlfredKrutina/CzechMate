@@ -84,13 +84,13 @@ typedef struct {
 } error_guidance_t;
 
 /**
- * @brief Konfigurace error systemu
+ * @brief Visual-error configuration
  */
 typedef struct {
     uint8_t flash_count;               ///< Pocet bliknuti
     uint32_t flash_duration_ms;        ///< Delka bliknuti (ms)
     uint32_t guidance_duration_ms;     ///< Delka navodu (ms)
-    bool enable_recovery_hints;        ///< Povolit napovedy
+    bool enable_recovery_hints;        ///< Allow recovery hints
     uint8_t max_concurrent_errors;     ///< Max soucasnych chyb
 } error_system_config_t;
 
@@ -241,7 +241,7 @@ uint32_t visual_error_piece_blocked(uint8_t row, uint8_t col,
                                     uint8_t count);
 
 /**
- * @brief Display an unsolved sach error
+ * @brief Display an unsolved chess error
  * 
  * @param king_row King row
  * @param king_col The king column
@@ -273,7 +273,7 @@ bool visual_error_is_active(uint32_t error_id);
 uint8_t visual_error_get_active_count(void);
 
 /**
- * @brief Vypis status erroru
+ * @brief Print visual-error status
  */
 void visual_error_print_status(void);
 
@@ -394,7 +394,7 @@ esp_err_t error_guide_valid_destinations(uint8_t from_row, uint8_t from_col);
 const char* error_get_last_message(void);
 
 /**
- * @brief Ziskej napovedu k oprave
+ * @brief Hint text for repairing the current error
  * 
  * @return Napoveda
  */

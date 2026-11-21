@@ -1,6 +1,8 @@
 /**
  * @file game_policy.c
  * @brief Kconfig-driven gameplay policy helpers.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Kconfig-driven gameplay policy helpers.
  */
 
 #include "game_policy.h"
@@ -148,10 +150,28 @@ bool game_policy_error_recovery_led_valid_blue(void) {
 }
 
 void game_policy_error_recovery_enter_lock(void) {
-  if (game_policy_error_recovery_should_lock()) {
-    /* Caller must post GAME_EVT_MOVE_REJECTED before returning to the player. */
-    (*game_state_error_recovery_state()).waiting_for_move_correction = true;
+  if (!game_policy_error_recovery_should_lock()) {
+    return;
   }
+  /* Caller must post GAME_EVT_MOVE_REJECTED before returning to the player. */
+  bool was = (*game_state_error_recovery_state()).waiting_for_move_correction;
+  (*game_state_error_recovery_state()).waiting_for_move_correction = true;
+  if (!was) {
+    game_timer_pause_for_error_recovery();
+  }
+}
+
+void game_policy_error_recovery_release_lock(void) {
+  game_task_error_recovery_t *er = game_state_error_recovery_state();
+  bool held = er->waiting_for_move_correction ||
+              game_timer_paused_by_error_recovery() ||
+              current_game_state == GAME_STATE_ERROR_RECOVERY ||
+              current_game_state == GAME_STATE_WAITING_FOR_RETURN;
+  if (!held) {
+    return;
+  }
+  game_stop_error_blink();
+  game_reset_error_recovery_state();
 }
 
 bool game_policy_move_hints_enabled(void) {

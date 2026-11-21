@@ -14,7 +14,7 @@
  * @date 2025-08-24
  *
  * @details
- * This component is the heart of the FreeRTOS infrastructure of the sach system.
+ * This component is the heart of the FreeRTOS objects: queues, mutexes, and GPIO.
  * Contains initialization of all hardware components, creation of queues
  * and mutex, and provides utility functions for the entire system.
  *

@@ -12,7 +12,7 @@
  * @date 2025-08-24
  * 
  * @details
- * Button task processes all buttons in the sach system:
+ * Button task processes all buttons in the chess system:
  * - 8 promotion buttons (4 for white + 4 for black)
  * - 1 reset button
  * - Debouncing and event detection
@@ -36,7 +36,7 @@
 
 
 // ============================================================================
-// KONSTANTY A DEFINICE
+// Constants and definitions
 // ============================================================================
 
 
@@ -51,7 +51,7 @@ typedef enum {
 
 
 // ============================================================================
-// PROTOTYPY TASK FUNKCI
+// Task prototypes
 // ============================================================================
 
 

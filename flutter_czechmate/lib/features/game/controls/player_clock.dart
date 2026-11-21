@@ -9,11 +9,20 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
+/// Clock state cases.
+///
+/// Values: `idle`, `onMove`, `lowTime`, `flagged`, `paused`, `offline`,
+/// `noTimeControl`.
 enum ClockState { idle, onMove, lowTime, flagged, paused, offline, noTimeControl }
 
 /// What one clock face shows. Pure data so the rules can be tested without widgets.
 @immutable
 class ClockFace {
+  /// Creates a `ClockFace`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [white], [state],
+  /// [remainingMs], [ticking].
   const ClockFace({
     required this.white,
     required this.state,
@@ -21,7 +30,13 @@ class ClockFace {
     required this.ticking,
   });
 
+  /// The white.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool white;
+  /// The state.
+  ///
+  /// Final field. The value is fixed after initialization. Type `ClockState`.
   final ClockState state;
 
   /// Last value reported by the board; null without a time control.
@@ -39,6 +54,9 @@ class ClockFace {
       other.remainingMs == remainingMs &&
       other.ticking == ticking;
 
+  /// The hash code.
+  ///
+  /// Returns `int`.
   @override
   int get hashCode => Object.hash(white, state, remainingMs, ticking);
 }
@@ -123,6 +141,9 @@ ClockFace resolveClockFace({
   );
 }
 
+/// Formats clock ms.
+///
+/// Takes [ms]. Returns `String`. Returns immediately when `h > 0`.
 String formatClockMs(int ms) {
   final clamped = math.max(0, ms);
   if (clamped < 10000) {
@@ -137,6 +158,9 @@ String formatClockMs(int ms) {
   return '$m:$s';
 }
 
+/// Updates the clock for state label.
+///
+/// Takes [l10n], [state]. Returns `String`.
 String clockStateLabel(AppLocalizations l10n, ClockState state) {
   return switch (state) {
     ClockState.idle => l10n.clockWaiting,
@@ -153,17 +177,26 @@ String clockStateLabel(AppLocalizations l10n, ClockState state) {
 /// State is carried by colour; the only visible word is "time is up".
 /// It is intentionally not a button: the clock is pressed on the physical board.
 class PlayerClock extends StatefulWidget {
+  /// Creates a `PlayerClock`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [face],
+  /// [compact].
   const PlayerClock({
     super.key,
     required this.face,
     this.compact = false,
   });
 
+  /// The face.
+  ///
+  /// Final field. The value is fixed after initialization. Type `ClockFace`.
   final ClockFace face;
 
   /// Shorter plate for tight landscape layouts.
   final bool compact;
 
+  /// Creates the mutable state paired with this widget.
   @override
   State<PlayerClock> createState() => _PlayerClockState();
 }

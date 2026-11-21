@@ -1,6 +1,8 @@
 /**
  * @file game_endgame_report.c
  * @brief Endgame statistics update, UART report formatting, win/draw getters.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Endgame statistics update, UART report formatting, win/draw getters.
  */
 
 #include "game_task.h"
@@ -564,6 +566,7 @@ char piece_to_char(piece_t piece) {
   }
 }
 
+/** @brief Return the material difference in pawn units. @note Called from `game_task`. */
 static int8_t game_calculate_material_advantage(void) {
   int white_material = 0;
   int black_material = 0;

@@ -7,17 +7,40 @@ import 'launcher_copy.dart';
 
 /// Category of a launcher time control. Stable across locales.
 enum TimeControlCategory {
+  /// The bullet value.
+  ///
+  /// One case of `TimeControlCategory`.
   bullet,
+  /// The blitz value.
+  ///
+  /// One case of `TimeControlCategory`.
   blitz,
+  /// The rapid value.
+  ///
+  /// One case of `TimeControlCategory`.
   rapid,
+  /// The classic value.
+  ///
+  /// One case of `TimeControlCategory`.
   classic,
+  /// The unlimited value.
+  ///
+  /// One case of `TimeControlCategory`.
   unlimited,
+  /// The custom value.
+  ///
+  /// One case of `TimeControlCategory`.
   custom,
 }
 
 /// One cell in the time-control grid, or a custom minutes + increment pair.
 @immutable
 class TimeControlChoice {
+  /// Creates a `TimeControlChoice`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [category],
+  /// [label], [baseMinutes], [incrementSeconds].
   const TimeControlChoice({
     required this.category,
     required this.label,
@@ -25,63 +48,106 @@ class TimeControlChoice {
     this.incrementSeconds = 0,
   });
 
+  /// The category.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `TimeControlCategory`.
   final TimeControlCategory category;
 
   /// Stable token such as `15+10`. Unlimited uses [unlimitedLabel].
   final String label;
+  /// The base minutes.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int?`.
   final int? baseMinutes;
+  /// The increment seconds.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int incrementSeconds;
 
+  /// The unlimited label.
+  ///
+  /// Compile-time constant.
   static const unlimitedLabel = 'unlimited';
 
+  /// The bullet1 plus0.
+  ///
+  /// Compile-time constant.
   static const bullet1Plus0 = TimeControlChoice(
     category: TimeControlCategory.bullet,
     label: '1+0',
     baseMinutes: 1,
   );
+  /// The bullet2 plus1.
+  ///
+  /// Compile-time constant.
   static const bullet2Plus1 = TimeControlChoice(
     category: TimeControlCategory.bullet,
     label: '2+1',
     baseMinutes: 2,
     incrementSeconds: 1,
   );
+  /// The blitz3 plus0.
+  ///
+  /// Compile-time constant.
   static const blitz3Plus0 = TimeControlChoice(
     category: TimeControlCategory.blitz,
     label: '3+0',
     baseMinutes: 3,
   );
+  /// The blitz3 plus2.
+  ///
+  /// Compile-time constant.
   static const blitz3Plus2 = TimeControlChoice(
     category: TimeControlCategory.blitz,
     label: '3+2',
     baseMinutes: 3,
     incrementSeconds: 2,
   );
+  /// The blitz5 plus0.
+  ///
+  /// Compile-time constant.
   static const blitz5Plus0 = TimeControlChoice(
     category: TimeControlCategory.blitz,
     label: '5+0',
     baseMinutes: 5,
   );
+  /// The rapid10 plus0.
+  ///
+  /// Compile-time constant.
   static const rapid10Plus0 = TimeControlChoice(
     category: TimeControlCategory.rapid,
     label: '10+0',
     baseMinutes: 10,
   );
+  /// The rapid15 plus10.
+  ///
+  /// Compile-time constant.
   static const rapid15Plus10 = TimeControlChoice(
     category: TimeControlCategory.rapid,
     label: '15+10',
     baseMinutes: 15,
     incrementSeconds: 10,
   );
+  /// The classic30 plus0.
+  ///
+  /// Compile-time constant.
   static const classic30Plus0 = TimeControlChoice(
     category: TimeControlCategory.classic,
     label: '30+0',
     baseMinutes: 30,
   );
+  /// The unlimited.
+  ///
+  /// Compile-time constant.
   static const unlimited = TimeControlChoice(
     category: TimeControlCategory.unlimited,
     label: unlimitedLabel,
   );
 
+  /// The presets.
+  ///
+  /// Compile-time constant. Type `List<TimeControlChoice>`.
   static const List<TimeControlChoice> presets = <TimeControlChoice>[
     bullet1Plus0,
     bullet2Plus1,
@@ -94,6 +160,10 @@ class TimeControlChoice {
     unlimited,
   ];
 
+  /// Creates `TimeControlChoice` with `TimeControlChoice.custom`.
+  ///
+  /// Factory constructor. It may return a cached instance or a subtype. Takes
+  /// [minutes], [incrementSeconds].
   factory TimeControlChoice.custom({
     required int minutes,
     required int incrementSeconds,
@@ -108,13 +178,22 @@ class TimeControlChoice {
     );
   }
 
+  /// The is unlimited.
+  ///
+  /// Returns `bool`.
   bool get isUnlimited => category == TimeControlCategory.unlimited;
 
+  /// Displays.
+  ///
+  /// Takes [copy]. Returns `String`. Returns immediately when `isUnlimited`.
   String display(LauncherCopy copy) {
     if (isUnlimited) return copy.noClock;
     return label;
   }
 
+  /// Ins category.
+  ///
+  /// Takes [category]. Returns `List<TimeControlChoice>`.
   static List<TimeControlChoice> inCategory(TimeControlCategory category) {
     return presets
         .where((choice) => choice.category == category)
@@ -130,6 +209,9 @@ class TimeControlChoice {
         other.incrementSeconds == incrementSeconds;
   }
 
+  /// The hash code.
+  ///
+  /// Returns `int`.
   @override
   int get hashCode =>
       Object.hash(category, label, baseMinutes, incrementSeconds);
@@ -137,15 +219,31 @@ class TimeControlChoice {
 
 /// Visual grid of bullet, blitz, rapid, classical, unlimited and custom time.
 class TimeControlPicker extends StatelessWidget {
+  /// Creates a `TimeControlPicker`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [value],
+  /// [onChanged].
   const TimeControlPicker({
     super.key,
     required this.value,
     required this.onChanged,
   });
 
+  /// The value.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `TimeControlChoice`.
   final TimeControlChoice value;
+  /// The on changed.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ValueChanged<TimeControlChoice>`.
   final ValueChanged<TimeControlChoice> onChanged;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final copy = LauncherCopy.of(context);

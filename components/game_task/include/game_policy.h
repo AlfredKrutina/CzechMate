@@ -6,6 +6,8 @@
  * sites stay thin. Runtime state is not stored here, except
  * game_policy_error_recovery_enter_lock(), which sets the recovery latch
  * when locking is enabled.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Compile-time gameplay gates. Kconfig is the source of truth.
  */
 #ifndef CHESS_GAMEPLAY_POLICY_H
 #define CHESS_GAMEPLAY_POLICY_H
@@ -69,6 +71,13 @@ bool game_policy_error_recovery_led_valid_blue(void);
  * No-op when game_policy_error_recovery_should_lock() is false.
  */
 void game_policy_error_recovery_enter_lock(void);
+
+/**
+ * Drop waiting_for_move_correction and a clock paused by it.
+ * Restores PLAYING when the game was held in error recovery, then bumps state_version.
+ * No-op when no error lock is held.
+ */
+void game_policy_error_recovery_release_lock(void);
 
 /** @return true when CONFIG_CHESS_MH_ENABLE is set. */
 bool game_policy_move_hints_enabled(void);

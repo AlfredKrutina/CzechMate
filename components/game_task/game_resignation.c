@@ -1,6 +1,8 @@
 /**
  * @file game_resignation.c
  * @brief King resignation timer, button LED animation, timeout finalize.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. King resignation timer, button LED animation, timeout finalize.
  */
 
 #include "sdkconfig.h"
@@ -295,7 +297,7 @@ void resignation_stop(bool finalize) {
     }
   } else {
     // When canceling (king laid back) restore the normal state of the buttons
-    // (green/blue according to graduation, LED 72 green)
+    // (green/blue according to whether promotion is available, LED 72 green)
     game_check_promotion_needed();
   }
 

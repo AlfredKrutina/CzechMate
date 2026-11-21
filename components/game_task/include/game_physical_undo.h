@@ -4,6 +4,8 @@
  *
  * Engine rewind of the last history entry is game_undo_rewind_last_move().
  * The physical phase machine does not replace that function.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Physical takeback: lift the last mover, restore the piece, then rewind.
  */
 #ifndef GAME_PHYSICAL_UNDO_H
 #define GAME_PHYSICAL_UNDO_H

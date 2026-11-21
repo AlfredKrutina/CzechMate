@@ -3,16 +3,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/board_styles.dart';
 import '../../../core/localization/context_l10n.dart';
-import '../../../core/models/game_status_models.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/glass_surface.dart';
 import '../../../core/utils/board_algebraic.dart';
 import '../../../core/utils/fen_board_parser.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../board_ui/board_ui_state.dart';
-import '../../shell/status_pill.dart';
 import 'board_coordinates.dart';
 import 'chess_piece_art.dart';
 
@@ -27,19 +25,49 @@ const Color _liftedEdge = Color(0xFFFFF4C2);
 /// Reads [BoardUiState] only. Input leaves the widget through callbacks so a
 /// 2.5D/3D replacement can keep the same contract.
 class BoardView extends StatefulWidget {
+  /// Creates a `BoardView`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [state],
+  /// [onSquareTap], [onPromotionSelect], [onVirtualMove].
   const BoardView({
     super.key,
     required this.state,
     this.onSquareTap,
     this.onPromotionSelect,
     this.onVirtualMove,
+    this.boardStyleRaw = 'wooden',
+    this.hintFrom,
+    this.hintTo,
   });
 
+  /// The state.
+  ///
+  /// Final field. The value is fixed after initialization. Type `BoardUiState`.
   final BoardUiState state;
+  /// The on square tap.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ValueChanged<String>?`.
   final ValueChanged<String>? onSquareTap;
+  /// The on promotion select.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ValueChanged<String>?`.
   final ValueChanged<String>? onPromotionSelect;
+  /// Calls the function for.
+  ///
+  /// Takes [from], [to]. Synchronous.
   final void Function(String from, String to)? onVirtualMove;
 
+  /// Preference value `wooden` or `slate`. Unknown values fall back to wood.
+  final String boardStyleRaw;
+
+  /// Engine hint squares drawn on the 2D board.
+  final String? hintFrom;
+  final String? hintTo;
+
+  /// Creates the mutable state paired with this widget.
   @override
   State<BoardView> createState() => _BoardViewState();
 }
@@ -103,36 +131,26 @@ class _BoardViewState extends State<BoardView> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final state = widget.state;
-    final showError = _showsError(state);
     return LayoutBuilder(
       builder: (context, constraints) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (showError) _ErrorBanner(overlay: state.errorOverlay),
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, inner) {
-                  final side = math.min(inner.maxWidth, inner.maxHeight);
-                  return Align(
-                    alignment: Alignment.topCenter,
-                    child: SizedBox(
-                      width: side,
-                      height: side,
-                      child: _BoardCanvas(
-                        state: state,
-                        side: side,
-                        pulse: _pulse,
-                        selected: _selected,
-                        onSquareTap: _tap,
-                        onPromotionSelect: widget.onPromotionSelect,
-                      ),
-                    ),
-                  );
-                },
-              ),
+        final side = math.min(constraints.maxWidth, constraints.maxHeight);
+        return Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            width: side,
+            height: side,
+            child: _BoardCanvas(
+              state: state,
+              side: side,
+              pulse: _pulse,
+              selected: _selected,
+              boardStyleRaw: widget.boardStyleRaw,
+              hintFrom: widget.hintFrom,
+              hintTo: widget.hintTo,
+              onSquareTap: _tap,
+              onPromotionSelect: widget.onPromotionSelect,
             ),
-          ],
+          ),
         );
       },
     );
@@ -144,51 +162,15 @@ bool _showsError(BoardUiState state) {
       state.errorOverlay.active;
 }
 
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.overlay});
-
-  final ErrorOverlay overlay;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      child: GlassSurface(
-        borderRadius: const BorderRadius.all(Radius.circular(16)),
-        tint: AppPalette.recovery.withValues(alpha: 0.18),
-        child: Text(
-          _instruction(l10n, overlay),
-          key: const ValueKey('error-instruction'),
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: AppPalette.recovery,
-                fontWeight: FontWeight.w700,
-              ),
-        ),
-      ),
-    );
-  }
-}
-
-String _instruction(AppLocalizations l10n, ErrorOverlay overlay) {
-  return recoveryInstruction(
-    l10n,
-    ErrorStateJson(
-      active: overlay.active,
-      invalidPos: overlay.invalidPos,
-      originalPos: overlay.originalPos,
-      errorCount: overlay.errorCount,
-      piece: overlay.piece,
-    ),
-  );
-}
-
 class _BoardCanvas extends StatelessWidget {
   const _BoardCanvas({
     required this.state,
     required this.side,
     required this.pulse,
     required this.selected,
+    required this.boardStyleRaw,
+    required this.hintFrom,
+    required this.hintTo,
     required this.onSquareTap,
     required this.onPromotionSelect,
   });
@@ -197,17 +179,27 @@ class _BoardCanvas extends StatelessWidget {
   final double side;
   final Animation<double> pulse;
   final String? selected;
+  final String boardStyleRaw;
+  final String? hintFrom;
+  final String? hintTo;
   final ValueChanged<String> onSquareTap;
   final ValueChanged<String>? onPromotionSelect;
 
   @override
   Widget build(BuildContext context) {
     final geometry = BoardGeometry.forSide(side);
+    final themeColors = BoardStyleColors.fromRaw(offeredBoardStyle(boardStyleRaw));
     final matrix = boardFromPlacementFen(state.fen);
     final sq = geometry.square;
     final showError = _showsError(state);
     final showSetup = state.boardState == BoardState.setupRequired;
     final promo = state.boardState == BoardState.promotionPending;
+    final hintFromSq = hintFrom?.trim().toLowerCase();
+    final hintToSq = hintTo?.trim().toLowerCase();
+    final showHint = hintFromSq != null &&
+        hintFromSq.length >= 2 &&
+        hintToSq != null &&
+        hintToSq.length >= 2;
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -221,10 +213,14 @@ class _BoardCanvas extends StatelessWidget {
               size: sq,
               showError: showError,
               showSetup: showSetup,
+              themeColors: themeColors,
+              hintFrom: showHint ? hintFromSq : null,
+              hintTo: showHint ? hintToSq : null,
             ),
         if (showError &&
             state.errorOverlay.invalidPos != null &&
-            state.errorOverlay.originalPos != null)
+            state.errorOverlay.originalPos != null &&
+            state.errorOverlay.invalidPos != state.errorOverlay.originalPos)
           Positioned.fill(
             child: IgnorePointer(
               child: CustomPaint(
@@ -237,13 +233,24 @@ class _BoardCanvas extends StatelessWidget {
               ),
             ),
           ),
-        if (showSetup)
-          Positioned(
-            left: 8,
-            right: 8,
-            bottom: 8,
-            child: _SetupOverlay(diff: state.setupDiff),
+        if (showHint)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                key: const ValueKey('hint-arrow'),
+                painter: _ErrorArrowPainter(
+                  from: _center(geometry, hintFromSq),
+                  to: _center(geometry, hintToSq),
+                  color: _guideTo,
+                ),
+              ),
+            ),
           ),
+        BoardCoordinatesLayer(
+          geometry: geometry,
+          flipped: state.flipped,
+          themeColors: themeColors,
+        ),
         if (promo)
           _PromotionPicker(
             geometry: geometry,
@@ -264,6 +271,9 @@ class _BoardCanvas extends StatelessWidget {
     required double size,
     required bool showError,
     required bool showSetup,
+    required BoardStyleColors themeColors,
+    required String? hintFrom,
+    required String? hintTo,
   }) {
     final algebraic = algebraicAt(
       flipped: state.flipped,
@@ -282,7 +292,7 @@ class _BoardCanvas extends StatelessWidget {
         onTap: () => onSquareTap(algebraic),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: light ? AppColors.lightSquare : AppColors.darkSquare,
+            color: light ? themeColors.light : themeColors.dark,
           ),
           child: Stack(
             fit: StackFit.expand,
@@ -291,6 +301,8 @@ class _BoardCanvas extends StatelessWidget {
                 algebraic,
                 showError: showError,
                 showSetup: showSetup,
+                hintFrom: hintFrom,
+                hintTo: hintTo,
               ),
               if (piece.isNotEmpty)
                 ChessPieceArt(
@@ -323,6 +335,8 @@ class _BoardCanvas extends StatelessWidget {
     String algebraic, {
     required bool showError,
     required bool showSetup,
+    required String? hintFrom,
+    required String? hintTo,
   }) {
     final marks = <Widget>[];
     final last = state.lastMove;
@@ -355,6 +369,12 @@ class _BoardCanvas extends StatelessWidget {
       if (state.setupDiff.extra.contains(algebraic)) {
         marks.add(_tint(_extra, ValueKey('highlight-extra-$algebraic')));
       }
+    }
+    if (hintFrom != null && algebraic == hintFrom) {
+      marks.add(_tint(_guideFrom, const ValueKey('highlight-hint-from')));
+    }
+    if (hintTo != null && algebraic == hintTo) {
+      marks.add(_tint(_guideTo, const ValueKey('highlight-hint-to')));
     }
     if (algebraic == selected) {
       marks.add(_tint(AppColors.validMove, const ValueKey('highlight-selected')));
@@ -420,94 +440,6 @@ class _PulsingError extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _SetupOverlay extends StatelessWidget {
-  const _SetupOverlay({required this.diff});
-
-  final SetupDiff diff;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return GlassSurface(
-      key: const ValueKey('setup-overlay'),
-      borderRadius: const BorderRadius.all(Radius.circular(16)),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            l10n.setupModePiecePlacementTitle,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-          ),
-          if (diff.missing.isNotEmpty)
-            _SetupRow(
-              color: _missing,
-              squares: diff.missing,
-              squareKeyPrefix: 'setup-missing',
-            ),
-          if (diff.extra.isNotEmpty)
-            _SetupRow(
-              color: _extra,
-              squares: diff.extra,
-              squareKeyPrefix: 'setup-extra',
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SetupRow extends StatelessWidget {
-  const _SetupRow({
-    required this.color,
-    required this.squares,
-    required this.squareKeyPrefix,
-  });
-
-  final Color color;
-  final List<String> squares;
-  final String squareKeyPrefix;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: Row(
-        children: [
-          Container(
-            width: 14,
-            height: 14,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: const BorderRadius.all(Radius.circular(3)),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Wrap(
-              spacing: 8,
-              children: [
-                for (final square in squares)
-                  Text(
-                    square,
-                    key: ValueKey('$squareKeyPrefix-$square'),
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: color,
-                          fontWeight: FontWeight.w800,
-                        ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

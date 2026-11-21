@@ -2,28 +2,40 @@ import 'dart:convert';
 
 /// The board refused a command. [code] is `busy`, `stale`, or another ack code.
 class BoardCommandRejected implements Exception {
+  /// Stores the raw rejection [code] from the ack body.
   BoardCommandRejected(this.code);
 
+  /// Firmware ack code, such as `busy`, `stale`, or `ack_mismatch`.
   final String code;
 
+  /// `BoardCommandRejected(<code>)`.
   @override
   String toString() => 'BoardCommandRejected($code)';
 }
 
 /// GATT write returned, but no `cmd_ack` with the same id arrived.
 class BoardCommandAckTimeout implements Exception {
+  /// [id] is the command id that was not acknowledged before the deadline.
   BoardCommandAckTimeout(this.id);
 
+  /// Command id that timed out. Zero is possible if the caller allocated it.
   final int id;
 
+  /// `BoardCommandAckTimeout(<id>)`.
   @override
   String toString() => 'BoardCommandAckTimeout($id)';
 }
 
 /// Matches a `cmd_ack` to the command that asked for it.
+/// Helpers for matching a `cmd_ack` notification to the command that asked for it.
 class BoardCommandAck {
   const BoardCommandAck._();
 
+  /// Command id from a decoded ack object, or null.
+  ///
+  /// Reads `id`. Non-numeric values and numeric zero return null, so an ack
+  /// with id 0 is treated as having no id. Other numbers are truncated with
+  /// `toInt`.
   static int? idOf(Map<String, dynamic> json) {
     final value = json['id'];
     if (value is num && value != 0) return value.toInt();
@@ -33,6 +45,11 @@ class BoardCommandAck {
   /// False for a missing id and for an ack that belongs to another command.
   static bool matches(Map<String, dynamic> json, int id) => idOf(json) == id;
 
+  /// Decodes a GATT ack payload, or null when it is not a JSON object.
+  ///
+  /// Payloads shorter than 2 bytes return null. UTF-8 is decoded with
+  /// `allowMalformed`, and JSON or type failures return null instead of
+  /// throwing. A JSON array or scalar also returns null.
   static Map<String, dynamic>? tryParse(List<int> raw) {
     if (raw.length < 2) return null;
     try {

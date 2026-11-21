@@ -17,8 +17,14 @@ import 'developer_settings_view.dart';
 
 /// §3.4 — link quality from the ESP32-C6 (BLE network char and `/api/wifi/status`).
 class SettingsDiagnosticsPage extends ConsumerStatefulWidget {
+  /// Creates a `SettingsDiagnosticsPage`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const SettingsDiagnosticsPage({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<SettingsDiagnosticsPage>`.
   @override
   ConsumerState<SettingsDiagnosticsPage> createState() =>
       _SettingsDiagnosticsPageState();

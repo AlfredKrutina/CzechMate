@@ -1,6 +1,8 @@
 /**
  * @file game_dispatch.c
  * @brief Command queue dispatch, undo, and UART board streaming.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Command queue dispatch, undo, and UART board streaming.
  */
 
 #include "game_task.h"
@@ -206,6 +208,10 @@ bool game_submit(const game_cmd_t *cmd) {
  * - uart_task does not enqueue; BLE calls web_server_ble_command_dispatch
  * - status, board, history: game_get_*_json
  */
+static void accept_control_over_error_lock(void) {
+  game_policy_error_recovery_release_lock();
+}
+
 void game_process_commands(void) {
   game_led_flush();
   game_physical_undo_tick();
@@ -227,6 +233,7 @@ void game_process_commands(void) {
       switch (cmd.kind) {
       case GCMD_NEW_GAME:
         ESP_LOGI(TAG, "Processing NEW GAME");
+        accept_control_over_error_lock();
         game_start_new_game();
         if (current_game_state == GAME_STATE_WAITING_FOR_BOARD_SETUP) {
           game_cmd_reply("Waiting for pieces on start squares",
@@ -239,6 +246,7 @@ void game_process_commands(void) {
 
       case GCMD_NEW_GAME_FEN:
         ESP_LOGI(TAG, "Processing NEW_GAME_FEN");
+        accept_control_over_error_lock();
         if (!game_start_new_game_from_fen(cmd.u.fen.fen)) {
           game_cmd_reply("FEN rejected", true, cmd.response_queue);
         } else if (current_player == PLAYER_BLACK) {
@@ -252,6 +260,7 @@ void game_process_commands(void) {
 
       case GCMD_UNDO:
         ESP_LOGI(TAG, "Processing UNDO");
+        accept_control_over_error_lock();
         if (game_undo_rewind_last_move()) {
           game_cmd_reply("Last move undone", false,
                                      cmd.response_queue);
@@ -308,6 +317,7 @@ void game_process_commands(void) {
 
       case GCMD_MODE_TUTORIAL:
         ESP_LOGI(TAG, "TUTORIAL act=%u", (unsigned)cmd.u.mode.act);
+        accept_control_over_error_lock();
         switch (cmd.u.mode.act) {
         case TUTORIAL_ACT_START:
           game_enter_board_setup_tutorial();
@@ -332,6 +342,7 @@ void game_process_commands(void) {
 
       case GCMD_MODE_PUZZLE: {
         uint8_t act = cmd.u.mode.act;
+        accept_control_over_error_lock();
         uint8_t id = cmd.u.mode.builtin_id;
         ESP_LOGI(TAG, "PUZZLE act=%u id=%u", (unsigned)act, (unsigned)id);
         if (act == PUZZLE_ACT_CANCEL) {
@@ -360,6 +371,7 @@ void game_process_commands(void) {
 
       case GCMD_MODE_OPENING:
         ESP_LOGI(TAG, "OPENING act=%u", (unsigned)cmd.u.mode.act);
+        accept_control_over_error_lock();
         switch (cmd.u.mode.act) {
         case OPENING_ACT_CANCEL:
           game_opening_cancel();
@@ -398,6 +410,7 @@ void game_process_commands(void) {
         break;
       }
 
+      game_led_wake_commit_pending();
       game_session_snap_refresh();
 
       if (commands_processed >= MAX_COMMANDS_PER_CYCLE) {

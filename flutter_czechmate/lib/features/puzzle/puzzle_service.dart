@@ -4,6 +4,11 @@ import 'package:http/http.dart' as http;
 
 /// Parity with `PuzzleService.swift` — Lichess daily puzzle.
 class DailyPuzzle {
+  /// Creates a `DailyPuzzle`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [id], [fen],
+  /// [rating], [solutionMoves], [themes].
   const DailyPuzzle({
     required this.id,
     required this.fen,
@@ -12,16 +17,39 @@ class DailyPuzzle {
     this.themes = const [],
   });
 
+  /// The ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String id;
+  /// The FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String fen;
+  /// The rating.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int?`.
   final int? rating;
+  /// The solution moves.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> solutionMoves;
+  /// The themes.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> themes;
 }
 
+/// Puzzle service.
+///
+/// Public operations include `fetchDaily`.
 class PuzzleService {
   static const _dailyUrl = 'https://lichess.org/api/puzzle/daily';
 
+  /// Fetches daily.
+  ///
+  /// Takes [client]. Returns `Future<DailyPuzzle>`. Asynchronous. Some failures are
+  /// caught inside the method; others propagate to the caller. Throws when the
+  /// operation cannot finish.
   static Future<DailyPuzzle> fetchDaily({http.Client? client}) async {
     final c = client ?? http.Client();
     try {

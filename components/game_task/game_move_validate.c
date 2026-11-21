@@ -1,6 +1,8 @@
 /**
  * @file game_move_validate.c
  * @brief Move validation (piece rules, castling, en passant, check simulation).
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Move validation (piece rules, castling, en passant, check simulation).
  */
 
 #include "game_move_validate.h"
@@ -102,7 +104,7 @@ move_error_t game_is_valid_move(const chess_move_t *move) {
     }
 
     // This is a proper cast rook move - skip the standard move validation
-    // figurines
+    // Pieces
     is_castling_rook_move = true;
     ESP_LOGI(TAG, "✅ Correct rook move for castling completion - skipping "
                   "standard piece validation (path would be blocked by king)");
@@ -176,26 +178,26 @@ bool game_validate_piece_move(const chess_move_t *move, piece_t piece) {
 }
 
 /**
- * @brief Validates a pesce move with extended error detection
+ * @brief Validate a pawn move with extended error detection
  *
  * @param move A pointer to a move structure
  * @param piece Piece type (PIECE_WHITE_PAWN or PIECE_BLACK_PAWN)
  * @return MOVE_ERROR_NONE if the move is valid, otherwise error code
  *
  * @details
- * This function validates all pesce move types:
+ * This function validates every pawn move:
  * - Move forward 1 square
  * - Move forward 2 squares from starting position
  * - Defense diagonally (1 square diagonally with the enemy)
  * - En passant
  *
  * The function also checks:
- * - Road blocking (bile i cerne pesce)
+ * - Path blocking for white and black pawns
  * - Reverse moves (invalids)
  * - Diagonal strokes on empty fields (without en passant)
  *
  * @note Fixed in v2.4.1:
- * - BUG #1: Path blocking now works for both white and black fish (abs(row_diff))
+ * - BUG #1: Path blocking now works for both white and black pieces (abs(row_diff))
  * - BUG #8: Backstrokes are now detected as INVALID_PATTERN
  * - Added diagnostic logs for debugging
  */
@@ -209,7 +211,7 @@ move_error_t game_validate_pawn_move_enhanced(const chess_move_t *move,
   int direction = is_white ? 1 : -1;
   int start_row = is_white ? 1 : 6;
 
-  //  Logovani validace pesce
+  //  Log pawn validation
   char from_sq[3], to_sq[3];
   game_coords_to_square(move->from_row, move->from_col, from_sq);
   game_coords_to_square(move->to_row, move->to_col, to_sq);
@@ -480,10 +482,10 @@ bool game_validate_king_move(const chess_move_t *move) {
 }
 
 /**
- * @brief Checks whether the move would leave the king in check
+ * @brief Checks whether the move would leave the mover's king in check
  *
  * @param move A pointer to the move structure to test
- * @return true if the move would leave the king in check, false if the move is safe
+ * @return true if the move would leave the mover's king in check, false if the move is safe
  *
  * @details
  * The function simulates a move on the board and checks whether the resulting position would

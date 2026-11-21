@@ -4,6 +4,8 @@
  *
  * Pickup and drop commands only wake this and leave an identity hint.
  * They do not commit, reject, or rewrite board[][].
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Diff the Hall occupancy snapshot against the last legal position.
  */
 
 #include "game_hall_position.h"
@@ -27,6 +29,7 @@
 #include "game_board_transition.h"
 #include "game_policy.h"
 #include "freertos_chess.h"
+#include "../../timer_system/include/timer_system.h"
 
 #include "hall_i2c_squares.h"
 #include "squares_task.h"
@@ -57,6 +60,8 @@ static uint32_t s_class_since_ms;
 static bool s_cyan_shown;
 static bool s_guide_drawn;
 static bool s_lift_shown;
+/** True from the matrix lift until the matching drop. Blocks a late repaint. */
+static bool s_lift_leds_live;
 static bool s_timer_held;
 static bool s_in_service;
 static bool s_attention;
@@ -109,6 +114,7 @@ typedef struct {
   uint8_t occ;
 } hall_diff_t;
 
+/** @brief Helper `hall_side_owns`. @note Called from `game_task`. */
 static bool hall_side_owns(piece_t piece) {
   bool white = piece >= PIECE_WHITE_PAWN && piece <= PIECE_WHITE_KING;
   bool black = piece >= PIECE_BLACK_PAWN && piece <= PIECE_BLACK_KING;
@@ -118,6 +124,7 @@ static bool hall_side_owns(piece_t piece) {
   return current_player == PLAYER_WHITE ? white : black;
 }
 
+/** @brief Helper `reading_contradicts`. @note Called from `game_task`. */
 static bool reading_contradicts(uint8_t sq, piece_t expect) {
   hall_piece_type_t ht;
   hall_piece_color_t hc;
@@ -162,6 +169,7 @@ static bool square_tolerant(uint8_t sq, piece_t expect, uint8_t occ) {
   return !reading_contradicts(sq, expect);
 }
 
+/** @brief Helper `occupancy_equal`. @note Called from `game_task`. */
 static bool occupancy_equal(const piece_t expected[8][8], const uint8_t occ[64]) {
   for (uint8_t sq = 0; sq < 64; sq++) {
     bool want = expected[sq / 8][sq % 8] != PIECE_EMPTY;
@@ -172,6 +180,7 @@ static bool occupancy_equal(const piece_t expected[8][8], const uint8_t occ[64])
   return true;
 }
 
+/** @brief Clear . @note Called from `game_task`. */
 static bool identity_clear(const piece_t expected[8][8], const uint8_t occ[64]) {
   for (uint8_t sq = 0; sq < 64; sq++) {
     if (!square_tolerant(sq, expected[sq / 8][sq % 8], occ[sq])) {
@@ -181,6 +190,7 @@ static bool identity_clear(const piece_t expected[8][8], const uint8_t occ[64]) 
   return true;
 }
 
+/** @brief Helper `pack_occ`. @note Called from `game_task`. */
 static void pack_occ(const uint8_t occ[64], uint8_t digest[8]) {
   memset(digest, 0, 8);
   for (uint8_t sq = 0; sq < 64; sq++) {
@@ -190,6 +200,7 @@ static void pack_occ(const uint8_t occ[64], uint8_t digest[8]) {
   }
 }
 
+/** @brief Helper `gather_diffs`. @note Called from `game_task`. */
 static int gather_diffs(const uint8_t occ[64], hall_diff_t *out, int cap) {
   int n = 0;
   for (uint8_t sq = 0; sq < 64; sq++) {
@@ -207,6 +218,7 @@ static int gather_diffs(const uint8_t occ[64], hall_diff_t *out, int cap) {
   return n;
 }
 
+/** @brief Fill cyan. @note Called from `game_task`. */
 static void fill_cyan(const uint8_t occ[64]) {
   s_cyan_n = 0;
   for (uint8_t sq = 0; sq < 64 && s_cyan_n < 8; sq++) {
@@ -216,6 +228,7 @@ static void fill_cyan(const uint8_t occ[64]) {
   }
 }
 
+/** @brief Helper `same_color_reading`. @note Called from `game_task`. */
 static bool same_color_reading(piece_t piece, hall_piece_color_t hc) {
   bool white = piece >= PIECE_WHITE_PAWN && piece <= PIECE_WHITE_KING;
   if (white) {
@@ -224,6 +237,7 @@ static bool same_color_reading(piece_t piece, hall_piece_color_t hc) {
   return hc == HALL_PIECE_COLOR_BLACK;
 }
 
+/** @brief Helper `landing_accepts`. @note Called from `game_task`. */
 static bool landing_accepts(piece_t mover, uint8_t dest_sq) {
   if (!hall_i2c_squares_identity_settled(dest_sq)) {
     return true;
@@ -246,6 +260,7 @@ static bool landing_accepts(piece_t mover, uint8_t dest_sq) {
          ht == HALL_PIECE_TYPE_KNIGHT;
 }
 
+/** @brief Push . @note Called from `game_task`. */
 static void hint_push(uint8_t sq, piece_t piece, bool vacate) {
   hint_t *h = &s_hint[s_hint_n % HINT_CAP];
   s_hint_n++;
@@ -255,6 +270,7 @@ static void hint_push(uint8_t sq, piece_t piece, bool vacate) {
   h->vacate = vacate;
 }
 
+/** @brief Helper `hint_before_place`. @note Called from `game_task`. */
 static piece_t hint_before_place(uint8_t dest) {
   int n = s_hint_n < HINT_CAP ? s_hint_n : HINT_CAP;
   uint32_t place_seq = 0;
@@ -285,6 +301,7 @@ static piece_t hint_before_place(uint8_t dest) {
   return best;
 }
 
+/** @brief Record hint vs mover. @note Called from `game_task`. */
 static void note_hint_vs_mover(piece_t mover, uint8_t dest_sq) {
   static uint8_t s_logged_sq = 255;
   static piece_t s_logged_mover = PIECE_EMPTY;
@@ -301,6 +318,7 @@ static void note_hint_vs_mover(piece_t mover, uint8_t dest_sq) {
            (unsigned)dest_sq, (int)hinted, (int)mover);
 }
 
+/** @brief Return true when castle. @note Called from `game_task`. */
 static bool move_is_castle(const chess_move_t *move) {
   return (move->piece == PIECE_WHITE_KING || move->piece == PIECE_BLACK_KING) &&
          move->from_row == move->to_row &&
@@ -308,6 +326,7 @@ static bool move_is_castle(const chess_move_t *move) {
                                         : move->from_col - move->to_col) == 2;
 }
 
+/** @brief Move the king and rook when the path and rights allow it. @note Called from `game_task`. */
 static bool try_castle(const uint8_t occ[64], chess_move_t *out) {
   static const uint8_t rank[2] = {0, 7};
   static const piece_t king[2] = {PIECE_WHITE_KING, PIECE_BLACK_KING};
@@ -371,6 +390,7 @@ static bool try_castle(const uint8_t occ[64], chess_move_t *out) {
   return false;
 }
 
+/** @brief Try en passant. @note Called from `game_task`. */
 static bool try_en_passant(const hall_diff_t *diff, int n, const uint8_t occ[64],
                           chess_move_t *out) {
   if (n != 3) {
@@ -417,6 +437,7 @@ static bool try_en_passant(const hall_diff_t *diff, int n, const uint8_t occ[64]
   return true;
 }
 
+/** @brief Try one legal. @note Called from `game_task`. */
 static bool try_one_legal(const hall_diff_t *diff, const uint8_t occ[64],
                           chess_move_t *out) {
   int origin = -1;
@@ -463,6 +484,7 @@ static bool try_one_legal(const hall_diff_t *diff, const uint8_t occ[64],
   return true;
 }
 
+/** @brief Helper `opponent_piece`. @note Called from `game_task`. */
 static bool opponent_piece(piece_t piece) {
   if (piece == PIECE_EMPTY || hall_side_owns(piece)) {
     return false;
@@ -471,6 +493,7 @@ static bool opponent_piece(piece_t piece) {
          (piece >= PIECE_BLACK_PAWN && piece <= PIECE_BLACK_KING);
 }
 
+/** @brief Helper `diffs_only_on`. @note Called from `game_task`. */
 static bool diffs_only_on(const uint8_t occ[64], const uint8_t *sqs, int ns) {
   uint8_t sq;
   for (sq = 0; sq < 64; sq++) {
@@ -491,6 +514,7 @@ static bool diffs_only_on(const uint8_t occ[64], const uint8_t *sqs, int ns) {
   return true;
 }
 
+/** @brief Helper `castle_wing_legal`. @note Called from `game_task`. */
 static bool castle_wing_legal(int side, int wing, uint8_t *kh, uint8_t *kt,
                               uint8_t *rh, uint8_t *rt) {
   static const uint8_t rank[2] = {0, 7};
@@ -522,6 +546,7 @@ static bool castle_wing_legal(int side, int wing, uint8_t *kh, uint8_t *kt,
   return game_is_valid_move(&move) == MOVE_ERROR_NONE;
 }
 
+/** @brief Try castle partial. @note Called from `game_task`. */
 static bool try_castle_partial(const uint8_t occ[64]) {
   int side;
   int wing;
@@ -592,6 +617,7 @@ static bool try_castle_partial(const uint8_t occ[64]) {
   return false;
 }
 
+/** @brief Try ep partial. @note Called from `game_task`. */
 static bool try_ep_partial(const uint8_t occ[64]) {
   uint8_t from = 255;
   uint8_t to;
@@ -649,6 +675,7 @@ static bool try_ep_partial(const uint8_t occ[64]) {
   return true;
 }
 
+/** @brief Helper `legal_capture`. @note Called from `game_task`. */
 static bool legal_capture(uint8_t from, uint8_t to) {
   chess_move_t move;
   piece_t mover = s_last_valid[from / 8][from % 8];
@@ -669,6 +696,7 @@ static bool legal_capture(uint8_t from, uint8_t to) {
   return game_is_valid_move(&move) == MOVE_ERROR_NONE;
 }
 
+/** @brief Try capture partial. @note Called from `game_task`. */
 static bool try_capture_partial(const hall_diff_t *diff, int n,
                                 const uint8_t occ[64]) {
   int own = -1;
@@ -716,6 +744,7 @@ static bool try_capture_partial(const hall_diff_t *diff, int n,
   return false;
 }
 
+/** @brief Helper `hint_latest`. @note Called from `game_task`. */
 static bool hint_latest(uint8_t sq, bool vacate, uint32_t *seq_out) {
   int n = s_hint_n < HINT_CAP ? s_hint_n : HINT_CAP;
   int i;
@@ -750,6 +779,7 @@ static bool hint_refilled_after_lift(uint8_t from, uint8_t dest) {
   return place_seq > vac_seq && place_seq > lift_seq;
 }
 
+/** @brief Helper `dest_settled`. @note Called from `game_task`. */
 static bool dest_settled(uint8_t sq, hall_piece_color_t *hc) {
   hall_piece_type_t ht;
   if (!hall_i2c_squares_identity_settled(sq)) {
@@ -769,6 +799,7 @@ static bool mover_landed(piece_t mover, uint8_t sq) {
   return landing_accepts(mover, sq);
 }
 
+/** @brief Arm capture. @note Called from `game_task`. */
 static bool arm_capture(uint8_t from, uint8_t to, chess_move_t *out) {
   piece_t mover = s_last_valid[from / 8][from % 8];
   chess_move_t move;
@@ -869,6 +900,7 @@ static bool try_landed_capture(uint8_t from, const uint8_t occ[64],
   return false;
 }
 
+/** @brief Helper `conv_squares_only`. @note Called from `game_task`. */
 static bool conv_squares_only(const uint8_t occ[64]) {
   uint8_t kh = (uint8_t)(s_conv_row * 8 + 4);
   uint8_t kt = (uint8_t)(s_conv_row * 8 + s_conv_kto);
@@ -884,6 +916,7 @@ static bool conv_squares_only(const uint8_t occ[64]) {
   return true;
 }
 
+/** @brief Clear rook convert. @note Called from `game_task`. */
 static void clear_rook_convert(void) {
   s_conv_armed = false;
   s_conv_commit = false;
@@ -935,6 +968,7 @@ static bool try_rook_convert(const uint8_t occ[64], chess_move_t *legal) {
   return true;
 }
 
+/** @brief Helper `rook_move_can_become_castle`. @note Called from `game_task`. */
 static bool rook_move_can_become_castle(const chess_move_t *move) {
   chess_move_t castle;
   bool kingside;
@@ -971,6 +1005,7 @@ static bool rook_move_can_become_castle(const chess_move_t *move) {
   return true;
 }
 
+/** @brief Commit rook as castle. @note Called from `game_task`. */
 static bool commit_rook_as_castle(void) {
   chess_move_t castle;
   chess_move_t rook;
@@ -996,6 +1031,7 @@ static bool commit_rook_as_castle(void) {
   return false;
 }
 
+/** @brief Helper `classify`. @note Called from `game_task`. */
 static game_hall_pos_class_t classify(const uint8_t occ[64], chess_move_t *legal) {
   /* A legal-looking shape while pieces are scrambled must not commit. */
   if (s_chaos_restore) {
@@ -1092,6 +1128,7 @@ static game_hall_pos_class_t classify(const uint8_t occ[64], chess_move_t *legal
   return GAME_HALL_POS_RESTORE;
 }
 
+/** @brief Helper `special_mode_holds`. @note Called from `game_task`. */
 static bool special_mode_holds(void) {
   if (game_demo_show_active() || (*game_state_promotion_state()).pending ||
       game_ep_capture_waiting() || game_is_opening_trainer_active() ||
@@ -1101,6 +1138,7 @@ static bool special_mode_holds(void) {
   return false;
 }
 
+/** @brief Helper `chaos_context_ok`. @note Called from `game_task`. */
 static bool chaos_context_ok(void) {
   if (!game_hall_restore_guide_in_play()) {
     return false;
@@ -1115,16 +1153,31 @@ static bool chaos_context_ok(void) {
   return true;
 }
 
+/** @brief Helper `release_timer`. @note Called from `game_task`. */
+static bool clock_is_counting(void) {
+  chess_timer_t st;
+  if (timer_get_state(&st) != ESP_OK) {
+    return false;
+  }
+  return st.timer_running && !st.game_paused &&
+         st.config.type != TIME_CONTROL_NONE;
+}
+
 static void release_timer(void) {
   if (!s_timer_held) {
     return;
   }
   s_timer_held = false;
+  if (game_timer_paused_by_error_recovery()) {
+    return;
+  }
   game_resume_timer();
 }
 
+/** @brief Helper `hold_timer`. @note Called from `game_task`. */
 static void hold_timer(void) {
-  if (s_timer_held || !game_is_timer_active()) {
+  if (s_timer_held || game_timer_paused_by_error_recovery() ||
+      !clock_is_counting()) {
     return;
   }
   if (game_pause_timer() == ESP_OK) {
@@ -1132,6 +1185,9 @@ static void hold_timer(void) {
   }
 }
 
+void game_hall_note_user_clock_control(void) { s_timer_held = false; }
+
+/** @brief Store piece lifted locked. @note Called from `game_task`. */
 static void set_piece_lifted_locked(bool lifted, uint8_t row, uint8_t col,
                                     piece_t piece) {
   bool held = false;
@@ -1145,12 +1201,25 @@ static void set_piece_lifted_locked(bool lifted, uint8_t row, uint8_t col,
   }
 }
 
+/** @brief Clear restore error lock. @note Called from `game_task`. */
 static void clear_restore_error_lock(void) {
-  if (!(*game_state_error_recovery_state()).waiting_for_move_correction) {
+  game_policy_error_recovery_release_lock();
+}
+
+/** Pieces sit on the logical squares. Drop the error lock immediately. */
+static void release_lock_if_matrix_matches(const uint8_t occ[64]) {
+  game_task_error_recovery_t *er = game_state_error_recovery_state();
+  if (!er->waiting_for_move_correction &&
+      !game_timer_paused_by_error_recovery() &&
+      current_game_state != GAME_STATE_ERROR_RECOVERY &&
+      current_game_state != GAME_STATE_WAITING_FOR_RETURN) {
     return;
   }
-  game_stop_error_blink();
-  game_reset_error_recovery_state();
+  if (!occupancy_equal(s_last_valid, occ) ||
+      !identity_clear(s_last_valid, occ)) {
+    return;
+  }
+  game_policy_error_recovery_release_lock();
 }
 
 /* One missing piece, and at most one extra square, is an unambiguous piece. */
@@ -1167,7 +1236,10 @@ static void arm_restore_error_lock(const uint8_t occ[64]) {
     return;
   }
   n = gather_diffs(occ, diff, HALL_POS_DIFF_CAP);
-  if (n > 0 && n <= HALL_POS_DIFF_CAP) {
+  if (n <= 0) {
+    return;
+  }
+  if (n <= HALL_POS_DIFF_CAP) {
     for (i = 0; i < n; i++) {
       if (diff[i].expect != PIECE_EMPTY && diff[i].occ == 0) {
         missing_n++;
@@ -1178,28 +1250,44 @@ static void arm_restore_error_lock(const uint8_t occ[64]) {
       }
     }
   }
+  /* One empty home and one occupied stranger, on different squares. */
+  bool pair = n <= HALL_POS_DIFF_CAP && missing_n == 1 && extra_n == 1 &&
+              missing_i >= 0 && extra_i >= 0 &&
+              diff[missing_i].sq != diff[extra_i].sq;
   game_policy_error_recovery_enter_lock();
-  er->has_invalid_piece = (missing_n == 1 && extra_n <= 1);
-  er->piece_type = PIECE_EMPTY;
   er->error_count++;
-  if (missing_n == 1 && extra_n <= 1 && missing_i >= 0) {
-    er->piece_type = diff[missing_i].expect;
-    er->original_valid_row = (uint8_t)(diff[missing_i].sq / 8u);
-    er->original_valid_col = (uint8_t)(diff[missing_i].sq % 8u);
+  if (!pair) {
+    /* General RESTORE: no from->to pair. 0xFF exports as "". */
+    er->has_invalid_piece = false;
+    er->piece_type = PIECE_EMPTY;
+    er->original_valid_row = 0xFF;
+    er->original_valid_col = 0xFF;
+    er->invalid_row = 0xFF;
+    er->invalid_col = 0xFF;
+    return;
   }
-  if (extra_n == 1 && missing_n <= 1 && extra_i >= 0) {
-    er->invalid_row = (uint8_t)(diff[extra_i].sq / 8u);
-    er->invalid_col = (uint8_t)(diff[extra_i].sq % 8u);
-  } else if (missing_n == 1 && missing_i >= 0) {
-    er->invalid_row = (uint8_t)(diff[missing_i].sq / 8u);
-    er->invalid_col = (uint8_t)(diff[missing_i].sq % 8u);
-  }
+  er->has_invalid_piece = true;
+  er->piece_type = diff[missing_i].expect;
+  er->original_valid_row = (uint8_t)(diff[missing_i].sq / 8u);
+  er->original_valid_col = (uint8_t)(diff[missing_i].sq % 8u);
+  er->invalid_row = (uint8_t)(diff[extra_i].sq / 8u);
+  er->invalid_col = (uint8_t)(diff[extra_i].sq % 8u);
+}
+
+/** @brief Clear partial and lift state. @note Called from `game_task`. */
+/** Snap lift destinations off. Idle/last-move paint is a later event. */
+static void extinguish_lift_leds(void) {
+  s_lift_shown = false;
+  game_event_post_led_ctrl(GAME_EVT_CTRL_TRAIL_CANCEL, 0, 0, 0, 0);
+  game_led_frame_begin(0, false);
+  game_led_frame_end();
 }
 
 static void clear_partial_and_lift_state(void) {
   s_hint_n = 0;
   s_lift_sq = 255;
   s_lift_shown = false;
+  s_lift_leds_live = false;
   s_castle_paint = false;
   s_ep_paint = false;
   s_cap_paint = false;
@@ -1207,6 +1295,7 @@ static void clear_partial_and_lift_state(void) {
   set_piece_lifted_locked(false, 0, 0, PIECE_EMPTY);
 }
 
+/** @brief Helper `exit_chaos_restore`. @note Called from `game_task`. */
 static void exit_chaos_restore(void) {
   s_chaos_restore = false;
   s_chaos_match = false;
@@ -1219,10 +1308,12 @@ static void exit_chaos_restore(void) {
   (void)game_squares_guard_release_hall_hold();
   game_hall_restore_guide_release();
   release_timer();
+  game_timer_resume_after_error_recovery();
   game_policy_refresh_idle_board_leds();
   ESP_LOGI(TAG, "Board restored");
 }
 
+/** @brief Commit legal. @note Called from `game_task`. */
 static bool commit_legal(const chess_move_t *move) {
   if (current_game_state == GAME_STATE_FINISHED || (*game_state_promotion_state()).pending) {
     return false;
@@ -1237,8 +1328,13 @@ static bool commit_legal(const chess_move_t *move) {
   return false;
 }
 
+/** @brief Show own lift. @note Called from `game_task`. */
 static void show_own_lift(uint8_t sq) {
   static uint8_t painted = 255;
+  /* Drop already landed. Occupancy can still look lifted for the reoccupy scans. */
+  if (!s_lift_leds_live) {
+    return;
+  }
   if (!s_lift_shown) {
     painted = 255;
   }
@@ -1263,6 +1359,7 @@ static void show_own_lift(uint8_t sq) {
   }
 }
 
+/** @brief Show castle partial. @note Called from `game_task`. */
 static void show_castle_partial(const uint8_t occ[64]) {
   static uint8_t sig = 0xFF;
   uint8_t now = (uint8_t)((occ[s_castle_kh] ? 1U : 0U) |
@@ -1309,6 +1406,7 @@ static void show_castle_partial(const uint8_t occ[64]) {
   game_led_frame_end();
 }
 
+/** @brief Show ep partial. @note Called from `game_task`. */
 static void show_ep_partial(const uint8_t occ[64]) {
   (void)occ;
   if (s_lift_shown) {
@@ -1328,6 +1426,7 @@ static void show_ep_partial(const uint8_t occ[64]) {
   game_led_frame_end();
 }
 
+/** @brief Show capture partial. @note Called from `game_task`. */
 static void show_capture_partial(void) {
   uint8_t sq;
   static uint8_t painted_victim = 255;
@@ -1361,6 +1460,7 @@ static void show_capture_partial(void) {
   game_led_frame_end();
 }
 
+/** @brief Record class. @note Called from `game_task`. */
 static void note_class(game_hall_pos_class_t kind) {
   game_hall_pos_class_t prev = s_class;
   if (kind == prev) {
@@ -1386,6 +1486,7 @@ static void note_class(game_hall_pos_class_t kind) {
   }
   if (prev == GAME_HALL_POS_RESTORE && kind != GAME_HALL_POS_RESTORE) {
     clear_restore_error_lock();
+    game_timer_resume_after_error_recovery();
   }
   if (kind == GAME_HALL_POS_RESTORE && prev != GAME_HALL_POS_RESTORE) {
     if (hall_i2c_squares_readings_usable()) {
@@ -1393,8 +1494,16 @@ static void note_class(game_hall_pos_class_t kind) {
       squares_get_state(occ);
       arm_restore_error_lock(occ);
     } else {
+      game_task_error_recovery_t *er = game_state_error_recovery_state();
       game_policy_error_recovery_enter_lock();
+      er->has_invalid_piece = false;
+      er->piece_type = PIECE_EMPTY;
+      er->original_valid_row = 0xFF;
+      er->original_valid_col = 0xFF;
+      er->invalid_row = 0xFF;
+      er->invalid_col = 0xFF;
     }
+    game_timer_pause_for_error_recovery();
   }
   if (kind == GAME_HALL_POS_PREVIOUS) {
     game_cmd_reply(
@@ -1416,7 +1525,6 @@ void game_hall_position_enter_chaos_restore(void) {
   s_chaos_restore = true;
   s_chaos_match = false;
   s_attention = false;
-  hold_timer();
   note_class(GAME_HALL_POS_RESTORE);
   s_attention = false;
   resignation_stop(false);
@@ -1427,6 +1535,7 @@ void game_hall_position_enter_chaos_restore(void) {
   (void)game_hall_restore_guide_show_play();
 }
 
+/** @brief Paint for class. @note Called from `game_task`. */
 static void paint_for_class(const uint8_t occ[64]) {
   if (s_class == GAME_HALL_POS_MOVE_PARTIAL && s_lift_sq < 64) {
     release_timer();
@@ -1498,6 +1607,7 @@ static void service_own_king_hold(const uint8_t occ[64]) {
   }
 }
 
+/** @brief Service unchanged. @note Called from `game_task`. */
 static void service_unchanged(uint32_t now_ms) {
   uint32_t held = (uint32_t)(now_ms - s_class_since_ms);
   if (!s_chaos_restore && s_class == GAME_HALL_POS_PREVIOUS &&
@@ -1536,7 +1646,6 @@ static void service_unchanged(uint32_t now_ms) {
         }
       } else {
         note_class(GAME_HALL_POS_RESTORE);
-        hold_timer();
       }
     }
     return;
@@ -1555,7 +1664,6 @@ static void service_unchanged(uint32_t now_ms) {
       s_conv_armed = false;
       s_conv_commit = false;
       note_class(GAME_HALL_POS_RESTORE);
-      hold_timer();
     } else {
       s_class = GAME_HALL_POS_EQUAL;
       s_attention = false;
@@ -1592,7 +1700,6 @@ static void service_unchanged(uint32_t now_ms) {
   }
   if (!s_chaos_restore && s_class == GAME_HALL_POS_RESTORE &&
       held >= HALL_POS_STABLE_MS) {
-    hold_timer();
     if (!chaos_context_ok()) {
       return;
     }
@@ -1607,6 +1714,7 @@ static void service_unchanged(uint32_t now_ms) {
   }
 }
 
+/** @brief Arm legal. @note Called from `game_task`. */
 static void arm_legal(const chess_move_t *legal) {
   if (!s_pending_valid ||
       memcmp(&s_pending_move, legal, sizeof(s_pending_move)) != 0) {
@@ -1640,6 +1748,7 @@ void game_hall_snapshot_last_valid(void) {
   s_guide_drawn = false;
   s_cyan_shown = false;
   s_lift_shown = false;
+  s_lift_leds_live = false;
   s_pending_valid = false;
   s_attention = false;
   clear_rook_convert();
@@ -1700,8 +1809,18 @@ void game_hall_position_on_matrix_event(const game_cmd_t *cmd) {
     uint8_t sq = (uint8_t)(row * 8 + col);
     if (cmd->kind == GCMD_BOARD_LIFT) {
       hint_push(sq, s_last_valid[row][col], true);
+      if (hall_side_owns(s_last_valid[row][col])) {
+        s_lift_leds_live = true;
+      }
     } else {
       hint_push(sq, PIECE_EMPTY, false);
+      /* Reoccupy is ~1 s. Do not keep the lift overlay until that scan lands. */
+      if (s_lift_leds_live || s_lift_shown || piece_lifted) {
+        s_lift_leds_live = false;
+        s_lift_shown = false;
+        set_piece_lifted_locked(false, 0, 0, PIECE_EMPTY);
+        extinguish_lift_leds();
+      }
     }
   }
   game_hall_position_service();
@@ -1717,6 +1836,7 @@ void game_hall_position_clear_idle_repaint_pending(void) {
   s_idle_repaint_pending = false;
 }
 
+/** @brief Helper `game_hall_consume_idle_repaint_pending`. @note Called from `game_task`. */
 static void game_hall_consume_idle_repaint_pending(bool repainted_this_tick) {
   if (!s_idle_repaint_pending) {
     return;
@@ -1740,6 +1860,7 @@ bool game_hall_position_blocks_idle_leds(void) {
 
 bool game_hall_position_in_chaos_restore(void) { return s_chaos_restore; }
 
+/** @brief Service chaos. @note Called from `game_task`. */
 static void service_chaos(void) {
   uint8_t occ[64];
   uint8_t digest[8];
@@ -1758,10 +1879,11 @@ static void service_chaos(void) {
     note_class(GAME_HALL_POS_RESTORE);
   }
   s_attention = false;
-  hold_timer();
-  if (!game_hall_positions_equal(s_last_valid)) {
+  if (!occupancy_equal(s_last_valid, occ) ||
+      !identity_clear(s_last_valid, occ)) {
     s_chaos_match = false;
   } else if (digest_changed || !s_chaos_match) {
+    release_lock_if_matrix_matches(occ);
     s_chaos_match = true;
     s_chaos_match_since_ms = now_ms;
   } else if ((uint32_t)(now_ms - s_chaos_match_since_ms) >= HALL_POS_STABLE_MS) {
@@ -1772,6 +1894,7 @@ static void service_chaos(void) {
   game_hall_restore_guide_sync_play();
 }
 
+/** @brief Helper `hall_position_service_body`. @note Called from `game_task`. */
 static void hall_position_service_body(void) {
   uint8_t occ[64];
   uint8_t digest[8];
@@ -1855,6 +1978,7 @@ static void hall_position_service_body(void) {
   }
 
   squares_get_state(occ);
+  release_lock_if_matrix_matches(occ);
   service_own_king_hold(occ);
   pack_occ(occ, digest);
   now_ms = (uint32_t)(esp_timer_get_time() / 1000);
@@ -1919,9 +2043,6 @@ static void hall_position_service_body(void) {
   }
   paint_for_class(occ);
   game_hall_consume_idle_repaint_pending(false);
-  if (s_class == GAME_HALL_POS_RESTORE) {
-    hold_timer();
-  }
 }
 
 void game_hall_position_service(void) {

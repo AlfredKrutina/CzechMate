@@ -1,6 +1,7 @@
 /**
  * @file led_gesture_anim.h
  * @brief Non-blocking board animations for the V2 gesture button.
+ * @details The LED task owns the pixels. Other tasks may only start, signal release, and read a completion code. Must not block.
  *
  * Frames advance from the LED task tick. Callers only start, signal release,
  * and collect a completion code. Pixel writes stay inside led_task.
@@ -90,8 +91,14 @@ bool led_gesture_start_shutdown(void);
  */
 bool led_gesture_start_pair_pulse(void);
 
-/** @brief End the pairing pulse and give the squares back to the game. */
-void led_gesture_stop_pair_pulse(void);
+/**
+ * @brief End the pairing pulse with a smooth outro, then the saved board.
+ *
+ * Success breathes a bright green-warm pulse. Failure breathes orange-red.
+ * Both use the pairing smoothstep and fade into the picture captured when
+ * the pulse started. A pulse that never captured the board just stops.
+ */
+void led_gesture_stop_pair_pulse(bool success);
 
 /**
  * @brief Button went up.

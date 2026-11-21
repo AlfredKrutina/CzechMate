@@ -8,6 +8,8 @@
  * @author Alfred Krutina
  * @version 1.8.0
  * @date 2025-12-22
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. ANSI Color Codes and Formatting Macros for Terminal Output
  */
 
 #ifndef GAME_COLORS_H

@@ -1168,6 +1168,24 @@ class AppLocalizationsCs extends AppLocalizations {
       'Sken na desce selhal nebo vypršel čas.';
 
   @override
+  String get boardWifiSurveyEmpty => 'V okolí desky nebyla nalezena žádná síť.';
+
+  @override
+  String get cmdAckBusy => 'Deska je zaneprázdněná';
+
+  @override
+  String get cmdAckBlocked => 'Příkaz je blokovaný zámkem desky';
+
+  @override
+  String get cmdAckInvalid => 'Neplatný tah nebo parametr';
+
+  @override
+  String get cmdAckNeedsEncryption => 'Chybí spárování (šifrované spojení)';
+
+  @override
+  String get cmdAckStale => 'Zastaralá relace, obnovuji spojení…';
+
+  @override
   String get boardWifiProvisionDoneSnack =>
       'Údaje k Wi‑Fi odeslány — počkej, až se deska připojí.';
 
@@ -2598,6 +2616,14 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get userFacingErrBle =>
       'Bluetooth spojení selhalo. Zapni Bluetooth, zůstaň blízko desky a zkus to znovu.';
+
+  @override
+  String get userFacingErrBlePairingRequired =>
+      'Tahle akce potřebuje spárovaný Bluetooth. Potvrď párování desky a zkus to znovu.';
+
+  @override
+  String get userFacingErrBleCommandRejected =>
+      'Deska příkaz přes Bluetooth odmítla. Zůstaň blízko a zkus to znovu.';
 
   @override
   String get userFacingErrNetworkReach =>
@@ -4180,6 +4206,9 @@ class AppLocalizationsCs extends AppLocalizations {
       'Jen krátké tipy v zařízení (bez cloudu)';
 
   @override
+  String get quickPairSwitchBoard => 'Párovat / Přepnout desku';
+
+  @override
   String get gameResign => 'Vzdát se';
 
   @override
@@ -4711,6 +4740,112 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsLinkDiagUnitKib => 'KiB';
 
   @override
+  String get shareStudioSectionStyle => 'Styl karty';
+
+  @override
+  String get shareStudioStyleGlass => 'Tmavá skleněná';
+
+  @override
+  String get shareStudioStyleWood => 'Dřevěná turnajová';
+
+  @override
+  String get shareStudioStyleMinimal => 'Světlá minimalistická';
+
+  @override
+  String get shareStudioSectionAspect => 'Poměr stran';
+
+  @override
+  String get shareStudioAspectSquare => 'Čtverec 1:1';
+
+  @override
+  String get shareStudioAspectPortrait => 'Portrét 4:5';
+
+  @override
+  String get shareStudioAspectStory => 'Na výšku 9:16';
+
+  @override
+  String get shareStudioSectionBoard => 'Šachovnice';
+
+  @override
+  String get shareStudioBoardWood => 'Dřevo';
+
+  @override
+  String get shareStudioBoardSlate => 'Břidlice';
+
+  @override
+  String get shareStudioSectionSide => 'Dole';
+
+  @override
+  String get shareStudioWhiteBottom => 'Bílý';
+
+  @override
+  String get shareStudioBlackBottom => 'Černý';
+
+  @override
+  String get shareStudioSectionTempo => 'Rychlost';
+
+  @override
+  String get shareStudioTempoHalf => '0.5×';
+
+  @override
+  String get shareStudioTempoNormal => '1×';
+
+  @override
+  String get shareStudioTempoFast => '2×';
+
+  @override
+  String get shareStudioShareGif => 'Sdílet animaci';
+
+  @override
+  String get shareStudioSharePgn => 'Sdílet PGN';
+
+  @override
+  String get shareStudioCopyPgn => 'Zkopírovat PGN';
+
+  @override
+  String get shareStudioCopyFen => 'Zkopírovat FEN';
+
+  @override
+  String get shareStudioCopiedPgn => 'PGN zkopírováno do schránky.';
+
+  @override
+  String get shareStudioCopiedFen => 'FEN zkopírováno do schránky.';
+
+  @override
+  String shareStudioGifWorking(int done, int total) {
+    return 'Sestavuji animaci $done/$total';
+  }
+
+  @override
+  String get shareStudioGifFailed => 'Animaci se nepodařilo sestavit.';
+
+  @override
+  String get shareStudioNoMoves => 'V partii nejsou tahy k exportu.';
+
+  @override
+  String shareStudioMoveCount(int n) {
+    return '$n tahů';
+  }
+
+  @override
+  String get shareStudioOpeningUnknown => 'Partie';
+
+  @override
+  String get endReasonTimeout => 'Čas';
+
+  @override
+  String get endReasonAgreement => 'Dohoda';
+
+  @override
+  String get endReasonRepetition => 'Opakování pozice';
+
+  @override
+  String get endReasonFiftyMove => 'Pravidlo 50 tahů';
+
+  @override
+  String get endReasonInsufficient => 'Nedostatek materiálu';
+
+  @override
   String get navLearn => 'Učení';
 
   @override
@@ -5039,6 +5174,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pillErrorGeneric => 'Vrať figuru na původní pole';
 
   @override
+  String get pillErrorAlignPieces => 'Srovnej figurky na vyznačených polích';
+
+  @override
   String get piecePawn => 'pěšce';
 
   @override
@@ -5072,16 +5210,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quickGuidance => 'LED vedení';
 
   @override
-  String get guideOff => 'Vypnuto';
+  String get guideOff => 'Vyp.';
 
   @override
   String get guideErrors => 'Chyby';
 
   @override
-  String get guideLegal => 'Legální tahy';
+  String get guideLegal => 'Tahy';
 
   @override
-  String get guideFull => 'Plná nápověda';
+  String get guideFull => 'Plné';
 
   @override
   String get quickConnect => 'Připojit';
@@ -5090,5 +5228,29 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quickSetupWifi => 'Nastavit Wi‑Fi';
 
   @override
+  String get quickWifiChange => 'Změnit';
+
+  @override
+  String quickWifiStatus(String ssid, String ip) {
+    return 'Wi‑Fi: $ssid ($ip)';
+  }
+
+  @override
   String get quickLinkLive => 'Připojeno';
+
+  @override
+  String get settingsIpFilterSave => 'Uložit IP filtr';
+
+  @override
+  String get settingsHallRestDoneTitle => 'Měření dokončeno';
+
+  @override
+  String get settingsHallRestDoneBody =>
+      'Prázdná deska je změřená. Můžeš na ni vrátit figury.';
+
+  @override
+  String get settingsCoachActiveProvider => 'Aktivní poskytovatel';
+
+  @override
+  String get settingsCoachAddBackup => 'Přidat záložního poskytovatele';
 }

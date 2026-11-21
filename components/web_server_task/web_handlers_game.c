@@ -1,12 +1,14 @@
 /**
  * @file web_handlers_game.c
  * @brief Game-related HTTP handlers and snapshot JSON builders.
+ * @details Game HTTP and snapshot JSON. Build the snapshot under snapshot_build_mutex. The NimBLE host must use the shared builder, not an 8 KiB stack buffer.
  */
 
 #include "web_server_task.h"
 #include "web_server_internal.h"
 #include "cmd_wire.h"
 #include "../game_task/include/game_task.h"
+#include "game_policy.h"
 #include "../game_task/include/game_board_core.h"
 #include "../freertos_chess/include/game_cmd.h"
 #include "../squares_task/include/squares_task.h"
@@ -41,6 +43,7 @@ static uint8_t s_web_move_rsp_q_storage[sizeof(game_response_t)];
 static QueueHandle_t s_web_move_rsp_queue;
 static SemaphoreHandle_t s_web_move_rsp_mutex;
 
+/** @brief Web move response queue. */
 static QueueHandle_t web_move_response_queue(void) {
   if (s_web_move_rsp_queue == NULL) {
     s_web_move_rsp_queue =
@@ -63,6 +66,7 @@ void web_snapshot_buffer_release(void) {
 }
 
 #if CONFIG_CHESS_ENABLE_WEB_SERVER
+/** @brief Http resp pool busy. */
 static void http_resp_pool_busy(httpd_req_t *req) {
   httpd_resp_set_status(req, "503 Service Unavailable");
   httpd_resp_send(req, "Buffer pool busy", HTTPD_RESP_USE_STRLEN);
@@ -365,6 +369,7 @@ void web_game_on_client_drop(void) {
   (void)game_submit(&cmd);
 }
 
+/** @brief Web game submit hint pixels. */
 static bool web_game_submit_hint_pixels(uint8_t from_sq, uint8_t to_sq) {
   game_cmd_t cmd = {0};
   cmd.kind = GCMD_WEB_HINT;
@@ -601,7 +606,7 @@ esp_err_t web_post_game_move_handler(httpd_req_t *req) {
   }
 #endif
 
-  // Kontrola web lock
+  // Refuse the request when the web lock is on
   if (web_is_locked()) {
     ESP_LOGW(TAG, "Move blocked: web interface is locked");
     httpd_resp_set_type(req, "application/json");
@@ -613,7 +618,7 @@ esp_err_t web_post_game_move_handler(httpd_req_t *req) {
     return ESP_OK;
   }
 
-  // Precist JSON data
+  // Read the JSON body
   char content[192];
   int ret = httpd_req_recv(req, content, sizeof(content) - 1);
   if (ret <= 0) {
@@ -631,7 +636,7 @@ esp_err_t web_post_game_move_handler(httpd_req_t *req) {
   char to[8] = {0};
   char promotion[4] = {0};
 
-  // Najit "from"
+  // Find the "from" field
   const char *from_start = strstr(content, "\"from\"");
   if (from_start != NULL) {
     from_start = strchr(from_start, ':');
@@ -648,7 +653,7 @@ esp_err_t web_post_game_move_handler(httpd_req_t *req) {
     }
   }
 
-  // Najit "to"
+  // Find the "to" field
   const char *to_start = strstr(content, "\"to\"");
   if (to_start != NULL) {
     to_start = strchr(to_start, ':');
@@ -665,7 +670,7 @@ esp_err_t web_post_game_move_handler(httpd_req_t *req) {
     }
   }
 
-  // Najit "promotion"
+  // Find the "promotion" field
   const char *promo_start = strstr(content, "\"promotion\"");
   if (promo_start != NULL) {
     promo_start = strchr(promo_start, ':');
@@ -830,7 +835,7 @@ esp_err_t web_game_enqueue_move(const char *from, const char *to,
 esp_err_t web_post_game_virtual_action_handler(httpd_req_t *req) {
   ESP_LOGI(TAG, "POST /api/game/virtual_action");
 
-  // Kontrola web lock
+  // Refuse the request when the web lock is on
   if (web_is_locked()) {
     ESP_LOGW(TAG, "Virtual action blocked: web interface is locked");
     httpd_resp_set_type(req, "application/json");
@@ -859,7 +864,7 @@ esp_err_t web_post_game_virtual_action_handler(httpd_req_t *req) {
   char square[8] = {0};
   char choice[4] = {0};
 
-  // Najit "action"
+  // Find the "action" field
   const char *action_start = strstr(content, "\"action\"");
   if (action_start != NULL) {
     action_start = strchr(action_start, ':');
@@ -877,7 +882,7 @@ esp_err_t web_post_game_virtual_action_handler(httpd_req_t *req) {
     }
   }
 
-  // Najit "square"
+  // Find the "square" field
   const char *square_start = strstr(content, "\"square\"");
   if (square_start != NULL) {
     square_start = strchr(square_start, ':');
@@ -895,7 +900,7 @@ esp_err_t web_post_game_virtual_action_handler(httpd_req_t *req) {
     }
   }
 
-  // Najit "choice" (pro promotion)
+  // Find the "choice" field (promotion)
   const char *choice_start = strstr(content, "\"choice\"");
   if (choice_start != NULL) {
     choice_start = strchr(choice_start, ':');
@@ -996,7 +1001,7 @@ esp_err_t web_post_game_virtual_action_handler(httpd_req_t *req) {
 esp_err_t web_post_game_new_handler(httpd_req_t *req) {
   ESP_LOGI(TAG, "POST /api/game/new");
 
-  // Kontrola web lock
+  // Refuse the request when the web lock is on
   if (web_is_locked()) {
     ESP_LOGW(TAG, "New game blocked: web interface is locked");
     httpd_resp_set_type(req, "application/json");
@@ -1294,6 +1299,7 @@ esp_err_t web_post_game_setup_tutorial_handler(httpd_req_t *req) {
   return ESP_OK;
 }
 
+/** @brief Puzzle queue act. */
 static esp_err_t puzzle_queue_act(puzzle_act_t act) {
   game_cmd_t cmd = {0};
   cmd.kind = GCMD_MODE_PUZZLE;
@@ -1344,6 +1350,11 @@ esp_err_t web_server_puzzle_dispatch_body(const char *json, char *response,
     return ESP_ERR_INVALID_ARG;
   }
   const char *action = action_j->valuestring;
+  if (strcmp(action, "cancel") == 0 || strcmp(action, "hint") == 0 ||
+      strcmp(action, "load") == 0 || strcmp(action, "start") == 0 ||
+      strcmp(action, "prepare") == 0) {
+    game_policy_error_recovery_release_lock();
+  }
 
   if (strcmp(action, "cancel") == 0) {
     cJSON_Delete(root);

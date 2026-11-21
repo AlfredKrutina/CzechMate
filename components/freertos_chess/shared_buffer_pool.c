@@ -57,6 +57,7 @@ static shared_buffer_t buffer_pool[BUFFER_POOL_SIZE];
 static SemaphoreHandle_t buffer_pool_mutex = NULL;
 static bool pool_initialized = false;
 
+/** @brief Helper `buffer_pool_bind_slots`. @note File-local helper. */
 static void buffer_pool_bind_slots(void)
 {
     int idx = 0;

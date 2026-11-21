@@ -1,6 +1,8 @@
 /**
  * @file game_opening_trainer.c
  * @brief Interactive opening line trainer — multi-ply UCI validation + virtual opponent.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Interactive opening line trainer — multi-ply UCI validation + virtual opponent.
  */
 
 #include "game_board_core.h"
@@ -93,6 +95,7 @@ typedef struct {
 
 static opening_trainer_state_t opening_state;
 
+/** @brief Return true when this opening ply belongs to the human. @note Called from `game_task`. */
 static bool opening_is_player_ply(uint8_t ply) {
   for (uint8_t i = 0; i < opening_state.player_ply_count; i++) {
     if (opening_state.player_ply_indices[i] == ply) {
@@ -102,6 +105,7 @@ static bool opening_is_player_ply(uint8_t ply) {
   return false;
 }
 
+/** @brief Return true when the line pauses for a physical checkpoint here. @note Called from `game_task`. */
 static bool opening_is_checkpoint_ply(uint8_t ply) {
   for (uint8_t i = 0; i < opening_state.checkpoint_count; i++) {
     if (opening_state.checkpoint_ply_indices[i] == ply) {
@@ -111,6 +115,7 @@ static bool opening_is_checkpoint_ply(uint8_t ply) {
   return false;
 }
 
+/** @brief Parse uci. @note Called from `game_task`. */
 static bool opening_parse_uci(const char *uci, char *from, char *to) {
   if (uci == NULL || from == NULL || to == NULL) {
     return false;
@@ -128,6 +133,7 @@ static bool opening_parse_uci(const char *uci, char *from, char *to) {
   return true;
 }
 
+/** @brief Play move led. @note Called from `game_task`. */
 static void opening_play_move_led(const char *from_sq, const char *to_sq) {
   uint8_t from_row = 0, from_col = 0, to_row = 0, to_col = 0;
   if (!game_notation_to_coords(from_sq, &from_row, &from_col) ||
@@ -140,6 +146,7 @@ static void opening_play_move_led(const char *from_sq, const char *to_sq) {
   game_event_post_board_anim(GAME_EVT_ANIM_MOVE_PATH, from_led, to_led);
 }
 
+/** @brief Show opponent physical led. @note Called from `game_task`. */
 static void opening_show_opponent_physical_led(bool piece_lifted) {
   if (!opening_state.active || !opening_state.awaiting_opponent_physical) {
     return;
@@ -161,6 +168,7 @@ static void opening_show_opponent_physical_led(bool piece_lifted) {
   game_event_post_board_anim(GAME_EVT_ANIM_HINT_PAIR, from_led, to_led);
 }
 
+/** @brief Show hint led. @note Called from `game_task`. */
 static void opening_show_hint_led(void) {
   if (!opening_state.active || opening_state.awaiting_checkpoint_ack ||
       opening_state.awaiting_opponent_physical) {
@@ -189,6 +197,7 @@ static void opening_show_hint_led(void) {
   game_event_post_board_anim(GAME_EVT_ANIM_HINT_PAIR, from_led, to_led);
 }
 
+/** @brief Update expected move. @note Called from `game_task`. */
 static void opening_update_expected_move(void) {
   opening_state.expected_from[0] = '\0';
   opening_state.expected_to[0] = '\0';
@@ -199,6 +208,7 @@ static void opening_update_expected_move(void) {
                       opening_state.expected_from, opening_state.expected_to);
 }
 
+/** @brief Count player ply index. @note Called from `game_task`. */
 static uint8_t opening_count_player_ply_index(uint8_t ply) {
   uint8_t count = 0;
   for (uint8_t i = 0; i < opening_state.player_ply_count; i++) {
@@ -244,11 +254,13 @@ bool game_opening_apply_uci(const char *uci) {
   return game_execute_move(&move);
 }
 
+/** @brief Return true when to checkpoint after ply. @note Called from `game_task`. */
 static bool opening_should_checkpoint_after_ply(uint8_t ply) {
   return opening_state.opponent_mode == OPENING_OPPONENT_VIRTUAL &&
          opening_is_checkpoint_ply(ply);
 }
 
+/** @brief Prepare player turn. @note Called from `game_task`. */
 static void opening_prepare_player_turn(void) {
   opening_state.awaiting_opponent_physical = false;
   opening_state.player_ply_index =
@@ -258,6 +270,7 @@ static void opening_prepare_player_turn(void) {
   opening_show_hint_led();
 }
 
+/** @brief Begin opponent physical turn. @note Called from `game_task`. */
 static bool opening_begin_opponent_physical_turn(void) {
   if (opening_state.ply_index >= opening_state.line_uci_count) {
     return false;
@@ -274,6 +287,7 @@ static bool opening_begin_opponent_physical_turn(void) {
   return true;
 }
 
+/** @brief Run until player turn. @note Called from `game_task`. */
 static void opening_run_until_player_turn(void) {
   while (opening_state.active &&
          opening_state.ply_index < opening_state.line_uci_count) {
@@ -356,8 +370,11 @@ bool game_opening_enter_setup_phase(void) {
   if (opening_state.line_uci_count == 0) {
     return false;
   }
+  game_led_wake_output();
   opening_state.setup_phase = true;
   opening_state.active = false;
+  game_refresh_leds();
+  game_led_wake_commit_pending();
   STAGING_LOGI(TAG, "setup_phase line=%s (physical mismatch)",
                opening_state.line_id);
   return true;
@@ -446,11 +463,14 @@ bool game_opening_start(void) {
   if (opening_state.line_uci_count == 0) {
     return false;
   }
+  game_led_wake_output();
   if (!game_opening_physical_matches_start()) {
     opening_state.setup_phase = true;
     opening_state.active = false;
     STAGING_LOGI(TAG, "start blocked — physical mismatch line=%s",
                  opening_state.line_id);
+    game_refresh_leds();
+    game_led_wake_commit_pending();
     return false;
   }
   if (game_is_board_setup_tutorial_active()) {
@@ -462,6 +482,7 @@ bool game_opening_start(void) {
   player_t fen_player = PLAYER_WHITE;
   if (!game_load_position_from_fen(opening_state.start_fen, &fen_player)) {
     ESP_LOGE(TAG, "failed to load start FEN");
+    game_led_wake_commit_pending();
     return false;
   }
 
@@ -485,27 +506,35 @@ bool game_opening_start(void) {
   STAGING_LOGI(TAG, "started line=%s ply=%u", opening_state.line_id,
                (unsigned)opening_state.ply_index);
   opening_mode_bind();
+  game_led_wake_commit_pending();
   return true;
 }
 
 bool game_opening_hint(void) {
+  game_led_wake_output();
   if (!opening_state.active || opening_state.awaiting_checkpoint_ack) {
+    game_led_wake_commit_pending();
     return false;
   }
   if (opening_state.awaiting_opponent_physical) {
     opening_show_opponent_physical_led(false);
+    game_led_wake_commit_pending();
     return true;
   }
   opening_show_hint_led();
+  game_led_wake_commit_pending();
   return true;
 }
 
 bool game_opening_checkpoint_ack(void) {
+  game_led_wake_output();
   if (!opening_state.active || !opening_state.awaiting_checkpoint_ack) {
+    game_led_wake_commit_pending();
     return false;
   }
   if (!game_opening_validate_checkpoint_physical()) {
     STAGING_LOGI(TAG, "checkpoint_ack rejected — physical mismatch");
+    game_led_wake_commit_pending();
     return false;
   }
   opening_state.awaiting_checkpoint_ack = false;
@@ -513,6 +542,7 @@ bool game_opening_checkpoint_ack(void) {
   opening_update_expected_move();
   opening_show_hint_led();
   STAGING_LOGI(TAG, "checkpoint_ack OK ply=%u", (unsigned)opening_state.ply_index);
+  game_led_wake_commit_pending();
   return true;
 }
 
@@ -664,12 +694,14 @@ bool game_opening_on_illegal_player_move(void) {
   return true;
 }
 
+/** @brief Handle lift. @note Called from `game_task`. */
 static void opening_on_lift(const position_t *pos, uint8_t square) {
   (void)pos;
   (void)square;
   game_opening_on_opponent_piece_lifted();
 }
 
+/** @brief Handle drop. @note Called from `game_task`. */
 static void opening_on_drop(const position_t *pos, uint8_t from, uint8_t to,
                             bool has_from) {
   uint8_t fr = from / 8u;
@@ -698,6 +730,7 @@ static void opening_on_drop(const position_t *pos, uint8_t from, uint8_t to,
 
 static void opening_on_move_applied(const position_t *pos, position_move_t mv);
 
+/** @brief Handle leds. @note Called from `game_task`. */
 static void opening_on_leds(const position_t *pos) {
   (void)pos;
 }
@@ -709,6 +742,7 @@ static const game_mode_t s_opening_mode = {
     opening_on_leds,
 };
 
+/** @brief Handle move applied. @note Called from `game_task`. */
 static void opening_on_move_applied(const position_t *pos, position_move_t mv) {
   (void)pos;
   (void)mv;
@@ -775,11 +809,13 @@ bool game_opening_status_needs_squares(void) {
   return opening_state.awaiting_checkpoint_ack || opening_state.setup_phase;
 }
 
+/** @brief Export active. @note Called from `game_task`. */
 static bool opening_export_active(void) {
   return opening_state.active || opening_state.setup_phase ||
          opening_state.line_uci_count > 0;
 }
 
+/** @brief Fill expected occupied. @note Called from `game_task`. */
 static void opening_fill_expected_occupied(uint8_t out[64]) {
   for (uint8_t i = 0; i < 64; i++) {
     uint8_t row = i / 8;

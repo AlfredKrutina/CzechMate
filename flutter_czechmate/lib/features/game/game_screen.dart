@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_navigation.dart';
@@ -12,25 +13,22 @@ import '../../core/models/game_snapshot.dart';
 import '../../core/models/puzzle_challenge_state.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/board_action_feedback.dart';
 import '../../core/utils/fen_from_board.dart';
 import '../../core/utils/user_facing_error_message.dart';
 import '../../core/widgets/glass_snackbar.dart';
-import '../../core/widgets/matrix_guard_banner.dart';
 import '../../core/widgets/network_status_banners.dart';
 import '../../core/widgets/pressable_scale.dart';
-import '../../core/widgets/session_error_panel.dart';
 import '../../l10n/app_localizations.dart';
 import '../analysis/move_eval_notifier.dart';
 import '../board_ui/board_ui_mapper.dart';
 import '../board_ui/board_ui_state.dart';
 import '../clock/tabletop_clock_screen.dart';
+import '../shell/status_pill.dart';
 import '../coach/ai_coach_sheet.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
 import '../share/share_from_snapshot.dart';
 import 'board/board_view.dart';
-import 'controls/game_more_sheet.dart';
 import 'controls/player_clock.dart';
 import 'controls/resign_action.dart';
 import 'widgets/focus_game_dock.dart';
@@ -41,6 +39,9 @@ import 'live_activity_session_listener.dart';
 import 'report/game_end_report_screen.dart';
 import 'state/game_ui_notifier.dart';
 
+/// Connection tier cases.
+///
+/// Values: `live`, `connecting`, `offline`.
 enum ConnectionTier { live, connecting, offline }
 
 DateTime? _lastVerifiedBoardInteraction(BoardSessionState s) {
@@ -55,14 +56,37 @@ DateTime? _lastVerifiedBoardInteraction(BoardSessionState s) {
   return s.snapshotReceivedAt;
 }
 
+/// Connections tier of.
+///
+/// Takes [s]. Returns `ConnectionTier`. Returns immediately when `s.transport ==
+/// BoardTransport.none`. Returns immediately when `s.busy`.
 ConnectionTier connectionTierOf(BoardSessionState s) {
-  if (s.transport == BoardTransport.none) return ConnectionTier.offline;
-  if (s.busy) return ConnectionTier.connecting;
   if (s.transport == BoardTransport.mock) return ConnectionTier.live;
 
+  // `/ws` and an open Wi-Fi channel are a live session even when HTTP
+  // polling is off. BLE GATT counts the same way.
   final transportSessionAlive = s.pollingActive ||
+      s.webSocketActive ||
+      s.wifiChannelActive ||
       (s.transport == BoardTransport.ble && s.bleGattConnected);
-  if (!transportSessionAlive) return ConnectionTier.offline;
+
+  if (s.transport == BoardTransport.none && !transportSessionAlive) {
+    return ConnectionTier.offline;
+  }
+  // Busy without a channel is the initial connect. A channel that is already
+  // up (or a fresh sample during /ws <-> BLE) must stay live.
+  if (s.busy && !transportSessionAlive) return ConnectionTier.connecting;
+  if (!transportSessionAlive) {
+    final last = _lastVerifiedBoardInteraction(s);
+    final switching = s.transport == BoardTransport.wifi ||
+        s.transport == BoardTransport.ble;
+    if (switching &&
+        last != null &&
+        DateTime.now().difference(last) <= const Duration(seconds: 8)) {
+      return ConnectionTier.live;
+    }
+    return ConnectionTier.offline;
+  }
 
   final staleLimit = s.transport == BoardTransport.ble
       ? const Duration(seconds: 300)
@@ -75,6 +99,7 @@ ConnectionTier connectionTierOf(BoardSessionState s) {
     if (s.transport == BoardTransport.ble && s.bleGattConnected) {
       return ConnectionTier.live;
     }
+    if (s.webSocketActive) return ConnectionTier.live;
     return ConnectionTier.offline;
   }
 
@@ -83,15 +108,26 @@ ConnectionTier connectionTierOf(BoardSessionState s) {
       now.difference(started) <= const Duration(seconds: 55)) {
     return ConnectionTier.connecting;
   }
-  if (s.transport == BoardTransport.ble && s.bleGattConnected) {
-    return ConnectionTier.live;
-  }
+  if (transportSessionAlive) return ConnectionTier.live;
   return ConnectionTier.offline;
 }
 
+/// Heartbeat timer first; the snapshot clock is only a fallback.
+BoardTimerState? liveBoardTimer(BoardSessionState session) =>
+    session.timer ?? session.snapshot?.clock;
+
+/// Game screen is a full-screen route.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include `GameScreen`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class GameScreen extends ConsumerStatefulWidget {
+  /// Creates a `GameScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const GameScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<GameScreen> createState() => _GameScreenState();
 }
@@ -101,6 +137,37 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   bool _engineBusy = false;
   String? _engineSeenKey;
   GameLaunchConfig _launch = const GameLaunchConfig();
+  Timer? _toastTimer;
+  String? _toast;
+  GameSnapshot? _lastValidSnapshot;
+
+  @override
+  void dispose() {
+    _toastTimer?.cancel();
+    super.dispose();
+  }
+
+  void _showErrorToast(String message) {
+    _toastTimer?.cancel();
+    setState(() => _toast = message);
+    _toastTimer = Timer(const Duration(milliseconds: 2500), () {
+      if (!mounted) return;
+      setState(() => _toast = null);
+    });
+  }
+
+  Future<void> _runBoard(Future<void> Function() action, {String? success}) async {
+    try {
+      await action();
+      if (!mounted || success == null) return;
+      showAppSnackBar(context, success);
+    } catch (e) {
+      if (!mounted) return;
+      _showErrorToast(
+        context.l10n.newGameErrorSnack(userFacingErrorSummary(context.l10n, e)),
+      );
+    }
+  }
 
   Future<void> _requestHint(
       BoardSessionState session, GameUiNotifier uiN) async {
@@ -112,23 +179,21 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       final prefs = ref.read(prefsRepositoryProvider);
       final depth = prefs.hintDepth.clamp(1, 18);
       final fen = fenFromSnapshot(snap);
-      final best = await ref
-          .read(stockfishApiClientProvider)
-          .fetchBestMove(fen, depth: depth);
-      uiN.showHintOverlay(best.from, best.to);
+      final line = await ref
+          .read(localChessEngineProvider)
+          .bestMove(fen, depth: depth);
+      uiN.showHintOverlay(line.from, line.to);
       if (session.transport == BoardTransport.wifi ||
-          session.transport == BoardTransport.ble) {
-        await ref
-            .read(boardSessionNotifierProvider.notifier)
-            .postHintMove(from: best.from, to: best.to);
+          session.transport == BoardTransport.ble ||
+          session.transport == BoardTransport.mock) {
+        await ref.read(boardSessionNotifierProvider.notifier).postHintMove(
+              from: line.from,
+              to: line.to,
+            );
       }
     } catch (e) {
       if (!mounted) return;
-      showAppSnackBar(
-        context,
-        l10n.gameHintFailed(userFacingErrorSummary(l10n, e)),
-        errorStyle: true,
-      );
+      _showErrorToast(l10n.gameHintFailed(userFacingErrorSummary(l10n, e)));
     } finally {
       if (mounted) setState(() => _hintBusy = false);
     }
@@ -161,11 +226,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         sessionNow.transport == BoardTransport.ble ||
         sessionNow.transport == BoardTransport.mock;
     if (!connected) {
-      showAppSnackBar(
-        context,
-        context.l10n.newGameConnectFirstSnack,
-        errorStyle: true,
-      );
+      _showErrorToast(context.l10n.newGameConnectFirstSnack);
       return;
     }
     final time = _firmwareTime(config.time);
@@ -200,10 +261,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      showAppSnackBar(
-        context,
+      _showErrorToast(
         context.l10n.newGameErrorSnack(userFacingErrorSummary(context.l10n, e)),
-        errorStyle: true,
       );
     }
   }
@@ -226,8 +285,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       showAppSnackBar(context, LauncherCopy.of(context).undoOnBoard);
       return;
     }
-    await runBoardCommandWithSnackBar(
-      context,
+    await _runBoard(
       () => ref.read(boardSessionNotifierProvider.notifier).postUndo(),
     );
   }
@@ -252,10 +310,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       ),
     );
     if (agreed != true || !mounted) return;
-    await runBoardCommandWithSnackBar(
-      context,
+    await _runBoard(
       () => ref.read(boardSessionNotifierProvider.notifier).postDraw(),
-      successMessage: LauncherCopy.of(context).drawSent,
+      success: LauncherCopy.of(context).drawSent,
     );
   }
 
@@ -276,7 +333,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     try {
       final depth = math
           .max(2, math.min(12, ((config.stockfishElo - 400) / 200).round()));
-      final best = await ref.read(stockfishApiClientProvider).fetchBestMove(
+      final best = await ref.read(localChessEngineProvider).bestMove(
             fenFromSnapshot(snap),
             depth: depth,
           );
@@ -288,10 +345,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     } catch (e) {
       _engineSeenKey = null;
       if (!mounted) return;
-      showAppSnackBar(
-        context,
+      _showErrorToast(
         context.l10n.gameHintFailed(userFacingErrorSummary(context.l10n, e)),
-        errorStyle: true,
       );
     } finally {
       _engineBusy = false;
@@ -377,9 +432,26 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   @override
   Widget build(BuildContext context) {
     _registerListeners();
-    final session = ref.watch(boardSessionNotifierProvider);
+    final rawSession = ref.watch(boardSessionNotifierProvider);
+    final incoming = rawSession.snapshot;
+    final incomingOk = incoming != null && _snapshotHasPosition(incoming);
+    if (incomingOk) {
+      _lastValidSnapshot = incoming;
+    } else if (incoming == null &&
+        rawSession.transport == BoardTransport.none &&
+        !rawSession.busy &&
+        !rawSession.bleGattConnected &&
+        !rawSession.webSocketActive &&
+        !rawSession.wifiChannelActive &&
+        !rawSession.pollingActive) {
+      _lastValidSnapshot = null;
+    }
+    final effectiveSnap = incomingOk ? incoming : _lastValidSnapshot;
+    final session = effectiveSnap != null && !identical(rawSession.snapshot, effectiveSnap)
+        ? rawSession.copyWith(snapshot: effectiveSnap)
+        : rawSession;
     final tier = connectionTierOf(session);
-    final hasBoard = session.snapshot != null;
+    final hasBoard = effectiveSnap != null;
     final finished = session.snapshot != null && _gameFinished(session.snapshot!);
     final sandbox = ref.watch(
       gameUiNotifierProvider.select((s) => s.sandboxMode),
@@ -394,17 +466,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           builder: (context, box) {
             final landscape =
                 box.maxWidth >= 560 && box.maxWidth > box.maxHeight * 1.2;
-            final strip = _StatusStrip(
-              session: session,
-              tier: tier,
-              hintBusy: _hintBusy,
-              onHint: () => _requestHint(
-                session,
-                ref.read(gameUiNotifierProvider.notifier),
-              ),
-              onMore: () => showGameMoreSheet(context),
-            );
-            final stripOnTop = !landscape || !hasBoard;
+            final cs = Theme.of(context).colorScheme;
 
             return Stack(
               children: [
@@ -412,7 +474,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const LiveActivitySessionListener(),
-                    if (stripOnTop) strip,
                     Expanded(
                       child: AnimatedSwitcher(
                         duration: fade,
@@ -431,7 +492,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                                 session: session,
                                 tier: tier,
                                 landscape: landscape,
-                                strip: stripOnTop ? null : strip,
                               )
                             : _EmptyBoardState(
                                 key: const ValueKey('empty'),
@@ -440,12 +500,37 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                               ),
                       ),
                     ),
+                    if (_toast != null)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+                        child: Material(
+                          color: cs.errorContainer,
+                          borderRadius: BorderRadius.circular(12),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
+                            child: Text(
+                              _toast!,
+                              key: const ValueKey('game-error-toast'),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(color: cs.onErrorContainer),
+                            ),
+                          ),
+                        ),
+                      ),
                     if (hasBoard && finished && session.snapshot != null)
                       _ShareResultBar(
                         onPressed: () => _openShare(session.snapshot!),
                       ),
                     if (hasBoard)
                       FocusGameDock(
+                        hintBusy: _hintBusy,
                         onHint: () => _requestHint(
                           session,
                           ref.read(gameUiNotifierProvider.notifier),
@@ -463,13 +548,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                             : null,
                         onOfferDraw: canEnd ? () => unawaited(_offerDraw()) : null,
                         onPause: () {
-                          final timer =
-                              session.snapshot?.clock ?? session.timer;
+                          final timer = liveBoardTimer(session);
                           final paused = timer?.gamePaused ?? false;
                           final commands =
                               ref.read(boardSessionNotifierProvider.notifier);
-                          unawaited(runBoardCommandWithSnackBar(
-                            context,
+                          unawaited(_runBoard(
                             paused
                                 ? commands.postTimerResume
                                 : commands.postTimerPause,
@@ -483,8 +566,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                   ],
                 ),
                 const Positioned(
-                  right: 4,
-                  top: 52,
+                  right: 0,
+                  top: 0,
                   child: NetworkStatusBanners(
                     presentation: NetworkBannerPresentation.overlay,
                   ),
@@ -498,280 +581,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   }
 }
 
-/// One quiet row: connection glyph, time control, then pause / hint / more as
-/// icons. Status text stays behind a tap.
-class _StatusStrip extends ConsumerWidget {
-  const _StatusStrip({
-    required this.session,
-    required this.tier,
-    required this.hintBusy,
-    required this.onHint,
-    required this.onMore,
-  });
 
-  final BoardSessionState session;
-  final ConnectionTier tier;
-  final bool hintBusy;
-  final VoidCallback onHint;
-  final VoidCallback onMore;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final snap = session.snapshot;
-    final BoardTimerState? timer = snap?.clock ?? session.timer;
-    final connected = tier == ConnectionTier.live;
-    final paused = timer?.gamePaused ?? false;
-    final canToggleClock = connected &&
-        timer != null &&
-        timer.isTimeControlEnabled &&
-        snap?.status.isGameFinished != true &&
-        !timer.timeExpired;
-    final sessionN = ref.read(boardSessionNotifierProvider.notifier);
-    final fade = AppMotion.resolve(context, AppMotion.crossFade);
-
-    final timeControl = (timer != null && timer.isTimeControlEnabled)
-        ? '${(timer.config.initialTimeMs / 60000).round()}+${(timer.config.incrementMs / 1000).round()}'
-        : null;
-
-    Widget iconAction({
-      required String tooltip,
-      required Widget icon,
-      required VoidCallback? onPressed,
-    }) {
-      return PressableScale(
-        pressedScale: 0.88,
-        enabled: onPressed != null,
-        child: IconButton(
-          tooltip: tooltip,
-          onPressed: onPressed,
-          icon: icon,
-        ),
-      );
-    }
-
-    return SizedBox(
-      height: 52,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Row(
-          children: [
-            Flexible(
-              child: _ConnectionButton(session: session, tier: tier),
-            ),
-            if (snap?.status.matrixGuardActive == true)
-              iconAction(
-                tooltip: l10n.gameMatrixGuardTitle,
-                onPressed: () {
-                  final shot = snap;
-                  if (shot == null) return;
-                  showDialog<void>(
-                    context: context,
-                    builder: (ctx) => Dialog(
-                      backgroundColor: Colors.transparent,
-                      elevation: 0,
-                      child: MatrixGuardBanner(snapshot: shot),
-                    ),
-                  );
-                },
-                icon: Icon(Icons.grid_on_outlined, color: cs.error),
-              ),
-            if (timeControl != null)
-              Padding(
-                padding: const EdgeInsets.only(left: 4),
-                child: Text(
-                  timeControl,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: cs.onSurfaceVariant,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ),
-            const Spacer(),
-            if (snap != null) ...[
-              iconAction(
-                tooltip: paused ? l10n.gameBarResume : l10n.gamePauseClock,
-                onPressed: canToggleClock
-                    ? () => runBoardCommandWithSnackBar(
-                          context,
-                          paused
-                              ? sessionN.postTimerResume
-                              : sessionN.postTimerPause,
-                        )
-                    : null,
-                icon: AnimatedSwitcher(
-                  duration: fade,
-                  transitionBuilder: (c, a) => FadeTransition(
-                    opacity: a,
-                    child: ScaleTransition(
-                      scale: Tween(begin: 0.8, end: 1.0).animate(a),
-                      child: c,
-                    ),
-                  ),
-                  child: Icon(
-                    paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
-                    key: ValueKey(paused),
-                  ),
-                ),
-              ),
-              iconAction(
-                tooltip: l10n.gameHint,
-                onPressed: hintBusy ? null : onHint,
-                icon: AnimatedSwitcher(
-                  duration: fade,
-                  child: hintBusy
-                      ? SizedBox(
-                          key: const ValueKey('busy'),
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            semanticsLabel: l10n.gameHintThinking,
-                          ),
-                        )
-                      : const Icon(
-                          Icons.lightbulb_outline_rounded,
-                          key: ValueKey('idle'),
-                        ),
-                ),
-              ),
-              iconAction(
-                tooltip: l10n.gameBarMore,
-                onPressed: onMore,
-                icon: const Icon(Icons.more_horiz_rounded),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Transport glyph only. Status text opens after a tap so the strip does not
-/// reflow the board.
-class _ConnectionButton extends ConsumerWidget {
-  const _ConnectionButton({required this.session, required this.tier});
-
-  final BoardSessionState session;
-  final ConnectionTier tier;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
-    final none = session.transport == BoardTransport.none;
-    final demo = session.transport == BoardTransport.mock;
-    final error = session.lastError;
-    final (IconData icon, Color color, String? word) = switch (tier) {
-      ConnectionTier.connecting => (
-          Icons.sync_rounded,
-          cs.onSurfaceVariant,
-          l10n.gameTopConnecting,
-        ),
-      ConnectionTier.offline when none && error == null => (
-          Icons.link_off_rounded,
-          cs.onSurfaceVariant,
-          null,
-        ),
-      ConnectionTier.offline => (
-          Icons.link_off_rounded,
-          cs.error,
-          l10n.gameTopNotResponding,
-        ),
-      ConnectionTier.live => (
-          switch (session.transport) {
-            BoardTransport.wifi => Icons.wifi_rounded,
-            BoardTransport.ble => Icons.bluetooth_rounded,
-            _ => Icons.smart_toy_outlined,
-          },
-          error == null ? cs.onSurfaceVariant : cs.error,
-          null,
-        ),
-    };
-
-    final tooltip = [
-      if (demo) l10n.uiDemo,
-      word,
-      if (error != null) l10n.lastErrorTitle,
-      l10n.gameTopBoardTooltip,
-    ].whereType<String>().join(' · ');
-
-    return Tooltip(
-      message: tooltip,
-      child: PressableScale(
-        pressedScale: 0.94,
-        child: TextButton(
-          onPressed: () => _onPressed(context, ref, word: word, error: error),
-          style: TextButton.styleFrom(
-            foregroundColor: color,
-            minimumSize: const Size(44, 44),
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-          ),
-          child: AnimatedSwitcher(
-            duration: AppMotion.resolve(context, AppMotion.crossFade),
-            switchInCurve: AppMotion.standardCurve,
-            switchOutCurve: AppMotion.reverseCurve,
-            child: Icon(icon, key: ValueKey(icon), size: 20, color: color),
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _onPressed(
-    BuildContext context,
-    WidgetRef ref, {
-    required String? word,
-    required Object? error,
-  }) {
-    final quiet = tier == ConnectionTier.live && error == null;
-    if (quiet || (word == null && error == null)) {
-      pushBoardDiscoveryRoute(context);
-      return;
-    }
-
-    final l10n = context.l10n;
-    final devMode = ref.read(prefsRepositoryProvider).developerModeUnlocked;
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(word ?? l10n.lastErrorTitle),
-        content: error == null
-            ? null
-            : SizedBox(
-                width: math.min(420, MediaQuery.sizeOf(ctx).width - 96),
-                child: SessionErrorPanel(
-                  error: error,
-                  title: l10n.lastErrorTitle,
-                  devMode: devMode,
-                  compact: true,
-                ),
-              ),
-        actions: [
-          if (error != null)
-            TextButton(
-              onPressed: () {
-                Navigator.of(ctx).pop();
-                ref.read(boardSessionNotifierProvider.notifier).refreshNow();
-              },
-              child: Text(l10n.uiRetry),
-            ),
-          TextButton(
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              pushBoardDiscoveryRoute(context);
-            },
-            child: Text(l10n.gameFindBoard),
-          ),
-        ],
-      ),
-    );
-  }
+bool _snapshotHasPosition(GameSnapshot snap) {
+  final boardOk =
+      snap.board.length == 8 && snap.board.every((row) => row.length == 8);
+  return boardOk || snap.status.fen?.trim().isNotEmpty == true;
 }
 
 bool _gameFinished(GameSnapshot snap) {
@@ -792,7 +606,7 @@ bool _hasActiveGame(BoardSessionState session) {
 
 ActiveGamePreview _activePreview(BoardSessionState session) {
   final snap = session.snapshot!;
-  final timer = snap.clock ?? session.timer;
+  final timer = liveBoardTimer(session);
   String? clock(int ms) {
     if (timer == null || !timer.isTimeControlEnabled) return null;
     final total = (ms ~/ 1000).clamp(0, 24 * 3600);
@@ -810,6 +624,7 @@ ActiveGamePreview _activePreview(BoardSessionState session) {
   );
 }
 
+/// type, int? minutes, int? increment}) _firmwareTime(TimeControlChoice time)`.
 ({int type, int? minutes, int? increment}) _firmwareTime(TimeControlChoice time) {
   if (time.category == TimeControlCategory.custom) {
     return (
@@ -903,6 +718,54 @@ class _ShareResultBar extends StatelessWidget {
   }
 }
 
+class _ConnectActions extends StatelessWidget {
+  const _ConnectActions({required this.busy, required this.onPlay});
+
+  final bool busy;
+  final Future<void> Function() onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        PressableScale(
+          enabled: !busy,
+          child: FilledButton.icon(
+            onPressed: busy ? null : () => pushBoardDiscoveryRoute(context),
+            icon: AnimatedSwitcher(
+              duration: AppMotion.resolve(context, AppMotion.crossFade),
+              child: busy
+                  ? const SizedBox(
+                      key: ValueKey('busy'),
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(
+                      Icons.bluetooth_searching,
+                      key: ValueKey('idle'),
+                    ),
+            ),
+            label: Text(busy ? l10n.gameTopConnecting : l10n.gameFindBoard),
+          ),
+        ),
+        const SizedBox(height: 4),
+        TextButton.icon(
+          onPressed: busy ? null : () => unawaited(onPlay()),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(
+            LauncherCopy.of(context).newGame,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _EmptyBoardState extends StatelessWidget {
   const _EmptyBoardState({super.key, required this.busy, required this.onPlay});
 
@@ -918,7 +781,9 @@ class _EmptyBoardState extends StatelessWidget {
       builder: (context, constraints) => SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+          constraints: BoxConstraints(
+            minHeight: math.max(0.0, constraints.maxHeight - 48),
+          ),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 360),
@@ -945,39 +810,7 @@ class _EmptyBoardState extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  PressableScale(
-                    enabled: !busy,
-                    child: FilledButton.icon(
-                      onPressed:
-                          busy ? null : () => pushBoardDiscoveryRoute(context),
-                      icon: AnimatedSwitcher(
-                        duration:
-                            AppMotion.resolve(context, AppMotion.crossFade),
-                        child: busy
-                            ? const SizedBox(
-                                key: ValueKey('busy'),
-                                width: 18,
-                                height: 18,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Icon(Icons.bluetooth_searching,
-                                key: ValueKey('idle')),
-                      ),
-                      label: Text(
-                          busy ? l10n.gameTopConnecting : l10n.gameFindBoard),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextButton.icon(
-                    onPressed: busy ? null : () => unawaited(onPlay()),
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: Text(
-                      LauncherCopy.of(context).newGame,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
+                  _ConnectActions(busy: busy, onPlay: onPlay),
                 ],
               ),
             ),
@@ -996,21 +829,21 @@ class _TableLayout extends ConsumerWidget {
     required this.session,
     required this.tier,
     required this.landscape,
-    this.strip,
   });
 
   final BoardSessionState session;
   final ConnectionTier tier;
   final bool landscape;
-  final Widget? strip;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ui = ref.watch(gameUiNotifierProvider);
     final snap = session.snapshot;
     final status = snap?.status;
-    final timer = snap?.clock ?? session.timer;
-    final connected = tier == ConnectionTier.live;
+    final timer = liveBoardTimer(session);
+    // Connecting is a /ws <-> BLE handoff. Keep the clocks running so the
+    // board does not flash offline while the position is still on screen.
+    final connected = tier != ConnectionTier.offline;
     final finished = status?.isGameFinished == true;
     final whiteToMove =
         !(status?.currentPlayer.toLowerCase().startsWith('b') ?? false);
@@ -1043,131 +876,349 @@ class _TableLayout extends ConsumerWidget {
           ),
         );
 
-    Widget clockColumn() {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (strip != null) strip!,
-          if (puzzle != null) ...[
-            _PuzzleStrip(puzzle: puzzle),
-            const Spacer(),
-          ] else ...[
-            Expanded(
-              child: PlayerClock(
-                face: faceFor(!bottomIsWhite),
-                compact: true,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Expanded(
-              child: PlayerClock(
-                face: faceFor(bottomIsWhite),
-                compact: true,
-              ),
-            ),
-          ],
-        ],
+    final gameState = status?.gameState.toLowerCase() ?? '';
+    final recovery = boardStateOf(snap) == BoardState.errorRecovery ||
+        gameState.contains('error_recovery');
+    ClockFace shown(bool white) {
+      final face = faceFor(white);
+      if (!recovery) return face;
+      return ClockFace(
+        white: face.white,
+        state: ClockState.paused,
+        remainingMs: face.remainingMs,
+        ticking: false,
       );
     }
 
-    return LayoutBuilder(
-      builder: (context, c) {
-        if (landscape) {
-          final byWidth = math.min(
-            c.maxWidth * 0.55,
-            math.max(0.0, c.maxWidth - 16),
-          );
-          final fitted = math.max(
-            200.0,
-            math.min(c.maxHeight - 16, byWidth),
-          );
-          final natural = math.min(
-            math.max(200.0, byWidth),
-            math.max(0.0, c.maxWidth - 16),
-          );
-          final overflows = natural + 16 > c.maxHeight;
-          final side = overflows ? natural : fitted;
-          final row = Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+    List<String> takenBy(bool white) {
+      final captured = snap?.captured;
+      if (captured == null) return const [];
+      return white ? captured.whiteCaptured : captured.blackCaptured;
+    }
+
+    void openClock() {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const TabletopClockScreen(),
+        ),
+      );
+    }
+
+    final notice = _playNotice(context, snap);
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: landscape ? 4 : 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              board(side),
-              const SizedBox(width: 16),
-              Expanded(child: clockColumn()),
-            ],
-          );
-          return SafeArea(
-            top: false,
-            left: false,
-            child: overflows
-                ? SingleChildScrollView(
-                    physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(8, 4, 12, 8),
-                    child: SizedBox(height: side, child: row),
-                  )
-                : Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 4, 12, 8),
-                    child: row,
+              ConstrainedBox(
+                constraints: BoxConstraints(minHeight: puzzle == null ? 52 : 0),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 6, right: 56),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (puzzle != null) _PuzzleStrip(puzzle: puzzle),
+                      if (notice != null) _PlayNotice(text: notice),
+                      if (puzzle == null)
+                        _SideStrip(
+                          face: shown(!bottomIsWhite),
+                          captured: takenBy(!bottomIsWhite),
+                          onSetTime: openClock,
+                        ),
+                    ],
                   ),
-          );
-        }
-
-        final viewport = c.maxHeight.isFinite ? c.maxHeight : 0.0;
-        final side = math.max(
-          0.0,
-          math.min(c.maxWidth, 720.0) - 24,
-        );
-        // Clocks use minHeight 112; reserve a little more so a flagged label
-        // does not overflow the fitted layout.
-        const clockReserve = 144.0;
-        final headerReserve = puzzle != null ? 120.0 : clockReserve;
-        final tailReserve = puzzle != null ? 0.0 : clockReserve;
-        final needed = headerReserve + 8 + side + (tailReserve == 0 ? 0 : 8 + tailReserve) + 8;
-        final overflows = needed > viewport;
-
-        final column = Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisAlignment: overflows || puzzle != null
-              ? MainAxisAlignment.start
-              : MainAxisAlignment.spaceBetween,
-          children: [
-            if (puzzle != null)
-              _PuzzleStrip(puzzle: puzzle)
-            else
-              PlayerClock(face: faceFor(!bottomIsWhite)),
-            const SizedBox(height: 8),
-            if (!overflows && puzzle != null)
-              Expanded(child: Center(child: board(side)))
-            else
-              Center(child: board(side)),
-            if (puzzle == null) ...[
-              const SizedBox(height: 8),
-              PlayerClock(face: faceFor(bottomIsWhite)),
+                ),
+              ),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, inner) {
+                    final side = math.max(
+                      0.0,
+                      math.min(inner.maxWidth, inner.maxHeight),
+                    );
+                    return Center(child: board(side));
+                  },
+                ),
+              ),
+              if (puzzle == null)
+                _SideStrip(
+                  face: shown(bottomIsWhite),
+                  captured: takenBy(bottomIsWhite),
+                  onSetTime: openClock,
+                ),
             ],
-          ],
-        );
-
-        return Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: overflows
-                ? SingleChildScrollView(
-                    physics: const ClampingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                    child: column,
-                  )
-                : SizedBox(
-                    height: viewport,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                      child: column,
-                    ),
-                  ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
+}
+
+BoardState? boardStateOf(GameSnapshot? snap) {
+  if (snap == null) return null;
+  return BoardUiMapper.fromSnapshot(snap).boardState;
+}
+
+/// One compact line for `error_recovery` or `setup_required`.
+///
+/// Same squares, or missing squares, are not phrased as "return the piece
+/// from X to X".
+String? _playNotice(BuildContext context, GameSnapshot? snap) {
+  if (snap == null) return null;
+  final state = boardStateOf(snap);
+  final gameState = snap.status.gameState.toLowerCase();
+  final recovery = state == BoardState.errorRecovery ||
+      gameState.contains('error_recovery');
+  final setup = state == BoardState.setupRequired ||
+      gameState.contains('setup_required');
+  if (!recovery && !setup) return null;
+  final copy = LauncherCopy.of(context);
+  if (!recovery) return copy.alignMarkedSquares;
+  final error = snap.status.errorState;
+  final invalid = error?.invalidPos?.trim().toLowerCase() ?? '';
+  final original = error?.originalPos?.trim().toLowerCase() ?? '';
+  if (invalid.isEmpty || original.isEmpty || invalid == original) {
+    return copy.alignMarkedSquares;
+  }
+  return recoveryInstruction(context.l10n, error);
+}
+
+class _PlayNotice extends StatelessWidget {
+  const _PlayNotice({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 22,
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(
+          text,
+          key: const ValueKey('error-instruction'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: AppPalette.recovery,
+                fontWeight: FontWeight.w700,
+              ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SideStrip extends StatefulWidget {
+  const _SideStrip({
+    required this.face,
+    required this.captured,
+    required this.onSetTime,
+  });
+
+  final ClockFace face;
+  final List<String> captured;
+  final VoidCallback onSetTime;
+
+  @override
+  State<_SideStrip> createState() => _SideStripState();
+}
+
+class _SideStripState extends State<_SideStrip>
+    with SingleTickerProviderStateMixin {
+  late final Ticker _ticker;
+  Duration _elapsed = Duration.zero;
+  Duration _anchor = Duration.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = createTicker(_onTick);
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(covariant _SideStrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.face != widget.face) {
+      _retarget(oldWidget.face);
+    }
+    _sync();
+  }
+
+  /// Heartbeats closer than 250 ms keep the local countdown. A larger gap
+  /// anchors to the current frame instead of restarting the ticker at zero.
+  void _retarget(ClockFace previous) {
+    final oldShown = _shownFor(previous);
+    final next = widget.face.remainingMs;
+    final sameRun = previous.white == widget.face.white &&
+        previous.ticking &&
+        widget.face.ticking &&
+        previous.state == widget.face.state;
+    if (sameRun &&
+        oldShown != null &&
+        next != null &&
+        (oldShown - next).abs() < 250) {
+      final correction = next - oldShown;
+      _anchor = _elapsed - Duration(milliseconds: correction);
+      return;
+    }
+    if (widget.face.ticking && _ticker.isActive) {
+      _anchor = _elapsed;
+      return;
+    }
+    _ticker.stop();
+    _elapsed = Duration.zero;
+    _anchor = Duration.zero;
+  }
+
+  void _sync() {
+    if (widget.face.ticking) {
+      if (!_ticker.isActive) {
+        _elapsed = Duration.zero;
+        _anchor = Duration.zero;
+        _ticker.start();
+      }
+    } else if (_ticker.isActive) {
+      _ticker.stop();
+    }
+  }
+
+  void _onTick(Duration elapsed) {
+    final before = _label(_shown());
+    _elapsed = elapsed;
+    final ms = _shown();
+    if (ms == 0) _ticker.stop();
+    if (_label(ms) != before && mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
+  }
+
+  int? _shown() => _shownFor(widget.face);
+
+  int? _shownFor(ClockFace face) {
+    final ms = face.remainingMs;
+    if (ms == null || !face.ticking) return ms;
+    final late = (_elapsed - _anchor).inMilliseconds;
+    return math.max(0, ms - late);
+  }
+
+  String _label(int? ms) => ms == null ? '' : formatClockMs(ms);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final face = widget.face;
+    final name = face.white ? l10n.clockWhite : l10n.clockBlack;
+    final ms = _shown();
+    final hasTime = ms != null;
+    final onMove = face.state == ClockState.onMove || face.state == ClockState.lowTime;
+    return SizedBox(
+      height: 36,
+      child: Row(
+        children: [
+          Container(
+            width: 12,
+            height: 12,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: face.white ? const Color(0xFFF4F1E8) : const Color(0xFF15171B),
+              border: Border.all(color: cs.outline),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(name, style: theme.textTheme.labelLarge),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              widget.captured.map(_capturedGlyph).where((g) => g.isNotEmpty).join(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 16, height: 1),
+            ),
+          ),
+          if (hasTime)
+            Container(
+              height: 24,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: cs.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                _label(ms),
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                  fontWeight: FontWeight.w700,
+                  height: 1,
+                  color: face.state == ClockState.lowTime ||
+                          face.state == ClockState.flagged
+                      ? cs.error
+                      : cs.onSurface,
+                ),
+              ),
+            )
+          else
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (onMove)
+                  Text(
+                    l10n.clockOnMove,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                IconButton(
+                  tooltip: l10n.newGameCustomTimeTitle,
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints.tightFor(width: 32, height: 32),
+                  onPressed: widget.onSetTime,
+                  icon: Icon(
+                    Icons.timer_outlined,
+                    size: 18,
+                    color: cs.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+String _capturedGlyph(String raw) {
+  final piece = raw.trim();
+  if (piece.isEmpty) return '';
+  return switch (piece[0]) {
+    'K' => '\u2654',
+    'Q' => '\u2655',
+    'R' => '\u2656',
+    'B' => '\u2657',
+    'N' => '\u2658',
+    'P' => '\u2659',
+    'k' => '\u265A',
+    'q' => '\u265B',
+    'r' => '\u265C',
+    'b' => '\u265D',
+    'n' => '\u265E',
+    'p' => '\u265F',
+    _ => piece[0],
+  };
 }
 
 class _Board extends ConsumerWidget {
@@ -1190,7 +1241,8 @@ class _Board extends ConsumerWidget {
     );
     void snack(String msg) {
       if (!context.mounted) return;
-      showAppSnackBar(context, msg, errorStyle: true);
+      final state = context.findAncestorStateOfType<_GameScreenState>();
+      state?._showErrorToast(msg);
     }
 
     return ClipRRect(
@@ -1201,6 +1253,9 @@ class _Board extends ConsumerWidget {
         child: RepaintBoundary(
           child: BoardView(
             state: board,
+            boardStyleRaw: ui.boardStyleRaw,
+            hintFrom: ui.hintFrom,
+            hintTo: ui.hintTo,
             onSquareTap: (_) => uiN.noteBoardSquareTap(),
             onPromotionSelect: (letter) {
               final pending = ref.read(gameUiNotifierProvider);
@@ -1208,13 +1263,17 @@ class _Board extends ConsumerWidget {
                 unawaited(uiN.completePromotion(letter, snack));
                 return;
               }
-              unawaited(runBoardCommandWithSnackBar(
-                context,
-                () => ref.read(boardSessionNotifierProvider.notifier).postPromotionChoice(
-                      letter,
-                      square: board.promotionSquare,
-                    ),
-              ));
+              final screen = context.findAncestorStateOfType<_GameScreenState>();
+              if (screen != null) {
+                unawaited(screen._runBoard(
+                  () => ref
+                      .read(boardSessionNotifierProvider.notifier)
+                      .postPromotionChoice(
+                        letter,
+                        square: board.promotionSquare,
+                      ),
+                ));
+              }
             },
             onVirtualMove: (from, to) {
               unawaited(uiN.acceptVirtualMove(from, to, session, snack));

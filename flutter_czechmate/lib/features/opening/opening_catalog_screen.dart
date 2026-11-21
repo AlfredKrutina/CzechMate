@@ -8,9 +8,20 @@ import 'opening_curriculum_unlock.dart';
 import 'opening_mode_picker.dart';
 import 'opening_progress_repository.dart';
 
+/// Opening catalog screen is a full-screen route.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include
+/// `OpeningCatalogScreen`, `createState`. The paired state is created by
+/// `createState` and disposed with the element.
 class OpeningCatalogScreen extends ConsumerStatefulWidget {
+  /// Creates a `OpeningCatalogScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const OpeningCatalogScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<OpeningCatalogScreen>`.
   @override
   ConsumerState<OpeningCatalogScreen> createState() =>
       _OpeningCatalogScreenState();
@@ -125,8 +136,8 @@ class _OpeningCatalogScreenState extends ConsumerState<OpeningCatalogScreen> {
         title: Text(line.nameForLocale(locale)),
         subtitle: Text(
           subtitle != null && subtitle.isNotEmpty
-              ? '$subtitle\nECO ${line.eco} · ${line.side} · ${cs ? 'obtížnost' : 'difficulty'} ${line.difficulty}'
-              : 'ECO ${line.eco} · ${line.side} · ${cs ? 'obtížnost' : 'difficulty'} ${line.difficulty}',
+              ? '$subtitle\nECO ${line.eco} · ${line.side.toLowerCase() == 'black' ? (cs ? 'Černé' : 'Black') : (cs ? 'Bílé' : 'White')} · ${cs ? 'obtížnost' : 'difficulty'} ${line.difficulty}'
+              : 'ECO ${line.eco} · ${line.side.toLowerCase() == 'black' ? (cs ? 'Černé' : 'Black') : (cs ? 'Bílé' : 'White')} · ${cs ? 'obtížnost' : 'difficulty'} ${line.difficulty}',
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
         ),

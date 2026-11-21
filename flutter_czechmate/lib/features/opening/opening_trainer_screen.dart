@@ -9,6 +9,7 @@ import '../../core/localization/context_l10n.dart';
 import '../../core/widgets/glass_snackbar.dart';
 import '../../core/models/game_status_models.dart';
 import '../../core/utils/board_setup_fen_steps.dart';
+import '../../core/utils/user_facing_error_message.dart';
 import '../connection/board_session_notifier.dart';
 import '../setup/board_setup_wizard_screen.dart';
 import 'opening_catalog_repository.dart';
@@ -20,7 +21,17 @@ import 'opening_progress_repository.dart';
 import 'opening_rationale.dart';
 import 'opening_walkthrough.dart';
 
+/// Opening trainer screen is a full-screen route.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include
+/// `OpeningTrainerScreen`, `isDrillLike`, `createState`. The paired state is
+/// created by `createState` and disposed with the element.
 class OpeningTrainerScreen extends ConsumerStatefulWidget {
+  /// Creates a `OpeningTrainerScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [lineId],
+  /// [mode], [opponentMode].
   const OpeningTrainerScreen({
     super.key,
     required this.lineId,
@@ -28,12 +39,27 @@ class OpeningTrainerScreen extends ConsumerStatefulWidget {
     this.opponentMode = 'physical',
   });
 
+  /// The line ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String lineId;
+  /// The mode.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String mode;
+  /// The opponent mode.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String opponentMode;
 
+  /// The is drill like.
+  ///
+  /// Returns `bool`.
   bool get isDrillLike => mode == 'drill' || mode == 'timed' || mode == 'mirror';
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<OpeningTrainerScreen>`.
   @override
   ConsumerState<OpeningTrainerScreen> createState() =>
       _OpeningTrainerScreenState();
@@ -165,7 +191,10 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
   }
 
   Future<void> _startLesson(OpeningLine line) async {
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
       await ref
           .read(boardSessionNotifierProvider.notifier)
@@ -203,7 +232,9 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
         showGlassSnackBar(context, msg);
       }
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) {
+        setState(() => _error = userFacingErrorSummary(context.l10n, e));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -412,8 +443,17 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
         _playerPly == 0 &&
         line?.rationale != null;
     final modeLabel = OpeningFeedbackL10n.modeLabel(locale, widget.mode);
-    final from = opening?.expectedFrom ?? '?';
-    final to = opening?.expectedTo ?? '?';
+    final squares = OpeningFeedbackL10n.moveSquares(
+      expectedFrom: opening?.expectedFrom,
+      expectedTo: opening?.expectedTo,
+      lineUci: line?.lineUci ?? const [],
+      playerPlyIndices: line?.playerPlyIndices ?? const [],
+      playerPlyIndex: _playerPly,
+      statusPly: opening?.plyIndex,
+      opponentTurn: isOpponentTurn,
+    );
+    final from = squares.from;
+    final to = squares.to;
     final instruction = OpeningFeedbackL10n.moveLabel(
       locale: locale,
       playerPlyIndex: _playerPly,
@@ -466,19 +506,67 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
       body: desktopFormDetailBody(
         Padding(
           padding: const EdgeInsets.all(16),
-          child: _error != null
-              ? Text(_error!, style: const TextStyle(color: Colors.redAccent))
-              : line == null
-                  ? const Center(child: CircularProgressIndicator())
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text('ECO ${line.eco} · ${line.side} · $modeLabel',
-                            style: Theme.of(context).textTheme.titleSmall),
+          child: line == null
+              ? (_error != null
+                  ? Center(
+                      child: Text(
+                        _error!,
+                        style: TextStyle(color: Theme.of(context).colorScheme.error),
+                      ),
+                    )
+                  : const Center(child: CircularProgressIndicator()))
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_error != null) ...[
+                      Material(
+                        color: Theme.of(context).colorScheme.errorContainer,
+                        borderRadius: BorderRadius.circular(10),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  _error!,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onErrorContainer,
+                                      ),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: _busy ? null : () => _startLesson(line),
+                                child: Text(
+                                  _isCs() ? 'Zkusit znovu' : 'Retry',
+                                ),
+                              ),
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                icon: const Icon(Icons.close, size: 18),
+                                onPressed: () => setState(() => _error = null),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    Text(
+                      'ECO ${line.eco} · ${line.side.toLowerCase() == 'black' ? (_isCs() ? 'Černé' : 'Black') : (_isCs() ? 'Bílé' : 'White')} · $modeLabel',
+                      style: Theme.of(context).textTheme.titleSmall,
+                    ),
                         OpeningLessonBoardPreview(
                           line: line,
-                          hintFrom: opening?.expectedFrom,
-                          hintTo: opening?.expectedTo,
+                          hintFrom: from.isEmpty ? null : from,
+                          hintTo: to.isEmpty ? null : to,
                           checkpointSquares: checkpointSquares,
                         ),
                         const SizedBox(height: 8),

@@ -263,23 +263,23 @@ void show_boot_animation_and_board(void);
 /** @brief Global UART mutex for clean output */
 SemaphoreHandle_t uart_mutex = NULL;
 
-/** @brief Handle pro LED task */
+/** @brief LED task handle */
 TaskHandle_t led_task_handle = NULL;
-/** @brief Handle pro Matrix task */
+/** @brief Matrix task handle */
 TaskHandle_t squares_task_handle = NULL;
-/** @brief Handle pro Button task */
+/** @brief Button task handle */
 TaskHandle_t button_task_handle = NULL;
-/** @brief Handle pro UART task */
+/** @brief UART task handle */
 TaskHandle_t uart_task_handle = NULL;
-/** @brief Handle pro Game task */
+/** @brief Game task handle */
 TaskHandle_t game_task_handle = NULL;
 /** @brief Legacy orphan tasks (logic in button_task); NULL unless re-enabled */
 TaskHandle_t reset_button_task_handle = NULL;
 TaskHandle_t promotion_button_task_handle = NULL;
-/** @brief Handle pro Test task */
+/** @brief Test task handle */
 TaskHandle_t test_task_handle = NULL;
 // TaskHandle_t matter_task_handle = NULL;  // DISABLED - Matter not needed
-/** @brief Handle pro Web Server task */
+/** @brief Web-server task handle */
 TaskHandle_t web_server_task_handle = NULL;
 /** @brief Handle pro HA Light task */
 TaskHandle_t ha_light_task_handle = NULL;
@@ -364,7 +364,7 @@ static int demo_moves_count =
  * @brief Initializes the main system components of the application
  *
  * This function initializes all system components required for operation
- * sach system. Creates mutexes, initializes the FreeRTOS chess component,
+ * chess system. Creates mutexes, initializes the FreeRTOS chess component,
  * starts timers and verifies the availability of all queues.
  *
  * @return ESP_OK on success, ESP_FAIL on error
@@ -821,7 +821,7 @@ static void init_console(void) {
  *
  * This function will create all FreeRTOS tasks necessary for the system to run.
  * Each task has its own priority and stack size. After creating the bag
- * the boot animation will be displayed and sach's game will be initialized.
+ * the boot animation will be displayed and the chess game will be initialized.
  *
  * @return ESP_OK on success, error code on failure
  *
@@ -831,7 +831,7 @@ static void init_console(void) {
  * - Matrix task: scan 8x8 matrix
  * - Button task: control of buttons
  * - UART task: communication via UART
- * - Game task: the logic of Sacha's game
+ * - Game task: the chess rules
  * - Test task: system testing (optional menuconfig)
  * - Web server task: WiFi + HTTP API for the app (browser page is not served)
  * (Animation task disabled — see DISABLED block in create_system_tasks.)
@@ -1152,7 +1152,7 @@ static void usb_console_keep_clock(void) {
  * a safe mode for errors.
  *
  * @details
- * The function is the steering wheel as the first one after starting the ESP32. Initializes Task Watchdog
+ * First function after reset. Initializes Task Watchdog
  * Timer, create all system tasks and start the main application loop.
  * Includes error handling and safe mode for initialization errors.
  *

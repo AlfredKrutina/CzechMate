@@ -1,6 +1,7 @@
 /**
  * @file web_ws.c
  * @brief WebSocket handler and snapshot broadcast (/ws).
+ * @details WebSocket /ws. Snapshot frames use the shared slab. A watchdog tick must not build JSON on the esp_timer stack; it only queues a rebuild.
  */
 
 #include "web_server_task.h"
@@ -24,6 +25,7 @@
 static const char *TAG = "WEB_WS";
 static uint32_t s_ws_drops;
 
+/** @brief Ws note drop. */
 static void ws_note_drop(void) {
   __atomic_fetch_add(&s_ws_drops, 1, __ATOMIC_RELAXED);
 }
@@ -39,6 +41,7 @@ static SemaphoreHandle_t s_ws_move_frame_mutex;
 #if CONFIG_HTTPD_WS_SUPPORT
 static esp_timer_handle_t ws_broadcast_timer = NULL;
 
+/** @brief Ws query token. */
 static bool ws_query_token(httpd_req_t *req, uint8_t out[BOARD_PAIR_TOKEN_LEN]) {
   char query[160];
   if (httpd_req_get_url_query_str(req, query, sizeof(query)) != ESP_OK) {
@@ -71,6 +74,7 @@ static bool ws_query_token(httpd_req_t *req, uint8_t out[BOARD_PAIR_TOKEN_LEN]) 
   return true;
 }
 
+/** @brief Ws send text. */
 static void ws_send_text(httpd_req_t *req, const char *msg) {
   httpd_ws_frame_t frame;
   memset(&frame, 0, sizeof(frame));
@@ -82,6 +86,7 @@ static void ws_send_text(httpd_req_t *req, const char *msg) {
   }
 }
 
+/** @brief Ws ack err. */
 static void ws_ack_err(httpd_req_t *req, const char *text, const char *code) {
   char cmd[40];
   uint32_t id = 0;
@@ -99,6 +104,7 @@ static void ws_ack_err(httpd_req_t *req, const char *text, const char *code) {
   ws_send_text(req, body);
 }
 
+/** @brief Json hex field. */
 static bool json_hex_field(const char *json, const char *key, uint8_t out[32]) {
   char pattern[24];
   snprintf(pattern, sizeof(pattern), "\"%s\"", key);
@@ -145,6 +151,7 @@ static struct {
 
 static int s_ws_clients;
 
+/** @brief Ws clients set. */
 static void ws_clients_set(int n) {
   if (n < 0) {
     n = 0;
@@ -153,6 +160,7 @@ static void ws_clients_set(int n) {
   cmd_wire_note_ws_session(n > 0);
 }
 
+/** @brief Ws remember token. */
 static void ws_remember_token(int fd, const uint8_t token[BOARD_PAIR_TOKEN_LEN]) {
   int free_slot = -1;
   for (int i = 0; i < 8; i++) {
@@ -172,6 +180,7 @@ static void ws_remember_token(int fd, const uint8_t token[BOARD_PAIR_TOKEN_LEN])
   memcpy(s_ws_token[free_slot].token, token, BOARD_PAIR_TOKEN_LEN);
 }
 
+/** @brief Ws recall token. */
 static bool ws_recall_token(int fd, uint8_t out[BOARD_PAIR_TOKEN_LEN]) {
   for (int i = 0; i < 8; i++) {
     if (s_ws_token[i].used && s_ws_token[i].fd == fd) {
@@ -182,6 +191,7 @@ static bool ws_recall_token(int fd, uint8_t out[BOARD_PAIR_TOKEN_LEN]) {
   return false;
 }
 
+/** @brief Ws forget token. */
 static void ws_forget_token(int fd) {
   for (int i = 0; i < 8; i++) {
     if (s_ws_token[i].used && s_ws_token[i].fd == fd) {
@@ -197,6 +207,7 @@ esp_err_t web_ws_handler(httpd_req_t *req) {
      * Snapshot push does not require it. */
     uint8_t token[BOARD_PAIR_TOKEN_LEN];
     ws_clients_set(s_ws_clients + 1);
+    web_server_note_full_snapshot_needed();
     if (ws_query_token(req, token)) {
       int fd = httpd_req_to_sockfd(req);
       ws_remember_token(fd, token);
@@ -304,6 +315,7 @@ esp_err_t web_ws_handler(httpd_req_t *req) {
   return ESP_OK;
 }
 
+/** @brief Ws has clients. */
 static bool ws_has_clients(void) {
   if (web_server_get_httpd_handle() == NULL) {
     return false;
@@ -322,8 +334,9 @@ static bool ws_has_clients(void) {
   return false;
 }
 
-void ws_broadcast_prepared(size_t len) {
-  if (len == 0 || web_server_get_httpd_handle() == NULL ||
+/** @brief Ws broadcast frame. */
+static void ws_broadcast_frame(const uint8_t *data, size_t len) {
+  if (data == NULL || len == 0 || web_server_get_httpd_handle() == NULL ||
       !web_server_is_active()) {
     return;
   }
@@ -331,11 +344,8 @@ void ws_broadcast_prepared(size_t len) {
     return;
   }
   (void)web_server_task_wdt_reset_safe();
-  if (snapshot_buffer == NULL) {
-    return;
-  }
   httpd_ws_frame_t ws_pkt = {.type = HTTPD_WS_TYPE_TEXT,
-                             .payload = (uint8_t *)snapshot_buffer,
+                             .payload = (uint8_t *)data,
                              .len = len};
   size_t n = WS_MAX_CLIENT_FDS;
   int fds[WS_MAX_CLIENT_FDS];
@@ -371,6 +381,17 @@ void ws_broadcast_prepared(size_t len) {
            (unsigned)ws_count, (unsigned)len);
 }
 
+void ws_broadcast_bytes(const uint8_t *data, size_t len) {
+  ws_broadcast_frame(data, len);
+}
+
+void ws_broadcast_prepared(size_t len) {
+  if (snapshot_buffer == NULL) {
+    return;
+  }
+  ws_broadcast_frame((const uint8_t *)snapshot_buffer, len);
+}
+
 void ws_broadcast_snapshot(void) {
   size_t len = 0;
   if (build_snapshot_json(&len) != ESP_OK) {
@@ -381,6 +402,7 @@ void ws_broadcast_snapshot(void) {
   web_snapshot_buffer_release();
 }
 
+/** @brief Ws broadcast timer cb. */
 static void ws_broadcast_timer_cb(void *arg) {
   (void)arg;
   ESP_LOGD(TAG,

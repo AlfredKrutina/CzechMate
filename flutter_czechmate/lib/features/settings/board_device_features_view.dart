@@ -14,9 +14,20 @@ import '../../../core/models/status_models.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
 
+/// Board device features view.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include
+/// `BoardDeviceFeaturesView`, `createState`. The paired state is created by
+/// `createState` and disposed with the element.
 class BoardDeviceFeaturesView extends ConsumerStatefulWidget {
+  /// Creates a `BoardDeviceFeaturesView`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const BoardDeviceFeaturesView({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<BoardDeviceFeaturesView>`.
   @override
   ConsumerState<BoardDeviceFeaturesView> createState() =>
       _BoardDeviceFeaturesViewState();

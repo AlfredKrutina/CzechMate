@@ -7,17 +7,45 @@ const czechmateMfgCompanyId = 0x02E5;
 const czechmateMfgMagic = 0xC2;
 
 /// What the board is advertising. [unknown] means the scan response had no status byte.
-enum BoardAirStatus { unknown, idle, pairing, busy }
+enum BoardAirStatus {
+  /// Missing company id, short payload, or magic byte other than [czechmateMfgMagic].
+  unknown,
+
+  /// Status byte has neither the busy nor the pairing bit set.
+  idle,
+
+  /// Bit 0 of the status byte is set and bit 1 is clear.
+  pairing,
+
+  /// Bit 1 of the status byte is set. Wins over the pairing bit.
+  busy,
+}
 
 /// How discovery should treat a tap on a CZECHMATE advertisement.
 enum BoardJoin {
+  /// This remote id was saved before. Reconnect without a new pair.
   reconnectKnown,
+
+  /// Unknown board that is currently in pairing mode.
   pairNew,
+
+  /// Unknown board advertising idle. The user must enable pairing on the board.
   notInPairingMode,
+
+  /// Board advertises busy, whether or not it is a known device.
   occupied,
+
+  /// Status could not be read. The caller may still attempt a connection.
   tryConnect,
 }
 
+/// Reads the CZECHMATE manufacturer payload.
+///
+/// Requires company id [czechmateMfgCompanyId], at least two bytes, and
+/// magic [czechmateMfgMagic]. Byte 1 is the status: bit 1 (value 2) is busy,
+/// bit 0 (value 1) is pairing, and busy is tested first. Anything else is
+/// [BoardAirStatus.idle]. A missing or foreign payload is
+/// [BoardAirStatus.unknown]. Does not throw.
 BoardAirStatus boardAirStatusFromManufacturer(Map<int, List<int>> data) {
   final payload = data[czechmateMfgCompanyId];
   if (payload == null || payload.length < 2 || payload[0] != czechmateMfgMagic) {
@@ -29,6 +57,14 @@ BoardAirStatus boardAirStatusFromManufacturer(Map<int, List<int>> data) {
   return BoardAirStatus.idle;
 }
 
+/// Chooses the discovery action for one advertisement.
+///
+/// Busy always returns [BoardJoin.occupied], including a known device.
+/// Otherwise a [knownDevice] returns [BoardJoin.reconnectKnown] even when
+/// [air] is [BoardAirStatus.unknown]. An unknown idle board returns
+/// [BoardJoin.notInPairingMode], an unknown pairing board returns
+/// [BoardJoin.pairNew], and an unknown unreadable advert returns
+/// [BoardJoin.tryConnect].
 BoardJoin decideBoardJoin({
   required bool knownDevice,
   required BoardAirStatus air,
@@ -40,7 +76,12 @@ BoardJoin decideBoardJoin({
   return BoardJoin.tryConnect;
 }
 
-/// cmd_ack notify after a new bond: `{"code":"paired","api_token":"<64 hex>"}`.
+/// API token from a pair ack, or null.
+///
+/// Expects JSON `{"code":"paired","api_token":"<64 hex>"}`. The token must
+/// be exactly 64 hexadecimal characters after trimming. Wrong `code`, a
+/// non-string token, bad UTF-8, or non-object JSON returns null. Does not
+/// throw. The token is a secret; do not log the return value.
 String? commandTokenFromAck(List<int> raw) {
   try {
     final parsed = jsonDecode(utf8.decode(raw));

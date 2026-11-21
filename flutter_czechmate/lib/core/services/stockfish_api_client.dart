@@ -13,12 +13,16 @@ class StockfishBestMove {
     required this.to,
     this.evalPawns,
     this.text,
+    this.mate,
   });
 
   final String from;
   final String to;
   final double? evalPawns;
   final String? text;
+
+  /// Signed mate distance from the payload. Positive is `#N`, negative is `-#N`.
+  final int? mate;
 }
 
 class StockfishApiException implements Exception {
@@ -82,9 +86,10 @@ abstract final class StockfishJsonParsers {
     }
     final ev =
         _parseEval(dataObj) ?? _parseEval(obj) ?? _nestedResultEval(dataObj) ?? _nestedResultEval(obj);
-    return StockfishBestMove(
+    return _moveWithMateOrEval(
       from: f,
       to: t,
+      mate: dataObj['mate'] ?? obj['mate'],
       evalPawns: ev,
       text: dataObj['text'] as String?,
     );
@@ -108,12 +113,12 @@ abstract final class StockfishJsonParsers {
     if (split == null) {
       throw StockfishApiException('stockfish.online: invalid UCI "$uci"');
     }
-    final evalPawns = _doubleFrom(obj['evaluation']);
     final cont = obj['continuation'];
-    return StockfishBestMove(
+    return _moveWithMateOrEval(
       from: split.$1,
       to: split.$2,
-      evalPawns: evalPawns,
+      mate: obj['mate'],
+      evalPawns: _doubleFrom(obj['evaluation']),
       text: cont is String ? cont : null,
     );
   }
@@ -168,13 +173,63 @@ abstract final class StockfishJsonParsers {
     if (split == null) {
       throw StockfishApiException('lichess cloud-eval: bad first move "$firstMove"');
     }
-    final evalPawns =
-        _doubleFrom(first['cp']) != null ? _doubleFrom(first['cp'])! / 100.0 : null;
-    return StockfishBestMove(
+    final cp = _doubleFrom(first['cp']);
+    return _moveWithMateOrEval(
       from: split.$1,
       to: split.$2,
-      evalPawns: evalPawns,
-      text: null,
+      mate: first['mate'],
+      evalPawns: cp != null ? cp / 100.0 : null,
+    );
+  }
+
+  /// `#N` when [mate] is positive or zero, `-#N` when black/the defender mates.
+  static String mateText(int mate) {
+    final n = mate.abs();
+    return mate < 0 ? '-#$n' : '#$n';
+  }
+
+  /// Pawn-scale stand-in so callers that only read [StockfishBestMove.evalPawns]
+  /// keep a mate line. Mate in 1 is ±99, mate in 3 is ±97.
+  static double mateEvalPawns(int mate) {
+    final steps = mate.abs().clamp(0, 99);
+    final magnitude = (100 - steps).toDouble();
+    return mate < 0 ? -magnitude : magnitude;
+  }
+
+  static int? _intFrom(dynamic v) {
+    if (v == null) return null;
+    if (v is int) return v;
+    if (v is num) return v.toInt();
+    if (v is String) {
+      final t = v.trim();
+      if (t.isEmpty) return null;
+      return int.tryParse(t);
+    }
+    return null;
+  }
+
+  static StockfishBestMove _moveWithMateOrEval({
+    required String from,
+    required String to,
+    required dynamic mate,
+    double? evalPawns,
+    String? text,
+  }) {
+    final mateN = _intFrom(mate);
+    if (mateN == null) {
+      return StockfishBestMove(
+        from: from,
+        to: to,
+        evalPawns: evalPawns,
+        text: text,
+      );
+    }
+    return StockfishBestMove(
+      from: from,
+      to: to,
+      evalPawns: mateEvalPawns(mateN),
+      text: mateText(mateN),
+      mate: mateN,
     );
   }
 }

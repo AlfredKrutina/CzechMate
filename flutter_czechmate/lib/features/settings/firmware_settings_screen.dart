@@ -9,8 +9,15 @@ import 'widgets/firmware_update_section.dart';
 
 /// Firmware updates — full screen so the main Settings list stays flat.
 class FirmwareSettingsScreen extends ConsumerWidget {
+  /// Creates a `FirmwareSettingsScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const FirmwareSettingsScreen({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final snap = ref.watch(firmwareUpdateAvailabilityProvider);

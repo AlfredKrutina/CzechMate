@@ -1,6 +1,7 @@
 /**
  * @file uart_commands_table.h
  * @brief UART command registry (name → handler).
+ * @details Null-terminated table. The parser walks it from the UART task. Do not mutate the table at runtime.
  */
 
 #ifndef UART_COMMANDS_TABLE_H

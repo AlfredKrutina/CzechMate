@@ -1,6 +1,8 @@
 /**
  * @file game_cmd.h
  * @brief Tagged game command queued by game_submit.
+ *
+ * @details freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Tagged game command queued by game_submit.
  */
 #ifndef GAME_CMD_H
 #define GAME_CMD_H

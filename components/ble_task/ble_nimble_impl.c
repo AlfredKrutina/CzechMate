@@ -1,6 +1,7 @@
 /**
  * @file ble_nimble_impl.c
  * @brief NimBLE GATT — only compiles when CONFIG_BT_ENABLED.
+ * @details Runs on the NimBLE host task (stack CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE, 8192). GATT callbacks must not block on game_task. Pairing flags that cross the esp_timer and the host task are covered by s_pair_mux.
  */
 #include <inttypes.h>
 #include <stddef.h>
@@ -99,6 +100,7 @@ static bool s_net_notify_enabled = false;
 static bool s_cmd_ack_notify_enabled = false;
 static uint32_t s_ble_drops;
 
+/** @brief Ble note drop. */
 static void ble_note_drop(void) {
   __atomic_fetch_add(&s_ble_drops, 1, __ATOMIC_RELAXED);
 }
@@ -133,6 +135,10 @@ static bool s_pair_finish_ev_ready;
 /** This link was allowed only because the window was open. */
 static bool s_admit_unknown;
 static bool s_new_pair_done;
+/** Pulse stays up until the outcome is published, even after claim. */
+static bool s_pair_pulse;
+/** 0 = none, 1 = token issued, 2 = pairing failed. */
+static uint8_t s_pair_result;
 static char s_pending_pair_json[180];
 static bool s_pending_pair_json_ready;
 
@@ -157,9 +163,16 @@ static void ble_sanitize_cmd_token(const char *src, char *dst, size_t dst_cap) {
   dst[j] = '\0';
 }
 
-#ifndef BLE_CMD_ACK_JSON_MAX_LEN
-#define BLE_CMD_ACK_JSON_MAX_LEN 2048
-#endif
+size_t ble_task_cmd_ack_max_bytes(void) {
+  uint16_t mtu = 23;
+  if (s_conn_handle != BLE_HS_CONN_HANDLE_NONE) {
+    mtu = ble_att_mtu(s_conn_handle);
+  }
+  if (mtu < 23) {
+    mtu = 23;
+  }
+  return (size_t)mtu - 3U;
+}
 
 void ble_task_notify_cmd_ack_json(const char *json_utf8) {
   if (json_utf8 == NULL) {
@@ -171,10 +184,18 @@ void ble_task_notify_cmd_ack_json(const char *json_utf8) {
     return;
   }
   size_t len = strlen(json_utf8);
-  if (len > BLE_CMD_ACK_JSON_MAX_LEN) {
-    ESP_LOGW(TAG, "cmd_ack_json truncating %u to %u B",
-             (unsigned)len, (unsigned)BLE_CMD_ACK_JSON_MAX_LEN);
-    len = BLE_CMD_ACK_JSON_MAX_LEN;
+  size_t max_b = ble_task_cmd_ack_max_bytes();
+  static const char slim[] =
+      "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"truncated\"}";
+  if (len > max_b) {
+    ESP_LOGW(TAG, "cmd_ack_json %u B exceeds ATT payload %u", (unsigned)len,
+             (unsigned)max_b);
+    if (strlen(slim) <= max_b) {
+      json_utf8 = slim;
+      len = strlen(slim);
+    } else {
+      return;
+    }
   }
   struct os_mbuf *om = ble_hs_mbuf_from_flat(json_utf8, (uint16_t)len);
   if (om == NULL) {
@@ -290,6 +311,7 @@ void ble_task_notify_command_result(esp_err_t err, const char *json_body) {
   }
 }
 
+/** @brief Czechmate build network json. */
 static int czechmate_build_network_json(char *buf, size_t cap) {
   char sta_ip[16] = {0};
   char sta_ssid[33] = {0};
@@ -415,13 +437,16 @@ static int czechmate_gatt_access(uint16_t conn_handle, uint16_t attr_handle,
       if (n > 0) {
         os_mbuf_copydata(ctxt->om, 0, n, tmp);
       }
-      /* Raw firmware chunky: magic OB + idx/total + payload (nezapisovat do JSON bufferu). */
+      /* Raw firmware chunk: magic OB + idx/total + payload (do not copy it into the JSON command buffer). */
       if (n >= 7 && tmp[0] == 'O' && tmp[1] == 'B') {
         if (!ble_task_conn_is_encrypted()) {
           ESP_LOGW(TAG, "OTA BLE chunk rejected: link not encrypted");
           return BLE_ATT_ERR_INSUFFICIENT_AUTHOR;
         }
         esp_err_t derr = ota_update_ble_feed_chunk(tmp, n);
+        if (derr == ESP_ERR_TIMEOUT) {
+          return BLE_ATT_ERR_UNLIKELY;
+        }
         static const char ack_chunk_bad[] =
             "{\"cmd\":\"ota_ble_chunk\",\"ok\":false}";
         /*
@@ -500,6 +525,9 @@ static int czechmate_gatt_access(uint16_t conn_handle, uint16_t attr_handle,
       }
       esp_err_t derr =
           web_server_ble_command_dispatch(s_ble_cmd_copy, om_len);
+      if (derr == ESP_ERR_TIMEOUT) {
+        return BLE_ATT_ERR_UNLIKELY;
+      }
       cmd_wire_note_dispatch_result(derr);
       if (!web_server_ble_dispatch_custom_ack_was_sent()) {
         ble_task_notify_command_result(derr, s_ble_cmd_copy);
@@ -510,13 +538,21 @@ static int czechmate_gatt_access(uint16_t conn_handle, uint16_t attr_handle,
                  esp_err_to_name(derr), (unsigned)om_len);
         return 0;
       }
-      if (derr == ESP_ERR_INVALID_STATE) {
-        ESP_LOGW(TAG, "CMD blocked: %s", esp_err_to_name(derr));
+      /*
+       * ATT Insufficient Authorization (0x08) is only for a real SMP reject
+       * (needs_encryption ack already sent). iOS maps 0x08 to apple-code 8
+       * "Authorization is insufficient". Web-lock and other app rejects stay
+       * in cmd_ack and the write itself succeeds.
+       */
+      if (derr == ESP_ERR_INVALID_STATE &&
+          web_server_ble_dispatch_custom_ack_was_sent()) {
+        ESP_LOGW(TAG, "CMD blocked: encryption required");
         return BLE_ATT_ERR_INSUFFICIENT_AUTHOR;
       }
-      if (derr == ESP_ERR_NOT_ALLOWED) {
-        ESP_LOGW(TAG, "CMD not allowed: %s", esp_err_to_name(derr));
-        return BLE_ATT_ERR_INSUFFICIENT_AUTHOR;
+      if (derr == ESP_ERR_INVALID_STATE || derr == ESP_ERR_NOT_ALLOWED) {
+        ESP_LOGW(TAG, "CMD app reject %s — ATT OK, see cmd_ack",
+                 esp_err_to_name(derr));
+        return 0;
       }
       if (derr == ESP_ERR_NOT_FOUND) {
         ESP_LOGW(TAG, "CMD missing field");
@@ -576,6 +612,7 @@ static const struct ble_gatt_svc_def czechmate_svcs[] = {
     },
 };
 
+/** @brief Czechmate advertise. */
 static void czechmate_advertise(void) {
   struct ble_gap_adv_params adv_params;
   struct ble_hs_adv_fields fields;
@@ -670,6 +707,7 @@ static void czechmate_gap_restart_advertising(void) {
   czechmate_advertise();
 }
 
+/** @brief Peer has bond. */
 static bool peer_has_bond(const ble_addr_t *addr) {
   if (addr == NULL) {
     return false;
@@ -681,6 +719,7 @@ static bool peer_has_bond(const ble_addr_t *addr) {
   return ble_store_read_peer_sec(&key, &value) == 0;
 }
 
+/** @brief Discard admitted peer. */
 static void discard_admitted_peer(void) {
   if (!s_admit_unknown || s_new_pair_done ||
       s_conn_handle == BLE_HS_CONN_HANDLE_NONE) {
@@ -708,6 +747,7 @@ static void pair_window_cleanup(void) {
   czechmate_gap_restart_advertising();
 }
 
+/** @brief Pair expire timer cb. */
 static void pair_expire_timer_cb(void *arg) {
   (void)arg;
   if (!s_pair_window_open || s_pair_timer_gen != s_pair_window_gen ||
@@ -721,6 +761,7 @@ static void pair_expire_timer_cb(void *arg) {
   ble_npl_eventq_put(evq, &s_pair_expire_ev);
 }
 
+/** @brief Pair expire npl cb. */
 static void pair_expire_npl_cb(struct ble_npl_event *ev) {
   (void)ev;
   if (s_pair_timer_gen != s_pair_window_gen) {
@@ -730,9 +771,11 @@ static void pair_expire_npl_cb(struct ble_npl_event *ev) {
     return;
   }
   ESP_LOGI(TAG, "[STAGING] pairing window expired");
+  ble_task_publish_pairing_result(false);
   pair_window_cleanup();
 }
 
+/** @brief Pair window arm. */
 static void pair_window_arm(void) {
   if (s_pair_window_timer == NULL) {
     const esp_timer_create_args_t args = {
@@ -752,6 +795,8 @@ static void pair_window_arm(void) {
   s_pair_window_open = true;
   s_pair_window_gen++;
   s_pair_timer_gen = s_pair_window_gen;
+  s_pair_pulse = true;
+  s_pair_result = 0;
   taskEXIT_CRITICAL(&s_pair_mux);
   if (s_pair_window_timer != NULL) {
     (void)esp_timer_stop(s_pair_window_timer);
@@ -763,7 +808,29 @@ static void pair_window_arm(void) {
 
 bool ble_task_pairing_window_is_open(void) { return s_pair_window_open; }
 
-bool ble_task_pairing_pulse_wanted(void) { return s_pair_window_open; }
+bool ble_task_pairing_pulse_wanted(void) { return s_pair_pulse; }
+
+void ble_task_publish_pairing_result(bool success) {
+  taskENTER_CRITICAL(&s_pair_mux);
+  s_pair_result = success ? 1 : 2;
+  s_pair_pulse = false;
+  taskEXIT_CRITICAL(&s_pair_mux);
+}
+
+bool ble_task_take_pairing_result(bool *success) {
+  uint8_t result;
+  taskENTER_CRITICAL(&s_pair_mux);
+  result = s_pair_result;
+  s_pair_result = 0;
+  taskEXIT_CRITICAL(&s_pair_mux);
+  if (result == 0) {
+    return false;
+  }
+  if (success != NULL) {
+    *success = (result == 1);
+  }
+  return true;
+}
 
 bool ble_task_claim_pairing_success(void) {
   bool claimed = false;
@@ -777,6 +844,7 @@ bool ble_task_claim_pairing_success(void) {
   return claimed;
 }
 
+/** @brief Pair finish npl cb. */
 static void pair_finish_npl_cb(struct ble_npl_event *ev) {
   (void)ev;
   pair_window_cleanup();
@@ -794,11 +862,13 @@ void ble_task_finish_pairing_window(void) {
   ble_npl_eventq_put(evq, &s_pair_finish_ev);
 }
 
+/** @brief Czechmate pair npl cb. */
 static void czechmate_pair_npl_cb(struct ble_npl_event *ev) {
   (void)ev;
   if (s_pair_window_open) {
     if (ble_task_claim_pairing_success()) {
       ESP_LOGI(TAG, "[STAGING] pairing window cancelled");
+      ble_task_publish_pairing_result(false);
       pair_window_cleanup();
     }
     return;
@@ -822,6 +892,7 @@ void ble_task_request_pairing(void) {
   ble_npl_eventq_put(evq, &s_pair_npl_ev);
 }
 
+/** @brief Czechmate idle adv watchdog host. */
 static void czechmate_idle_adv_watchdog_host(void *param) {
   (void)param;
   if (s_conn_handle != BLE_HS_CONN_HANDLE_NONE) {
@@ -836,11 +907,13 @@ static void czechmate_idle_adv_watchdog_host(void *param) {
   czechmate_gap_restart_advertising();
 }
 
+/** @brief Czechmate idle adv watchdog npl cb. */
 static void czechmate_idle_adv_watchdog_npl_cb(struct ble_npl_event *ev) {
   (void)ev;
   czechmate_idle_adv_watchdog_host(NULL);
 }
 
+/** @brief Adv watchdog timer cb. */
 static void adv_watchdog_timer_cb(void *arg) {
   (void)arg;
   if (!ble_hs_synced()) {
@@ -858,6 +931,7 @@ static void adv_watchdog_timer_cb(void *arg) {
   ble_npl_eventq_put(evq, &s_idle_adv_watchdog_npl_ev);
 }
 
+/** @brief Czechmate start adv watchdog timer. */
 static void czechmate_start_adv_watchdog_timer(void) {
   if (s_adv_watchdog_timer != NULL) {
     return;
@@ -886,6 +960,7 @@ static void czechmate_start_adv_watchdog_timer(void) {
 }
 
 #if CONFIG_BT_NIMBLE_SECURITY_ENABLE
+/** @brief Smp allowed for link. */
 static bool smp_allowed_for_link(void) {
   if (s_conn_handle == BLE_HS_CONN_HANDLE_NONE) {
     return false;
@@ -897,6 +972,7 @@ static bool smp_allowed_for_link(void) {
   return s_pair_window_open;
 }
 
+/** @brief Czechmate security retry cb. */
 static void czechmate_security_retry_cb(struct ble_npl_event *ev) {
   (void)ev;
   if (!s_sec_retry_co_ready || s_conn_handle == BLE_HS_CONN_HANDLE_NONE) {
@@ -932,6 +1008,7 @@ static void czechmate_security_retry_cb(struct ble_npl_event *ev) {
 }
 #endif
 
+/** @brief Czechmate gap event. */
 static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
   (void)arg;
   ESP_LOGD(TAG, "[STAGING] GAP event type=%d", (int)event->type);
@@ -957,6 +1034,7 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
         return 0;
       }
       s_conn_handle = event->connect.conn_handle;
+      cmd_wire_on_ble_connect();
       s_admit_unknown = !known;
       s_new_pair_done = false;
       s_pending_pair_json_ready = false;
@@ -973,8 +1051,13 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
         if (!have && s_pair_window_open && ble_task_claim_pairing_success()) {
           have = board_pair_issue_for_peer(id->type, id->val, hex, sizeof(hex)) ==
                  ESP_OK;
+          ble_task_publish_pairing_result(have);
           pair_window_cleanup();
-          ESP_LOGI(TAG, "[STAGING] pairing: token issued for known bond");
+          if (have) {
+            ESP_LOGI(TAG, "[STAGING] pairing: token issued for known bond");
+          } else {
+            ESP_LOGW(TAG, "[STAGING] pairing: token issue failed for known bond");
+          }
         }
         if (have) {
           snprintf(s_pending_pair_json, sizeof(s_pending_pair_json),
@@ -1077,13 +1160,15 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
         discard_admitted_peer();
         return 0;
       }
-      s_new_pair_done = true;
+      bool issued = false;
       struct ble_gap_conn_desc done;
       memset(&done, 0, sizeof(done));
       if (ble_gap_conn_find(s_conn_handle, &done) == 0) {
         char hex[65];
         if (board_pair_issue_for_peer(done.peer_id_addr.type, done.peer_id_addr.val,
                                       hex, sizeof(hex)) == ESP_OK) {
+          issued = true;
+          s_new_pair_done = true;
           snprintf(s_pending_pair_json, sizeof(s_pending_pair_json),
                    "{\"channel\":\"cmd_ack\",\"ok\":true,\"code\":\"paired\","
                    "\"api_token\":\"%s\"}",
@@ -1098,14 +1183,22 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
           ESP_LOGW(TAG, "[STAGING] pairing: token issue failed");
         }
       }
+      /* Failure leaves s_new_pair_done clear so cleanup drops the partial bond. */
+      ble_task_publish_pairing_result(issued);
       pair_window_cleanup();
     } else if (s_admit_unknown && !s_new_pair_done &&
                event->pairing_complete.status != 0) {
-      struct ble_gap_conn_desc failed;
-      if (ble_gap_conn_find(event->pairing_complete.conn_handle, &failed) == 0) {
-        ble_store_util_delete_peer(&failed.peer_id_addr);
+      if (ble_task_claim_pairing_success()) {
+        ESP_LOGW(TAG, "[STAGING] pairing failed, partial bond removed");
+        ble_task_publish_pairing_result(false);
+        pair_window_cleanup();
+      } else {
+        struct ble_gap_conn_desc failed;
+        if (ble_gap_conn_find(event->pairing_complete.conn_handle, &failed) == 0) {
+          ble_store_util_delete_peer(&failed.peer_id_addr);
+        }
+        ESP_LOGW(TAG, "[STAGING] pairing failed, partial bond removed");
       }
-      ESP_LOGW(TAG, "[STAGING] pairing failed, partial bond removed");
     }
     return 0;
   case BLE_GAP_EVENT_REPEAT_PAIRING: {
@@ -1163,6 +1256,18 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
     /* Release ongoing BLE OTA stream — otherwise hang s_ble_ota_rx + s_ota_sem. */
     ota_update_ble_on_disconnect();
     ble_note_drop();
+    if (s_admit_unknown && !s_new_pair_done) {
+      ble_store_util_delete_peer(&event->disconnect.conn.peer_id_addr);
+      if (ble_addr_cmp(&event->disconnect.conn.peer_id_addr,
+                       &event->disconnect.conn.peer_ota_addr) != 0) {
+        ble_store_util_delete_peer(&event->disconnect.conn.peer_ota_addr);
+      }
+      if (ble_task_claim_pairing_success()) {
+        ESP_LOGW(TAG, "[STAGING] pairing: disconnect before token, window closed");
+        ble_task_publish_pairing_result(false);
+        pair_window_cleanup();
+      }
+    }
     s_conn_handle = BLE_HS_CONN_HANDLE_NONE;
     s_admit_unknown = false;
     s_new_pair_done = false;
@@ -1195,6 +1300,7 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
       ESP_LOGI(TAG, "snapshot notify=%d", (int)s_snap_notify_enabled);
       if (s_snap_notify_enabled) {
         transport_policy_log_realtime_path_ble();
+        web_server_note_full_snapshot_needed();
         czechmate_on_game_state_changed();
       }
     }
@@ -1261,6 +1367,7 @@ static void czechmate_gatt_register_before_host_start(void) {
 /** Pairing starts only from the triple-click gesture. */
 void ble_task_pair_after_first_flash(void) {}
 
+/** @brief Ble on sync. */
 static void ble_on_sync(void) {
   ESP_LOGI(TAG,
            "ble_on_sync: ATT done — snap=%u cmd=%u net=%u ack=%u, start advertising",
@@ -1270,6 +1377,7 @@ static void ble_on_sync(void) {
   czechmate_start_adv_watchdog_timer();
 }
 
+/** @brief Ble host task. */
 static void ble_host_task(void *param) {
   (void)param;
   ESP_LOGD(
@@ -1287,6 +1395,7 @@ void ble_nimble_stack_init(void) {
   ESP_LOGD(TAG,
            "[STAGING] ble_nimble_stack_init: nimble_port_init + freertos host");
   ESP_ERROR_CHECK(nimble_port_init());
+  ble_att_set_preferred_mtu(247);
   ble_hs_cfg.store_status_cb = ble_store_util_status_rr;
 #if CONFIG_BT_NIMBLE_SECURITY_ENABLE
   if (!s_sec_retry_co_ready) {
@@ -1540,11 +1649,17 @@ void ble_task_notify_command_result(esp_err_t err, const char *json_body) {
 }
 
 void ble_task_notify_cmd_ack_json(const char *json_utf8) { (void)json_utf8; }
+size_t ble_task_cmd_ack_max_bytes(void) { return 20; }
 
 void ble_task_request_pairing(void) {}
 void ble_task_pair_after_first_flash(void) {}
 bool ble_task_pairing_window_is_open(void) { return false; }
 bool ble_task_pairing_pulse_wanted(void) { return false; }
+void ble_task_publish_pairing_result(bool success) { (void)success; }
+bool ble_task_take_pairing_result(bool *success) {
+  (void)success;
+  return false;
+}
 bool ble_task_claim_pairing_success(void) { return false; }
 void ble_task_finish_pairing_window(void) {}
 

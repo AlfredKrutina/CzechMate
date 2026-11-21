@@ -7,7 +7,7 @@
 
 PROJECT_NAME           = "CZECHMATE"
 PROJECT_NUMBER         = "1.8.0"
-PROJECT_BRIEF          = "CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md"
+PROJECT_BRIEF          = "CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded."
 PROJECT_LOGO           = 
 OUTPUT_DIRECTORY       = doxygen
 CREATE_SUBDIRS         = NO
@@ -124,6 +124,11 @@ WARN_LOGFILE           = doxygen/doxygen_warnings.log
 
 INPUT                  = main \
                          components \
+                         docs/PROTOCOL.md \
+                         docs/FIRMWARE_ARCHITECTURE.md \
+                         docs/FLUTTER_ARCHITECTURE.md \
+                         docs/CODE_AUDIT_BUGS.md \
+                         docs/README.md \
                          CMakeLists.txt \
                          README.md
 INPUT_ENCODING         = UTF-8
@@ -136,6 +141,8 @@ FILE_PATTERNS          = *.c \
 RECURSIVE              = YES
 EXCLUDE                = build \
                          managed_components \
+                         third_party \
+                         kos \
                          .git \
                          doxygen \
                          *.bak \
@@ -145,7 +152,10 @@ EXCLUDE                = build \
                          *.final
 EXCLUDE_SYMLINKS       = NO
 EXCLUDE_PATTERNS       = */build/* \
+                         */build*/* \
                          */managed_components/* \
+                         */third_party/* \
+                         */kos/* \
                          */test/* \
                          */tests/* \
                          */doxygen/*

@@ -9,27 +9,59 @@ import '../../core/services/coach_llm_clients.dart';
 import '../../core/services/prefs_repository.dart';
 import 'ai_coach_endpoint.dart';
 
+/// Ai coach gateway result.
+///
+/// Public operations include `AiCoachGatewayResult.cloud`,
+/// `AiCoachGatewayResult.offline`.
 class AiCoachGatewayResult {
+  /// Creates `AiCoachGatewayResult` with `AiCoachGatewayResult.cloud`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [text],
+  /// [providerId], [label].
   const AiCoachGatewayResult.cloud(
     this.text, {
     this.providerId,
     this.label,
   }) : offline = false;
 
+  /// Creates `AiCoachGatewayResult` with `AiCoachGatewayResult.offline`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [text].
   const AiCoachGatewayResult.offline(this.text)
       : offline = true,
         providerId = null,
         label = null;
 
+  /// The text.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String text;
+  /// The offline.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool offline;
+  /// The provider ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `CoachAiProviderId?`.
   final CoachAiProviderId? providerId;
+  /// The label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? label;
 }
 
 /// Tries env-configured Anthropic or an OpenAI-compatible base, then the
 /// existing prefs chain (OpenAI, Gemini, Groq, xAI, Azure, Ollama).
 abstract final class AiCoachGateway {
+  /// Completes.
+  ///
+  /// Takes [prefs], [systemPrompt], [priorTurns], [latestUserMessage]. Returns
+  /// `Future<AiCoachGatewayResult>`. Asynchronous. Some failures are caught inside
+  /// the method; others propagate to the caller. Returns immediately when
+  /// `result.isOffline`.
   static Future<AiCoachGatewayResult> complete({
     required PrefsRepository prefs,
     required String systemPrompt,
@@ -62,6 +94,11 @@ abstract final class AiCoachGateway {
     return AiCoachGatewayResult.cloud(result.text, providerId: result.providerId);
   }
 
+  /// Dispatches.
+  ///
+  /// Takes [endpoint], [systemPrompt], [dialog]. Returns `Future<String>`.
+  /// Asynchronous. The future completes when the work finishes, and uncaught errors
+  /// propagate to the caller.
   static Future<String> dispatch(
     AiCoachEndpoint endpoint, {
     required String systemPrompt,

@@ -9,9 +9,22 @@ import '../../core/utils/board_http_base_url.dart';
 import '../../core/utils/user_facing_error_message.dart';
 import '../../core/widgets/glass_snackbar.dart';
 
+/// Settings factory page is a page in the settings or connection flow.
+///
+/// Extends `ConsumerWidget`. Public operations include `SettingsFactoryPage`,
+/// `build`. Flutter rebuilds it when the configuration or a watched provider
+/// changes.
 class SettingsFactoryPage extends ConsumerWidget {
+  /// Creates a `SettingsFactoryPage`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const SettingsFactoryPage({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change. Checks `mounted` before touching the element across
+  /// an async gap. Changes the navigator stack.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(prefsRepositoryProvider);

@@ -1,6 +1,7 @@
 /**
  * @file button_gesture.h
  * @brief One-button gesture decoder for the V2 hall PCB (GPIO23).
+ * @details Active only when CONFIG_CHESS_GESTURE_BUTTON is set. button_gesture_poll() is non-blocking and belongs to the button task.
  *
  * The reed image keeps GPIO15 reset behaviour. This decoder is idle unless
  * CONFIG_CHESS_GESTURE_BUTTON is set.
@@ -27,7 +28,17 @@ typedef enum {
   GESTURE_DEMO           ///< Four short clicks: animation show
 } gesture_event_t;
 
+/**
+ * @brief Create the gesture queue and prepare the button GPIO.
+ * @note Call once from the button task before poll. Must not block.
+ * Idle when CONFIG_CHESS_GESTURE_BUTTON is off.
+ */
 void button_gesture_init(void);
+/**
+ * @brief Advance the gesture state machine.
+ * @note Button task only. Non-blocking. Emits at most one event per call
+ * into the queue from button_gesture_queue().
+ */
 void button_gesture_poll(void);
 
 /** Stable, debounced level. True while the gesture button is held. */

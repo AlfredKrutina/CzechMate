@@ -2,6 +2,11 @@ import '../../l10n/app_localizations.dart';
 
 /// Parity `BundledPuzzleCatalog.swift`.
 class BundledPuzzleItem {
+  /// Creates a `BundledPuzzleItem`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [id], [title],
+  /// [subtitle], [fen], [themes], [solution].
   const BundledPuzzleItem({
     required this.id,
     required this.title,
@@ -11,15 +16,33 @@ class BundledPuzzleItem {
     this.solution = const [],
   });
 
+  /// The ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String id;
+  /// The title.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String title;
+  /// The subtitle.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String subtitle;
+  /// The FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String fen;
+  /// The themes.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> themes;
   /// UCI pulls reference line (empty = just sandbox without auto-check).
   final List<String> solution;
 }
 
+/// The bundled puzzle catalog.
+///
+/// Compile-time constant.
 const bundledPuzzleCatalog = <BundledPuzzleItem>[
   BundledPuzzleItem(
     id: 'mate_qg8',
@@ -69,7 +92,14 @@ const bundledPuzzleCatalog = <BundledPuzzleItem>[
   ),
 ];
 
+/// Extension `BundledPuzzleItemL10n`.
+///
+/// Adds behavior to `BundledPuzzleItem`. Public operations include
+/// `localizedTitle`, `localizedSubtitle`.
 extension BundledPuzzleItemL10n on BundledPuzzleItem {
+  /// Localizeds title.
+  ///
+  /// Takes [l]. Returns `String`.
   String localizedTitle(AppLocalizations l) {
     switch (id) {
       case 'mate_qg8':
@@ -89,6 +119,9 @@ extension BundledPuzzleItemL10n on BundledPuzzleItem {
     }
   }
 
+  /// Localizeds subtitle.
+  ///
+  /// Takes [l]. Returns `String`.
   String localizedSubtitle(AppLocalizations l) {
     switch (id) {
       case 'mate_qg8':

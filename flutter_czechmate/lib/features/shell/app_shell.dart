@@ -24,8 +24,12 @@ import 'status_pill.dart';
 
 /// Three tabs (Play, Train, Board) with the dynamic pill on every one.
 class AppShell extends ConsumerStatefulWidget {
+  /// Creates a `AppShell`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const AppShell({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
 }
@@ -95,20 +99,20 @@ class _AppShellState extends ConsumerState<AppShell> with WidgetsBindingObserver
   }
 
   Widget _framed(Widget child) {
-    return Column(
+    return Stack(
       children: [
-        const SafeArea(
-          bottom: false,
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(12, 4, 12, 4),
-            child: DynamicStatusPill(),
-          ),
+        Positioned.fill(
+          child: child,
         ),
-        Expanded(
-          child: MediaQuery.removePadding(
-            context: context,
-            removeTop: true,
-            child: child,
+        const Positioned(
+          top: 0,
+          right: 0,
+          child: SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(12, 4, 8, 0),
+              child: DynamicStatusPill(),
+            ),
           ),
         ),
       ],

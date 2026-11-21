@@ -1,3 +1,10 @@
+/**
+ * @file power_guard.c
+ * @brief NVS-backed brownout streak for the LED brightness cap.
+ * @details Call power_guard_on_boot() once, before tasks that read the cap.
+ * A failed nvs_flash_init() leaves the cap off and is not retried this boot.
+ * No mutex: writers run only inside that boot call.
+ */
 #include "power_guard.h"
 
 #include "esp_log.h"
@@ -19,6 +26,7 @@ static uint8_t s_half;
 static uint16_t s_total;
 static bool s_noted;
 
+/** @brief Load the brownout counters from NVS. */
 static void power_guard_load(void) {
   nvs_handle_t h;
   if (nvs_open(PWR_GUARD_NS, NVS_READONLY, &h) != ESP_OK) {
@@ -42,6 +50,7 @@ static void power_guard_load(void) {
   s_total = total;
 }
 
+/** @brief Store the brownout counters in NVS. */
 static void power_guard_save(void) {
   nvs_handle_t h;
   if (nvs_open(PWR_GUARD_NS, NVS_READWRITE, &h) != ESP_OK) {

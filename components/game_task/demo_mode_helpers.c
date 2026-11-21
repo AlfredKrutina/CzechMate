@@ -9,6 +9,8 @@
  * - Highlight clearing
  *
  * These functions will be integrated into game_task.c
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Demo Mode Helper Functions for ESP32-C6 Chess System
  */
 
 #include "game_task.h"

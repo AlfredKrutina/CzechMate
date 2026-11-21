@@ -8,6 +8,9 @@ import 'board_ui_state.dart';
 
 /// Pure mapping from a board snapshot onto [BoardUiState].
 abstract final class BoardUiMapper {
+  /// Froms snapshot.
+  ///
+  /// Takes [snapshot], [false], [evaluation]. Returns `BoardUiState`.
   static BoardUiState fromSnapshot(
     GameSnapshot snapshot, {
     bool flipped = false,
@@ -63,7 +66,11 @@ abstract final class BoardUiMapper {
   static String _fen(GameStatus status, List<List<String>>? board) {
     final real = status.fen?.trim();
     if (real != null && real.isNotEmpty) return real;
-    if (board == null) return '';
+    if (board == null ||
+        board.length != 8 ||
+        board.any((row) => row.length != 8)) {
+      return '';
+    }
     return fenFromSnapshot(
       GameSnapshot(
         board: board,

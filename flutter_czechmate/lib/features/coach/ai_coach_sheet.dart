@@ -7,6 +7,7 @@ import 'ai_coach_context.dart';
 import 'ai_coach_prompt.dart';
 import 'coach_chat_notifier.dart';
 import 'coach_chat_panel.dart';
+import 'coach_level_selector.dart';
 
 /// Glass chat sheet for a game, analysis, or a trainer.
 Future<void> showAiCoachChatSheet(
@@ -45,9 +46,20 @@ Future<void> showAiCoachChatSheet(
   ).whenComplete(notifier.unlockLiveContext);
 }
 
+/// Ai coach chat sheet is a modal sheet.
+///
+/// Extends `ConsumerWidget`. Public operations include `AiCoachChatSheet`, `build`.
+/// Flutter rebuilds it when the configuration or a watched provider changes.
 class AiCoachChatSheet extends ConsumerWidget {
+  /// Creates a `AiCoachChatSheet`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const AiCoachChatSheet({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -73,9 +85,20 @@ class AiCoachChatSheet extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Text(
-              l10n.coachScreenTitle,
-              style: Theme.of(context).textTheme.titleMedium,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.coachScreenTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.settingsCoachAiTitle,
+                  onPressed: () => showCoachChatSettingsSheet(context),
+                  icon: const Icon(Icons.settings_outlined),
+                ),
+              ],
             ),
             const SizedBox(height: 10),
             AiCoachQuickChipBar(
@@ -99,7 +122,17 @@ class AiCoachChatSheet extends ConsumerWidget {
   }
 }
 
+/// Ai coach quick chip bar.
+///
+/// Extends `StatelessWidget`. Public operations include `AiCoachQuickChipBar`,
+/// `build`. Flutter rebuilds it when the configuration or a watched provider
+/// changes.
 class AiCoachQuickChipBar extends StatelessWidget {
+  /// Creates a `AiCoachQuickChipBar`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key],
+  /// [languageCode], [onSelected], [enabled].
   const AiCoachQuickChipBar({
     super.key,
     required this.languageCode,
@@ -107,10 +140,23 @@ class AiCoachQuickChipBar extends StatelessWidget {
     this.enabled = true,
   });
 
+  /// The language code.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String languageCode;
+  /// The on selected.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ValueChanged<AiCoachQuickChip>`.
   final ValueChanged<AiCoachQuickChip> onSelected;
+  /// The enabled.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool enabled;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(

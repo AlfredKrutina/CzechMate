@@ -4,6 +4,11 @@ import '../../core/analysis/move_evaluation.dart';
 
 /// Simple evaluation line graph (white perspective) — Swift `Chart` replacement.
 class EvalLineChart extends StatelessWidget {
+  /// Creates a `EvalLineChart`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [points],
+  /// [height], [accentColor], [plotBackgroundColor], [axisColor].
   const EvalLineChart({
     super.key,
     required this.points,
@@ -13,7 +18,13 @@ class EvalLineChart extends StatelessWidget {
     this.axisColor,
   });
 
+  /// Pointses.
+  ///
+  /// Returns `List<({int moveIndex, double eval, MoveGrade? grade})>`.
   final List<({int moveIndex, double eval, MoveGrade? grade})> points;
+  /// The height.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double height;
   /// When set (e.g. export), overrides theme primary for the main line.
   final Color? accentColor;
@@ -22,6 +33,9 @@ class EvalLineChart extends StatelessWidget {
   /// Horizontal axis at y=0 and label tint.
   final Color? axisColor;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`. Returns immediately when `points.isEmpty`.
   @override
   Widget build(BuildContext context) {
     if (points.isEmpty) return SizedBox(height: height);

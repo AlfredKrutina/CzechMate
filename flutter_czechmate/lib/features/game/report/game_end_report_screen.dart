@@ -66,9 +66,20 @@ int? _exportLayoutThumbIndex(GameExportOptions o) {
   return null;
 }
 
+/// Game end report screen is a full-screen route.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include
+/// `GameEndReportScreen`, `createState`. The paired state is created by
+/// `createState` and disposed with the element.
 class GameEndReportScreen extends ConsumerStatefulWidget {
+  /// Creates a `GameEndReportScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const GameEndReportScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<GameEndReportScreen>`.
   @override
   ConsumerState<GameEndReportScreen> createState() =>
       _GameEndReportScreenState();
@@ -346,6 +357,18 @@ class _GameEndReportScreenState extends ConsumerState<GameEndReportScreen> {
       legendWhite: l10n.colorWhite,
       legendBlack: l10n.colorBlack,
       noTimingCaption: l10n.reportTimingUnavailable,
+      openingLine: shareOpeningLine(
+        snapshot,
+        czech: Localizations.localeOf(context).languageCode == 'cs',
+        unknown: l10n.shareStudioOpeningUnknown,
+      ),
+      dateLabel: shareDateLabel(snapshot.timestamp),
+      highlightFrom: snapshot.history.moves.isEmpty
+          ? null
+          : snapshot.history.moves.last.from,
+      highlightTo: snapshot.history.moves.isEmpty
+          ? null
+          : snapshot.history.moves.last.to,
     );
   }
 

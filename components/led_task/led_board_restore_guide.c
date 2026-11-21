@@ -1,6 +1,7 @@
 /**
  * @file led_board_restore_guide.c
  * @brief Per-piece setup glow. The LED task breathes the targets.
+ * @details LED-task only. The stored plan is private. Do not call from the Hall scan task except through the public apply/clear API.
  */
 
 #include "led_board_restore_guide.h"
@@ -15,7 +16,7 @@
 #define EXTRA_G 36U
 #define EXTRA_B 48U
 
-/* HOME squares only. White barely moves; black swings more. Never black. */
+/* HOME and EXTRA breathe. White and extra barely move; black swings more. */
 #define GUIDE_BREATHE_PERIOD_MS 2400U
 #define GUIDE_BREATHE_JITTER_MS 480U
 #define GUIDE_WHITE_FLOOR 217U /* ~85% */
@@ -34,20 +35,24 @@ static uint64_t s_mask;
 static bool s_need_push;
 static uint32_t s_pushed_gen;
 
+/** @brief Square to led. */
 static uint8_t square_to_led(uint8_t sq) {
   return chess_pos_to_led_index((uint8_t)(sq / 8u), (uint8_t)(sq % 8u));
 }
 
+/** @brief Guide hash. */
 static uint32_t guide_hash(uint8_t sq) {
   return (uint32_t)sq * 37U + ((uint32_t)sq >> 3) * 11U;
 }
 
+/** @brief Guide period ms. */
 static uint16_t guide_period_ms(uint8_t sq) {
   uint32_t span = GUIDE_BREATHE_JITTER_MS;
   uint32_t base = GUIDE_BREATHE_PERIOD_MS - span / 2U;
   return (uint16_t)(base + (guide_hash(sq) % (span + 1U)));
 }
 
+/** @brief Guide phase ms. */
 static uint16_t guide_phase_ms(uint8_t sq, uint16_t period) {
   if (period == 0U) {
     return 0U;
@@ -55,6 +60,7 @@ static uint16_t guide_phase_ms(uint8_t sq, uint16_t period) {
   return (uint16_t)(guide_hash(sq) % period);
 }
 
+/** @brief Color for piece. */
 static guide_rgb_t color_for_piece(uint8_t type, uint8_t color) {
   /* Hue stays saturated. The fourth number is that color's own brightness. */
   static const guide_rgb_t white_pieces[7] = {
@@ -92,6 +98,7 @@ static void scale_rgb(guide_rgb_t src, uint8_t level, uint8_t *r, uint8_t *g,
   *b = (uint8_t)(((uint16_t)src.b * level) / 255U);
 }
 
+/** @brief Push plan. */
 static void push_plan(void) {
   uint8_t i;
   s_mask = 0;
@@ -119,10 +126,13 @@ static void push_plan(void) {
     }
     scale_rgb(rgb, level, &r, &g, &b);
     s_mask |= (uint64_t)1 << led;
-    if (mark->role == LED_RESTORE_MARK_HOME) {
+    if (mark->role == LED_RESTORE_MARK_HOME ||
+        mark->role == LED_RESTORE_MARK_EXTRA) {
       uint16_t period = guide_period_ms(mark->square);
-      uint8_t floor =
-          (mark->color == 2U) ? GUIDE_BLACK_FLOOR : GUIDE_WHITE_FLOOR;
+      uint8_t floor = GUIDE_WHITE_FLOOR;
+      if (mark->role == LED_RESTORE_MARK_HOME && mark->color == 2U) {
+        floor = GUIDE_BLACK_FLOOR;
+      }
       led_target_set_breathe_sq(led, r, g, b, floor, period,
                                 guide_phase_ms(mark->square, period),
                                 GUIDE_FADE_MS);

@@ -66,7 +66,7 @@ typedef enum {
 } led_layer_t;
 
 /**
- * @brief Blending modes pro LED vrstvy
+ * @brief How two LED layers combine
  */
 typedef enum {
     BLEND_REPLACE = 0,    ///< Nahrad spodni vrstvy (alpha = 1.0)
@@ -78,11 +78,11 @@ typedef enum {
 } blend_mode_t;
 
 // ============================================================================
-// KONFIGURACNI STRUKTURY
+// Configuration structures
 // ============================================================================
 
 /**
- * @brief Konfigurace LED manageru
+ * @brief LED state-manager configuration
  */
 typedef struct {
     uint8_t max_brightness;             ///< Maximalni jas (0-255)
@@ -309,7 +309,7 @@ esp_err_t led_state_set_layer_alpha(led_layer_t layer, uint8_t alpha);
 esp_err_t led_state_compose(void);
 
 /**
- * @brief Aplikuj blending mezi dvema pixely
+ * @brief Blend two pixels
  * 
  * @param bottom Spodni pixel
  * @param top Vrchni pixel
@@ -410,12 +410,12 @@ esp_err_t led_state_apply_brightness(led_layer_t layer, uint8_t brightness);
 // ============================================================================
 
 /**
- * @brief Vypis stav LED manageru
+ * @brief Print LED-manager status
  */
 void led_state_print_status(void);
 
 /**
- * @brief Vypis stav vrstvy
+ * @brief Print one layer's status
  * 
  * @param layer Vrstva
  */

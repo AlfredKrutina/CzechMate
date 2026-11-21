@@ -11,8 +11,15 @@ import '../connection/board_session_state.dart';
 
 /// Keeps Live Activity in sync with [boardSessionNotifierProvider].
 class LiveActivitySessionListener extends ConsumerWidget {
+  /// Creates a `LiveActivitySessionListener`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const LiveActivitySessionListener({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Listens to a provider for the
+  /// lifetime of this object.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(boardSessionNotifierProvider, (previous, next) {

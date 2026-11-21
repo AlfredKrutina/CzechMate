@@ -5,7 +5,15 @@ import 'package:flutter/services.dart';
 import 'opening_common_mistake.dart';
 import 'opening_rationale.dart';
 
+/// Opening curriculum.
+///
+/// Public operations include `OpeningCurriculum`, `OpeningCurriculum.fromJson`.
 class OpeningCurriculum {
+  /// Creates a `OpeningCurriculum`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [id], [nameCs],
+  /// [nameEn], [lineIds].
   const OpeningCurriculum({
     required this.id,
     required this.nameCs,
@@ -13,11 +21,27 @@ class OpeningCurriculum {
     required this.lineIds,
   });
 
+  /// The ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String id;
+  /// The name cs.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String nameCs;
+  /// The name en.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String nameEn;
+  /// The line ids.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> lineIds;
 
+  /// Creates `OpeningCurriculum` with `OpeningCurriculum.fromJson`.
+  ///
+  /// Factory constructor. It may return a cached instance or a subtype. Takes
+  /// [json].
   factory OpeningCurriculum.fromJson(Map<String, dynamic> json) {
     final name = json['name'] as Map<String, dynamic>? ?? {};
     return OpeningCurriculum(
@@ -29,7 +53,17 @@ class OpeningCurriculum {
   }
 }
 
+/// Opening line.
+///
+/// Public operations include `OpeningLine`, `nameForLocale`, `ideaForLocale`,
+/// `commentForPlayerPly`, `commentForOpponentPly`, `subtitleForLocale`,
+/// `toStartPayload`.
 class OpeningLine {
+  /// Creates a `OpeningLine`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [id], [eco],
+  /// [nameCs], [nameEn], [side], [difficulty], and 13 more arguments.
   const OpeningLine({
     required this.id,
     required this.eco,
@@ -52,29 +86,94 @@ class OpeningLine {
     this.opponentCommentsEn = const {},
   });
 
+  /// The ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String id;
+  /// The ECO.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String eco;
+  /// The name cs.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String nameCs;
+  /// The name en.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String nameEn;
+  /// The side.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String side;
+  /// The difficulty.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int difficulty;
+  /// The start FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String startFen;
+  /// The line UCI.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> lineUci;
+  /// The player ply indices.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<int>`.
   final List<int> playerPlyIndices;
+  /// The checkpoint ply indices.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<int>`.
   final List<int> checkpointPlyIndices;
+  /// The idea cs.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? ideaCs;
+  /// The idea en.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? ideaEn;
+  /// The rationale.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `OpeningRationale?`.
   final OpeningRationale? rationale;
+  /// The mirror line ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? mirrorLineId;
+  /// The common mistakes.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<OpeningCommonMistake>`.
   final List<OpeningCommonMistake> commonMistakes;
+  /// The step comments cs.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Map<int, String>`.
   final Map<int, String> stepCommentsCs;
+  /// The step comments en.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Map<int, String>`.
   final Map<int, String> stepCommentsEn;
+  /// The opponent comments cs.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Map<int, String>`.
   final Map<int, String> opponentCommentsCs;
+  /// The opponent comments en.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Map<int, String>`.
   final Map<int, String> opponentCommentsEn;
 
+  /// Names for locale.
+  ///
+  /// Takes [cs]. Returns `String`.
   String nameForLocale(String locale) =>
       locale.startsWith('cs') ? nameCs : nameEn;
 
+  /// Ideas for locale.
+  ///
+  /// Takes [locale]. Returns `String?`.
   String? ideaForLocale(String locale) {
     final cs = ideaCs;
     final en = ideaEn;
@@ -84,6 +183,10 @@ class OpeningLine {
     return en?.isNotEmpty == true ? en : cs;
   }
 
+  /// Comments on for player ply.
+  ///
+  /// Takes [playerPlyIndex], [cs]. Returns `String?`. Returns immediately when `ply
+  /// == null`.
   String? commentForPlayerPly(int playerPlyIndex, [String locale = 'cs']) {
     final ply = playerPlyIndex < playerPlyIndices.length
         ? playerPlyIndices[playerPlyIndex]
@@ -95,6 +198,10 @@ class OpeningLine {
     return stepCommentsEn[ply] ?? stepCommentsCs[ply];
   }
 
+  /// Comments on for opponent ply.
+  ///
+  /// Takes [plyIndex], [cs]. Returns `String?`. Returns immediately when `plyIndex
+  /// == null`.
   String? commentForOpponentPly(int? plyIndex, [String locale = 'cs']) {
     if (plyIndex == null) return null;
     if (locale.startsWith('cs')) {
@@ -103,6 +210,9 @@ class OpeningLine {
     return opponentCommentsEn[plyIndex] ?? opponentCommentsCs[plyIndex];
   }
 
+  /// Subtitles for locale.
+  ///
+  /// Takes [locale]. Returns `String?`.
   String? subtitleForLocale(String locale) {
     final fromRationale = rationale?.summaryForLocale(locale);
     if (fromRationale != null && fromRationale.isNotEmpty) {
@@ -111,6 +221,9 @@ class OpeningLine {
     return locale.startsWith('cs') ? ideaCs : ideaEn;
   }
 
+  /// Tos start payload.
+  ///
+  /// Takes [learn], [opponentMode]. Returns `Map<String, dynamic>`.
   Map<String, dynamic> toStartPayload({
     String mode = 'learn',
     String opponentMode = 'physical',
@@ -127,6 +240,10 @@ class OpeningLine {
           'checkpoint_ply_indices': checkpointPlyIndices,
       };
 
+  /// Creates `OpeningLine` with `OpeningLine.fromJson`.
+  ///
+  /// Factory constructor. It may return a cached instance or a subtype. Takes
+  /// [json].
   factory OpeningLine.fromJson(Map<String, dynamic> json) {
     final name = json['name'] as Map<String, dynamic>? ?? {};
     final idea = json['idea'] as Map<String, dynamic>?;
@@ -187,7 +304,13 @@ class OpeningLine {
   }
 }
 
+/// Repository that stores opening catalog data.
+///
+/// Public operations include `loadAll`, `loadCurricula`, `findById`.
 class OpeningCatalogRepository {
+  /// The asset path.
+  ///
+  /// Compile-time constant.
   static const assetPath = 'assets/data/openings_catalog.json';
 
   Future<Map<String, dynamic>> _loadRoot() async {
@@ -195,6 +318,10 @@ class OpeningCatalogRepository {
     return jsonDecode(raw) as Map<String, dynamic>;
   }
 
+  /// Loads all.
+  ///
+  /// Returns `Future<List<OpeningLine>>`. Asynchronous. The future completes when
+  /// the work finishes, and uncaught errors propagate to the caller.
   Future<List<OpeningLine>> loadAll() async {
     final map = await _loadRoot();
     final list = map['openings'] as List<dynamic>;
@@ -203,6 +330,10 @@ class OpeningCatalogRepository {
         .toList();
   }
 
+  /// Loads curricula.
+  ///
+  /// Returns `Future<List<OpeningCurriculum>>`. Asynchronous. The future completes
+  /// when the work finishes, and uncaught errors propagate to the caller.
   Future<List<OpeningCurriculum>> loadCurricula() async {
     final map = await _loadRoot();
     final list = map['curricula'] as List<dynamic>? ?? [];
@@ -211,6 +342,11 @@ class OpeningCatalogRepository {
         .toList();
   }
 
+  /// Finds by ID.
+  ///
+  /// Takes [id]. Returns `Future<OpeningLine?>`. Asynchronous. The future completes
+  /// when the work finishes, and uncaught errors propagate to the caller. Returns
+  /// immediately when `line.id == id`.
   Future<OpeningLine?> findById(String id) async {
     final all = await loadAll();
     for (final line in all) {

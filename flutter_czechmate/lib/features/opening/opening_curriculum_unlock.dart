@@ -5,6 +5,9 @@ import 'opening_progress_repository.dart';
 class OpeningCurriculumUnlock {
   const OpeningCurriculumUnlock._();
 
+  /// Reports whether unlocked.
+  ///
+  /// Takes [curriculum], [allCurricula], [progress]. Returns `bool`.
   static bool isUnlocked(
     OpeningCurriculum curriculum, {
     required List<OpeningCurriculum> allCurricula,
@@ -43,6 +46,9 @@ class OpeningCurriculumUnlock {
     }
   }
 
+  /// Locks reason cs.
+  ///
+  /// Takes [curriculum], [allCurricula], [progress]. Returns `String`.
   static String lockReasonCs(
     OpeningCurriculum curriculum, {
     required List<OpeningCurriculum> allCurricula,

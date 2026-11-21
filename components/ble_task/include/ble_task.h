@@ -1,6 +1,7 @@
 /**
  * @file ble_task.h
  * @brief CzechMate BLE GATT (NimBLE) when CONFIG_BT_ENABLED.
+ * @details Public entry points are safe to call when Bluetooth is compiled out: they become no-ops. Notify helpers must not be called with a pointer into a buffer the caller will reuse before the function returns; the bytes are copied into an mbuf first.
  *
  * Snapshot and command-ack notifies are no-ops without a connection or when
  * Bluetooth is compiled out. This header does not define the JSON schema;
@@ -97,6 +98,9 @@ void ble_task_notify_command_result(esp_err_t err, const char *json_body);
  */
 void ble_task_notify_cmd_ack_json(const char *json_utf8);
 
+/** ATT payload that one cmd_ack notification can carry (MTU − 3). */
+size_t ble_task_cmd_ack_max_bytes(void);
+
 /**
  * @brief Open the 60 s pairing window, or cancel it if it is already open.
  *
@@ -113,6 +117,20 @@ bool ble_task_pairing_window_is_open(void);
 
 /** @return true while the calm pairing pulse should cover the board. */
 bool ble_task_pairing_pulse_wanted(void);
+
+/**
+ * @brief Publish the one-shot pairing outcome and end the pulse.
+ *
+ * Call once, from the task that closed the window, after the token result
+ * is known. game_gesture_poll takes it when the pulse is no longer wanted.
+ */
+void ble_task_publish_pairing_result(bool success);
+
+/**
+ * @brief Take the pairing outcome published with the pulse end.
+ * @return false if no outcome is waiting.
+ */
+bool ble_task_take_pairing_result(bool *success);
 
 /**
  * @brief First successful new device takes the window.

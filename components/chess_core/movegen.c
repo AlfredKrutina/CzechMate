@@ -1,20 +1,25 @@
 /**
  * @file movegen.c
  * @brief Attack scan and legality. Trials stay on a static copy of position_t.
+ *
+ * @details Legality is `position_apply` on `s_core_trial`. `position_has_legal_move` calls it while scanning, so the position passed in must not be `s_core_trial`.
  */
 
 #include "position_internal.h"
 
 #include <string.h>
 
+/** @brief Return true when row and column are inside 0..7. @note File-local. Do not call reentrantly; see `position.h`. */
 static int on_board(int row, int col) {
   return row >= 0 && row < 8 && col >= 0 && col < 8;
 }
 
+/** @brief Return true when white piece. @note File-local. Do not call reentrantly; see `position.h`. */
 static int is_white_piece(uint8_t piece) {
   return piece >= POS_WHITE_PAWN && piece <= POS_WHITE_KING;
 }
 
+/** @brief Return true when black piece. @note File-local. Do not call reentrantly; see `position.h`. */
 static int is_black_piece(uint8_t piece) {
   return piece >= POS_BLACK_PAWN && piece <= POS_BLACK_KING;
 }
@@ -123,6 +128,7 @@ bool position_legal(const position_t *p, position_move_t mv) {
   return position_apply(trial, mv);
 }
 
+/** @brief Helper `own_piece`. @note File-local. Do not call reentrantly; see `position.h`. */
 static int own_piece(uint8_t piece, uint8_t side) {
   if (side == 0) {
     return is_white_piece(piece);

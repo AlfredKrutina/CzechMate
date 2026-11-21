@@ -1,6 +1,8 @@
 /**
  * @file game_board_core.c
  * @brief Board setup, FEN parsing, and piece/position helpers.
+ *
+ * @details Live session mirrors: side, castling rights, en passant, halfmove clock. `game_parse_fen` and `game_load_position_from_fen` write `game_logic_scratch_position()`, which lift/drop also use. Do not parse a FEN while a move is being classified in that scratch. Halfmoves above 65535 are saturated when copied into `position_t`.
  */
 
 #include "game_board_core.h"
@@ -247,6 +249,7 @@ void game_logic_sync_globals_from_position(const position_t *p) {
   }
 }
 
+/** @brief Copy side, castling, en passant, and clocks into a position_t. Halfmoves above 65535 saturate. @note Called from `game_task`. */
 static void game_logic_fill(position_t *p, bool clear_hist) {
   uint8_t castle = 0;
   uint32_t half;
@@ -287,6 +290,7 @@ static void game_logic_fill(position_t *p, bool clear_hist) {
   }
 }
 
+/** @brief Copy the position halfmove clock back into the session counters. @note Called from `game_task`. */
 static void game_logic_sync_clock(const position_t *p) {
   if (p == NULL) {
     return;

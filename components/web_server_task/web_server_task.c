@@ -109,13 +109,14 @@
 #include "web_server_internal.h"
 #include "../game_hooks/include/game_state_notify.h"
 #include "../game_task/include/game_task.h"
+#include "game_policy.h"
 #include "../game_task/include/game_board_core.h"
 #include "../squares_task/include/squares_task.h"
 #include "../squares_task/include/hall_i2c_squares.h"
 #include "../ha_light_task/include/ha_light_task.h"
 #include "../led_task/include/led_task.h"
 #include "led_mapping.h"
-// #include "../timer_system/include/timer_system.h" // UNUSED
+#include "timer_system.h"
 #include "esp_event.h"
 #include "board_api_auth.h"
 #include "ota_update.h"
@@ -147,13 +148,13 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Externi deklarace fronty
+// External queue declaration
 extern QueueHandle_t game_command_queue;
 /** From main.c — comparison with xTaskGetCurrentTaskHandle() for TWDT reset only in this task. */
 extern TaskHandle_t web_server_task_handle;
 
 // ============================================================================
-// LOKALNI PROMENNE A KONSTANTY
+// Local variables and constants
 // ============================================================================
 
 static const char *TAG = "WEB_SERVER_TASK";
@@ -205,7 +206,7 @@ esp_err_t web_server_task_wdt_reset_safe(void) {
 #define WIFI_AP_GATEWAY "192.168.4.1"
 #define WIFI_AP_NETMASK "255.255.255.0"
 
-// NVS konfigurace pro WiFi STA
+// NVS keys for Wi-Fi STA
 #define WIFI_NVS_NAMESPACE "wifi_config"
 #define WIFI_NVS_KEY_SSID "sta_ssid"
 #define WIFI_NVS_KEY_PASSWORD "sta_password"
@@ -216,11 +217,11 @@ esp_err_t web_server_task_wdt_reset_safe(void) {
 /** After flash / key error in NVS — until the user saves otherwise via the application. */
 #define WIFI_STA_BLK_OCT_DEFAULT_CSV "88"
 
-// NVS konfigurace pro Web Lock
+// NVS keys for the web lock
 #define WEB_NVS_NAMESPACE "web_config"
 #define WEB_NVS_KEY_LOCKED "locked"
 
-// Konfigurace HTTP serveru
+// HTTP server settings
 #define HTTP_SERVER_PORT 80
 #define HTTP_SERVER_MAX_URI_LEN 512
 #define HTTP_SERVER_MAX_HEADERS 8
@@ -236,7 +237,7 @@ static uint32_t web_server_start_time = 0;
 static esp_err_t last_http_start_error = ESP_OK;
 uint32_t client_count = 0; // External for UART commands
 
-// Handle HTTP serveru
+// HTTP server handle
 #if CONFIG_CHESS_ENABLE_WEB_SERVER
 static httpd_handle_t httpd_handle = NULL;
 #endif
@@ -246,13 +247,13 @@ static httpd_handle_t httpd_handle = NULL;
 static esp_netif_t *ap_netif = NULL;
 static esp_netif_t *sta_netif = NULL;
 
-// STA status promenne
+// STA status flags
 static bool sta_connected = false;
 static bool sta_connecting =
     false; // Flag for tracking connection status (prevents race condition)
 /** True if the user has explicitly disconnected the STA - disables automatic connection. */
 static bool sta_manual_disconnect = false;
-/** Prodleva pred dalsim pokusem o STA reconnect (backoff). Reset na 3 s pri GOT_IP. */
+/** Delay before the next STA reconnect attempt. Reset to 3 s on GOT_IP. */
 static uint32_t sta_reconnect_delay_ms = 3000;
 #define STA_RECONNECT_DELAY_MIN_MS  3000
 #define STA_RECONNECT_DELAY_MAX_MS  30000
@@ -263,7 +264,7 @@ static char sta_ssid[33] = {0};
 /** Skutecny AP SSID po startu (po skenu okolnich CzechMate AP). */
 static char wifi_ap_ssid_effective[33] = {0};
 static int last_disconnect_reason =
-    0; // Posledni disconnection reason pro error handling
+    0; // Last disconnect reason, used when reporting an error
 
 #define STA_BLK_OCT_MAX 16
 static uint8_t s_sta_blk_oct[STA_BLK_OCT_MAX];
@@ -276,7 +277,7 @@ static unsigned s_sta_blk_reject_streak;
 uint8_t cached_brightness = 100;
 bool cached_brightness_valid = false;
 
-// Externi promenne
+// External variables
 QueueHandle_t web_server_status_queue = NULL;
 QueueHandle_t web_server_command_queue = NULL;
 
@@ -310,7 +311,7 @@ static esp_err_t start_http_server(void);
 static void stop_http_server(void);
 #endif
 
-// static esp_err_t web_post_move_handler(httpd_req_t *req);  // VYPNUTO - web
+// static esp_err_t web_post_move_handler(httpd_req_t *req);  // Disabled. The web path no longer uses this handler.
 // je 100% READ-ONLY
 
 // Handler for Moves
@@ -377,7 +378,7 @@ esp_err_t wifi_load_config_from_nvs(char *ssid, size_t ssid_len, char *password,
 
 // WiFi STA function (static for internal use)
 
-// Gettery pro externi pouziti
+// Getters for other modules
 esp_err_t wifi_get_sta_ip(char *buffer, size_t max_len) {
   if (buffer == NULL || max_len == 0) {
     return ESP_ERR_INVALID_ARG;
@@ -502,9 +503,9 @@ esp_err_t wifi_connect_sta(void) {
 
   ESP_LOGI(TAG, "Connecting to WiFi: SSID=%s", ssid);
   sta_manual_disconnect = false; // Povolit automaticke prepojeni pri ztrate
-  sta_connecting = true;         // Nastavit flag pripojovani
+  sta_connecting = true;         // Mark STA as connecting
 
-  // Nastavit WiFi STA konfiguraci
+  // Apply the STA configuration
   wifi_config_t wifi_config = {0};
   strncpy((char *)wifi_config.sta.ssid, ssid, sizeof(wifi_config.sta.ssid) - 1);
   strncpy((char *)wifi_config.sta.password, password,
@@ -565,7 +566,7 @@ esp_err_t wifi_connect_sta(void) {
   (void)esp_wifi_clear_ap_list();
   sta_connecting = false;
 
-  // Vratit specificky error code podle disconnection reason
+  // Map the disconnect reason to a specific error code
   // WIFI_REASON_NO_AP_FOUND = 201
   // WIFI_REASON_AUTH_FAIL = 202
   // WIFI_REASON_ASSOC_FAIL = 203
@@ -610,7 +611,7 @@ esp_err_t wifi_disconnect_sta(void) {
   const int max_retries = 5;
 
   while (retry_count < max_retries && sta_connected) {
-    // Resetovat WDT aby se zabranilo timeoutu
+    // Reset the task watchdog so this wait cannot time out
     web_server_task_wdt_reset_safe();
     vTaskDelay(pdMS_TO_TICKS(1000));
     retry_count++;
@@ -660,6 +661,7 @@ esp_err_t wifi_clear_config_from_nvs(void) {
   return ESP_OK;
 }
 
+/** @brief Wifi ap user desired from nvs. */
 static bool wifi_ap_user_desired_from_nvs(void) {
   nvs_handle_t h;
   uint8_t v = 0;
@@ -675,6 +677,7 @@ static bool wifi_ap_user_desired_from_nvs(void) {
   return v != 0;
 }
 
+/** @brief Wifi ap user persist desired. */
 static esp_err_t wifi_ap_user_persist_desired(bool en) {
   nvs_handle_t h;
   esp_err_t r = nvs_open(WIFI_NVS_NAMESPACE, NVS_READWRITE, &h);
@@ -693,6 +696,7 @@ typedef struct {
   bool enable;
 } wifi_ap_toggle_msg_t;
 
+/** @brief Wifi restore sta connect async. */
 static void wifi_restore_sta_connect_async(void) {
   char ssid[33] = {0};
   char password[65] = {0};
@@ -718,6 +722,7 @@ static void wifi_restore_sta_connect_async(void) {
   }
 }
 
+/** @brief Wifi ap user apply task. */
 static void wifi_ap_user_apply_task(void *arg) {
   wifi_ap_toggle_msg_t *m = (wifi_ap_toggle_msg_t *)arg;
   if (m == NULL) {
@@ -769,6 +774,7 @@ typedef struct {
   bool has_id;
 } wifi_ble_prov_msg_t;
 
+/** @brief Prov result ack. */
 static void prov_result_ack(const wifi_ble_prov_msg_t *m, esp_err_t err) {
   if (m != NULL && m->ws_fd >= 0) {
     bool ok = false;
@@ -784,6 +790,7 @@ static void prov_result_ack(const wifi_ble_prov_msg_t *m, esp_err_t err) {
   ble_task_notify_command_result(err, "{\"cmd\":\"wifi_sta_config\"}");
 }
 
+/** @brief Wifi ble prov task. */
 static void wifi_ble_prov_task(void *arg) {
   wifi_ble_prov_msg_t *m = (wifi_ble_prov_msg_t *)arg;
 
@@ -820,6 +827,7 @@ typedef struct {
   int ws_fd;
 } survey_ack_meta_t;
 
+/** @brief Survey ack. */
 static void survey_ack(const survey_ack_meta_t *meta, const char *json) {
   if (json == NULL) {
     return;
@@ -985,12 +993,36 @@ static void wifi_ble_survey_task(void *arg) {
   }
   cJSON_AddItemToObject(root, "networks", arr);
 
-  char *printed = cJSON_PrintUnformatted(root);
+  /* One ATT notification. Leave room for the correlation-id prefix. */
+  size_t ack_limit = ble_task_cmd_ack_max_bytes();
+  if (ack_limit > 24U) {
+    ack_limit -= 24U;
+  }
+  char *printed = NULL;
+  int kept = cJSON_GetArraySize(arr);
+  for (;;) {
+    if (printed != NULL) {
+      cJSON_free(printed);
+      printed = NULL;
+    }
+    printed = cJSON_PrintUnformatted(root);
+    if (printed != NULL && strlen(printed) <= ack_limit) {
+      break;
+    }
+    if (kept <= 0) {
+      break;
+    }
+    kept--;
+    cJSON_DeleteItemFromArray(arr, kept);
+  }
   cJSON_Delete(root);
-  if (printed == NULL) {
+  if (printed == NULL || strlen(printed) > ack_limit) {
+    if (printed != NULL) {
+      cJSON_free(printed);
+    }
     survey_ack(&meta,
-               "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"json\","
-               "\"cmd\":\"wifi_survey\",\"message\":\"print\",\"esp\":-1}");
+               "{\"channel\":\"cmd_ack\",\"ok\":false,\"code\":\"truncated\","
+               "\"cmd\":\"wifi_survey\",\"message\":\"att_mtu\"}");
     (void)release_shared_buffer((char *)records);
     vTaskDelete(NULL);
     return;
@@ -1044,7 +1076,7 @@ static esp_err_t web_lock_save_to_nvs(bool locked) {
 }
 
 /**
- * @brief Nacte lock status from NVS
+ * @brief Load the lock flag from NVS
  *
  * @return ESP_OK on success, error code on failure
  */
@@ -1451,6 +1483,7 @@ static void sta_reconnect_timer_cb(void *arg) {
   }
 }
 
+/** @brief Wifi sta parse blocked csv. */
 static void wifi_sta_parse_blocked_csv(const char *csv) {
   s_sta_blk_oct_n = 0;
   if (csv == NULL) {
@@ -1479,6 +1512,7 @@ static void wifi_sta_parse_blocked_csv(const char *csv) {
   }
 }
 
+/** @brief Wifi sta refresh blocked octets from nvs. */
 static void wifi_sta_refresh_blocked_octets_from_nvs(void) {
   s_sta_blk_oct_n = 0;
   nvs_handle_t nh;
@@ -1510,6 +1544,7 @@ static void wifi_sta_refresh_blocked_octets_from_nvs(void) {
            (unsigned)s_sta_blk_oct_n);
 }
 
+/** @brief Wifi sta third octet is blocked. */
 static bool wifi_sta_third_octet_is_blocked(uint8_t oct) {
   for (size_t i = 0; i < s_sta_blk_oct_n; i++) {
     if (s_sta_blk_oct[i] == oct) {
@@ -1519,6 +1554,7 @@ static bool wifi_sta_third_octet_is_blocked(uint8_t oct) {
   return false;
 }
 
+/** @brief Wifi sta disconnect if current ip blocked. */
 static void wifi_sta_disconnect_if_current_ip_blocked(void) {
   if (!sta_connected || sta_ip[0] == '\0' || s_sta_blk_oct_n == 0) {
     return;
@@ -1541,6 +1577,7 @@ static void wifi_sta_disconnect_if_current_ip_blocked(void) {
   }
 }
 
+/** @brief Wifi sta save blocked octets csv. */
 static esp_err_t wifi_sta_save_blocked_octets_csv(const char *csv_in) {
   const char *csv = (csv_in != NULL) ? csv_in : "";
   while (*csv == ' ' || *csv == '\t') {
@@ -1862,7 +1899,7 @@ esp_err_t wifi_get_sta_status_json(char *buffer, size_t buffer_size) {
 /**
  * @brief Start the HTTP server
  *
- * This function will start an HTTP server with REST API endpoints for the sach system.
+ * This function will start an HTTP server with REST API endpoints for the chess system.
  * Registers all necessary handlers for the web interface.
  *
  * @return ESP_OK on success, error code on failure
@@ -1881,6 +1918,7 @@ esp_err_t wifi_get_sta_status_json(char *buffer, size_t buffer_size) {
 static vprintf_like_t s_prev_log_vprintf;
 static TickType_t s_accept_abort_log_tick;
 
+/** @brief Web accept log vprintf. */
 static int web_accept_log_vprintf(const char *fmt, va_list ap) {
   bool abort_line = fmt != NULL && strstr(fmt, "error in accept") != NULL;
   bool follow_line =
@@ -1912,6 +1950,7 @@ static int web_accept_log_vprintf(const char *fmt, va_list ap) {
   return vprintf(fmt, ap);
 }
 
+/** @brief Web accept log limit install. */
 static void web_accept_log_limit_install(void) {
   static bool installed;
   if (installed) {
@@ -1921,6 +1960,7 @@ static void web_accept_log_limit_install(void) {
   installed = true;
 }
 
+/** @brief Start http server. */
 static esp_err_t start_http_server(void) {
   if (httpd_handle != NULL) {
     ESP_LOGW(TAG, "HTTP server already running");
@@ -1952,8 +1992,8 @@ static esp_err_t start_http_server(void) {
   config.send_wait_timeout =
       5; // seconds – spolehlivy chunked transfer pri vykyvech
   config.max_resp_headers = 8;
-  config.backlog_conn = 6;         // Vetsi fronta pri napadu klientu
-  config.stack_size = 8192;        // Zvysena velikost stacku pro HTTP server task
+  config.backlog_conn = 6;         // Larger accept queue when many clients connect together
+  config.stack_size = 8192;        // httpd task stack. Keep large JSON off this stack.
 
   // Start the HTTP server
   esp_err_t ret = httpd_start(&httpd_handle, &config);
@@ -2104,6 +2144,7 @@ bool web_recv_json_body(httpd_req_t *req, char *buf, size_t cap) {
 }
 #endif
 
+/** @brief Json extract cmd string. */
 static bool json_extract_cmd_string(const char *buf, char *cmd_out, size_t cmd_sz) {
   const char *p = strstr(buf, "\"cmd\"");
   if (!p) {
@@ -2232,6 +2273,9 @@ static esp_err_t web_server_command_dispatch_impl(const char *json,
       return ESP_ERR_INVALID_STATE;
     }
     esp_err_t e = ota_update_ble_begin_from_json(buf);
+    if (e == ESP_ERR_TIMEOUT) {
+      return ESP_ERR_TIMEOUT;
+    }
     if (e == ESP_OK) {
       ESP_LOGI(TAG, "BLE ota_ble_begin accepted");
       return ESP_OK;
@@ -2297,12 +2341,9 @@ static esp_err_t web_server_command_dispatch_impl(const char *json,
     ESP_LOGW(TAG, "[STAGING] BLE factory_reset: scheduling NVS erase + restart");
     return factory_reset_schedule();
   }
+  /* Scan results are not credentials. An unencrypted reject became ATT 0x08,
+   * which iOS reports as apple-code 8 (Authorization is insufficient). */
   if (strcmp(cmd, "wifi_survey") == 0) {
-    if (ble_smp_gate && !ble_task_conn_is_encrypted()) {
-      ESP_LOGW(TAG, "BLE wifi_survey: encrypted link required");
-      ble_dispatch_ack_needs_encryption("wifi_survey");
-      return ESP_ERR_INVALID_STATE;
-    }
     survey_ack_meta_t *meta = malloc(sizeof(*meta));
     if (meta == NULL) {
       return ESP_ERR_NO_MEM;
@@ -2459,6 +2500,7 @@ static esp_err_t web_server_command_dispatch_impl(const char *json,
     if (game_is_squares_guard_active() || squares_is_guard_mode_active()) {
       game_force_clear_squares_guard();
     }
+    game_policy_error_recovery_release_lock();
     ESP_LOGD(TAG, "BLE cmd: guard_clear");
     return ESP_OK;
   }
@@ -2604,6 +2646,7 @@ esp_err_t web_server_ws_command_dispatch(const char *json, size_t json_len,
   return web_server_command_dispatch_locked(json, json_len, false, ws_fd);
 }
 
+/** @brief Czechmate push ble ready. */
 static void czechmate_push_ble_ready(size_t len) {
   (void)web_server_task_wdt_reset_safe();
   if (len == 0 || !ble_task_should_push_snapshot()) {
@@ -2612,6 +2655,7 @@ static void czechmate_push_ble_ready(size_t len) {
   ble_task_push_snapshot_json((const uint8_t *)snapshot_buffer, len);
 }
 
+/** @brief Czechmate push ble snapshot. */
 static void czechmate_push_ble_snapshot(void) {
   size_t len = 0;
   if (build_snapshot_json(&len) != ESP_OK) {
@@ -2697,6 +2741,7 @@ static void czechmate_mdns_refresh_sta_txt(void) {
   }
 }
 
+/** @brief Czechmate mdns ensure started. */
 static void czechmate_mdns_ensure_started(void) {
   if (czechmate_mdns_started) {
     return;
@@ -2767,65 +2812,168 @@ void czechmate_ensure_snapshot_notify_queue(void) {
   }
 }
 
+static volatile uint32_t s_full_snap_epoch;
+
+void web_server_note_full_snapshot_needed(void) { s_full_snap_epoch++; }
+
+/** Same labels as the full snapshot `board_state` field. */
+static const char *web_heartbeat_board_state(void) {
+  game_state_t st = game_get_state();
+  bool promo = (game_state_promotion_state() != NULL &&
+                game_state_promotion_state()->pending) ||
+               st == GAME_STATE_PROMOTION;
+  bool err_lock =
+      (game_state_error_recovery_state() != NULL &&
+       game_state_error_recovery_state()->waiting_for_move_correction) ||
+      st == GAME_STATE_ERROR_RECOVERY || st == GAME_STATE_WAITING_FOR_RETURN;
+  bool tutorial = (game_state_board_setup_tutorial_active() != NULL &&
+                   *game_state_board_setup_tutorial_active()) ||
+                  game_is_opening_trainer_active();
+  bool setup = st == GAME_STATE_WAITING_FOR_BOARD_SETUP ||
+               (game_state_puzzle_setup_active() != NULL &&
+                *game_state_puzzle_setup_active()) ||
+               game_is_opening_trainer_setup_active();
+  if (st == GAME_STATE_FINISHED) {
+    return "finished";
+  }
+  if (promo) {
+    return "promotion_pending";
+  }
+  if (err_lock) {
+    return "error_recovery";
+  }
+  if (st == GAME_STATE_PAUSED) {
+    return "paused";
+  }
+  if (setup) {
+    return "setup_required";
+  }
+  if (tutorial) {
+    return "tutorial";
+  }
+  if (st == GAME_STATE_ACTIVE || st == GAME_STATE_PLAYING) {
+    return "playing";
+  }
+  return "idle";
+}
+
+/** Clock keepalive. Longest form is ~160 B; cap stays under 512 B. */
+#define WEB_HEARTBEAT_JSON_CAP 256
+
+/** @brief Web build heartbeat json. */
+static int web_build_heartbeat_json(char *buf, size_t cap) {
+  chess_timer_t clk;
+  uint32_t white_ms = 0;
+  uint32_t black_ms = 0;
+  if (timer_get_state(&clk) == ESP_OK) {
+    white_ms = clk.white_time_ms;
+    black_ms = clk.black_time_ms;
+  }
+  const char *board = web_heartbeat_board_state();
+  const char *who = "none";
+  if (strcmp(board, "idle") != 0) {
+    who = (game_get_current_player() == PLAYER_WHITE) ? "white" : "black";
+  }
+  return snprintf(buf, cap,
+                  "{\"type\":\"heartbeat\",\"state_version\":%" PRIu32
+                  ",\"board_state\":\"%s\",\"white_ms\":%" PRIu32
+                  ",\"black_ms\":%" PRIu32 ",\"active_player\":\"%s\"}",
+                  game_get_state_revision(), board, white_ms, black_ms, who);
+}
+
+/** @brief Web send heartbeat. */
+static void web_send_heartbeat(void) {
+  char hb[WEB_HEARTBEAT_JSON_CAP];
+  int n = web_build_heartbeat_json(hb, sizeof(hb));
+  if (n < 0 || (size_t)n >= sizeof(hb)) {
+    return;
+  }
+  static bool logged;
+  if (!logged) {
+    logged = true;
+    ESP_LOGI(TAG, "heartbeat JSON %d B (cap %u)", n,
+             (unsigned)sizeof(hb));
+  }
+#if CONFIG_CHESS_ENABLE_WEB_SERVER && CONFIG_HTTPD_WS_SUPPORT
+  ws_broadcast_bytes((const uint8_t *)hb, (size_t)n);
+#endif
+  if (ble_task_should_push_snapshot()) {
+    ble_task_push_snapshot_json((const uint8_t *)hb, (size_t)n);
+  }
+}
+
 void web_server_process_snapshot_notify_queue(void) {
   if (snapshot_notify_queue == NULL) {
     return;
   }
   static TickType_t s_snap_last_send;
   static TickType_t s_snap_skip_log;
+  static TickType_t s_full_attempt;
   static bool s_snap_pending;
+  static bool s_full_sent;
+  static bool s_full_failed;
+  static uint32_t s_snap_sent_rev;
+  static uint32_t s_epoch_sent;
   uint8_t ping;
   while (xQueueReceive(snapshot_notify_queue, &ping, 0) == pdTRUE) {
     s_snap_pending = true;
   }
   TickType_t now = xTaskGetTickCount();
-  static uint32_t s_snap_sent_rev;
   uint32_t rev = game_get_state_revision();
-  bool rev_changed = (rev != s_snap_sent_rev);
-  /* Quiet keepalive when nothing else asked for a snapshot. */
-  if (!s_snap_pending && s_snap_last_send != 0 &&
-      (now - s_snap_last_send) >= pdMS_TO_TICKS(3000)) {
-    s_snap_pending = true;
-  }
-  if (!s_snap_pending) {
-    return;
-  }
-  if (!rev_changed && s_snap_last_send != 0 &&
-      (now - s_snap_last_send) < pdMS_TO_TICKS(250)) {
-    return;
-  }
-  /* Snapshot + WS sending can block for a long time (httpd send timeout) — no
-   * TWDT reset reports web_server_task timeout. */
-  (void)web_server_task_wdt_reset_safe();
-  size_t fh = esp_get_free_heap_size();
-  /* Slabs are static (20 KiB + 8 KiB). Publish when both are free.
-   * 12 KiB is the highest skip gate; ~19 KiB steady must still send. */
-  bool slabs = shared_buffer_pair_free(SNAPSHOT_BUFFER_SIZE, JSON_BUFFER_SIZE);
-  if (!slabs || fh < (size_t)WEB_SNAPSHOT_SKIP_FREE_BYTES) {
-    if ((now - s_snap_skip_log) >= pdMS_TO_TICKS(5000)) {
-      s_snap_skip_log = now;
-      ESP_LOGW(TAG, "snapshot skipped, free heap %zu B, slabs %s", fh,
-               slabs ? "free" : "busy");
+  bool rev_changed = s_full_sent && (rev != s_snap_sent_rev);
+  bool new_client = (s_full_snap_epoch != s_epoch_sent);
+  bool want_full = new_client || rev_changed || (s_snap_pending && !s_full_sent);
+  if (want_full) {
+    if (s_full_failed && s_full_attempt != 0 &&
+        (now - s_full_attempt) < pdMS_TO_TICKS(250)) {
+      return;
     }
-    s_snap_last_send = now;
-    return;
-  }
-  size_t snap_len = 0;
-  if (build_snapshot_json(&snap_len) != ESP_OK) {
-    s_snap_pending = false;
-    s_snap_last_send = now;
-    return;
-  }
+    s_full_attempt = now;
+    (void)web_server_task_wdt_reset_safe();
+    size_t fh = esp_get_free_heap_size();
+    bool slabs = shared_buffer_pair_free(SNAPSHOT_BUFFER_SIZE, JSON_BUFFER_SIZE);
+    if (!slabs || fh < (size_t)WEB_SNAPSHOT_SKIP_FREE_BYTES) {
+      s_full_failed = true;
+      if ((now - s_snap_skip_log) >= pdMS_TO_TICKS(5000)) {
+        s_snap_skip_log = now;
+        ESP_LOGW(TAG, "snapshot skipped, free heap %zu B, slabs %s", fh,
+                 slabs ? "free" : "busy");
+      }
+      return;
+    }
+    size_t snap_len = 0;
+    if (build_snapshot_json(&snap_len) != ESP_OK) {
+      s_full_failed = true;
+      s_snap_pending = false;
+      s_snap_last_send = now;
+      return;
+    }
 #if CONFIG_CHESS_ENABLE_WEB_SERVER && CONFIG_HTTPD_WS_SUPPORT
-  ws_broadcast_prepared(snap_len);
+    ws_broadcast_prepared(snap_len);
 #endif
+    (void)web_server_task_wdt_reset_safe();
+    czechmate_push_ble_ready(snap_len);
+    (void)web_server_task_wdt_reset_safe();
+    web_snapshot_buffer_release();
+    s_snap_pending = false;
+    s_full_failed = false;
+    s_full_sent = true;
+    s_snap_last_send = now;
+    s_snap_sent_rev = game_get_state_revision();
+    s_epoch_sent = s_full_snap_epoch;
+    return;
+  }
+  if (s_snap_pending) {
+    /* Version did not move — the 3 s heartbeat carries the clocks. */
+    s_snap_pending = false;
+  }
+  if (!s_full_sent || s_snap_last_send == 0 ||
+      (now - s_snap_last_send) < pdMS_TO_TICKS(3000)) {
+    return;
+  }
   (void)web_server_task_wdt_reset_safe();
-  czechmate_push_ble_ready(snap_len);
-  (void)web_server_task_wdt_reset_safe();
-  web_snapshot_buffer_release();
-  s_snap_pending = false;
+  web_send_heartbeat();
   s_snap_last_send = now;
-  s_snap_sent_rev = game_get_state_revision();
 }
 
 /** Strong implementation — overrides weak from game_hooks (WS + BLE, independent of
@@ -2858,7 +3006,7 @@ void czechmate_on_game_state_changed(void) {
 esp_err_t web_get_timer_handler(httpd_req_t *req) {
   ESP_LOGD(TAG, "GET /api/timer");
 
-  // Lokalni buffer jen pro timer JSON (~1 KiB); JSON_BUFFER_SIZE na stacku = overflow httpd (8192 B).
+  // Timer JSON only (~1 KiB). An 8 KiB buffer on the httpd stack (8192 B) overflows.
   char local_json[TIMER_HTTP_JSON_MAX];
   esp_err_t ret = game_get_timer_json(local_json, sizeof(local_json));
   if (ret != ESP_OK) {
@@ -2921,6 +3069,7 @@ void __wrap_esp_log_write(esp_log_level_t level, const char *tag,
   (void)format;
 }
 
+/** @brief Web http heap critical. */
 static bool web_http_heap_critical(void) {
   size_t free_b = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
   size_t largest =
@@ -2929,6 +3078,7 @@ static bool web_http_heap_critical(void) {
          largest < (size_t)WEB_HTTP_BACKOFF_LARGEST_BYTES;
 }
 
+/** @brief Web http heap backoff. */
 static void web_http_heap_backoff(void) {
   if (!web_server_active || !web_http_heap_critical()) {
     return;
@@ -3126,7 +3276,7 @@ void web_server_task_start(void *pvParameters) {
     // Process web server commands from queue
     web_server_process_commands();
 
-    /* Snapshot WS/BLE mimo game_task (fronta z czechmate_on_game_state_changed). */
+    /* Snapshot for WebSocket and BLE, outside game_task. Queued from czechmate_on_game_state_changed. */
     web_server_process_snapshot_notify_queue();
     web_http_heap_backoff();
 

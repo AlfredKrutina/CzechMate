@@ -1,6 +1,7 @@
 /**
  * @file ota_guard.c
  * @brief OTA state machine, NVS journal of the last attempt and boot guard.
+ * @details NVS journal is one blob per commit. otadata moves only after esp_ota_end accepts the image. RTC crash-loop state is not in flash.
  *
  * Power-loss model:
  *  - Image bytes go only into the inactive slot (esp_ota_get_next_update_partition).
@@ -102,11 +103,13 @@ static void safe_copy(char *dst, size_t cap, const char *src) {
   dst[i] = '\0';
 }
 
+/** @brief Is crash reset. */
 static bool is_crash_reset(esp_reset_reason_t rr) {
   return rr == ESP_RST_PANIC || rr == ESP_RST_INT_WDT ||
          rr == ESP_RST_TASK_WDT || rr == ESP_RST_WDT;
 }
 
+/** @brief Staging log state. */
 static void staging_log_state(const char *where) {
 #if CHESS_DEBUG_MODE
   ota_guard_status_t s;
@@ -135,6 +138,7 @@ static esp_err_t journal_open(nvs_open_mode_t mode, nvs_handle_t *h) {
   return e;
 }
 
+/** @brief Journal load. */
 static bool journal_load(ota_journal_t *j) {
   nvs_handle_t h;
   if (journal_open(NVS_READONLY, &h) != ESP_OK) {
@@ -153,6 +157,7 @@ static bool journal_load(ota_journal_t *j) {
   return true;
 }
 
+/** @brief Journal save. */
 static void journal_save(void) {
   ota_journal_t j;
   memset(&j, 0, sizeof(j));
@@ -191,6 +196,7 @@ static void set_state(ota_guard_state_t st, const char *reason) {
   taskEXIT_CRITICAL(&s_mux);
 }
 
+/** @brief Set target. */
 static void set_target(const char *slot, const char *version) {
   taskENTER_CRITICAL(&s_mux);
   if (slot != NULL) {
@@ -643,6 +649,7 @@ void ota_guard_rebooting(const esp_partition_t *target) {
   staging_log_state("rebooting");
 }
 
+/** @brief Restart cb. */
 static void restart_cb(void *arg) {
   (void)arg;
   ESP_LOGI(TAG, "OTA: restarting into new image");

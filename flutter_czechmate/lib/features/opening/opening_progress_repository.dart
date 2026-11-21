@@ -4,6 +4,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Per-line mastery stored under `opening_progress_v1`.
 class OpeningLineProgress {
+  /// Creates a `OpeningLineProgress`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [stars],
+  /// [bestDrillErrors], [lastCompletedAt], [masteryPercent], [successStreak].
   const OpeningLineProgress({
     this.stars = 0,
     this.bestDrillErrors = 99,
@@ -12,8 +17,17 @@ class OpeningLineProgress {
     this.successStreak = 0,
   });
 
+  /// The stars.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int stars;
+  /// The best drill errors.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int bestDrillErrors;
+  /// The last completed at.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? lastCompletedAt;
 
   /// Drill / timed / mirror score, 0–100.
@@ -22,6 +36,10 @@ class OpeningLineProgress {
   /// Clean drill-like completions in a row.
   final int successStreak;
 
+  /// Returns a copy with the given fields replaced.
+  ///
+  /// Takes [stars], [bestDrillErrors], [lastCompletedAt], [masteryPercent],
+  /// [successStreak]. Returns `OpeningLineProgress`.
   OpeningLineProgress copyWith({
     int? stars,
     int? bestDrillErrors,
@@ -38,6 +56,10 @@ class OpeningLineProgress {
     );
   }
 
+  /// Creates `OpeningLineProgress` with `OpeningLineProgress.fromJson`.
+  ///
+  /// Factory constructor. It may return a cached instance or a subtype. Takes
+  /// [json].
   factory OpeningLineProgress.fromJson(Map<String, dynamic> json) {
     return OpeningLineProgress(
       stars: (json['stars'] as num?)?.toInt() ?? 0,
@@ -48,6 +70,9 @@ class OpeningLineProgress {
     );
   }
 
+  /// Serializes this value into a JSON-compatible map.
+  ///
+  /// Returns `Map<String, dynamic>`.
   Map<String, dynamic> toJson() => {
         'stars': stars,
         'best_drill_errors': bestDrillErrors,
@@ -59,6 +84,10 @@ class OpeningLineProgress {
 
 /// Drill score: each wrong try costs 25 points, a hint costs 15.
 abstract final class OpeningMastery {
+  /// Percents.
+  ///
+  /// Takes [errors], [hinted]. Returns `int`. Returns immediately when `score < 0`.
+  /// Returns immediately when `score > 100`.
   static int percent({required int errors, required bool hinted}) {
     final score = 100 - errors * 25 - (hinted ? 15 : 0);
     if (score < 0) return 0;
@@ -67,13 +96,27 @@ abstract final class OpeningMastery {
   }
 }
 
+/// Repository that stores opening progress data.
+///
+/// Public operations include `OpeningProgressRepository`, `loadAll`, `progressFor`,
+/// `recordCompletion`, `mirrorUnlocked`.
 class OpeningProgressRepository {
+  /// Creates a `OpeningProgressRepository`.
+  ///
+  /// Arguments declared with `this.` are stored on the new instance.
   OpeningProgressRepository(this._prefs);
 
+  /// The storage key.
+  ///
+  /// Compile-time constant.
   static const storageKey = 'opening_progress_v1';
 
   final SharedPreferences _prefs;
 
+  /// Loads all.
+  ///
+  /// Returns `Map<String, OpeningLineProgress>`. Returns immediately when `raw ==
+  /// null || raw.isEmpty`.
   Map<String, OpeningLineProgress> loadAll() {
     final raw = _prefs.getString(storageKey);
     if (raw == null || raw.isEmpty) return {};
@@ -92,6 +135,9 @@ class OpeningProgressRepository {
     }
   }
 
+  /// Progresses for.
+  ///
+  /// Returns `OpeningLineProgress`.
   OpeningLineProgress progressFor(String lineId) =>
       loadAll()[lineId] ?? const OpeningLineProgress();
 
@@ -160,6 +206,10 @@ class OpeningProgressRepository {
     return next;
   }
 
+  /// Mirrors unlocked.
+  ///
+  /// Takes [lineId], [mirrorLineId]. Returns `bool`. Returns immediately when
+  /// `mirrorLineId == null || mirrorLineId.isEmpty`.
   bool mirrorUnlocked(String lineId, {String? mirrorLineId}) {
     if (mirrorLineId == null || mirrorLineId.isEmpty) return false;
     return progressFor(lineId).stars >= 2;

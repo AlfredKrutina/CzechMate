@@ -7,24 +7,54 @@ import '../../core/debug/connection_debug_log.dart';
 /// Single active data plane. Widgets must not apply BLE, HTTP and `/ws`
 /// snapshots at the same time.
 enum TransportPlane {
+  /// The disconnected value.
+  ///
+  /// One case of `TransportPlane`.
   disconnected,
+  /// The BLE connecting value.
+  ///
+  /// One case of `TransportPlane`.
   bleConnecting,
+  /// The BLE realtime value.
+  ///
+  /// One case of `TransportPlane`.
   bleRealtime,
+  /// The LAN probing value.
+  ///
+  /// One case of `TransportPlane`.
   lanProbing,
+  /// The Wi-Fi data value.
+  ///
+  /// One case of `TransportPlane`.
   wifiData,
+  /// The Wi-Fi silent value.
+  ///
+  /// One case of `TransportPlane`.
   wifiSilent,
+  /// The BLE fallback value.
+  ///
+  /// One case of `TransportPlane`.
   bleFallback,
 }
 
+/// Snapshot lane cases.
+///
+/// Values: `ble`, `webSocket`, `http`.
 enum SnapshotLane { ble, webSocket, http }
 
 /// Transport state machine. Sockets stay in [BoardSessionNotifier]; this type
 /// only decides who may write the UI and when a plane is dead.
 class ConnectionOrchestrator {
+  /// Creates a `ConnectionOrchestrator`.
   ConnectionOrchestrator({DateTime Function()? now}) : _now = now ?? DateTime.now;
 
+  /// Calls the function for.
   final DateTime Function() _now;
 
+  /// The phase.
+  ///
+  /// Mutable field. Assigning it does not by itself rebuild a widget. Type
+  /// `TransportPlane`.
   TransportPlane phase = TransportPlane.disconnected;
 
   Timer? _heartbeat;
@@ -33,16 +63,25 @@ class ConnectionOrchestrator {
   Future<void>? _reconnectLoop;
   bool _reconnectStop = false;
 
+  /// The heartbeat gap.
+  ///
+  /// Compile-time constant. Type `Duration`.
   static const Duration heartbeatGap = Duration(seconds: 3);
 
   /// Two missed 3s heartbeats (silence ≥ 6s) drop `/ws`.
   static const int missedHeartbeatLimit = 2;
 
+  /// The commands use web socket.
+  ///
+  /// Returns `bool`.
   bool get commandsUseWebSocket => phase == TransportPlane.wifiData;
 
   /// 2s HTTP poll must not run while `/ws` owns the data plane.
   bool get httpPollSuppressed => phase == TransportPlane.wifiData;
 
+  /// The holds last snapshot.
+  ///
+  /// Returns `bool`.
   bool get holdsLastSnapshot =>
       phase == TransportPlane.wifiSilent || phase == TransportPlane.wifiData;
 
@@ -51,8 +90,10 @@ class ConnectionOrchestrator {
       phase == TransportPlane.wifiSilent || phase == TransportPlane.bleFallback;
 
   /// Older `state_version` must not replace the frame already on screen.
+  /// A payload with no version must not overwrite a game that already has one.
   static bool isStaleStateVersion(int? incoming, int? held) {
-    if (incoming == null || held == null) return false;
+    if (incoming == null) return held != null;
+    if (held == null) return false;
     return incoming < held;
   }
 
@@ -62,6 +103,23 @@ class ConnectionOrchestrator {
     return TransportPlane.wifiSilent;
   }
 
+  /// Direct `sta_ip` probe failed (mDNS, VPN, or unreachable LAN).
+  /// GATT up stays on [bleRealtime]. Callers must not schedule another probe
+  /// of the same address.
+  void stayOnBleAfterLanMiss() {
+    transition(TransportPlane.bleRealtime, reason: 'lan unreachable');
+  }
+
+  /// `/ws` failed after the LAN probe. GATT still up stays on BLE.
+  /// Callers must not report this as `lan probe failed`.
+  TransportPlane bleHandoffSocketFailure({required bool bleGattConnected}) {
+    if (bleGattConnected) return TransportPlane.bleRealtime;
+    return TransportPlane.wifiSilent;
+  }
+
+  /// Accepts snapshot.
+  ///
+  /// Takes [lane]. Returns `bool`.
   bool acceptSnapshot(SnapshotLane lane) {
     switch (phase) {
       case TransportPlane.disconnected:
@@ -78,6 +136,9 @@ class ConnectionOrchestrator {
     }
   }
 
+  /// Transitions.
+  ///
+  /// Takes [next], [reason]. Synchronous. Returns immediately when `phase == next`.
   void transition(TransportPlane next, {String? reason}) {
     if (phase == next) return;
     final prev = phase;
@@ -91,11 +152,18 @@ class ConnectionOrchestrator {
     }
   }
 
+  /// Notes ws traffic.
+  ///
+  /// Synchronous.
   void noteWsTraffic() {
     _lastWsTraffic = _now();
     _missedHeartbeats = 0;
   }
 
+  /// Arms heartbeat.
+  ///
+  /// Takes [onLost]. Synchronous. Returns immediately when `phase !=
+  /// TransportPlane.wifiData`.
   void armHeartbeat(void Function() onLost) {
     stopHeartbeat();
     _missedHeartbeats = 0;
@@ -119,6 +187,9 @@ class ConnectionOrchestrator {
     });
   }
 
+  /// Stops heartbeat.
+  ///
+  /// Synchronous.
   void stopHeartbeat() {
     _heartbeat?.cancel();
     _heartbeat = null;
@@ -163,16 +234,27 @@ class ConnectionOrchestrator {
     }
   }
 
+  /// Stops background reconnect.
+  ///
+  /// Synchronous.
   void stopBackgroundReconnect() {
     _reconnectStop = true;
   }
 
+  /// Releases controllers, timers, and subscriptions owned by this object.
+  ///
+  /// Synchronous.
   void dispose() {
     stopHeartbeat();
     stopBackgroundReconnect();
   }
 }
 
+/// The connection orchestrator provider.
+///
+/// Final field. The value is fixed after initialization. Cached provider of
+/// `ConnectionOrchestrator`. The instance lives until the container disposes or
+/// overrides it. The created object is released from the provider dispose callback.
 final connectionOrchestratorProvider = Provider<ConnectionOrchestrator>((ref) {
   final orch = ConnectionOrchestrator();
   ref.onDispose(orch.dispose);

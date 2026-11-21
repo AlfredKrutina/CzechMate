@@ -24,6 +24,30 @@ class BoardTimerState {
 
   bool get isTimeControlEnabled => config.type != 0;
 
+  BoardTimerState copyWith({
+    int? whiteTimeMs,
+    int? blackTimeMs,
+    bool? timerRunning,
+    bool? isWhiteTurn,
+    bool? gamePaused,
+    bool? timeExpired,
+    TimerConfigPart? config,
+    int? totalMoves,
+    int? avgMoveTimeMs,
+  }) {
+    return BoardTimerState(
+      whiteTimeMs: whiteTimeMs ?? this.whiteTimeMs,
+      blackTimeMs: blackTimeMs ?? this.blackTimeMs,
+      timerRunning: timerRunning ?? this.timerRunning,
+      isWhiteTurn: isWhiteTurn ?? this.isWhiteTurn,
+      gamePaused: gamePaused ?? this.gamePaused,
+      timeExpired: timeExpired ?? this.timeExpired,
+      config: config ?? this.config,
+      totalMoves: totalMoves ?? this.totalMoves,
+      avgMoveTimeMs: avgMoveTimeMs ?? this.avgMoveTimeMs,
+    );
+  }
+
   factory BoardTimerState.fromJson(Map<String, dynamic> json) {
     return BoardTimerState(
       whiteTimeMs: (json['white_time_ms'] as num?)?.toInt() ?? 0,

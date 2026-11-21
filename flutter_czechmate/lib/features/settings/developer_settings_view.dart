@@ -14,9 +14,20 @@ import '../connection/connection_diagnostics_screen.dart';
 import 'board_device_features_view.dart';
 import 'widgets/board_lamp_widgets.dart';
 
+/// Developer settings view.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include
+/// `DeveloperSettingsView`, `createState`. The paired state is created by
+/// `createState` and disposed with the element.
 class DeveloperSettingsView extends ConsumerStatefulWidget {
+  /// Creates a `DeveloperSettingsView`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const DeveloperSettingsView({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<DeveloperSettingsView>`.
   @override
   ConsumerState<DeveloperSettingsView> createState() =>
       _DeveloperSettingsViewState();

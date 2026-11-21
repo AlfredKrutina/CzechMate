@@ -8,13 +8,16 @@ String fenFromSnapshot(GameSnapshot snap) {
   final turn =
       snap.status.currentPlayer.toLowerCase().startsWith('b') ? 'b' : 'w';
   final placement = _placement(snap.board);
+  if (placement.isEmpty) return '';
   final castling = _guessCastling(snap.board);
   return '$placement $turn $castling - 0 1';
 }
 
 String _placement(List<List<String>> board) {
+  if (board.length != 8) return '';
   final ranks = <String>[];
   for (var r = 0; r < 8; r++) {
+    if (board[r].length != 8) return '';
     var empty = 0;
     final buf = StringBuffer();
     for (var c = 0; c < 8; c++) {

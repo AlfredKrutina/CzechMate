@@ -4,6 +4,11 @@ import '../../../core/utils/game_end_report_timing.dart';
 
 /// Cumulative "elapsed time" in minutes after half moves — Area + line (Swift `AreaMark` + `LineMark`).
 class CumulativePlayedTimeChart extends StatelessWidget {
+  /// Creates a `CumulativePlayedTimeChart`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [points],
+  /// [accent], [height], [backgroundColor], [axisColor].
   const CumulativePlayedTimeChart({
     super.key,
     required this.points,
@@ -13,12 +18,31 @@ class CumulativePlayedTimeChart extends StatelessWidget {
     this.axisColor,
   });
 
+  /// The points.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<GameEndCumulativePoint>`.
   final List<GameEndCumulativePoint> points;
+  /// The accent.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color accent;
+  /// The height.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double height;
+  /// The background color.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color?`.
   final Color? backgroundColor;
+  /// The axis color.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color?`.
   final Color? axisColor;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`. Returns immediately when `points.isEmpty`.
   @override
   Widget build(BuildContext context) {
     if (points.isEmpty) return SizedBox(height: height);
@@ -128,6 +152,11 @@ class _CumulativePainter extends CustomPainter {
 
 /// Columns of time per move (s) — horizontal scroll like on iOS.
 class TimePerMoveBarChart extends StatelessWidget {
+  /// Creates a `TimePerMoveBarChart`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [points],
+  /// [whiteColor], [blackColor], [outerHeight], [plotHeight], and 1 more arguments.
   const TimePerMoveBarChart({
     super.key,
     required this.points,
@@ -138,13 +167,35 @@ class TimePerMoveBarChart extends StatelessWidget {
     this.backgroundColor,
   });
 
+  /// The points.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<GameEndThinkPlyPoint>`.
   final List<GameEndThinkPlyPoint> points;
+  /// The white color.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color whiteColor;
+  /// The black color.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color blackColor;
+  /// The outer height.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double outerHeight;
+  /// The plot height.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double plotHeight;
+  /// The background color.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color?`.
   final Color? backgroundColor;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`. Returns immediately when `bars.isEmpty`.
   @override
   Widget build(BuildContext context) {
     final bars = points.where((p) => p.secondsFromPrevious != null).toList();

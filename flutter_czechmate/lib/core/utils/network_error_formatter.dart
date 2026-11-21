@@ -5,6 +5,13 @@ import '../services/board_api_exception.dart';
 /// For Flutter UI copy, prefer [userFacingErrorSummary] in
 /// `user_facing_error_message.dart` so CS/EN stay aligned with ARB.
 class NetworkErrorFormatter {
+  /// English sentence for [error], suitable for logs and legacy callers.
+  ///
+  /// [BoardApiException] is mapped by status code and its web-lock / token /
+  /// busy flags. Socket, DNS, timeout, and TLS failures get fixed sentences.
+  /// Anything else is prefixed with `Something went wrong:`. HTTP 304 yields
+  /// an empty string. Does not throw. UI copy should use
+  /// `userFacingErrorSummary` so Czech and English stay in the ARB catalogs.
   static String format(Object error) {
     if (error is BoardApiException) return _formatApiException(error);
     final s = error.toString();

@@ -22,8 +22,12 @@ import '../setup/board_setup_wizard_screen.dart';
 
 /// Train tab: openings, endgames, puzzles with setup, history and analysis.
 class TrainScreen extends ConsumerStatefulWidget {
+  /// Creates a `TrainScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const TrainScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<TrainScreen> createState() => _TrainScreenState();
 }

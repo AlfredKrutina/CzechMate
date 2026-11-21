@@ -643,6 +643,12 @@
   },
   "boardWifiProvisionVisibleNo": "That SSID didn’t show up in the board scan — check distance, or try a 2.4 GHz network name. You can still try; play can continue over Bluetooth.",
   "boardWifiProvisionSurveyFailed": "Board scan failed or timed out.",
+  "boardWifiSurveyEmpty": "No Wi‑Fi networks found around the board.",
+  "cmdAckBusy": "The board is busy",
+  "cmdAckBlocked": "The command is blocked by the board lock",
+  "cmdAckInvalid": "Invalid move or parameter",
+  "cmdAckNeedsEncryption": "Pairing is missing (encrypted link)",
+  "cmdAckStale": "Stale session, renewing the connection…",
   "boardWifiProvisionDoneSnack": "Wi‑Fi credentials sent — wait until the board joins the network.",
   "boardWifiProvisionStaTimeoutHint": "No STA connection yet — the board may not see that network. You can keep using Bluetooth or enable the board hotspot from Board discovery.",
   "boardWifiProvisionFirmwareContextHint": "Same Wi‑Fi setup as the sheet shown after connecting from Board discovery — one shared flow, not two different settings.",
@@ -1295,6 +1301,8 @@
   "progressLearningModePlayHint": "Enable learning mode on Play → Game controls to use chat and position plan.",
   "progressWizardConnectHint": "Connect the board for LED wizards (connection chip on the Play tab).",
   "userFacingErrBle": "Bluetooth connection failed. Turn Bluetooth on, stay near the board, and try again.",
+  "userFacingErrBlePairingRequired": "This action needs Bluetooth pairing. Accept the pairing prompt for the board and try again.",
+  "userFacingErrBleCommandRejected": "The board rejected the Bluetooth command. Stay close and try again.",
   "userFacingErrNetworkReach": "Couldn't reach the board or server. Check Wi‑Fi, move closer, and make sure the board is on.",
   "userFacingErrTimeout": "The connection timed out. Try again when the board is powered on and in range.",
   "userFacingErrTls": "Secure connection (HTTPS) failed. Check the address and whether the board expects HTTPS.",
@@ -2095,6 +2103,7 @@
   "settingsLinkNoResponseYet": "No board response yet",
   "settingsLinkConnectedLive": "Connected (live)",
   "settingsCoachSubtitleOfflineTips": "Short on-device tips only (no cloud)",
+  "quickPairSwitchBoard": "Pair / Switch board",
   "gameResign": "Resign",
   "gameResignUnavailable": "You can resign only while a game is running on the board.",
   "gameResignConfirmTitleWhite": "Resign for White?",
@@ -2422,6 +2431,57 @@
   "settingsLinkDiagUnitDbm": "dBm",
   "settingsLinkDiagUnitMs": "ms",
   "settingsLinkDiagUnitKib": "KiB",
+  "shareStudioSectionStyle": "Card style",
+  "shareStudioStyleGlass": "Dark glass",
+  "shareStudioStyleWood": "Wooden tournament",
+  "shareStudioStyleMinimal": "Light minimal",
+  "shareStudioSectionAspect": "Aspect",
+  "shareStudioAspectSquare": "Square 1:1",
+  "shareStudioAspectPortrait": "Portrait 4:5",
+  "shareStudioAspectStory": "Tall 9:16",
+  "shareStudioSectionBoard": "Board",
+  "shareStudioBoardWood": "Wood",
+  "shareStudioBoardSlate": "Slate",
+  "shareStudioSectionSide": "Bottom",
+  "shareStudioWhiteBottom": "White",
+  "shareStudioBlackBottom": "Black",
+  "shareStudioSectionTempo": "Speed",
+  "shareStudioTempoHalf": "0.5×",
+  "shareStudioTempoNormal": "1×",
+  "shareStudioTempoFast": "2×",
+  "shareStudioShareGif": "Share animation",
+  "shareStudioSharePgn": "Share PGN",
+  "shareStudioCopyPgn": "Copy PGN",
+  "shareStudioCopyFen": "Copy FEN",
+  "shareStudioCopiedPgn": "PGN copied to the clipboard.",
+  "shareStudioCopiedFen": "FEN copied to the clipboard.",
+  "shareStudioGifWorking": "Building animation {done}/{total}",
+  "@shareStudioGifWorking": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareStudioGifFailed": "Could not build the animation.",
+  "shareStudioNoMoves": "This game has no moves to export.",
+  "shareStudioMoveCount": "{n} moves",
+  "@shareStudioMoveCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shareStudioOpeningUnknown": "Game",
+  "endReasonTimeout": "Time",
+  "endReasonAgreement": "Agreement",
+  "endReasonRepetition": "Repetition",
+  "endReasonFiftyMove": "Fifty-move rule",
+  "endReasonInsufficient": "Insufficient material",
   "navLearn": "Learn",
   "gameTopNoBoard": "No board",
   "gameTopConnecting": "Connecting…",
@@ -2573,6 +2633,7 @@
     }
   },
   "pillErrorGeneric": "Put the piece back on its square",
+  "pillErrorAlignPieces": "Align the pieces on the marked squares",
   "piecePawn": "pawn",
   "pieceKnight": "knight",
   "pieceBishop": "bishop",
@@ -2586,9 +2647,26 @@
   "quickGuidance": "LED guidance",
   "guideOff": "Off",
   "guideErrors": "Errors",
-  "guideLegal": "Legal moves",
-  "guideFull": "Full hints",
+  "guideLegal": "Moves",
+  "guideFull": "Full",
   "quickConnect": "Connect",
   "quickSetupWifi": "Set up Wi‑Fi",
-  "quickLinkLive": "Connected"
+  "quickWifiChange": "Change",
+  "quickWifiStatus": "Wi‑Fi: {ssid} ({ip})",
+  "@quickWifiStatus": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      },
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "quickLinkLive": "Connected",
+  "settingsIpFilterSave": "Save IP filter",
+  "settingsHallRestDoneTitle": "Measurement complete",
+  "settingsHallRestDoneBody": "The empty board has been measured. You can put the pieces back.",
+  "settingsCoachActiveProvider": "Active provider",
+  "settingsCoachAddBackup": "Add a backup provider"
 }

@@ -1,4 +1,9 @@
-/// Parses CSV values ​​0-255 to filter IPv4 by 3rd octet (eg `88` → `192.168.88.*`).
+/// Parses a comma-separated list of third-octet filters (0…255).
+///
+/// Example: `88` blocks addresses shaped like `192.168.88.*`. Blank segments
+/// are skipped. Tokens that are not integers, or that fall outside 0…255,
+/// are dropped. Duplicates collapse because the result is a [Set]. Does not
+/// throw.
 Set<int> parseWifiBlockedThirdOctetsCsv(String csv) {
   final out = <int>{};
   for (final part in csv.split(',')) {
@@ -12,7 +17,11 @@ Set<int> parseWifiBlockedThirdOctetsCsv(String csv) {
   return out;
 }
 
-/// Returns the 3rd octet for pure IPv4 `a.b.c.d`, otherwise null (hostname, IPv6, void).
+/// Third octet of a dotted IPv4 address, or null when [host] is not IPv4.
+///
+/// Accepts `a.b.c.d` with each octet in 0…255. Surrounding brackets are
+/// stripped first, so an IPv6 literal stays non-IPv4 and returns null.
+/// Hostnames and empty strings return null. Does not throw.
 int? parseIpv4ThirdOctet(String host) {
   var h = host.trim();
   if (h.isEmpty) return null;
@@ -28,6 +37,11 @@ int? parseIpv4ThirdOctet(String host) {
   return int.parse(parts[2]);
 }
 
+/// True when [host] is an IPv4 address whose third octet is in [blockedThirdOctets].
+///
+/// An empty block list returns false. Hostnames, IPv6, and other non-IPv4
+/// strings return false because [parseIpv4ThirdOctet] yields null. Does not
+/// throw.
 bool wifiIpv4ThirdOctetIsBlocked(String host, Set<int> blockedThirdOctets) {
   if (blockedThirdOctets.isEmpty) return false;
   final third = parseIpv4ThirdOctet(host);

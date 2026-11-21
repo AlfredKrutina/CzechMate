@@ -19,7 +19,17 @@ class _PieceState {
   }
 }
 
+/// Board pieces animator.
+///
+/// Extends `StatefulWidget`. Public operations include `BoardPiecesAnimator`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class BoardPiecesAnimator extends StatefulWidget {
+  /// Creates a `BoardPiecesAnimator`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [board],
+  /// [flipped], [animationsEnabled], [squareW].
   const BoardPiecesAnimator({
     super.key,
     required this.board,
@@ -28,11 +38,25 @@ class BoardPiecesAnimator extends StatefulWidget {
     required this.squareW,
   });
 
+  /// The board.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<List<String>>`.
   final List<List<String>> board;
+  /// The flipped.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool flipped;
+  /// The animations enabled.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool animationsEnabled;
+  /// The square w.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double squareW;
 
+  /// Creates the mutable state paired with this widget.
   @override
   State<BoardPiecesAnimator> createState() => _BoardPiecesAnimatorState();
 }

@@ -1,6 +1,7 @@
 /**
  * @file stm32_i2c_bl.h
  * @brief STM32 ROM I2C bootloader for the four Hall segments (AN4221).
+ * @details ROM bootloader client for the companion STM32. The I2C bus is shared with the Hall scan; the caller must not start a flash while a scan owns the bus.
  *
  * One segment is out of reset at a time. When the bus is shared with Hall,
  * hall_i2c_squares_init() must run first. Builds with the bootloader Kconfig

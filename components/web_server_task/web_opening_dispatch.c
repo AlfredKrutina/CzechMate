@@ -1,6 +1,7 @@
 /**
  * @file web_opening_dispatch.c
  * @brief Shared opening trainer JSON dispatch for HTTP and BLE.
+ * @details Shared opening-trainer dispatch for HTTP and BLE. Queues one game command and returns. Must not wait for the trainer to finish.
  */
 
 #include "cJSON.h"
@@ -10,6 +11,7 @@
 #include "web_server_internal.h"
 #include "web_server_task.h"
 #include "../game_task/include/game_task.h"
+#include "game_policy.h"
 #include "../led_task/include/led_task.h"
 
 #include "esp_log.h"
@@ -39,6 +41,7 @@ uint8_t web_opening_action_code(const char *action) {
   return 255;
 }
 
+/** @brief Opening load start config. */
 static esp_err_t opening_load_start_config(cJSON *root) {
   cJSON *line_id_j = cJSON_GetObjectItemCaseSensitive(root, "line_id");
   cJSON *fen_j = cJSON_GetObjectItemCaseSensitive(root, "start_fen");
@@ -50,9 +53,16 @@ static esp_err_t opening_load_start_config(cJSON *root) {
   cJSON *side_j = cJSON_GetObjectItemCaseSensitive(root, "side");
   cJSON *opponent_j = cJSON_GetObjectItemCaseSensitive(root, "opponent_mode");
 
-  if (!cJSON_IsString(line_id_j) || !cJSON_IsString(fen_j) ||
-      !cJSON_IsArray(uci_j) || !cJSON_IsArray(player_j)) {
+  if (!cJSON_IsString(line_id_j) || !cJSON_IsArray(uci_j) ||
+      !cJSON_IsArray(player_j)) {
     return ESP_ERR_INVALID_ARG;
+  }
+  static const char *kStandardStartFen =
+      "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  const char *start_fen = kStandardStartFen;
+  if (cJSON_IsString(fen_j) && fen_j->valuestring != NULL &&
+      fen_j->valuestring[0] != '\0') {
+    start_fen = fen_j->valuestring;
   }
 
   int uci_count = cJSON_GetArraySize(uci_j);
@@ -115,7 +125,7 @@ static esp_err_t opening_load_start_config(cJSON *root) {
     }
   }
 
-  if (!game_opening_load_config(line_id_j->valuestring, fen_j->valuestring,
+  if (!game_opening_load_config(line_id_j->valuestring, start_fen,
                                 line_uci, (uint8_t)uci_count, player_idx,
                                 (uint8_t)player_count, checkpoint_idx,
                                 checkpoint_count, mode, side_white,
@@ -125,6 +135,7 @@ static esp_err_t opening_load_start_config(cJSON *root) {
   return ESP_OK;
 }
 
+/** @brief Opening queue action. */
 static esp_err_t opening_queue_action(uint8_t action_code) {
   if (game_command_queue == NULL) {
     ESP_LOGE(TAG, "game_command_queue NULL");
@@ -177,6 +188,7 @@ esp_err_t web_server_opening_dispatch_json(cJSON *root) {
   if (action_code == 255) {
     return ESP_ERR_INVALID_ARG;
   }
+  game_policy_error_recovery_release_lock();
 
   if (action_code == 1) {
     esp_err_t load_err = opening_load_start_config(root);

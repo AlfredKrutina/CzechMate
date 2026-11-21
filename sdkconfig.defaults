@@ -140,3 +140,9 @@ CONFIG_CHESS_MATRIX_INPUT_I2C_HALL=y
 
 # STM32 ROM bootloader (AN4221). Pin map is in sdkconfig.defaults.hall_v2.
 # CONFIG_CHESS_STM32_I2C_BL_ENABLE is not set
+
+# ESP-IDF 5.5: DYNAMIC_BUFFER and SSL_VARIABLE_BUFFER_LENGTH are mutually exclusive
+# (DYNAMIC depends on !VARIABLE). DYNAMIC frees TX/RX after each record and does not
+# lower SSL_IN_CONTENT_LEN (16384) or SSL_OUT_CONTENT_LEN (4096).
+CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
+# CONFIG_MBEDTLS_SSL_VARIABLE_BUFFER_LENGTH is not set

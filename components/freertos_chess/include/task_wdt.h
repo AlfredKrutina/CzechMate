@@ -1,6 +1,8 @@
 /**
  * @file task_wdt.h
  * @brief Shared Task Watchdog reset helpers (ESP_ERR_NOT_FOUND → WARNING).
+ *
+ * @details freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Shared Task Watchdog reset helpers (ESP_ERR_NOT_FOUND → WARNING).
  */
 #ifndef TASK_WDT_H
 #define TASK_WDT_H

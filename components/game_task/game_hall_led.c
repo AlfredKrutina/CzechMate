@@ -1,6 +1,8 @@
 /**
  * @file game_hall_led.c
  * @brief Takeback overlay via game events.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Takeback overlay via game events.
  */
 
 #include "game_hall_led.h"

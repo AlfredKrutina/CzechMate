@@ -4,6 +4,8 @@
  *
  * Pickup, castling, and promotion rules are not re-split here. LED writes
  * from that file go through led_task.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Physical move commands. Implementation stays in game_physical.c.
  */
 #ifndef GAME_PHYSICAL_H
 #define GAME_PHYSICAL_H

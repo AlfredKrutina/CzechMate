@@ -7,45 +7,70 @@ import 'board_command_payload.dart';
 /// BLE wraps the same fields in `{"cmd":...}`. OTA *start* is routed here;
 /// the chunked BLE upload stays on [BleCzechmateClient].
 abstract class BoardCommandPort {
+  /// Plays a move from [from] to [to].
+  ///
+  /// [promotion] is a piece letter when the move promotes, otherwise null.
+  /// Completes when the transport accepts the command, not when the board
+  /// has finished animating. Throws the transport's error on rejection.
   Future<void> postMove({
     required String from,
     required String to,
     String? promotion,
   });
 
+  /// Starts a game. Null [fen] asks the board for the standard position.
   Future<void> postNewGame({String? fen});
 
   /// Resign [side] (`white` / `black`), which must be the side on move.
   Future<void> postResign({required String side});
 
+  /// Selects a firmware time-control [type].
+  ///
+  /// [customMinutes] and [customIncrement] are sent only for a custom type.
+  /// The indexes offered in the UI live on `ChessTimeControlPresetX.firmwareType`.
   Future<void> postTimerConfig({
     required int type,
     int? customMinutes,
     int? customIncrement,
   });
 
+  /// Pauses the clock. No-op on the board when no clock is running.
   Future<void> postTimerPause();
 
+  /// Resumes a paused clock.
   Future<void> postTimerResume();
 
+  /// Lights [square] as a hint destination. Algebraic, such as `e4`.
   Future<void> postHintDestination(String square);
 
+  /// Lights the move [from] → [to].
   Future<void> postHintMove({required String from, required String to});
 
+  /// Turns hint LEDs off.
   Future<void> postHintClear();
 
+  /// Clears the matrix-guard overlay.
   Future<void> postGuardClear();
 
+  /// Setup-tutorial command. [action] is a firmware token, not localized text.
   Future<void> postSetupTutorial(String action);
 
+  /// Starts or steps an opening. [body] is the firmware JSON object.
   Future<void> postOpening(Map<String, dynamic> body);
 
+  /// Starts or steps a puzzle. [body] is the firmware JSON object.
   Future<void> postPuzzle(Map<String, dynamic> body);
 
+  /// Sets matrix brightness to [percent] (firmware range, typically 0…100).
   Future<void> postBrightness(int percent);
 
+  /// Puts the Hall sensors into their rest calibration.
   Future<void> postHallRest();
 
+  /// Sets the lamp on or off and its RGB color.
+  ///
+  /// [r], [g], and [b] are firmware channel values, typically 0…255.
+  /// [lampState] false turns the lamp off; the color may still be stored.
   Future<void> postLightCommand({
     required bool lampState,
     required int r,
@@ -53,8 +78,13 @@ abstract class BoardCommandPort {
     required int b,
   });
 
+  /// Selects the lamp profile used during a game.
   Future<void> postLightGameMode();
 
+  /// Two-color lamp pattern.
+  ///
+  /// [pen] is the firmware pattern id. `a*` and `b*` are the two RGB triples.
+  /// [clear] drops a previous pattern before applying this one.
   Future<void> postLightPattern({
     required bool on,
     required int pen,
@@ -67,8 +97,14 @@ abstract class BoardCommandPort {
     bool clear = false,
   });
 
+  /// Turns the lamp off after [seconds] of idle. Zero disables the timer
+  /// only if the firmware treats zero that way.
   Future<void> postAutoLampTimeout(int seconds);
 
+  /// Asks the board to download [firmwareUrl].
+  ///
+  /// HTTP accepts the URL the board can reach. BLE requires HTTPS. This does
+  /// not upload the bytes; the chunked BLE upload stays on `BleCzechmateClient`.
   Future<void> postOtaStart(String firmwareUrl);
 }
 

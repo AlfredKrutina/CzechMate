@@ -1,6 +1,8 @@
 /**
  * @file game_hall_match.c
  * @brief Hall type/color agreement with chess engine piece_t.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Hall type/color agreement with chess engine piece_t.
  */
 
 #include "game_hall_match.h"
@@ -74,6 +76,7 @@ bool game_hall_stable_reading_matches(piece_t engine_piece,
   return ht == want_type && hc == want_color;
 }
 
+/** @brief Helper `game_hall_reading_for_pickup`. @note Called from `game_task`. */
 static bool game_hall_reading_for_pickup(uint8_t sq, hall_piece_type_t *ht,
                                          hall_piece_color_t *hc) {
   *ht = squares_get_hall_piece_type(sq);
@@ -270,6 +273,7 @@ bool game_hall_square_agrees_with_logic(uint8_t square, piece_t engine_piece,
   return game_hall_identity_matches(engine_piece, ht, hc);
 }
 
+/** @brief Helper `hall_piece_matches_reading`. @note Called from `game_task`. */
 static bool hall_piece_matches_reading(piece_t piece, hall_piece_type_t ht,
                                       hall_piece_color_t hc) {
   hall_piece_type_t want;

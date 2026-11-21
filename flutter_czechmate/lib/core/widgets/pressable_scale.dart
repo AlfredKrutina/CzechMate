@@ -2,8 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_motion.dart';
 
-/// Fine scale when pressed — envelops the button; pointer events do not block tap on the child.
+/// Scales [child] down while a pointer is down.
+///
+/// Uses a [Listener], so the gesture arena still delivers taps to [child].
+/// The scale returns to 1 on pointer up or cancel. A pointer that goes down
+/// on this widget and up outside it does not deliver those events here, so
+/// the pressed scale can stick until another pointer event arrives.
+/// Duration follows [AppMotion.resolve]. Disabled widgets ignore pointer down.
 class PressableScale extends StatefulWidget {
+  /// [pressedScale] defaults to 0.97. [enabled] defaults to true.
   const PressableScale({
     super.key,
     required this.child,
@@ -11,8 +18,13 @@ class PressableScale extends StatefulWidget {
     this.enabled = true,
   });
 
+  /// Widget that receives the scale transform. Taps pass through to it.
   final Widget child;
+
+  /// Scale used while pressed. 1 leaves the size unchanged.
   final double pressedScale;
+
+  /// When false, pointer down does not enter the pressed scale.
   final bool enabled;
 
   @override

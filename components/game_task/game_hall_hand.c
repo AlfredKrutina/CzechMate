@@ -1,7 +1,10 @@
 /**
+ * @file game_hall_hand.c
  * @brief Lift-order hand. The newest slot is the last one pushed.
  *
  * Hall drops do not assume the last lift is the piece that landed.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Lift-order hand. The newest slot is the last one pushed.
  */
 
 #include "game_hall_hand.h"
@@ -110,10 +113,12 @@ piece_t game_hall_hand_last_captured(void) {
 
 static const char *TAG = "GAME_HALL_HAND";
 
+/** @brief Return true for a king or a queen. They share one Hall band. @note Called from `game_task`. */
 static bool hall_is_royal(hall_piece_type_t type) {
   return type == HALL_PIECE_TYPE_KING || type == HALL_PIECE_TYPE_QUEEN;
 }
 
+/** @brief Count play. @note Called from `game_task`. */
 static int hall_count_play(piece_t piece) {
   bool held_origin[64] = {0};
   int n = 0;
@@ -134,6 +139,7 @@ static int hall_count_play(piece_t piece) {
   return n;
 }
 
+/** @brief Count captured. @note Called from `game_task`. */
 static int hall_count_captured(piece_t piece) {
   int n = 0;
   for (int i = 0; i < s_captured_n; i++) {
@@ -144,10 +150,12 @@ static int hall_count_captured(piece_t piece) {
   return n;
 }
 
+/** @brief Return true when this Hall reading is already tied to a hand slot. @note Called from `game_task`. */
 static int hall_accounted(piece_t piece) {
   return hall_count_play(piece) + hall_count_captured(piece);
 }
 
+/** @brief Return the pawn piece for this Hall color. @note Called from `game_task`. */
 static piece_t hall_pawn_of(hall_piece_color_t color) {
   return color == HALL_PIECE_COLOR_WHITE ? PIECE_WHITE_PAWN : PIECE_BLACK_PAWN;
 }
@@ -173,6 +181,7 @@ static int hall_type_limit(piece_t piece) {
   return base + missing_pawns;
 }
 
+/** @brief Return true when the Hall type and color can name a piece. @note Called from `game_task`. */
 static bool hall_reading_known(hall_piece_type_t type, hall_piece_color_t color) {
   return hall_i2c_squares_readings_usable() && type != HALL_PIECE_TYPE_NONE &&
          color != HALL_PIECE_COLOR_NONE;
@@ -202,6 +211,7 @@ static int hall_match_rank(piece_t piece, hall_piece_type_t ht,
   return 0;
 }
 
+/** @brief Return true when the held piece may legally land here. @note Called from `game_task`. */
 static bool hall_legal_landing(piece_t piece, uint8_t from_row, uint8_t from_col,
                                uint8_t to_row, uint8_t to_col) {
   if (from_row == to_row && from_col == to_col) {
@@ -244,6 +254,7 @@ typedef enum {
   HALL_MAP_IMPOSSIBLE = 2,
 } hall_map_t;
 
+/** @brief Map a Hall type and color onto an engine piece. @note Called from `game_task`. */
 static hall_map_t hall_map_reading(hall_piece_type_t ht, hall_piece_color_t hc,
                                    piece_t *out) {
   if (hc != HALL_PIECE_COLOR_WHITE && hc != HALL_PIECE_COLOR_BLACK) {
@@ -315,6 +326,7 @@ static hall_map_t hall_map_reading(hall_piece_type_t ht, hall_piece_color_t hc,
   return HALL_MAP_PIECE;
 }
 
+/** @brief Fill pick. @note Called from `game_task`. */
 static void hall_fill_pick(int index, bool corrected, bool contradicted,
                            bool sensor_hit, game_hall_pick_t *out) {
   out->index = index;
@@ -326,6 +338,7 @@ static void hall_fill_pick(int index, bool corrected, bool contradicted,
   out->sensor_hit = sensor_hit;
 }
 
+/** @brief Read the stable Hall type and color of one square. @note Called from `game_task`. */
 static bool hall_read_square(uint8_t sq, bool allow_last, hall_piece_type_t *ht,
                              hall_piece_color_t *hc) {
   *ht = squares_get_hall_piece_type(sq);

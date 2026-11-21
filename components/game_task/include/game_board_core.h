@@ -1,6 +1,8 @@
 /**
  * @file game_board_core.h
  * @brief Board initialization, FEN load, and piece helpers (internal + public API in game_task.h).
+ *
+ * @details Session mirrors of `position_t`. `white_king_moved` is inferred as true only when both white castling rights are gone, so a FEN with `-` marks the king moved even if it still stands on e1. That still forbids castling.
  */
 
 #ifndef GAME_BOARD_CORE_H
@@ -32,6 +34,13 @@ typedef struct {
 /** Pure parse. Does not touch the live board. */
 bool game_parse_fen(const char *fen, game_fen_position_t *out);
 
+/**
+ * @brief Replace the live position with a FEN. Uses the shared logic scratch buffer.
+ * @param[in] fen NUL-terminated FEN. Not retained.
+ * @param[out] active_player Side to move after a successful load.
+ * @return true when the FEN parses.
+ * @note No FreeRTOS objects. Not reentrant: `position_from_fen`, `position_legal`, and repetition replay share `s_core_trial`; `position_apply` uses `s_core_apply`. Call from `game_task` only, and do not nest those calls. Also overwrites `game_logic_scratch_position()`.
+ */
 bool game_load_position_from_fen(const char *fen, player_t *active_player);
 
 /* Live session side, castling rights, and en passant. Synced with position_t. */

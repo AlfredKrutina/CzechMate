@@ -186,8 +186,15 @@ class _ResignConfirmDialogState extends State<_ResignConfirmDialog> {
 /// Destructive outlined button for Game controls. Disabled with a tooltip
 /// when no game runs on the board.
 class ResignButton extends ConsumerWidget {
+  /// Creates a `ResignButton`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const ResignButton({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change. Returns immediately when `enabled`.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(boardSessionNotifierProvider);

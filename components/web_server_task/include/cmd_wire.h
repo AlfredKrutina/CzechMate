@@ -1,6 +1,7 @@
 /**
  * @file cmd_wire.h
  * @brief Shared command id, session epoch, and last-success cache for BLE and HTTP.
+ * @details Ack means the board accepted or refused the command. It does not mean game_task has applied a move. GATT writes must return without waiting for that.
  *
  * Ack means the board accepted or refused the command immediately. It does not
  * mean the move is already in the game. Callers must not block a GATT write
@@ -52,6 +53,9 @@ void cmd_wire_note_dispatch_result(esp_err_t err);
 
 /** Drop a BLE write owner. A Wi-Fi claim stays until release or a higher epoch. */
 void cmd_wire_on_ble_disconnect(void);
+
+/** New BLE link. Drops a leftover BLE epoch so the phone is not stale. */
+void cmd_wire_on_ble_connect(void);
 
 /** Active /ws session (handshake up, or the last socket closed). */
 void cmd_wire_note_ws_session(bool up);

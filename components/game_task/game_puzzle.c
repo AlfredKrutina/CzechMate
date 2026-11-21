@@ -5,6 +5,8 @@
  * The app stages a FEN plus a solver-first UCI line (solver, opponent, solver…).
  * Play does not begin until the matrix matches that FEN. Opponent plies are
  * shown on LEDs and must be executed on the board so logic and wood stay together.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Puzzle session: physical setup, gated start, line check, LED feedback.
  */
 
 #include "game_board_core.h"
@@ -124,6 +126,7 @@ static char puzzle_expected_to[3];
 static char puzzle_last_uci[PUZZLE_UCI_MAX];
 static uint16_t puzzle_session = 0;
 
+/** @brief Helper `game_fen_expected_occupancy_64`. @note Called from `game_task`. */
 static bool game_fen_expected_occupancy_64(const char *fen, uint8_t exp[64]) {
   memset(exp, 0, 64);
   if (fen == NULL) {
@@ -181,6 +184,7 @@ bool game_puzzle_physical_matches_fen(const char *fen) {
   return game_physical_squares_matches_fen(fen);
 }
 
+/** @brief Helper `puzzle_uci_ok`. @note Called from `game_task`. */
 static bool puzzle_uci_ok(const char *uci) {
   if (uci == NULL) {
     return false;
@@ -204,6 +208,7 @@ static bool puzzle_uci_ok(const char *uci) {
   return true;
 }
 
+/** @brief Clear expected. @note Called from `game_task`. */
 static void puzzle_clear_expected(void) {
   puzzle_expected_from[0] = '\0';
   puzzle_expected_to[0] = '\0';
@@ -213,6 +218,7 @@ static void puzzle_clear_expected(void) {
   puzzle_solution_to_col = 0;
 }
 
+/** @brief Forget session. @note Called from `game_task`. */
 static void puzzle_forget_session(void) {
   puzzle_session_loaded = false;
   puzzle_solved = false;
@@ -228,6 +234,7 @@ static void puzzle_forget_session(void) {
   puzzle_clear_expected();
 }
 
+/** @brief Bind expected squares. @note Called from `game_task`. */
 static void puzzle_bind_expected_squares(void) {
   puzzle_clear_expected();
   if (puzzle_ply >= puzzle_solution_count) {
@@ -252,6 +259,7 @@ static void puzzle_bind_expected_squares(void) {
   puzzle_solution_to_col = to_col;
 }
 
+/** @brief Paint square role. @note Called from `game_task`. */
 static void puzzle_paint_square_role(uint8_t row, uint8_t col, bool source) {
   piece_t dest;
   bool capture;
@@ -271,6 +279,7 @@ static void puzzle_paint_square_role(uint8_t row, uint8_t col, bool source) {
   }
 }
 
+/** @brief Show play leds. @note Called from `game_task`. */
 static void puzzle_show_play_leds(bool reveal_destination) {
   uint8_t row = 0;
   uint8_t col = 0;
@@ -287,10 +296,12 @@ static void puzzle_show_play_leds(bool reveal_destination) {
   game_led_frame_end();
 }
 
+/** @brief Show current ply. @note Called from `game_task`. */
 static void puzzle_show_current_ply(void) {
   puzzle_show_play_leds(puzzle_awaiting_opponent);
 }
 
+/** @brief Show solved hold. @note Called from `game_task`. */
 static void puzzle_show_solved_hold(void) {
   uint8_t row;
   uint8_t col;
@@ -306,6 +317,7 @@ static void puzzle_show_solved_hold(void) {
 static bool puzzle_paint_target(const uint8_t exp[64]);
 static void puzzle_expected_occupancy_from_logic(uint8_t exp[64]);
 
+/** @brief Restore after wrong. @note Called from `game_task`. */
 static void puzzle_restore_after_wrong(void) {
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
   (void)game_hall_restore_guide_show_play();
@@ -333,6 +345,7 @@ void game_puzzle_paint_lift(uint8_t square) {
   game_led_frame_end();
 }
 
+/** @brief Helper `puzzle_square_disagrees`. @note Called from `game_task`. */
 static bool puzzle_square_disagrees(uint8_t index, uint8_t want_occ,
                                     const uint8_t phys[64]) {
   uint8_t got = phys[index] ? (uint8_t)1 : (uint8_t)0;
@@ -351,6 +364,7 @@ static bool puzzle_square_disagrees(uint8_t index, uint8_t want_occ,
   return false;
 }
 
+/** @brief Paint target. @note Called from `game_task`. */
 static bool puzzle_paint_target(const uint8_t exp[64]) {
   uint8_t phys[64];
   squares_get_state(phys);
@@ -378,6 +392,7 @@ static bool puzzle_paint_target(const uint8_t exp[64]) {
   return match;
 }
 
+/** @brief Helper `puzzle_expected_occupancy_from_logic`. @note Called from `game_task`. */
 static void puzzle_expected_occupancy_from_logic(uint8_t exp[64]) {
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {
@@ -467,6 +482,7 @@ bool game_puzzle_stage_builtin(uint8_t puzzle_id) {
   return true;
 }
 
+/** @brief Enter setup shell. @note Called from `game_task`. */
 static void puzzle_enter_setup_shell(void) {
   if (game_is_board_setup_tutorial_active()) {
     game_exit_board_setup_tutorial(false);
@@ -479,6 +495,7 @@ static void puzzle_enter_setup_shell(void) {
 #endif
 }
 
+/** @brief Helper `puzzle_setup_guide`. @note Called from `game_task`. */
 static bool puzzle_setup_guide(void) {
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
   return game_hall_restore_guide_show_target();
@@ -489,11 +506,13 @@ bool game_puzzle_apply_staged_setup(void) {
   if (!puzzle_session_loaded || puzzle_fen[0] == '\0') {
     return false;
   }
+  game_led_wake_output();
   uint8_t keep_id = puzzle_setup_id != 0 ? puzzle_setup_id : puzzle_active_id;
   player_t fen_player = PLAYER_WHITE;
   puzzle_enter_setup_shell();
   puzzle_setup_id = keep_id;
   if (!game_load_position_from_fen(puzzle_fen, &fen_player)) {
+    game_led_wake_commit_pending();
     return false;
   }
   current_player = fen_player;
@@ -512,6 +531,7 @@ bool game_puzzle_apply_staged_setup(void) {
                (unsigned)puzzle_session, puzzle_setup_match_latched ? 1 : 0);
   game_bump_revision_and_notify();
   puzzle_mode_bind();
+  game_led_wake_commit_pending();
   return true;
 }
 
@@ -528,6 +548,7 @@ bool game_puzzle_blocks_new_game(void) {
   return puzzle_session_loaded || puzzle_active || puzzle_setup_active;
 }
 
+/** @brief Helper `puzzle_sensors_match_logic`. @note Called from `game_task`. */
 static bool puzzle_sensors_match_logic(void) {
   uint8_t exp[64];
   uint8_t phys[64];
@@ -545,16 +566,20 @@ bool game_puzzle_try_start_staged(void) {
   if (!puzzle_session_loaded || puzzle_fen[0] == '\0') {
     return false;
   }
+  game_led_wake_output();
   if (puzzle_active && !puzzle_solved && !puzzle_sync_hold) {
+    game_led_wake_commit_pending();
     return true;
   }
   if (!puzzle_setup_active && !game_puzzle_apply_staged_setup()) {
+    game_led_wake_commit_pending();
     return false;
   }
   puzzle_setup_match_latched = puzzle_setup_guide();
   if (!puzzle_setup_match_latched) {
     STAGING_LOGI(TAG, "puzzle: start blocked session=%u (occupancy)",
                  (unsigned)puzzle_session);
+    game_led_wake_commit_pending();
     return false;
   }
   if (puzzle_solution_count == 0) {
@@ -563,9 +588,11 @@ bool game_puzzle_try_start_staged(void) {
     fen_copy[sizeof(fen_copy) - 1] = '\0';
     if (!game_start_new_game_from_fen(fen_copy)) {
       STAGING_LOGI(TAG, "puzzle: position-only FEN rejected");
+      game_led_wake_commit_pending();
       return false;
     }
     STAGING_LOGI(TAG, "puzzle: position only (no solution line)");
+    game_led_wake_commit_pending();
     return true;
   }
 
@@ -576,6 +603,7 @@ bool game_puzzle_try_start_staged(void) {
   if (!game_load_position_from_fen(puzzle_fen, &fen_player)) {
     ESP_LOGE(TAG, "puzzle: failed to load staged FEN");
     puzzle_session_loaded = false;
+    game_led_wake_commit_pending();
     return false;
   }
 
@@ -598,6 +626,7 @@ bool game_puzzle_try_start_staged(void) {
   if (puzzle_expected_from[0] == '\0') {
     ESP_LOGE(TAG, "puzzle: solution square parse failed");
     puzzle_active = false;
+    game_led_wake_commit_pending();
     return false;
   }
 
@@ -618,6 +647,7 @@ bool game_puzzle_try_start_staged(void) {
   }
   game_bump_revision_and_notify();
   puzzle_mode_bind();
+  game_led_wake_commit_pending();
   return true;
 }
 
@@ -673,11 +703,13 @@ bool game_puzzle_drop_is_expected(uint8_t from_row, uint8_t from_col,
          to_row == puzzle_solution_to_row && to_col == puzzle_solution_to_col;
 }
 
+/** @brief Handle lift. @note Called from `game_task`. */
 static void puzzle_on_lift(const position_t *pos, uint8_t square) {
   (void)pos;
   (void)square;
 }
 
+/** @brief Handle drop. @note Called from `game_task`. */
 static void puzzle_on_drop(const position_t *pos, uint8_t from, uint8_t to,
                            bool has_from) {
   uint8_t fr;
@@ -709,6 +741,7 @@ static void puzzle_on_drop(const position_t *pos, uint8_t from, uint8_t to,
   game_board_flash(255, 0, 0, puzzle_restore_after_wrong);
 }
 
+/** @brief Handle move applied. @note Called from `game_task`. */
 static void puzzle_on_move_applied(const position_t *pos, position_move_t mv) {
   (void)pos;
   (void)mv;
@@ -718,6 +751,7 @@ static void puzzle_on_move_applied(const position_t *pos, position_move_t mv) {
   game_puzzle_after_accepted_move();
 }
 
+/** @brief Handle leds. @note Called from `game_task`. */
 static void puzzle_on_leds(const position_t *pos) {
   (void)pos;
   game_puzzle_service_leds();

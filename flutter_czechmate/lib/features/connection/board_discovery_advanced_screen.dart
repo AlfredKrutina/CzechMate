@@ -29,8 +29,14 @@ bool _sessionConnectedForAdvanced(BoardSessionState s) {
 
 /// Wi‑Fi URL, stored BLE, and one-time transport switching — separate from the main scan.
 class BoardDiscoveryAdvancedScreen extends ConsumerStatefulWidget {
+  /// Creates a `BoardDiscoveryAdvancedScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const BoardDiscoveryAdvancedScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<BoardDiscoveryAdvancedScreen>`.
   @override
   ConsumerState<BoardDiscoveryAdvancedScreen> createState() =>
       _BoardDiscoveryAdvancedScreenState();

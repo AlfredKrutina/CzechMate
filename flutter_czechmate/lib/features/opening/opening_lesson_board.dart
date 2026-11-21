@@ -8,6 +8,11 @@ import 'opening_catalog_repository.dart';
 
 /// Miniboard in the opening lesson — sync logical positions from the snapshot (fallback start FEN).
 class OpeningLessonBoardPreview extends ConsumerWidget {
+  /// Creates a `OpeningLessonBoardPreview`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [line],
+  /// [hintFrom], [hintTo], [checkpointSquares], [compact].
   const OpeningLessonBoardPreview({
     super.key,
     required this.line,
@@ -17,10 +22,25 @@ class OpeningLessonBoardPreview extends ConsumerWidget {
     this.compact = true,
   });
 
+  /// The line.
+  ///
+  /// Final field. The value is fixed after initialization. Type `OpeningLine`.
   final OpeningLine line;
+  /// The hint from.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? hintFrom;
+  /// The hint to.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? hintTo;
+  /// The checkpoint squares.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> checkpointSquares;
+  /// The compact.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool compact;
 
   static bool _boardHasPieces(List<List<String>> board) {
@@ -33,6 +53,10 @@ class OpeningLessonBoardPreview extends ConsumerWidget {
     return false;
   }
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final snap = ref.watch(boardSessionNotifierProvider).snapshot;
@@ -40,6 +64,7 @@ class OpeningLessonBoardPreview extends ConsumerWidget {
     final board = normalized?.board;
     final locale = Localizations.localeOf(context).languageCode;
     final cs = locale.startsWith('cs');
+    final blackAtBottom = line.side.toLowerCase().startsWith('b');
 
     Widget preview;
     if (board != null && _boardHasPieces(board)) {
@@ -53,6 +78,7 @@ class OpeningLessonBoardPreview extends ConsumerWidget {
         highlightFrom: hintFrom,
         highlightTo: hintTo,
         accentSquares: checkpointSquares,
+        flipped: blackAtBottom,
       );
     } else {
       preview = FenBoardPreview(
@@ -61,6 +87,7 @@ class OpeningLessonBoardPreview extends ConsumerWidget {
         highlightFrom: hintFrom,
         highlightTo: hintTo,
         accentSquares: checkpointSquares,
+        flipped: blackAtBottom,
       );
     }
 

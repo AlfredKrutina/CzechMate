@@ -1,9 +1,19 @@
-/// Parity `BoardSetupFENSteps.swift` — order of fields from placement part of FEN (rank 8 → 1, left to right).
+/// Piece-by-piece setup order taken from the placement field of a FEN.
+///
+/// Mirrors iOS `BoardSetupFENSteps`. Squares are emitted rank 8 → 1, left to
+/// right. The constructor is private.
 class BoardSetupFenSteps {
   BoardSetupFenSteps._();
 
+  /// Standard chess starting position, including side to move and castling.
   static const String standardStartFen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
+  /// Occupied squares in [fen], in reading order.
+  ///
+  /// Only the first whitespace-delimited field is read. Digits skip empty
+  /// squares and `/` starts the next lower rank. [BoardSetupPieceStep.label]
+  /// is always empty. The walk does not clamp the file or rank, so a
+  /// malformed placement can emit squares outside a1–h8. Does not throw.
   static List<BoardSetupPieceStep> build(String fen) {
     final trimmed = fen.trim();
     final first = trimmed.split(RegExp(r'\s+')).first;
@@ -60,14 +70,21 @@ class BoardSetupFenSteps {
 
 }
 
+/// One occupied square produced by [BoardSetupFenSteps.build].
 class BoardSetupPieceStep {
+  /// Stores the square name, FEN piece letter, and a display [label].
   const BoardSetupPieceStep({
     required this.square,
     required this.pieceChar,
     required this.label,
   });
 
+  /// Algebraic square, such as `e4`. Not validated.
   final String square;
+
+  /// FEN piece letter. Uppercase is white, lowercase is black.
   final String pieceChar;
+
+  /// Optional display text. [BoardSetupFenSteps.build] always passes `''`.
   final String label;
 }

@@ -1,6 +1,7 @@
 /**
  * @file uart_parse.c
  * @brief Command lookup and dispatch. The command table is the whole console.
+ * @details Stack use is about 64 + 640 bytes for the verb and the arguments. The UART task stack must cover that plus the handler.
  */
 
 #include "uart_parse.h"

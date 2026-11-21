@@ -1,16 +1,40 @@
 import 'endgame_catalog.dart';
 
+/// Endgame phase cases.
+///
+/// Values: `setupRequired`, `strategy`, `playing`, `finished`.
 enum EndgamePhase { setupRequired, strategy, playing, finished }
 
 /// Three-phase endgame flow. Occupancy only: Hall sensors do not know color.
 class EndgameTrainerSession {
+  /// Creates a `EndgameTrainerSession`.
+  ///
+  /// Arguments declared with `this.` are stored on the new instance. Takes
+  /// [position].
   EndgameTrainerSession(this.position);
 
+  /// The position.
+  ///
+  /// Final field. The value is fixed after initialization. Type `EndgamePosition`.
   final EndgamePosition position;
+  /// The phase.
+  ///
+  /// Mutable field. Assigning it does not by itself rebuild a widget. Type
+  /// `EndgamePhase`.
   EndgamePhase phase = EndgamePhase.setupRequired;
+  /// The commands.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<Map<String,
+  /// dynamic>>`.
   final List<Map<String, dynamic>> commands = [];
+  /// The zone revealed.
+  ///
+  /// Mutable field. Assigning it does not by itself rebuild a widget. Type `bool`.
   bool zoneRevealed = false;
 
+  /// Begins.
+  ///
+  /// Synchronous.
   void begin() {
     phase = EndgamePhase.setupRequired;
     zoneRevealed = false;
@@ -32,6 +56,10 @@ class EndgameTrainerSession {
     }
   }
 
+  /// Reveals key squares.
+  ///
+  /// Returns `Map<String, dynamic>?`. Returns immediately when `phase !=
+  /// EndgamePhase.strategy`.
   Map<String, dynamic>? revealKeySquares() {
     if (phase != EndgamePhase.strategy) return null;
     zoneRevealed = true;
@@ -44,11 +72,18 @@ class EndgameTrainerSession {
     return command;
   }
 
+  /// Begins sharp play.
+  ///
+  /// Synchronous. Returns immediately when `phase != EndgamePhase.strategy`.
   void beginSharpPlay() {
     if (phase != EndgamePhase.strategy) return;
     phase = EndgamePhase.playing;
   }
 
+  /// Playings hint.
+  ///
+  /// Takes [from], [to]. Returns `Map<String, dynamic>?`. Returns immediately when
+  /// `phase != EndgamePhase.playing`.
   Map<String, dynamic>? playingHint({String? from, String? to}) {
     if (phase != EndgamePhase.playing) return null;
     final command = <String, dynamic>{
@@ -89,6 +124,15 @@ class EndgameTrainerSession {
       'rook_philidor': 'ph',
       'minor_bishop_knight': 'bn',
       'minor_bad_bishop': 'bb',
+      'mate_bishops_corner': 'bc',
+      'queen_vs_rook_pawn': 'qr',
+      'pawn_two_vs_one': 'pp',
+      'rook_lucena_bridge': 'lb',
+      'rook_philidor_sixth': 'ps',
+      'rook_distant_passer': 'dp',
+      'minor_good_knight': 'gn',
+      'minor_opposite_bishops': 'ob',
+      'minor_same_bishops': 'sb',
     };
     final code = codes[position.id] ?? 'eg';
     return 'e.$code.$suffix';

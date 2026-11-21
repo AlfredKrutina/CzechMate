@@ -333,6 +333,7 @@ void uart_write_char_immediate(char ch) {
   }
 }
 
+/** @brief Uart cli arm stdin. */
 static void uart_cli_arm_stdin(void) {
 #if !UART_ENABLED
   setvbuf(stdin, NULL, _IONBF, 0);
@@ -344,6 +345,7 @@ static void uart_cli_arm_stdin(void) {
 #endif
 }
 
+/** @brief Uart cli show prompt. */
 static void uart_cli_show_prompt(void) {
   if (UART_ENABLED) {
     if (uart_mutex != NULL) {
@@ -1244,11 +1246,11 @@ static void refresh_input_display(void) {
       xSemaphoreTake(uart_mutex, pdMS_TO_TICKS(100));
     }
     uart_write_bytes(UART_PORT_NUM, ANSI_CLEAR_LINE, strlen(ANSI_CLEAR_LINE));
-    // Zobrazit prompt
+    // Show the prompt
     if (color_enabled) {
       uart_write_bytes(UART_PORT_NUM, "\033[1;33m", 7);
     }
-    // Zobrazit input buffer
+    // Echo the input buffer
     uart_write_bytes(UART_PORT_NUM, input_buffer.buffer, input_buffer.length);
     if (color_enabled) {
       uart_write_bytes(UART_PORT_NUM, "\033[0m", 4);
@@ -1479,15 +1481,15 @@ void uart_display_main_help(void) {
 }
 
 /**
- * @brief Zobrazi help specificky pro hru
+ * @brief Show the game-specific help
  */
 
 /**
- * @brief Zobrazi help specificky pro system
+ * @brief Show the system-specific help
  */
 
 /**
- * @brief Zobrazi help pro zacatecniky
+ * @brief Show the beginner help
  */
 
 /**
@@ -1499,7 +1501,7 @@ void uart_display_main_help(void) {
  */
 
 /**
- * @brief Zobrazi help pro debug a testovani
+ * @brief Show help for debug and test commands
  */
 
 
@@ -1756,6 +1758,7 @@ command_result_t uart_cmd_ledtest(const char *args) {
   return CMD_SUCCESS;
 }
 
+/** @brief Uart anim square. */
 static bool uart_anim_square(const char *text, uint8_t *row, uint8_t *col) {
   if (text == NULL || text[0] == '\0' || text[1] == '\0') {
     return false;
@@ -1773,6 +1776,7 @@ static bool uart_anim_square(const char *text, uint8_t *row, uint8_t *col) {
   return true;
 }
 
+/** @brief Uart anim lamp rgb. */
 static uint32_t uart_anim_lamp_rgb(void) {
   uint8_t r = 255, g = 255, b = 255, bright = 255;
   bool on = true;
@@ -1785,6 +1789,7 @@ static uint32_t uart_anim_lamp_rgb(void) {
          (uint32_t)((b * bright) / 255);
 }
 
+/** @brief Uart anim wait wave. */
 static void uart_anim_wait_wave(void) {
   for (int i = 0; i < 90; i++) {
     if (!led_gesture_anim_busy()) {
@@ -1795,6 +1800,7 @@ static void uart_anim_wait_wave(void) {
   }
 }
 
+/** @brief Uart led anim blocked. */
 static bool uart_led_anim_blocked(void) {
   if (game_active) {
     uart_send_line("LED anim disabled while game is active");
@@ -1822,6 +1828,7 @@ static void uart_anim_move(uint8_t from_row, uint8_t from_col, uint8_t to_row,
   led_execute_command_new(&cmd);
 }
 
+/** @brief Uart anim castle. */
 static void uart_anim_castle(bool queenside, bool black) {
   if (uart_led_anim_blocked()) {
     return;
@@ -1843,6 +1850,7 @@ static void uart_anim_castle(bool queenside, bool black) {
   led_execute_command_new(&cmd);
 }
 
+/** @brief Uart anim end. */
 static void uart_anim_end(uint8_t row, uint8_t col) {
   if (uart_led_anim_blocked()) {
     return;
@@ -1859,6 +1867,7 @@ static void uart_anim_end(uint8_t row, uint8_t col) {
   led_execute_command_new(&cmd);
 }
 
+/** @brief Uart anim lamp wave. */
 static void uart_anim_lamp_wave(bool inward) {
   uint32_t lamp = uart_anim_lamp_rgb();
   uint32_t colors[64];
@@ -1882,6 +1891,7 @@ static void uart_anim_lamp_wave(bool inward) {
   }
 }
 
+/** @brief Uart anim help. */
 static void uart_anim_help(void) {
   uart_send_line("ANIM MOVE [e2 e4]");
   uart_send_line("ANIM CASTLE [Q] [B]");
@@ -1971,7 +1981,7 @@ command_result_t uart_cmd_anim(const char *args) {
     return CMD_SUCCESS;
   }
   if (strcasecmp(token, "STOP") == 0) {
-    led_gesture_stop_pair_pulse();
+    led_gesture_stop_pair_pulse(false);
     led_stop_endgame_animation();
     led_set_lamp_hold(false);
     uart_send_line("Animations stopped");
@@ -1994,7 +2004,7 @@ command_result_t uart_cmd_anim(const char *args) {
       SAFE_WDT_RESET();
       vTaskDelay(pdMS_TO_TICKS(100));
     }
-    led_gesture_stop_pair_pulse();
+    led_gesture_stop_pair_pulse(true);
     uart_send_line("Endgame");
     uart_anim_end(0, 4);
     for (int i = 0; i < 20; i++) {
@@ -2011,6 +2021,7 @@ command_result_t uart_cmd_anim(const char *args) {
   return CMD_ERROR_INVALID_PARAMETER;
 }
 
+/** @brief Uart hall square arg. */
 static bool uart_hall_square_arg(const char *args, uint8_t *square_out) {
   if (args == NULL || args[0] == '\0') {
     *square_out = 28;
@@ -2293,7 +2304,7 @@ void uart_process_input(char c) {
 void uart_task_start(void *pvParameters) {
   ESP_LOGI(TAG, "🚀 Enhanced UART command interface starting...");
 
-  // Registrace tasku s Task Watchdog Timer
+  // Subscribe this task to the task watchdog
   esp_err_t wdt_ret = esp_task_wdt_add(NULL);
   s_uart_wdt_subscribed = (wdt_ret == ESP_OK || wdt_ret == ESP_ERR_INVALID_ARG);
   if (!s_uart_wdt_subscribed) {
@@ -2431,7 +2442,7 @@ void uart_task_legacy_loop(void) {
       // This is the consistent method used before and after WDT errors
       // Using a non-blocking approach to prevent WDT timeouts
 
-      // Kontrola recovery módu po WDT
+      // WDT recovery window. Also entered after any counted command error.
       static bool wdt_recovery_mode = false;
       static uint32_t wdt_recovery_start = 0;
 

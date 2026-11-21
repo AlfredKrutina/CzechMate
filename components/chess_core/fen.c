@@ -1,6 +1,8 @@
 /**
  * @file fen.c
  * @brief FEN load and save. A failed parse leaves the destination unchanged.
+ *
+ * @details `position_from_fen` parses into `s_core_trial` and copies out on success. A nested `position_legal` or `position_status` during that parse corrupts the trial. `position_to_fen` is stack-only and needs `out_cap` >= 128.
  */
 
 #include "position.h"
@@ -9,6 +11,7 @@
 #include <stdio.h>
 #include <string.h>
 
+/** @brief Copy the next FEN field into the caller buffer. @note File-local. Do not call reentrantly; see `position.h`. */
 static int take_token(const char **pp, char *tok, size_t cap) {
   const char *p;
   size_t n = 0;
@@ -33,6 +36,7 @@ static int take_token(const char **pp, char *tok, size_t cap) {
   return 1;
 }
 
+/** @brief Parse u32. @note File-local. Do not call reentrantly; see `position.h`. */
 static int parse_u32(const char *s, unsigned *out, unsigned maxv) {
   unsigned v = 0;
 
@@ -52,6 +56,7 @@ static int parse_u32(const char *s, unsigned *out, unsigned maxv) {
   return 1;
 }
 
+/** @brief Helper `piece_from_fen`. @note File-local. Do not call reentrantly; see `position.h`. */
 static uint8_t piece_from_fen(char c) {
   switch (c) {
   case 'P':
@@ -83,6 +88,7 @@ static uint8_t piece_from_fen(char c) {
   }
 }
 
+/** @brief Return the FEN letter for a piece byte. @note File-local. Do not call reentrantly; see `position.h`. */
 static char fen_char(uint8_t piece) {
   switch (piece) {
   case POS_WHITE_PAWN:
@@ -114,6 +120,7 @@ static char fen_char(uint8_t piece) {
   }
 }
 
+/** @brief Grant rights when the king and rook still stand on their start squares. @note File-local. Do not call reentrantly; see `position.h`. */
 static void infer_castling(position_t *out) {
   out->castling = 0;
   if (out->board[0][4] == POS_WHITE_KING && out->board[0][7] == POS_WHITE_ROOK) {
@@ -130,6 +137,7 @@ static void infer_castling(position_t *out) {
   }
 }
 
+/** @brief Parse the castling field of a FEN. @note File-local. Do not call reentrantly; see `position.h`. */
 static int apply_castle_token(position_t *out, const char *tok) {
   int seen_k = 0;
   int seen_q = 0;
@@ -167,6 +175,7 @@ static int apply_castle_token(position_t *out, const char *tok) {
   return tok[0] != '\0';
 }
 
+/** @brief Parse the en-passant field of a FEN. @note File-local. Do not call reentrantly; see `position.h`. */
 static int apply_ep_token(position_t *out, const char *tok) {
   int col;
   int rank;

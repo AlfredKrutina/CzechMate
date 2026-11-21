@@ -1,6 +1,7 @@
 /**
  * @file board_pair_policy.h
  * @brief Pure commander / token-slot rules. No ESP, NVS, or BLE calls.
+ * @details No ESP-IDF calls. Slot 0..2 hold 32-byte tokens. A fourth device replaces the oldest seq. wifi_fd of -1 means no socket holds the seat.
  *
  * One writer. Up to three remembered devices. A Wi-Fi command needs a token
  * from one of those slots. While a BLE commander is up, only that device's
@@ -43,6 +44,11 @@ typedef struct {
   int wifi_fd;
 } board_pair_book_t;
 
+/**
+ * @brief Zero a pairing book.
+ * @param[out] book Storage owned by the caller. Not NULL.
+ * @note Pure. The caller supplies the mutex.
+ */
 void board_pair_book_init(board_pair_book_t *book);
 
 /**

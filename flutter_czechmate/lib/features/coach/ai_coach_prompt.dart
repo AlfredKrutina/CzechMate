@@ -2,14 +2,31 @@ import '../../core/models/game_snapshot.dart';
 
 /// Play surface the coach should assume. Labels match the product copy.
 enum AiCoachMode {
+  /// The one vs one value.
+  ///
+  /// One case of `AiCoachMode`.
   oneVsOne,
+  /// The stockfish value.
+  ///
+  /// One case of `AiCoachMode`.
   stockfish,
+  /// The opening value.
+  ///
+  /// One case of `AiCoachMode`.
   opening,
+  /// The endgame value.
+  ///
+  /// One case of `AiCoachMode`.
   endgame,
 }
 
 /// Position and engine facts inserted into the system prompt.
 class AiCoachLiveContext {
+  /// Creates a `AiCoachLiveContext`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [fen], [pgn],
+  /// [lastMove], [evaluation], [bestLine], [mode].
   const AiCoachLiveContext({
     this.fen,
     this.pgn,
@@ -19,8 +36,17 @@ class AiCoachLiveContext {
     this.mode = AiCoachMode.oneVsOne,
   });
 
+  /// The FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? fen;
+  /// The PGN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? pgn;
+  /// The last move.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? lastMove;
 
   /// White-perspective eval, already formatted (for example `+0.32`).
@@ -28,36 +54,75 @@ class AiCoachLiveContext {
 
   /// Engine principal variation, when one is already known.
   final String? bestLine;
+  /// The mode.
+  ///
+  /// Final field. The value is fixed after initialization. Type `AiCoachMode`.
   final AiCoachMode mode;
 }
 
 /// Optional engine snapshot pushed by analysis or the game screen.
 class AiCoachEngineHint {
+  /// Creates a `AiCoachEngineHint`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [evaluation],
+  /// [bestLine], [lastMove].
   const AiCoachEngineHint({
     this.evaluation,
     this.bestLine,
     this.lastMove,
   });
 
+  /// The evaluation.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? evaluation;
+  /// The best line.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? bestLine;
+  /// The last move.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? lastMove;
 }
 
+/// Ai coach quick chip.
+///
+/// Public operations include `AiCoachQuickChip`, `label`.
 class AiCoachQuickChip {
+  /// Creates a `AiCoachQuickChip`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [id], [cs], [en].
   const AiCoachQuickChip({
     required this.id,
     required this.cs,
     required this.en,
   });
 
+  /// The ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String id;
+  /// The cs.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String cs;
+  /// The en.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String en;
 
+  /// Labels.
+  ///
+  /// Takes [languageCode]. Returns `String`.
   String label(String languageCode) => languageCode == 'cs' ? cs : en;
 }
 
+/// The ai coach quick chips.
+///
+/// Compile-time constant. Type `List<AiCoachQuickChip>`.
 const List<AiCoachQuickChip> aiCoachQuickChips = [
   AiCoachQuickChip(
     id: 'explain-last',
@@ -81,6 +146,9 @@ const List<AiCoachQuickChip> aiCoachQuickChips = [
   ),
 ];
 
+/// Ais coach mode label.
+///
+/// Takes [mode]. Returns `String`.
 String aiCoachModeLabel(AiCoachMode mode) => switch (mode) {
       AiCoachMode.oneVsOne => '1v1',
       AiCoachMode.stockfish => 'Stockfish',
@@ -88,6 +156,10 @@ String aiCoachModeLabel(AiCoachMode mode) => switch (mode) {
       AiCoachMode.endgame => 'Koncovka',
     };
 
+/// Resolves ai coach mode.
+///
+/// Takes [override], [openingActive], [endgameActive], [sessionKind]. Returns
+/// `AiCoachMode`. Returns immediately when `override != null`.
 AiCoachMode resolveAiCoachMode({
   AiCoachMode? override,
   bool openingActive = false,
@@ -112,6 +184,10 @@ AiCoachMode resolveAiCoachMode({
   return AiCoachMode.oneVsOne;
 }
 
+/// Formats coach eval.
+///
+/// Takes [pawns]. Returns `String?`. Returns immediately when `pawns == null`.
+/// Returns immediately when `pawns > 0`.
 String? formatCoachEval(double? pawns) {
   if (pawns == null) return null;
   final digits = pawns.toStringAsFixed(2);
@@ -119,6 +195,9 @@ String? formatCoachEval(double? pawns) {
   return digits;
 }
 
+/// Formats coach PGN.
+///
+/// Takes [moves]. Returns `String`.
 String formatCoachPgn(List<GameHistoryMove> moves) {
   final line = StringBuffer();
   for (var i = 0; i < moves.length; i++) {
@@ -134,6 +213,10 @@ String formatCoachPgn(List<GameHistoryMove> moves) {
   return line.toString().trim();
 }
 
+/// Assembles ai coach live context.
+///
+/// Takes [fen], [moves], [evalWhitePawns], [evaluation], [bestLine], [lastMove],
+/// and 4 more arguments. Returns `AiCoachLiveContext`.
 AiCoachLiveContext assembleAiCoachLiveContext({
   String? fen,
   List<GameHistoryMove> moves = const [],
@@ -171,6 +254,9 @@ AiCoachLiveContext assembleAiCoachLiveContext({
   );
 }
 
+/// Builds ai coach system prompt.
+///
+/// Takes [level], [context]. Returns `String`.
 String buildAiCoachSystemPrompt({
   required int level,
   required AiCoachLiveContext context,

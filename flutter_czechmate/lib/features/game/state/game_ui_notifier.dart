@@ -25,6 +25,11 @@ import '../../../app_providers.dart';
 import '../../../core/utils/user_facing_error_message.dart';
 import '../../../l10n/app_localizations.dart';
 
+/// Provides local chess UI state that the board does not store.
+///
+/// Reads flip, remote-move, style, animation, hint, and learning preferences once.
+/// Coordinates stay enabled, zoom stays at 1, and the layout mode is `standard`.
+/// The notifier then listens to the board session.
 final gameUiNotifierProvider =
     StateNotifierProvider<GameUiNotifier, GameUiState>((ref) {
   final prefs = ref.read(prefsRepositoryProvider);
@@ -44,7 +49,17 @@ final gameUiNotifierProvider =
   );
 });
 
+/// Riverpod notifier for board presentation and training UI.
+///
+/// Holds flip, coordinates, the control panel, learning mode, hint depth, and
+/// puzzle-feedback flags. The constructor listens to `boardSessionNotifierProvider`
+/// and ingests puzzle status from each snapshot. Timers started here are cancelled
+/// in `dispose`.
 class GameUiNotifier extends StateNotifier<GameUiState> {
+  /// Creates a `GameUiNotifier`.
+  ///
+  /// Arguments declared with `this.` are stored on the new instance. Takes
+  /// [learningMode].
   GameUiNotifier(
     this._ref,
     bool flipped,
@@ -71,18 +86,23 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
         )) {
     _ref.listen<BoardSessionState>(boardSessionNotifierProvider, (prev, next) {
       _ingestBoardPuzzle(next.snapshot?.status.puzzle);
+      _syncHintWithSnapshot(next.snapshot);
     });
   }
 
   final Ref _ref;
 
+  /// appStringsForPrefs(_ref.read(prefsRepositoryProvider))`. Riverpod provider.
+  /// Override it on a `ProviderScope` when `main` or a test must inject a value.
   AppLocalizations get _l10n =>
       appStringsForPrefs(_ref.read(prefsRepositoryProvider));
 
   Timer? _transientTimer;
   Timer? _invalidDestinationPulseTimer;
-  Timer? _hintTimer;
   Timer? _puzzleTintTimer;
+  /// Position key captured when the hint was shown. A later snapshot clears
+  /// the hint only when this identity changes.
+  String? _hintPositionKey;
   ch.Chess? _sandboxChess;
   String? _remoteFrom;
 
@@ -93,11 +113,13 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
   String? _boardPuzzleEvent;
   bool _boardEloRecorded = false;
 
+  /// Releases timers and connections when this notifier is disposed.
+  ///
+  /// Synchronous.
   @override
   void dispose() {
     _transientTimer?.cancel();
     _invalidDestinationPulseTimer?.cancel();
-    _hintTimer?.cancel();
     _puzzleTintTimer?.cancel();
     super.dispose();
   }
@@ -127,32 +149,60 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     }
   }
 
+  /// Toggles control panel expanded.
+  ///
+  /// Synchronous.
   void toggleControlPanelExpanded() {
     state =
         state.copyWith(isControlPanelExpanded: !state.isControlPanelExpanded);
   }
 
+  /// Sets control panel expanded.
+  ///
+  /// Takes [expanded]. Synchronous. Publishes a new state value to listeners.
+  /// Returns immediately when `state.isControlPanelExpanded == expanded`.
   void setControlPanelExpanded(bool expanded) {
     if (state.isControlPanelExpanded == expanded) return;
     state = state.copyWith(isControlPanelExpanded: expanded);
   }
 
+  /// Sets learning mode.
+  ///
+  /// Takes [v]. Returns `Future<void>`. Asynchronous. The future completes when the
+  /// work finishes, and uncaught errors propagate to the caller. Dependencies are
+  /// read when this body runs and are not subscribed for rebuilds. Publishes a new
+  /// state value to listeners.
   Future<void> setLearningMode(bool v) async {
     await _ref.read(prefsRepositoryProvider).setLearningModeEnabled(v);
     state = state.copyWith(learningMode: v);
   }
 
+  /// Sets move evaluation enabled.
+  ///
+  /// Takes [v]. Returns `Future<void>`. Asynchronous. The future completes when the
+  /// work finishes, and uncaught errors propagate to the caller. Dependencies are
+  /// read when this body runs and are not subscribed for rebuilds. Publishes a new
+  /// state value to listeners.
   Future<void> setMoveEvaluationEnabled(bool v) async {
     await _ref.read(prefsRepositoryProvider).setMoveEvaluationEnabled(v);
     state = state.copyWith(moveEvaluationEnabled: v);
   }
 
+  /// Sets hint depth app.
+  ///
+  /// Takes [d]. Returns `Future<void>`. Asynchronous. The future completes when the
+  /// work finishes, and uncaught errors propagate to the caller. Dependencies are
+  /// read when this body runs and are not subscribed for rebuilds. Publishes a new
+  /// state value to listeners.
   Future<void> setHintDepthApp(int d) async {
     final v = d.clamp(1, 18);
     await _ref.read(prefsRepositoryProvider).setHintDepth(v);
     state = state.copyWith(hintDepth: v);
   }
 
+  /// Shows transient board message.
+  ///
+  /// Takes [message]. Synchronous. Publishes a new state value to listeners.
   void showTransientBoardMessage(String message) {
     _transientTimer?.cancel();
     state = state.copyWith(transientBoardMessage: message);
@@ -194,18 +244,57 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     }
   }
 
+  /// Shows hint overlay.
+  ///
+  /// Takes [from], [to]. Synchronous. Publishes a new state value to listeners.
   void showHintOverlay(String from, String to) {
-    _hintTimer?.cancel();
+    final snap = _ref.read(boardSessionNotifierProvider).snapshot;
+    _hintPositionKey = _hintPositionKeyOf(snap);
     state = state.copyWith(
       hintFrom: from.toLowerCase(),
       hintTo: to.toLowerCase(),
       clearSelection: true,
     );
-    _hintTimer = Timer(const Duration(seconds: 4), () {
-      state = state.copyWith(clearHint: true);
-    });
   }
 
+  /// Clears the hint when the live position changes, the game ends, or a new
+  /// game starts. Clock-only snapshots keep the same key, so the arrow stays.
+  void _syncHintWithSnapshot(GameSnapshot? snap) {
+    if (state.hintFrom == null && state.hintTo == null) return;
+    if (snap == null) return;
+    final key = _hintPositionKeyOf(snap);
+    if (_hintPositionKey == null || _hintPositionKey!.isEmpty) {
+      _hintPositionKey = key;
+      if (snap.status.isGameFinished) _clearHint();
+      return;
+    }
+    if (key != _hintPositionKey) _clearHint();
+  }
+
+  void _clearHint() {
+    _hintPositionKey = null;
+    if (state.hintFrom == null && state.hintTo == null) return;
+    state = state.copyWith(clearHint: true);
+  }
+
+  /// Placement, side, move counters, and the finished flag. The halfmove
+  /// clock is left out so a snapshot that did not play a move keeps the hint.
+  String _hintPositionKeyOf(GameSnapshot? snap) {
+    if (snap == null) return '';
+    final raw = (snap.status.fen ?? fenFromSnapshot(snap)).trim();
+    final parts = raw.split(RegExp(r'\s+'));
+    final placement = parts.isEmpty ? '' : parts.first;
+    final side = parts.length > 1
+        ? parts[1]
+        : (snap.status.currentPlayer.toLowerCase().startsWith('b') ? 'b' : 'w');
+    return '$placement|$side|${snap.history.moves.length}|${snap.status.moveCount}|${snap.status.isGameFinished}';
+  }
+
+  /// Sandboxes undo.
+  ///
+  /// Synchronous. Publishes a new state value to listeners. Returns immediately
+  /// when `_puzzleFeedbackBusy`. Returns immediately when `chess == null ||
+  /// state.sandboxUndoStack.isEmpty`.
   void sandboxUndo() {
     if (_puzzleFeedbackBusy) return;
     final chess = _sandboxChess;
@@ -232,11 +321,20 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     );
   }
 
+  /// Exits sandbox and refresh.
+  ///
+  /// Returns `Future<void>`. Asynchronous. The future completes when the work
+  /// finishes, and uncaught errors propagate to the caller. Dependencies are read
+  /// when this body runs and are not subscribed for rebuilds.
   Future<void> exitSandboxAndRefresh() async {
     exitSandbox();
     await _ref.read(boardSessionNotifierProvider.notifier).refreshNow();
   }
 
+  /// Toggles flip.
+  ///
+  /// Synchronous. Dependencies are read when this body runs and are not subscribed
+  /// for rebuilds. Publishes a new state value to listeners.
   void toggleFlip() {
     final next = !state.boardFlipped;
     state = state.copyWith(boardFlipped: next);
@@ -246,35 +344,59 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
   /// Alias matching iOS parity naming used in SettingsScreen.
   void toggleFlipped() => toggleFlip();
 
+  /// Toggles coordinates.
+  ///
+  /// Synchronous. Dependencies are read when this body runs and are not subscribed
+  /// for rebuilds. Publishes a new state value to listeners.
   void toggleCoordinates() {
     final next = !state.showCoordinates;
     state = state.copyWith(showCoordinates: next);
     _ref.read(prefsRepositoryProvider).setShowCoordinates(next);
   }
 
+  /// Toggles remote moves.
+  ///
+  /// Synchronous. Dependencies are read when this body runs and are not subscribed
+  /// for rebuilds. Publishes a new state value to listeners.
   void toggleRemoteMoves() {
     final next = !state.remoteMovesEnabled;
     state = state.copyWith(remoteMovesEnabled: next);
     _ref.read(prefsRepositoryProvider).setRemoteMovesEnabled(next);
   }
 
+  /// Toggles move animations.
+  ///
+  /// Synchronous. Dependencies are read when this body runs and are not subscribed
+  /// for rebuilds. Publishes a new state value to listeners.
   void toggleMoveAnimations() {
     final next = !state.moveAnimationsEnabled;
     state = state.copyWith(moveAnimationsEnabled: next);
     _ref.read(prefsRepositoryProvider).setMoveAnimationsEnabled(next);
   }
 
+  /// Sets board style.
+  ///
+  /// Takes [style]. Synchronous. Dependencies are read when this body runs and are
+  /// not subscribed for rebuilds. Publishes a new state value to listeners.
   void setBoardStyle(String style) {
     state = state.copyWith(boardStyleRaw: style);
     _ref.read(prefsRepositoryProvider).setBoardStyleRaw(style);
   }
 
+  /// Sets board zoom.
+  ///
+  /// Takes [zoom]. Synchronous. Dependencies are read when this body runs and are
+  /// not subscribed for rebuilds. Publishes a new state value to listeners.
   void setBoardZoom(double zoom) {
     final z = zoom.clamp(0.7, 1.5);
     state = state.copyWith(boardZoomStorage: z);
     _ref.read(prefsRepositoryProvider).setBoardZoomStorage(z);
   }
 
+  /// Sets layout mode.
+  ///
+  /// Takes [mode]. Synchronous. Dependencies are read when this body runs and are
+  /// not subscribed for rebuilds. Publishes a new state value to listeners.
   void setLayoutMode(String mode) {
     final m = mode == 'wide' ? 'standard' : mode;
     state = state.copyWith(layoutMode: m);
@@ -300,11 +422,16 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     );
   }
 
+  /// Enters sandbox.
+  ///
+  /// Takes [snap]. Synchronous. Publishes a new state value to listeners.
   void enterSandbox(GameSnapshot? snap) {
     // Conflict with double selection (remote) / history preview — otherwise the sandbox shows the wrong position.
     _remoteFrom = null;
+    _hintPositionKey = null;
     state = state.copyWith(
       sandboxMode: true,
+      clearHint: true,
       clearPuzzleChallenge: true,
       clearPuzzleTint: true,
       clearPuzzleSnack: true,
@@ -333,8 +460,10 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     final fen = fenRaw.trim();
     if (fen.isEmpty) return;
     _remoteFrom = null;
+    _hintPositionKey = null;
     state = state.copyWith(
       sandboxMode: true,
+      clearHint: true,
       clearPuzzleChallenge: true,
       clearPuzzleTint: true,
       clearPuzzleSnack: true,
@@ -359,10 +488,14 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     );
   }
 
+  /// Exits sandbox.
+  ///
+  /// Synchronous. Publishes a new state value to listeners.
   void exitSandbox() {
     _puzzleTintTimer?.cancel();
     _sandboxChess = null;
     _remoteFrom = null;
+    _hintPositionKey = null;
     state = state.copyWith(
       sandboxMode: false,
       clearPuzzleChallenge: true,
@@ -410,11 +543,19 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     );
   }
 
+  /// Clears puzzle snack.
+  ///
+  /// Synchronous. Publishes a new state value to listeners. Returns immediately
+  /// when `state.puzzleSnackText == null`.
   void clearPuzzleSnack() {
     if (state.puzzleSnackText == null) return;
     state = state.copyWith(clearPuzzleSnack: true);
   }
 
+  /// Clears puzzle celebration.
+  ///
+  /// Synchronous. Publishes a new state value to listeners. Returns immediately
+  /// when `state.puzzleCelebrationEloDelta == null`.
   void clearPuzzleCelebration() {
     if (state.puzzleCelebrationEloDelta == null) return;
     state = state.copyWith(clearPuzzleCelebration: true);
@@ -473,6 +614,11 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     );
   }
 
+  /// Toggles sandbox.
+  ///
+  /// Takes [snap]. Returns `Future<void>`. Asynchronous. The future completes when
+  /// the work finishes, and uncaught errors propagate to the caller. Dependencies
+  /// are read when this body runs and are not subscribed for rebuilds.
   Future<void> toggleSandbox(GameSnapshot? snap) async {
     if (state.sandboxMode) {
       exitSandbox();
@@ -482,6 +628,9 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     }
   }
 
+  /// Sets history review index.
+  ///
+  /// Takes [index], [snap]. Synchronous. Publishes a new state value to listeners.
   void setHistoryReviewIndex(int? index, GameSnapshot? snap) {
     _remoteFrom = null;
     if (index == null ||
@@ -720,6 +869,10 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     }
   }
 
+  /// Effectives board.
+  ///
+  /// Takes [serverBoard]. Returns `List<List<String>>`. Dependencies are read when
+  /// this body runs and are not subscribed for rebuilds.
   List<List<String>> effectiveBoard(List<List<String>> serverBoard) {
     if (state.sandboxMode && state.sandboxFenOverride != null) {
       return boardFromPlacementFen(state.sandboxFenOverride!.split(' ').first);
@@ -765,10 +918,11 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     return chess.generate_fen();
   }
 
+  /// Notes board square tap.
+  ///
+  /// Synchronous. Publishes a new state value to listeners.
   void noteBoardSquareTap() {
-    if (state.hintFrom != null || state.hintTo != null) {
-      state = state.copyWith(clearHint: true);
-    }
+    _clearHint();
   }
 
   /// [BoardView] already resolved the from-square and the to-square.
@@ -778,9 +932,7 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     BoardSessionState session,
     void Function(String msg) snack,
   ) async {
-    if (state.hintFrom != null || state.hintTo != null) {
-      state = state.copyWith(clearHint: true);
-    }
+    _clearHint();
     if (state.historyReviewMoveIndex != null && !state.sandboxMode) {
       _remoteFrom = null;
       state = state.copyWith(clearHistoryIndex: true, clearSelection: true);
@@ -804,14 +956,17 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     }
   }
 
+  /// Handles square tapped.
+  ///
+  /// Takes [algebraic], [session], [snack]. Returns `Future<void>`. Asynchronous.
+  /// The future completes when the work finishes, and uncaught errors propagate to
+  /// the caller. Publishes a new state value to listeners.
   Future<void> onSquareTapped(
     String algebraic,
     BoardSessionState session,
     void Function(String msg) snack,
   ) async {
-    if (state.hintFrom != null || state.hintTo != null) {
-      state = state.copyWith(clearHint: true);
-    }
+    _clearHint();
     if (state.historyReviewMoveIndex != null && !state.sandboxMode) {
       _remoteFrom = null;
       state = state.copyWith(clearHistoryIndex: true, clearSelection: true);
@@ -837,6 +992,14 @@ class GameUiNotifier extends StateNotifier<GameUiState> {
     }
   }
 
+  /// Completes promotion.
+  ///
+  /// Takes [pieceLower], [snack]. Returns `Future<void>`. Asynchronous. Some
+  /// failures are caught inside the method; others propagate to the caller.
+  /// Dependencies are read when this body runs and are not subscribed for rebuilds.
+  /// Publishes a new state value to listeners. Returns immediately when `from ==
+  /// null || to == null`. Returns immediately when `chess == null ||
+  /// _puzzleFeedbackBusy`.
   Future<void> completePromotion(
       String pieceLower, void Function(String) snack) async {
     final from = state.pendingPromotionFrom;

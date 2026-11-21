@@ -1,6 +1,8 @@
 /**
  * @file game_squares_guard.c
  * @brief Matrix guard — LED feedback and pause when sensors disagree with logic.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Matrix guard — LED feedback and pause when sensors disagree with logic.
  */
 
 #include "game_squares_guard.h"
@@ -51,6 +53,7 @@ typedef struct {
 
 static squares_guard_pause_state_t squares_guard_pause_state = {0};
 
+/** @brief Handle lift. @note Called from `game_task`. */
 static void guard_on_lift(const position_t *pos, uint8_t square) {
   (void)pos;
   (void)square;
@@ -60,6 +63,7 @@ static void guard_on_lift(const position_t *pos, uint8_t square) {
   }
 }
 
+/** @brief Handle drop. @note Called from `game_task`. */
 static void guard_on_drop(const position_t *pos, uint8_t from, uint8_t to,
                           bool has_from) {
   (void)from;
@@ -67,11 +71,13 @@ static void guard_on_drop(const position_t *pos, uint8_t from, uint8_t to,
   (void)has_from;
 }
 
+/** @brief Handle move applied. @note Called from `game_task`. */
 static void guard_on_move_applied(const position_t *pos, position_move_t mv) {
   (void)pos;
   (void)mv;
 }
 
+/** @brief Handle leds. @note Called from `game_task`. */
 static void guard_on_leds(const position_t *pos) {
   (void)pos;
   game_squares_guard_render_leds();
@@ -88,6 +94,7 @@ static void guard_mode_hold(void) { game_mode_suspend_for(&s_guard_mode); }
 
 static void guard_mode_release(void) { game_mode_resume(&s_guard_mode); }
 
+/** @brief Count mask bits. @note Called from `game_task`. */
 static uint8_t game_count_mask_bits(uint32_t low, uint32_t high) {
   uint8_t count = 0;
   while (low != 0) {
@@ -101,6 +108,7 @@ static uint8_t game_count_mask_bits(uint32_t low, uint32_t high) {
   return count;
 }
 
+/** @brief Helper `game_board_to_occupancy`. @note Called from `game_task`. */
 static void game_board_to_occupancy(uint8_t out[64]) {
   if (out == NULL) {
     return;
@@ -110,6 +118,7 @@ static void game_board_to_occupancy(uint8_t out[64]) {
   }
 }
 
+/** @brief Helper `game_squares_sensor_matches_engine`. @note Called from `game_task`. */
 static bool game_squares_sensor_matches_engine(uint8_t square,
                                               const uint8_t phys[64]) {
   piece_t piece = game_get_piece(square / 8, square % 8);

@@ -1,6 +1,8 @@
 /**
  * @file game_board_machine.h
  * @brief Physical board state machine (lift/drop); does not write position_t.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Physical board state machine (lift/drop); does not write position_t.
  */
 
 #ifndef GAME_BOARD_MACHINE_H
@@ -51,22 +53,69 @@ typedef struct {
   board_machine_reject_t reason;
 } board_machine_out_t;
 
+/**
+ * @brief Return the machine to idle and clear the lifted square.
+ * @param[in] m Board machine. Caller-owned.
+ * @note Caller owns `m`. Does not write `position_t`.
+ */
 void board_machine_reset(board_machine_t *m);
 
+/**
+ * @brief Record a lift. Does not change `position_t`.
+ * @param[in] m Board machine. Caller-owned.
+ * @param[in] pos Position to read. Not modified by a mode hook.
+ * @param[in] square Square 0..63, a1 = 0, rank-major.
+ * @return Output kind. `BM_OUT_NONE` when the lift is only remembered.
+ * @note Caller owns `m` and `pos`.
+ */
 board_machine_out_t board_machine_lift(board_machine_t *m, const position_t *pos,
                                        uint8_t square);
 
+/**
+ * @brief Classify a drop. Does not change `position_t`.
+ * @param[in] m Board machine. Caller-owned.
+ * @param[in] pos Position to read. Not modified by a mode hook.
+ * @param[in] from Source square 0..63.
+ * @param[in] to Destination square 0..63.
+ * @param[in] has_from true when the drop names a source square.
+ * @return Move, reject, or a request for a promotion piece.
+ * @note Caller owns `m` and `pos`.
+ */
 board_machine_out_t board_machine_drop(board_machine_t *m, const position_t *pos,
                                        uint8_t from, uint8_t to,
                                        bool has_from);
 
+/**
+ * @brief Note that the captured piece has been lifted.
+ * @param[in] m Board machine. Caller-owned.
+ * @param[in] victim_sq Square of the piece that must be lifted.
+ * @note Caller owns `m`.
+ */
 void board_machine_on_capture_victim_lifted(board_machine_t *m, uint8_t victim_sq);
 
+/**
+ * @brief After the king moves, wait for the rook.
+ * @param[in] m Board machine. Caller-owned.
+ * @param[in] rook_from Rook source square 0..63.
+ * @param[in] rook_to Rook destination square 0..63.
+ * @note Caller owns `m`.
+ */
 void board_machine_on_castle_king_applied(board_machine_t *m, uint8_t rook_from,
                                           uint8_t rook_to);
 
+/**
+ * @brief Enter the wait for a promotion piece on this square.
+ * @param[in] m Board machine. Caller-owned.
+ * @param[in] promo_sq Square of the pawn waiting for a piece.
+ * @note Caller owns `m`. The pawn stays a pawn until a piece is chosen.
+ */
 void board_machine_on_promo_pawn_applied(board_machine_t *m, uint8_t promo_sq);
 
+/**
+ * @brief Return the session board machine.
+ * @return Pointer owned by `game_task`. Do not free it.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 board_machine_t *game_board_machine(void);
 
 /** Sync piece_lifted, lifted_* globals, and m->lifted_sq for rules/LED paths. */

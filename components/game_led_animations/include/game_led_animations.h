@@ -1,8 +1,9 @@
 /**
  * @file game_led_animations.h
  * @brief ESP32-C6 Chess System - Advanced LED Animations Header
+ * @details Animation frames advance from the LED task. Starting an animation must not block. Pixel buffers are owned by the LED task.
  * 
- * Header pro pokrocile LED animace s kompletnim API
+ * Advanced LED animations. Frames are advanced by the LED task; callers only start and stop them.
  * 
  * Author: Alfred Krutina
  * Version: 2.5 - ADVANCED ANIMATIONS
@@ -23,7 +24,7 @@ extern "C" {
 #endif
 
 // ============================================================================
-// KONSTANTY A DEFINICE
+// Constants and definitions
 // ============================================================================
 
 #define MAX_WAVES 5          // Maximalni pocet vln soucasne
@@ -34,7 +35,7 @@ extern "C" {
 // ============================================================================
 
 /**
- * @brief Typy endgame animaci
+ * @brief Endgame animation kinds
  */
 typedef enum {
     ENDGAME_ANIM_VICTORY_WAVE = 1,     // Vlna vitezstvi od krale
@@ -46,7 +47,7 @@ typedef enum {
 } endgame_animation_type_t;
 
 /**
- * @brief Typy jemnych animaci
+ * @brief Subtle animation kinds
  */
 typedef enum {
     SUBTLE_ANIM_GENTLE_WAVE = 0,    // Jemna vlna - mirne zmeny sytosti
@@ -62,7 +63,7 @@ typedef enum {
 // ============================================================================
 
 /**
- * @brief RGB barva
+ * @brief One RGB color
  */
 typedef struct {
     uint8_t r;
@@ -71,7 +72,7 @@ typedef struct {
 } rgb_color_t;
 
 /**
- * @brief Stav jedne vlny
+ * @brief State of a single wave
  */
 typedef struct {
     float radius;
@@ -79,7 +80,7 @@ typedef struct {
 } wave_t;
 
 /**
- * @brief Stav vlnove animace
+ * @brief Wave-animation state
  */
 typedef struct {
     uint8_t center_pos;      // Center Position (King of Knights)
@@ -92,7 +93,7 @@ typedef struct {
 } wave_animation_state_t;
 
 /**
- * @brief Stav ohnostroje
+ * @brief Fireworks-animation state
  */
 typedef struct {
     uint8_t center_x, center_y;  // Stred ohnostroje
@@ -104,7 +105,7 @@ typedef struct {
 } firework_t;
 
 /**
- * @brief Stav jemne animace
+ * @brief Subtle-animation state
  */
 typedef struct {
     bool active;                 // Active status
@@ -144,14 +145,14 @@ esp_err_t stop_endgame_animation(void);
 bool is_endgame_animation_running(void);
 
 /**
- * @brief Ziskani nazvu animace
- * @param animation_type Typ animace
- * @return Nazev animace jako string
+ * @brief Animation name for logs
+ * @param[in] animation_type Animation kind.
+ * @return Stable string. Never NULL.
  */
 const char* get_endgame_animation_name(endgame_animation_type_t animation_type);
 
 // ============================================================================
-// JEMNE ANIMACE
+// Subtle animations
 // ============================================================================
 
 /**
@@ -197,11 +198,11 @@ esp_err_t activate_subtle_animations_for_movable_pieces(uint8_t* movable_positio
 esp_err_t activate_subtle_animations_for_buttons(uint8_t* available_buttons, uint8_t count);
 
 // ============================================================================
-// KOMPATIBILNI ALIASY PRO EXISTUJICI KOD
+// Compatibility aliases for existing callers
 // ============================================================================
 
 /**
- * @brief Alias pro kompatibilitu s existujicim kodem
+ * @brief Alias kept for existing callers
  */
 #define init_endgame_animation_system() game_led_animations_init()
 

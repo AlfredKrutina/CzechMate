@@ -1,6 +1,8 @@
 /**
  * @file game_endgame_detect.c
  * @brief Check, stalemate, draw detection, and end-game condition analysis.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Check, stalemate, draw detection, and end-game condition analysis.
  */
 
 #include "game_task.h"
@@ -162,9 +164,11 @@ bool game_is_insufficient_material(void) {
     return true;
   }
 
-  // King + minor vs King - insufficient
-  if ((white_pieces == 1 && black_pieces == 0) ||
-      (white_pieces == 0 && black_pieces == 1)) {
+  /* King + minor (knight or bishop) vs king. A queen, rook, or pawn
+   * increments the piece count without counting as a minor, so K+Q vs K
+   * stays a win. */
+  if ((white_pieces == 1 && black_pieces == 0 && white_minors == 1) ||
+      (white_pieces == 0 && black_pieces == 1 && black_minors == 1)) {
     return true;
   }
 
@@ -180,12 +184,11 @@ bool game_is_insufficient_material(void) {
     return true;
   }
 
-  // King + 2 Knights vs King - insufficient (very rare, but technically
-  // insufficient)
+  /* King + 2 knights vs king. Bishop+knight can mate, so a bishop excludes it. */
   if ((white_pieces == 2 && black_pieces == 0 && white_minors == 2 &&
-       white_has_knight) ||
+       white_has_knight && !white_has_bishop) ||
       (white_pieces == 0 && black_pieces == 2 && black_minors == 2 &&
-       black_has_knight)) {
+       black_has_knight && !black_has_bishop)) {
     return true;
   }
 
@@ -206,7 +209,7 @@ bool game_is_insufficient_material(void) {
  *
  * Draw conditions:
  * - Stalemate: the king is NOT in check && makes valid moves
- * - 50-Move Rule: 100 pultahu without defending or moving pesce
+ * - 50-Move Rule: 100 halfmoves without a capture or a pawn move
  * - Threefold Repetition: the same position is repeated 3 times
  * - Insufficient Material: insufficient material for mat
  *

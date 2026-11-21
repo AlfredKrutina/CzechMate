@@ -1,6 +1,8 @@
 /**
  * @file game_move_gen.c
  * @brief Legal move generation, attack detection, move simulation.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Legal move generation, attack detection, move simulation.
  */
 
 #include "game_task.h"

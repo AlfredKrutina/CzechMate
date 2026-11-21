@@ -8,6 +8,8 @@
  *  16-31  e5-h8  90 CCW
  *  32-47  a5-d8  180
  *  48-63  a1-d4  270 CCW (quadrant not fitted on the bench)
+ *
+ * @details Lookup tables for the SK6812 chain. Invalid coordinates return LED 0 (e1). See the warning on `led_mapping.h`.
  */
 
 #include "led_mapping.h"
@@ -81,13 +83,13 @@ void led_index_to_chess_pos(uint8_t led_index, uint8_t* row, uint8_t* col)
 }
 
 /**
- * @brief Conversion of Sacha notation to LED index
+ * @brief Algebraic square to LED index
  * 
- * Translates Sacha notation (e.g. "e2", "a1") to LED index.
+ * Maps "e2" style text onto the quadrant chain.
  * Notation must be in [a-h][1-8] format.
  * 
- * @param notation Sach's notation (eg "e2")
- * @return LED index (0-63) or 0 on error
+ * @param notation Algebraic square, for example "e2"
+ * @return LED index 0-63. @warning 0 is also e1, so an invalid square is indistinguishable.
  */
 uint8_t chess_notation_to_led_index(const char* notation)
 {

@@ -1167,6 +1167,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Board scan failed or timed out.';
 
   @override
+  String get boardWifiSurveyEmpty =>
+      'No Wi‑Fi networks found around the board.';
+
+  @override
+  String get cmdAckBusy => 'The board is busy';
+
+  @override
+  String get cmdAckBlocked => 'The command is blocked by the board lock';
+
+  @override
+  String get cmdAckInvalid => 'Invalid move or parameter';
+
+  @override
+  String get cmdAckNeedsEncryption => 'Pairing is missing (encrypted link)';
+
+  @override
+  String get cmdAckStale => 'Stale session, renewing the connection…';
+
+  @override
   String get boardWifiProvisionDoneSnack =>
       'Wi‑Fi credentials sent — wait until the board joins the network.';
 
@@ -2596,6 +2615,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get userFacingErrBle =>
       'Bluetooth connection failed. Turn Bluetooth on, stay near the board, and try again.';
+
+  @override
+  String get userFacingErrBlePairingRequired =>
+      'This action needs Bluetooth pairing. Accept the pairing prompt for the board and try again.';
+
+  @override
+  String get userFacingErrBleCommandRejected =>
+      'The board rejected the Bluetooth command. Stay close and try again.';
 
   @override
   String get userFacingErrNetworkReach =>
@@ -4180,6 +4207,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Short on-device tips only (no cloud)';
 
   @override
+  String get quickPairSwitchBoard => 'Pair / Switch board';
+
+  @override
   String get gameResign => 'Resign';
 
   @override
@@ -4711,6 +4741,112 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLinkDiagUnitKib => 'KiB';
 
   @override
+  String get shareStudioSectionStyle => 'Card style';
+
+  @override
+  String get shareStudioStyleGlass => 'Dark glass';
+
+  @override
+  String get shareStudioStyleWood => 'Wooden tournament';
+
+  @override
+  String get shareStudioStyleMinimal => 'Light minimal';
+
+  @override
+  String get shareStudioSectionAspect => 'Aspect';
+
+  @override
+  String get shareStudioAspectSquare => 'Square 1:1';
+
+  @override
+  String get shareStudioAspectPortrait => 'Portrait 4:5';
+
+  @override
+  String get shareStudioAspectStory => 'Tall 9:16';
+
+  @override
+  String get shareStudioSectionBoard => 'Board';
+
+  @override
+  String get shareStudioBoardWood => 'Wood';
+
+  @override
+  String get shareStudioBoardSlate => 'Slate';
+
+  @override
+  String get shareStudioSectionSide => 'Bottom';
+
+  @override
+  String get shareStudioWhiteBottom => 'White';
+
+  @override
+  String get shareStudioBlackBottom => 'Black';
+
+  @override
+  String get shareStudioSectionTempo => 'Speed';
+
+  @override
+  String get shareStudioTempoHalf => '0.5×';
+
+  @override
+  String get shareStudioTempoNormal => '1×';
+
+  @override
+  String get shareStudioTempoFast => '2×';
+
+  @override
+  String get shareStudioShareGif => 'Share animation';
+
+  @override
+  String get shareStudioSharePgn => 'Share PGN';
+
+  @override
+  String get shareStudioCopyPgn => 'Copy PGN';
+
+  @override
+  String get shareStudioCopyFen => 'Copy FEN';
+
+  @override
+  String get shareStudioCopiedPgn => 'PGN copied to the clipboard.';
+
+  @override
+  String get shareStudioCopiedFen => 'FEN copied to the clipboard.';
+
+  @override
+  String shareStudioGifWorking(int done, int total) {
+    return 'Building animation $done/$total';
+  }
+
+  @override
+  String get shareStudioGifFailed => 'Could not build the animation.';
+
+  @override
+  String get shareStudioNoMoves => 'This game has no moves to export.';
+
+  @override
+  String shareStudioMoveCount(int n) {
+    return '$n moves';
+  }
+
+  @override
+  String get shareStudioOpeningUnknown => 'Game';
+
+  @override
+  String get endReasonTimeout => 'Time';
+
+  @override
+  String get endReasonAgreement => 'Agreement';
+
+  @override
+  String get endReasonRepetition => 'Repetition';
+
+  @override
+  String get endReasonFiftyMove => 'Fifty-move rule';
+
+  @override
+  String get endReasonInsufficient => 'Insufficient material';
+
+  @override
   String get navLearn => 'Learn';
 
   @override
@@ -5045,6 +5181,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pillErrorGeneric => 'Put the piece back on its square';
 
   @override
+  String get pillErrorAlignPieces => 'Align the pieces on the marked squares';
+
+  @override
   String get piecePawn => 'pawn';
 
   @override
@@ -5084,10 +5223,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideErrors => 'Errors';
 
   @override
-  String get guideLegal => 'Legal moves';
+  String get guideLegal => 'Moves';
 
   @override
-  String get guideFull => 'Full hints';
+  String get guideFull => 'Full';
 
   @override
   String get quickConnect => 'Connect';
@@ -5096,5 +5235,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickSetupWifi => 'Set up Wi‑Fi';
 
   @override
+  String get quickWifiChange => 'Change';
+
+  @override
+  String quickWifiStatus(String ssid, String ip) {
+    return 'Wi‑Fi: $ssid ($ip)';
+  }
+
+  @override
   String get quickLinkLive => 'Connected';
+
+  @override
+  String get settingsIpFilterSave => 'Save IP filter';
+
+  @override
+  String get settingsHallRestDoneTitle => 'Measurement complete';
+
+  @override
+  String get settingsHallRestDoneBody =>
+      'The empty board has been measured. You can put the pieces back.';
+
+  @override
+  String get settingsCoachActiveProvider => 'Active provider';
+
+  @override
+  String get settingsCoachAddBackup => 'Add a backup provider';
 }

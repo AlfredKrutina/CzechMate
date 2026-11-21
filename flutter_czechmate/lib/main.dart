@@ -16,8 +16,49 @@ import 'l10n/app_localizations.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/shell/app_shell.dart';
 
+/// Starts CzechMate.
+///
+/// Ensures Flutter bindings are ready. In staging builds, framework and platform
+/// errors are printed and then left unhandled. Loads the coach environment, opens
+/// shared preferences, migrates a legacy connection mode, and runs `CzechMateApp`
+/// inside a `ProviderScope` that overrides `sharedPreferencesProvider`.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final defaultErrorWidget = ErrorWidget.builder;
+  ErrorWidget.builder = (details) {
+    if (!kReleaseMode) return defaultErrorWidget(details);
+    return const Material(
+      color: Color(0xFF16181C),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.grid_on_rounded,
+                  size: 40,
+                  color: Color(0xFFE7E2D6),
+                ),
+                SizedBox(height: 12),
+                Text(
+                  'Obrazovku se nepodařilo vykreslit.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Color(0xFFE7E2D6),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  };
   if (AppEnvironment.staging) {
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
@@ -43,9 +84,23 @@ Future<void> main() async {
   );
 }
 
+/// Root application widget.
+///
+/// A `ConsumerWidget`. It watches preferences and rebuilds `MaterialApp` when
+/// language or appearance changes. Home is a private startup router that shows
+/// onboarding until `czechmate.onboardingSeen` is stored.
 class CzechMateApp extends ConsumerWidget {
+  /// Creates a `CzechMateApp`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const CzechMateApp({super.key});
 
+  /// Builds the localized material app.
+  ///
+  /// Selects Czech, English, or the device locale from `prefs.uiLanguage`. Light
+  /// and dark themes come from `AppTheme`. On a desktop embedder the text scaler is
+  /// clamped. The builder returns an empty box when `child` is null. Takes
+  /// [context] and [ref].
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(prefsRepositoryProvider);
@@ -160,4 +215,3 @@ class _StartupRouterState extends ConsumerState<_StartupRouter> {
     );
   }
 }
-

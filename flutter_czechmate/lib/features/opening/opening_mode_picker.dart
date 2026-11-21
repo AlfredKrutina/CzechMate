@@ -49,7 +49,7 @@ Future<void> pickOpeningModeAndStart({
                       line.nameForLocale(locale),
                       style: Theme.of(ctx).textTheme.titleMedium,
                     ),
-                    Text('ECO ${line.eco} · ${line.side} · ★${progress.stars}/4'),
+                    Text('ECO ${line.eco} · ${line.side.toLowerCase() == 'black' ? (cs ? 'Černé' : 'Black') : (cs ? 'Bílé' : 'White')} · ★${progress.stars}/4'),
                     if (line.rationale != null) ...[
                       const SizedBox(height: 12),
                       OpeningRationalePanel(
@@ -194,6 +194,13 @@ Future<void> pickOpeningModeAndStart({
   onReturn?.call();
 }
 
+/// Launches opening lesson by ID.
+///
+/// Takes [context], [ref], [lineId], [onReturn]. Returns `Future<void>`.
+/// Asynchronous. The future completes when the work finishes, and uncaught errors
+/// propagate to the caller. Checks `mounted` before touching the element across an
+/// async gap. Returns immediately when `line == null`. Returns immediately when
+/// `!context.mounted`.
 Future<void> launchOpeningLessonById({
   required BuildContext context,
   required WidgetRef ref,

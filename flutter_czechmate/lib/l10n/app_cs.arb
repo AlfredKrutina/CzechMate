@@ -643,6 +643,12 @@
   },
   "boardWifiProvisionVisibleNo": "Tento SSID se ve výsledku skenu na desce neobjevil — zkontroluj vzdálenost nebo zkus síť na 2,4 GHz. Můžeš to i tak zkusit; hra může jet přes Bluetooth.",
   "boardWifiProvisionSurveyFailed": "Sken na desce selhal nebo vypršel čas.",
+  "boardWifiSurveyEmpty": "V okolí desky nebyla nalezena žádná síť.",
+  "cmdAckBusy": "Deska je zaneprázdněná",
+  "cmdAckBlocked": "Příkaz je blokovaný zámkem desky",
+  "cmdAckInvalid": "Neplatný tah nebo parametr",
+  "cmdAckNeedsEncryption": "Chybí spárování (šifrované spojení)",
+  "cmdAckStale": "Zastaralá relace, obnovuji spojení…",
   "boardWifiProvisionDoneSnack": "Údaje k Wi‑Fi odeslány — počkej, až se deska připojí.",
   "boardWifiProvisionStaTimeoutHint": "STA zatím nepřipojené — deska síť nejspíš nevidí. Můžeš pokračovat přes Bluetooth nebo zapnout hotspot desky v Objevování desky.",
   "boardWifiProvisionFirmwareContextHint": "Stejné nastavení Wi‑Fi jako ve spodním listu po připojení z Objevování desky — jeden společný postup, ne dvě různá nastavení.",
@@ -1295,6 +1301,8 @@
   "progressLearningModePlayHint": "Zapni výukový režim na kartě Hra → Ovládání hry pro chat a plán pozice.",
   "progressWizardConnectHint": "Pro průvodce se světly na desce ji připoj (indikátor připojení na kartě Hra).",
   "userFacingErrBle": "Bluetooth spojení selhalo. Zapni Bluetooth, zůstaň blízko desky a zkus to znovu.",
+  "userFacingErrBlePairingRequired": "Tahle akce potřebuje spárovaný Bluetooth. Potvrď párování desky a zkus to znovu.",
+  "userFacingErrBleCommandRejected": "Deska příkaz přes Bluetooth odmítla. Zůstaň blízko a zkus to znovu.",
   "userFacingErrNetworkReach": "Desku nebo server se nepodařilo kontaktovat. Zkontroluj Wi‑Fi, přibliž se a ověř, že je deska zapnutá.",
   "userFacingErrTimeout": "Spojení vypršelo. Zkus to znovu, až bude deska zapnutá a v dosahu.",
   "userFacingErrTls": "Zabezpečené spojení (HTTPS) selhalo. Zkontroluj adresu a zda deska vyžaduje HTTPS.",
@@ -2095,6 +2103,7 @@
   "settingsLinkNoResponseYet": "Deska zatím neodpovídá",
   "settingsLinkConnectedLive": "Připojeno (živě)",
   "settingsCoachSubtitleOfflineTips": "Jen krátké tipy v zařízení (bez cloudu)",
+  "quickPairSwitchBoard": "Párovat / Přepnout desku",
   "gameResign": "Vzdát se",
   "gameResignUnavailable": "Vzdát se jde jen během partie, která běží na desce.",
   "gameResignConfirmTitleWhite": "Vzdát se za bílé?",
@@ -2422,6 +2431,57 @@
   "settingsLinkDiagUnitDbm": "dBm",
   "settingsLinkDiagUnitMs": "ms",
   "settingsLinkDiagUnitKib": "KiB",
+  "shareStudioSectionStyle": "Styl karty",
+  "shareStudioStyleGlass": "Tmavá skleněná",
+  "shareStudioStyleWood": "Dřevěná turnajová",
+  "shareStudioStyleMinimal": "Světlá minimalistická",
+  "shareStudioSectionAspect": "Poměr stran",
+  "shareStudioAspectSquare": "Čtverec 1:1",
+  "shareStudioAspectPortrait": "Portrét 4:5",
+  "shareStudioAspectStory": "Na výšku 9:16",
+  "shareStudioSectionBoard": "Šachovnice",
+  "shareStudioBoardWood": "Dřevo",
+  "shareStudioBoardSlate": "Břidlice",
+  "shareStudioSectionSide": "Dole",
+  "shareStudioWhiteBottom": "Bílý",
+  "shareStudioBlackBottom": "Černý",
+  "shareStudioSectionTempo": "Rychlost",
+  "shareStudioTempoHalf": "0.5×",
+  "shareStudioTempoNormal": "1×",
+  "shareStudioTempoFast": "2×",
+  "shareStudioShareGif": "Sdílet animaci",
+  "shareStudioSharePgn": "Sdílet PGN",
+  "shareStudioCopyPgn": "Zkopírovat PGN",
+  "shareStudioCopyFen": "Zkopírovat FEN",
+  "shareStudioCopiedPgn": "PGN zkopírováno do schránky.",
+  "shareStudioCopiedFen": "FEN zkopírováno do schránky.",
+  "shareStudioGifWorking": "Sestavuji animaci {done}/{total}",
+  "@shareStudioGifWorking": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shareStudioGifFailed": "Animaci se nepodařilo sestavit.",
+  "shareStudioNoMoves": "V partii nejsou tahy k exportu.",
+  "shareStudioMoveCount": "{n} tahů",
+  "@shareStudioMoveCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shareStudioOpeningUnknown": "Partie",
+  "endReasonTimeout": "Čas",
+  "endReasonAgreement": "Dohoda",
+  "endReasonRepetition": "Opakování pozice",
+  "endReasonFiftyMove": "Pravidlo 50 tahů",
+  "endReasonInsufficient": "Nedostatek materiálu",
   "navLearn": "Učení",
   "gameTopNoBoard": "Bez desky",
   "gameTopConnecting": "Připojuji…",
@@ -2573,6 +2633,7 @@
     }
   },
   "pillErrorGeneric": "Vrať figuru na původní pole",
+  "pillErrorAlignPieces": "Srovnej figurky na vyznačených polích",
   "piecePawn": "pěšce",
   "pieceKnight": "jezdce",
   "pieceBishop": "střelce",
@@ -2584,11 +2645,28 @@
   "quickLampColor": "Barva a teplota",
   "quickBrightness": "Jas LED",
   "quickGuidance": "LED vedení",
-  "guideOff": "Vypnuto",
+  "guideOff": "Vyp.",
   "guideErrors": "Chyby",
-  "guideLegal": "Legální tahy",
-  "guideFull": "Plná nápověda",
+  "guideLegal": "Tahy",
+  "guideFull": "Plné",
   "quickConnect": "Připojit",
   "quickSetupWifi": "Nastavit Wi‑Fi",
-  "quickLinkLive": "Připojeno"
+  "quickWifiChange": "Změnit",
+  "quickWifiStatus": "Wi‑Fi: {ssid} ({ip})",
+  "@quickWifiStatus": {
+    "placeholders": {
+      "ssid": {
+        "type": "String"
+      },
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "quickLinkLive": "Připojeno",
+  "settingsIpFilterSave": "Uložit IP filtr",
+  "settingsHallRestDoneTitle": "Měření dokončeno",
+  "settingsHallRestDoneBody": "Prázdná deska je změřená. Můžeš na ni vrátit figury.",
+  "settingsCoachActiveProvider": "Aktivní poskytovatel",
+  "settingsCoachAddBackup": "Přidat záložního poskytovatele"
 }

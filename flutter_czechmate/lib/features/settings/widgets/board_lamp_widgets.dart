@@ -9,6 +9,9 @@ import '../../connection/board_session_state.dart';
 
 /// Quick brightness strip + detail link (parity `BoardLampQuickStrip`).
 class BoardLampQuickStrip extends ConsumerWidget {
+  /// Creates a `BoardLampQuickStrip`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const BoardLampQuickStrip({super.key});
 
   static bool _visible(BoardSessionState s) {
@@ -20,6 +23,10 @@ class BoardLampQuickStrip extends ConsumerWidget {
     return s.transport == BoardTransport.ble;
   }
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change. Changes the navigator stack.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(boardSessionNotifierProvider);
@@ -77,10 +84,19 @@ class BoardLampQuickStrip extends ConsumerWidget {
 
 /// Full lamp panel — brightness, RGB, game mode (HTTP).
 class BoardLampBlock extends ConsumerStatefulWidget {
+  /// Creates a `BoardLampBlock`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key],
+  /// [showTitle].
   const BoardLampBlock({super.key, this.showTitle = true});
 
+  /// The show title.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showTitle;
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<BoardLampBlock> createState() => _BoardLampBlockState();
 }

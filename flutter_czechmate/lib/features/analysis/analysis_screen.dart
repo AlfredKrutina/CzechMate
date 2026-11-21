@@ -144,8 +144,12 @@ Widget _buildQualityBlock(
 
 /// Parity iOS `AnalysisView` — evaluation chart, move quality, history, second variant, custom FEN.
 class AnalysisScreen extends ConsumerStatefulWidget {
+  /// Creates a `AnalysisScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const AnalysisScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<AnalysisScreen> createState() => _AnalysisScreenState();
 }

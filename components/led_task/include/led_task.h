@@ -34,7 +34,7 @@ extern "C" {
 #endif
 
 // ============================================================================
-// PROTOTYPY HLAVNICH FUNKCI
+// Main prototypes
 // ============================================================================
 
 /**
@@ -184,12 +184,12 @@ void led_test_pattern(void);
 // ============================================================================
 
 /**
- * @brief Vypis kompaktni status LED
+ * @brief Print a compact LED status line
  */
 void led_print_compact_status(void);
 
 /**
- * @brief Vypis detailni status LED
+ * @brief Print a detailed LED status
  */
 void led_print_detailed_status(void);
 
@@ -245,7 +245,7 @@ void led_clear_all_safe(void);
 void led_set_all_safe(uint8_t red, uint8_t green, uint8_t blue);
 
 /**
- * @brief Vynuceni okamzita LED aktualizace pro kriticke operace
+ * @brief Force an immediate LED update for a critical frame
  */
 void led_force_immediate_update(void);
 
@@ -447,10 +447,10 @@ bool led_has_significant_changes(void);
 // ============================================================================
 
 /**
- * @brief Ziskej stav LED
+ * @brief Read the current LED color
  *
  * @param led_index Index LED (0-72)
- * @return Stav LED jako uint32_t RGB
+ * @return Packed RGB as uint32_t.
  */
 uint32_t led_get_led_state(uint8_t led_index);
 
@@ -468,7 +468,7 @@ void led_get_all_states(uint32_t *states, size_t max_count);
 void led_setup_animation_after_endgame(void);
 
 /**
- * @brief Zastav endgame animaci
+ * @brief Stop the endgame animation
  */
 void led_stop_endgame_animation(void);
 

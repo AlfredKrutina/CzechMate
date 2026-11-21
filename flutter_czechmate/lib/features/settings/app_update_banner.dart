@@ -12,15 +12,33 @@ import '../../core/localization/context_l10n.dart';
 import '../../core/models/app_update_manifest.dart';
 import '../../core/models/board_firmware_models.dart';
 
+/// App update suggestion.
+///
+/// Public operations include `AppUpdateSuggestion`.
 class AppUpdateSuggestion {
+  /// Creates a `AppUpdateSuggestion`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [manifest],
+  /// [currentVersion], [isBelowMinSupported].
   const AppUpdateSuggestion({
     required this.manifest,
     required this.currentVersion,
     required this.isBelowMinSupported,
   });
 
+  /// The manifest.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `AppUpdateManifest`.
   final AppUpdateManifest manifest;
+  /// The current version.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String currentVersion;
+  /// The is below min supported.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool isBelowMinSupported;
 }
 
@@ -43,6 +61,10 @@ Future<AppUpdateManifest?> _fetchAppUpdateManifest() async {
   }
 }
 
+/// The app update suggestion provider.
+///
+/// Lazily initialized `late` field. Future provider of `AppUpdateSuggestion?`. The
+/// value stays cached after the future completes.
 final appUpdateSuggestionProvider =
     FutureProvider<AppUpdateSuggestion?>((ref) async {
   final remote = await _fetchAppUpdateManifest();
@@ -67,6 +89,10 @@ final appUpdateSuggestionProvider =
   );
 });
 
+/// Launches app release page.
+///
+/// Takes [manifest]. Returns `Future<void>`. Asynchronous. Some failures are caught
+/// inside the method; others propagate to the caller.
 Future<void> launchAppReleasePage(AppUpdateManifest manifest) async {
   final raw =
       manifest.releasePageUrl?.trim().isNotEmpty == true
@@ -83,8 +109,15 @@ Future<void> launchAppReleasePage(AppUpdateManifest manifest) async {
 
 /// First tab in Settings — newer version of app available from GitHub Pages.
 class AppUpdateSettingsCallout extends ConsumerWidget {
+  /// Creates a `AppUpdateSettingsCallout`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const AppUpdateSettingsCallout({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncSug = ref.watch(appUpdateSuggestionProvider);
@@ -188,8 +221,15 @@ class AppUpdateSettingsCallout extends ConsumerWidget {
 
 /// A compact line on the About page.
 class AppUpdateAboutHint extends ConsumerWidget {
+  /// Creates a `AppUpdateAboutHint`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const AppUpdateAboutHint({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncSug = ref.watch(appUpdateSuggestionProvider);

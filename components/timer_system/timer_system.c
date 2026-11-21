@@ -4,7 +4,7 @@
  * 
  * This component implements the time system for a chess game:
  * - Accurate time measurement with ESP32 timer API
- * - Thread-safe operations with case
+ * - Thread-safe operations with a mutex
  * - Different types of time checks
  * - JSON API for web interface
  * - NVS persistence settings
@@ -38,7 +38,7 @@ static const char* TAG = "TIMER_SYSTEM";
 // LOCAL VARIABLES AND CONSTANTS
 // ============================================================================
 
-// Mutex pro thread-safe operace
+// Mutex for timer state. Take it around every read or write.
 static SemaphoreHandle_t timer_mutex = NULL;
 
 // Current timer status
@@ -148,7 +148,7 @@ static void timer_check_warnings(uint32_t time_ms, bool is_white_turn)
 }
 
 /**
- * @brief Resetuje upozorneni
+ * @brief Clear the low-time warning flags
  */
 static void timer_reset_warnings(void)
 {
@@ -202,21 +202,21 @@ esp_err_t timer_set_time_control(const time_control_config_t* config)
         return ret;
     }
     
-    // Kopirovat konfiguraci
+    // Copy the configuration
     memcpy(&current_timer.config, config, sizeof(time_control_config_t));
     
     // Set start times
     current_timer.white_time_ms = config->initial_time_ms;
     current_timer.black_time_ms = config->initial_time_ms;
     
-    // Resetovat stav
+    // Reset the timer state
     current_timer.timer_running = false;
     current_timer.game_paused = false;
     current_timer.time_expired = false;
     current_timer.total_moves = 0;
     current_timer.avg_move_time_ms = 0;
     
-    // Resetovat upozorneni
+    // Clear the warning flags
     timer_reset_warnings();
     
     timer_unlock();
@@ -253,7 +253,7 @@ esp_err_t timer_start_move(bool is_white_turn)
         return ESP_OK; // Hra je pozastavena
     }
     
-    // Kontrola zda cas nevyprsel
+    // Check whether the clock has expired
     if (current_timer.time_expired) {
         timer_unlock();
         return ESP_OK; // Cas uz vyprsel
@@ -288,7 +288,7 @@ esp_err_t timer_end_move(void)
         return ESP_OK; // Bez casove kontroly
     }
     
-    // Kontrola zda timer bezi
+    // Check whether the timer is running
     if (!current_timer.timer_running) {
         timer_unlock();
         return ESP_OK; // Timer nebezi
@@ -392,7 +392,7 @@ esp_err_t timer_resume(void)
         return ESP_OK;
     }
     
-    // Kontrola zda cas nevyprsel
+    // Check whether the clock has expired
     if (current_timer.time_expired) {
         timer_unlock();
         ESP_LOGW(TAG, "Cannot resume: time has expired");
@@ -423,7 +423,7 @@ esp_err_t timer_reset(void)
     current_timer.white_time_ms = current_timer.config.initial_time_ms;
     current_timer.black_time_ms = current_timer.config.initial_time_ms;
     
-    // Resetovat stav
+    // Reset the timer state
     current_timer.timer_running = false;
     current_timer.game_paused = false;
     current_timer.time_expired = false;
@@ -431,7 +431,7 @@ esp_err_t timer_reset(void)
     current_timer.total_moves = 0;
     current_timer.avg_move_time_ms = 0;
     
-    // Resetovat upozorneni
+    // Clear the warning flags
     timer_reset_warnings();
     
     timer_unlock();
@@ -488,7 +488,7 @@ bool timer_check_timeout(void)
         return false; // Hra je pozastavena
     }
     
-    // Kontrola zda timer bezi
+    // Check whether the timer is running
     if (!current_timer.timer_running) {
         timer_unlock();
         return current_timer.time_expired; // Return the current state
@@ -520,12 +520,12 @@ bool timer_check_timeout(void)
         
         // Start timeout animation - flashing red
         led_command_t timeout_cmd = {
-            .type = LED_CMD_ANIM_CHECK,  // Pouzit check animaci pro timeout (blikani cervenou)
+            .type = LED_CMD_ANIM_CHECK,  // Use the check animation for a timeout (red blink)
             .led_index = 0,
             .red = 255,
             .green = 0,
             .blue = 0,
-            .duration_ms = 2000,  // 2 sekundy blikani
+            .duration_ms = 2000,  // Blink for 2 seconds
             .data = NULL,
             .response_queue = NULL
         };
@@ -535,7 +535,7 @@ bool timer_check_timeout(void)
         return true;
     }
     
-    // Kontrola upozorneni
+    // Check the low-time warnings
     uint32_t remaining_time = current_player_time - elapsed_ms;
     timer_check_warnings(remaining_time, current_timer.is_white_turn);
     
@@ -577,7 +577,7 @@ esp_err_t timer_get_state(chess_timer_t* timer_data)
                     timer_data->white_time_ms = 0;
                     timer_data->time_expired = true;
                 }
-                // Cerny cas zustava stejny (nebezi pro neho)
+                // Black's clock stays put. It is not the side to move.
                 timer_data->black_time_ms = original_black;
             } else {
                 if (original_black > elapsed_ms) {
@@ -586,7 +586,7 @@ esp_err_t timer_get_state(chess_timer_t* timer_data)
                     timer_data->black_time_ms = 0;
                     timer_data->time_expired = true;
                 }
-                // Bily cas zustava stejny (nebezi pro neho)
+                // White's clock stays put. It is not the side to move.
                 timer_data->white_time_ms = original_white;
             }
         }
@@ -641,7 +641,7 @@ esp_err_t timer_get_config_by_type(time_control_type_t type, time_control_config
         return ESP_ERR_INVALID_ARG;
     }
     
-    // Kopirovat konfiguraci
+    // Copy the configuration
     memcpy(config, &TIME_CONTROLS[type], sizeof(time_control_config_t));
     
     return ESP_OK;
@@ -794,7 +794,7 @@ esp_err_t timer_load_settings(void)
     
     ret = nvs_get_u8(nvs_handle, "tc_type", &time_control_type);
     if (ret == ESP_OK) {
-        // Nastavit casovou kontrolu
+        // Apply a preset time control
         if (time_control_type == TIME_CONTROL_CUSTOM) {
             // For custom, Nazi custom values
             uint32_t custom_minutes = 10;
@@ -804,7 +804,7 @@ esp_err_t timer_load_settings(void)
             esp_err_t ret_inc = nvs_get_u32(nvs_handle, "tc_inc", &custom_increment);
             
             if (ret_mins == ESP_OK && ret_inc == ESP_OK) {
-                // Nastavit custom time control
+                // Apply a custom time control
                 ret = timer_set_custom_time_control(custom_minutes, custom_increment);
                 ESP_LOGI(TAG, "Timer settings loaded: Custom %" PRIu32 "+%" PRIu32, custom_minutes, custom_increment);
             } else {
@@ -929,7 +929,7 @@ esp_err_t timer_get_config_by_index(uint32_t index, time_control_config_t* confi
         return ESP_ERR_INVALID_ARG;
     }
     
-    // Kopirovat konfiguraci
+    // Copy the configuration
     memcpy(config, &TIME_CONTROLS[index], sizeof(time_control_config_t));
     
     return ESP_OK;

@@ -25,12 +25,25 @@ import 'widgets/board_wifi_provision_sheet.dart';
 import 'widgets/discovery_connection_recovery_card.dart';
 import 'board_discovery_advanced_screen.dart';
 
+/// Board discovery screen is a full-screen route.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include
+/// `BoardDiscoveryScreen`, `createState`. The paired state is created by
+/// `createState` and disposed with the element.
 class BoardDiscoveryScreen extends ConsumerStatefulWidget {
+  /// Creates a `BoardDiscoveryScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key],
+  /// [autoStartBleScan].
   const BoardDiscoveryScreen({super.key, this.autoStartBleScan = true});
 
   /// When true (default), BLE scan starts once after open unless the next connection is one-shot Wi‑Fi only.
   final bool autoStartBleScan;
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<BoardDiscoveryScreen>`.
   @override
   ConsumerState<BoardDiscoveryScreen> createState() =>
       _BoardDiscoveryScreenState();
@@ -369,8 +382,15 @@ class _BoardDiscoveryScreenState extends ConsumerState<BoardDiscoveryScreen> {
           join == BoardJoin.pairNew || join == BoardJoin.tryConnect,
     );
     if (!mounted) return;
-    if (_sessionConnectedForDiscovery(ref.read(boardSessionNotifierProvider))) {
-      if (!skipWifiProvision) {
+    final connected = ref.read(boardSessionNotifierProvider);
+    if (_sessionConnectedForDiscovery(connected)) {
+      final staReady = connected.staWifiReady;
+      if (staReady) {
+        connDebugLog(
+          'wifi pair',
+          'STA already ${connected.bleStaSsid} ${connected.bleStaIp}, keep link',
+        );
+      } else if (!skipWifiProvision) {
         await showBoardWifiProvisionSheet(context);
         if (!mounted) return;
       }

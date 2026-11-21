@@ -1,6 +1,7 @@
 /**
  * @file ota_guard.h
  * @brief OTA state machine and boot guard shared by all OTA transports.
+ * @details Single OTA journal shared by HTTPS, HTTP, and BLE. Boot calls are ordered: ota_guard_boot_early() before NVS, ota_guard_init() after NVS. Confirm only from the main loop.
  *
  * Single source of truth for the state reported to the app
  * (`GET /api/system/ota/status`, BLE `ota_ble_status`, `GET /api/system/firmware`).

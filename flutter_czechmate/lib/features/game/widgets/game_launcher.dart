@@ -13,6 +13,12 @@ enum GameLaunchMode { overTheBoard, stockfish, lichess }
 /// Last-used or in-progress launch settings. Presentational only.
 @immutable
 class GameLaunchConfig {
+  /// Creates a `GameLaunchConfig`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [overTheBoard],
+  /// [time], [tabletopClock], [stockfishElo], [playAsWhite], [lichessSignedIn], and
+  /// 1 more arguments.
   const GameLaunchConfig({
     this.mode = GameLaunchMode.overTheBoard,
     this.time = TimeControlChoice.blitz5Plus0,
@@ -23,16 +29,42 @@ class GameLaunchConfig {
     this.lichessUsername,
   });
 
+  /// The mode.
+  ///
+  /// Final field. The value is fixed after initialization. Type `GameLaunchMode`.
   final GameLaunchMode mode;
+  /// The time.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `TimeControlChoice`.
   final TimeControlChoice time;
+  /// The tabletop clock.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool tabletopClock;
+  /// The stockfish Elo.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int stockfishElo;
+  /// The play as white.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool playAsWhite;
+  /// The lichess signed in.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool lichessSignedIn;
+  /// The lichess username.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? lichessUsername;
 
   static const Object _unset = Object();
 
+  /// Returns a copy with the given fields replaced.
+  ///
+  /// Takes [mode], [time], [tabletopClock], [stockfishElo], [playAsWhite],
+  /// [lichessSignedIn], and 1 more arguments. Returns `GameLaunchConfig`.
   GameLaunchConfig copyWith({
     GameLaunchMode? mode,
     TimeControlChoice? time,
@@ -59,6 +91,11 @@ class GameLaunchConfig {
 /// Snapshot shown on the continue-game card. Clocks are already formatted.
 @immutable
 class ActiveGamePreview {
+  /// Creates a `ActiveGamePreview`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [fen],
+  /// [whiteToMove], [ply], [whiteClock], [blackClock].
   const ActiveGamePreview({
     this.fen,
     this.whiteToMove = true,
@@ -67,15 +104,36 @@ class ActiveGamePreview {
     this.blackClock,
   });
 
+  /// The FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? fen;
+  /// The white to move.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool whiteToMove;
+  /// The ply.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int ply;
+  /// The white clock.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? whiteClock;
+  /// The black clock.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? blackClock;
 }
 
 /// Play tab launcher: continue, one-tap last settings, and mode setup.
 class GameLauncher extends StatefulWidget {
+  /// Creates a `GameLauncher`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key],
+  /// [initialConfig], [lastConfig], [hasActiveGame], [activePreview], [onContinue],
+  /// and 5 more arguments.
   const GameLauncher({
     super.key,
     this.initialConfig = const GameLaunchConfig(),
@@ -90,17 +148,54 @@ class GameLauncher extends StatefulWidget {
     this.scrollController,
   });
 
+  /// The initial config.
+  ///
+  /// Final field. The value is fixed after initialization. Type `GameLaunchConfig`.
   final GameLaunchConfig initialConfig;
+  /// The last config.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `GameLaunchConfig?`.
   final GameLaunchConfig? lastConfig;
+  /// The has active game.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool hasActiveGame;
+  /// The active preview.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ActiveGamePreview?`.
   final ActiveGamePreview? activePreview;
+  /// The on continue.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback?`.
   final VoidCallback? onContinue;
+  /// The on quick start.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ValueChanged<GameLaunchConfig>?`.
   final ValueChanged<GameLaunchConfig>? onQuickStart;
+  /// The on start.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ValueChanged<GameLaunchConfig>?`.
   final ValueChanged<GameLaunchConfig>? onStart;
+  /// The on changed.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ValueChanged<GameLaunchConfig>?`.
   final ValueChanged<GameLaunchConfig>? onChanged;
+  /// The on lichess account.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback?`.
   final VoidCallback? onLichessAccount;
+  /// The scroll controller.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ScrollController?`.
   final ScrollController? scrollController;
 
+  /// Creates the mutable state paired with this widget.
   @override
   State<GameLauncher> createState() => _GameLauncherState();
 }
@@ -326,15 +421,30 @@ class _GameLauncherState extends State<GameLauncher> {
 
 /// Continuous 400–2800 Elo slider with a readable strength band.
 class StockfishEloSlider extends StatelessWidget {
+  /// Creates a `StockfishEloSlider`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [elo],
+  /// [onChanged].
   const StockfishEloSlider({
     super.key,
     required this.elo,
     required this.onChanged,
   });
 
+  /// The Elo.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int`.
   final int elo;
+  /// The on changed.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `ValueChanged<int>`.
   final ValueChanged<int> onChanged;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final copy = LauncherCopy.of(context);

@@ -17,12 +17,21 @@ import '../../core/widgets/pressable_scale.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
 
+/// Board setup wizard kind cases.
+///
+/// Values: `standardStart`, `fenGuided`.
 enum BoardSetupWizardKind { standardStart, fenGuided }
 
 enum _WizardPhase { idle, running, validating, completed, failed }
 
 /// Parity iOS `BoardSetupManager` + sheet UI — LED on target field, matrix / figure from snapshot.
 class BoardSetupWizardScreen extends ConsumerStatefulWidget {
+  /// Creates a `BoardSetupWizardScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [kind],
+  /// [targetFen], [loadFenWhenDone], [puzzleSolution], [puzzleTitle], and 1 more
+  /// arguments.
   const BoardSetupWizardScreen({
     super.key,
     required this.kind,
@@ -33,15 +42,34 @@ class BoardSetupWizardScreen extends ConsumerStatefulWidget {
     this.puzzleRating,
   });
 
+  /// The kind.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `BoardSetupWizardKind`.
   final BoardSetupWizardKind kind;
+  /// The target FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? targetFen;
+  /// The load FEN when done.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool loadFenWhenDone;
 
   /// Solver-first line. Fen-guided setup uses the puzzle session, not `new_game`.
   final List<String> puzzleSolution;
+  /// The puzzle title.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String puzzleTitle;
+  /// The puzzle rating.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int?`.
   final int? puzzleRating;
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<BoardSetupWizardScreen>`.
   @override
   ConsumerState<BoardSetupWizardScreen> createState() =>
       _BoardSetupWizardScreenState();

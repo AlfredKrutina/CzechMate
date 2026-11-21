@@ -1,6 +1,8 @@
 /**
  * @file game_hall_restore_guide.c
  * @brief Match engine pieces to Hall readings and pick up to 3 restore paths.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Match engine pieces to Hall readings and pick up to 3 restore paths.
  */
 
 #include "game_hall_restore_guide.h"
@@ -65,6 +67,7 @@ static volatile bool s_sync_requested;
 /** Set while sync() runs so a clear-from-matrix callback cannot re-enter it. */
 static bool s_in_sync;
 
+/** @brief Build manhattan path. @note Called from `game_task`. */
 static int build_manhattan_path(uint8_t from, uint8_t to, uint8_t *out, int cap,
                                 bool columns_first) {
   if (cap < 1 || from >= 64 || to >= 64) {
@@ -98,6 +101,7 @@ static int build_manhattan_path(uint8_t from, uint8_t to, uint8_t *out, int cap,
   return len;
 }
 
+/** @brief Build knight path. @note Called from `game_task`. */
 static int build_knight_path(uint8_t from, uint8_t to, uint8_t *out, int cap) {
   if (cap < 2 || from >= 64 || to >= 64 || from == to) {
     return 0;
@@ -126,6 +130,7 @@ static int build_knight_path(uint8_t from, uint8_t to, uint8_t *out, int cap) {
   return 2;
 }
 
+/** @brief Helper `manhattan_steps`. @note Called from `game_task`. */
 static int manhattan_steps(uint8_t a, uint8_t b) {
   int ar = (int)(a / 8);
   int ac = (int)(a % 8);
@@ -142,6 +147,7 @@ static int manhattan_steps(uint8_t a, uint8_t b) {
   return dr + dc;
 }
 
+/** @brief Helper `paths_overlap`. @note Called from `game_task`. */
 static bool paths_overlap(const uint8_t *a, uint8_t a_len, const uint8_t *b,
                           uint8_t b_len) {
   for (uint8_t i = 0; i < a_len; i++) {
@@ -154,6 +160,7 @@ static bool paths_overlap(const uint8_t *a, uint8_t a_len, const uint8_t *b,
   return false;
 }
 
+/** @brief Helper `digest_sensors`. @note Called from `game_task`. */
 static void digest_sensors(const uint8_t occ[64], uint8_t out[64]) {
   for (uint8_t sq = 0; sq < 64; sq++) {
     hall_piece_type_t ht = squares_get_hall_piece_type(sq);
@@ -163,6 +170,7 @@ static void digest_sensors(const uint8_t occ[64], uint8_t out[64]) {
   }
 }
 
+/** @brief Helper `occupancy_empty`. @note Called from `game_task`. */
 static bool occupancy_empty(const uint8_t occ[64]) {
   for (int i = 0; i < 64; i++) {
     if (occ[i] != 0) {
@@ -172,6 +180,7 @@ static bool occupancy_empty(const uint8_t occ[64]) {
   return true;
 }
 
+/** @brief Helper `sensors_unchanged`. @note Called from `game_task`. */
 static bool sensors_unchanged(const uint8_t digest[64]) {
   return memcmp(digest, s_last_sensor_digest, 64) == 0;
 }
@@ -190,6 +199,7 @@ static bool s_pending_valid;
 #define OPENING_IDLE_TIMEOUT_MS 120000U
 #define GUIDE_STABLE_MS 150U
 
+/** @brief Helper `occupancy_same`. @note Called from `game_task`. */
 static bool occupancy_same(const uint8_t a[64], const uint8_t b[64]) {
   for (int i = 0; i < 64; i++) {
     if ((a[i] ^ b[i]) & 1U) {
@@ -199,11 +209,30 @@ static bool occupancy_same(const uint8_t a[64], const uint8_t b[64]) {
   return true;
 }
 
+/** @brief Helper `remember_digest`. @note Called from `game_task`. */
 static void remember_digest(const uint8_t digest[64]) {
   memcpy(s_last_sensor_digest, digest, 64);
   s_digest_valid = true;
 }
 
+/** Ranks 1–2 and 7–8 full, 3–6 empty. Ignores Hall type and color. */
+static bool start_ranks_occupied(const uint8_t occ[64]) {
+  if (occ == NULL) {
+    return false;
+  }
+  for (int row = 0; row < 8; row++) {
+    bool edge = row < 2 || row >= 6;
+    for (int col = 0; col < 8; col++) {
+      bool have = occ[row * 8 + col] != 0;
+      if (have != edge) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+/** @brief Helper `initial_setup_guide`. @note Called from `game_task`. */
 static bool initial_setup_guide(void) {
   /* Piece colors are the opening guide only. A game that already has moves,
    * and the demo, draw their own lights. Once the pieces have sat correctly,
@@ -223,6 +252,7 @@ static bool initial_setup_guide(void) {
   return current_game_state == GAME_STATE_ACTIVE && game_get_move_count() == 0;
 }
 
+/** @brief Helper `mode_blocks_guide`. @note Called from `game_task`. */
 static bool mode_blocks_guide(void) {
   if (game_task_squares_guard_mode_conflict_active()) {
     return true;
@@ -244,6 +274,7 @@ static bool mode_blocks_guide(void) {
   return false;
 }
 
+/** @brief Helper `square_phys_identity`. @note Called from `game_task`. */
 static bool square_phys_identity(uint8_t sq, hall_piece_type_t *ht,
                                  hall_piece_color_t *hc) {
   *ht = squares_get_hall_piece_type(sq);
@@ -298,6 +329,7 @@ static bool sensor_is_this_piece(uint8_t sq, hall_piece_type_t want_t,
   return hall_home_band_match(want_t, t);
 }
 
+/** @brief Helper `collect_board`. @note Called from `game_task`. */
 static bool collect_board(hall_piece_slot_t *expect, int *expect_n,
                           hall_piece_slot_t *phys, int *phys_n,
                           const uint8_t occ[64]) {
@@ -353,6 +385,7 @@ static bool collect_board(hall_piece_slot_t *expect, int *expect_n,
   return true;
 }
 
+/** @brief Helper `match_group`. @note Called from `game_task`. */
 static void match_group(const hall_piece_slot_t *expect, int e_count,
                         const hall_piece_slot_t *phys, int p_count,
                         restore_job_t *jobs, int *job_n,
@@ -475,6 +508,7 @@ static void cancel_home_crosstalk_pairs(
   }
 }
 
+/** @brief Helper `match_all`. @note Called from `game_task`. */
 static void match_all(const hall_piece_slot_t *expect, int expect_n,
                       const hall_piece_slot_t *phys, int phys_n,
                       restore_job_t *jobs, int *job_n,
@@ -552,10 +586,12 @@ static void match_all(const hall_piece_slot_t *expect, int expect_n,
   }
 }
 
+/** @brief Helper `board_fully_aligned`. @note Called from `game_task`. */
 static bool board_fully_aligned(int job_n, uint8_t missing_n, uint8_t extra_n) {
   return job_n == 0 && missing_n == 0 && extra_n == 0;
 }
 
+/** @brief Store paths conflict. @note Called from `game_task`. */
 static bool set_paths_conflict(const int *idx, int count,
                                const restore_job_t *jobs) {
   for (int i = 0; i < count; i++) {
@@ -606,6 +642,7 @@ static void merge_swap_pairs(restore_job_t *jobs, int *job_n) {
   }
 }
 
+/** @brief Helper `path_crosses_missing_home`. @note Called from `game_task`. */
 static bool path_crosses_missing_home(const restore_job_t *job,
                                       const uint8_t *missing,
                                       uint8_t missing_n) {
@@ -664,6 +701,7 @@ static void prefer_path_clear_of_missing(restore_job_t *job,
   job->path_len = 0;
 }
 
+/** @brief Helper `pick_display_paths`. @note Called from `game_task`. */
 static void pick_display_paths(restore_job_t *jobs, int job_n,
                                const uint8_t *missing, uint8_t missing_n,
                                game_restore_plan_t *plan) {
@@ -708,6 +746,7 @@ static void pick_display_paths(restore_job_t *jobs, int job_n,
   }
 }
 
+/** @brief Mark . @note Called from `game_task`. */
 static bool engine_mark(uint8_t sq, hall_piece_type_t *t, hall_piece_color_t *c) {
   if (sq >= 64) {
     return false;
@@ -716,6 +755,7 @@ static bool engine_mark(uint8_t sq, hall_piece_type_t *t, hall_piece_color_t *c)
       game_get_piece((int)(sq / 8), (int)(sq % 8)), t, c);
 }
 
+/** @brief Push setup mark. @note Called from `game_task`. */
 static void push_setup_mark(game_restore_plan_t *plan, uint8_t sq,
                             uint8_t type, uint8_t color, uint8_t role) {
   if (sq >= 64 || plan->mark_count >= GAME_EVT_RESTORE_MAX_MARKS) {
@@ -733,6 +773,7 @@ static void push_setup_mark(game_restore_plan_t *plan, uint8_t sq,
   mark->role = role;
 }
 
+/** @brief Fill setup marks. @note Called from `game_task`. */
 static void fill_setup_marks(const restore_job_t *jobs, int job_n,
                              const uint8_t *missing, uint8_t missing_n,
                              const uint8_t *extra, uint8_t extra_n,
@@ -765,10 +806,26 @@ static void fill_setup_marks(const restore_job_t *jobs, int job_n,
                     GAME_EVT_RESTORE_MARK_HOME);
   }
   for (uint8_t i = 0; i < extra_n; i++) {
-    if (occ[extra[i]] != 0) {
+    if (occ[extra[i]] == 0) {
       continue;
     }
     push_setup_mark(plan, extra[i], 0, 0, GAME_EVT_RESTORE_MARK_EXTRA);
+  }
+  /* FEN / puzzle setup: a piece on any square the target leaves empty is a
+   * soft red extra, including ranks 1, 2, 7 and 8. A matched job only marks
+   * the destination, so the piece's current square would otherwise stay dark
+   * on the home ranks. Start-position setup keeps the ranks 3–6 hint below. */
+  if (game_is_fen_setup_pending() || game_is_puzzle_setup_active()) {
+    for (uint8_t sq = 0; sq < 64; sq++) {
+      if (occ[sq] == 0) {
+        continue;
+      }
+      if (game_get_piece((int)(sq / 8), (int)(sq % 8)) != PIECE_EMPTY) {
+        continue;
+      }
+      push_setup_mark(plan, sq, 0, 0, GAME_EVT_RESTORE_MARK_EXTRA);
+    }
+    return;
   }
   /* Ranks 3–6 are empty in the start position. A piece on an engine-empty
    * square there is lit in its own color, including king and queen.
@@ -795,6 +852,7 @@ void game_hall_restore_guide_request_sync(void) { s_sync_requested = true; }
 
 void game_hall_restore_guide_stop_leds(void);
 
+/** @brief Helper `opening_clock_on_play`. @note Called from `game_task`. */
 static void opening_clock_on_play(void) {
   if (s_opening_clock_started) {
     return;
@@ -833,6 +891,7 @@ void game_hall_restore_guide_force_resync(void) {
   s_target_painted = false;
 }
 
+/** @brief Apply opening homes. @note Called from `game_task`. */
 static bool apply_opening_homes(void) {
   game_restore_plan_t *plan = &s_restore_work_plan;
 
@@ -891,6 +950,7 @@ void game_hall_restore_guide_note_stable_squares(const uint8_t occ[64]) {
   }
 }
 
+/** @brief Create squares pause. @note Called from `game_task`. */
 static void ensure_squares_pause(void) {
   if (!game_is_squares_guard_active()) {
     game_squares_guard_enter_pause_from_hall_guide();
@@ -911,6 +971,7 @@ void game_hall_restore_guide_release(void) {
   game_event_post_restore(NULL, GAME_EVT_RESTORE_OP_CANCEL);
 }
 
+/** @brief Helper `guide_digest_settled`. @note Called from `game_task`. */
 static bool guide_digest_settled(const uint8_t digest[64], uint32_t now_ms) {
   if (!s_pending_valid || !occupancy_same(digest, s_pending_digest)) {
     memcpy(s_pending_digest, digest, 64);
@@ -922,6 +983,7 @@ static bool guide_digest_settled(const uint8_t digest[64], uint32_t now_ms) {
   return (uint32_t)(now_ms - s_pending_since_ms) >= GUIDE_STABLE_MS;
 }
 
+/** @brief Play sensors blocked. @note Called from `game_task`. */
 static bool play_sensors_blocked(void) {
   if (game_demo_show_active() || !hall_i2c_squares_readings_usable() ||
       mode_blocks_guide()) {
@@ -978,6 +1040,10 @@ static void handover_opening_aligned(const uint8_t digest[64]) {
 }
 
 void game_hall_restore_guide_sync(void) {
+  /* A FEN end position owns the guide. The opening branch would replace it. */
+  if (game_is_fen_setup_pending()) {
+    return;
+  }
   if (s_opening_done || game_is_puzzle_setup_active() || game_is_puzzle_active()) {
     s_sync_requested = false;
     return;
@@ -1019,6 +1085,12 @@ void game_hall_restore_guide_sync(void) {
 
   squares_get_state(occ);
   digest_sensors(occ, digest);
+  /* Rank occupancy is enough. Identity and the 150 ms settle stay stale
+   * until a piece moves, so a board that is already set up never handed over. */
+  if (start_ranks_occupied(occ)) {
+    handover_opening_aligned(digest);
+    goto out;
+  }
   /* New Game clears the digest, so the first sync always fails the 150 ms
    * settle. Pieces already on their homes must light movable LEDs now. */
   if (!s_guide_led_active &&
@@ -1101,6 +1173,7 @@ out:
   s_in_sync = false;
 }
 
+/** @brief Apply composed plan. @note Called from `game_task`. */
 static bool apply_composed_plan(const uint8_t occ[64]) {
   game_restore_plan_t *plan = &s_restore_work_plan;
   bool aligned = false;

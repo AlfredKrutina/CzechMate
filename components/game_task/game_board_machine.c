@@ -1,6 +1,8 @@
 /**
  * @file game_board_machine.c
  * @brief Physical lift/drop state machine over a read-only position snapshot.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Physical lift/drop state machine over a read-only position snapshot.
  */
 
 #include "game_board_machine.h"
@@ -29,11 +31,13 @@ uint8_t opponent_current_row = 0;
 uint8_t opponent_current_col = 0;
 
 
+/** @brief Return a board-machine result with no move. @note Called from `game_task`. */
 static board_machine_out_t out_none(void) {
   board_machine_out_t o = {0};
   return o;
 }
 
+/** @brief Return a board-machine reject. @note Called from `game_task`. */
 static board_machine_out_t out_reject(board_machine_reject_t reason) {
   board_machine_out_t o = {0};
   o.kind = BM_OUT_REJECT;
@@ -43,10 +47,12 @@ static board_machine_out_t out_reject(board_machine_reject_t reason) {
 
 static bool sq_valid(uint8_t sq) { return sq < 64; }
 
+/** @brief Return the piece on one square of the position. @note Called from `game_task`. */
 static uint8_t piece_at(const position_t *pos, uint8_t sq) {
   return pos->board[sq / 8u][sq % 8u];
 }
 
+/** @brief Return true when the side to move owns that piece. @note Called from `game_task`. */
 static bool side_owns(const position_t *pos, uint8_t sq) {
   uint8_t p = piece_at(pos, sq);
   if (p == POS_EMPTY) {
@@ -56,10 +62,12 @@ static bool side_owns(const position_t *pos, uint8_t sq) {
   return (pos->side == 0) ? white : !white;
 }
 
+/** @brief Return true when the king step is a castling distance. @note Called from `game_task`. */
 static bool is_king_castle_delta(int fc, int tc) {
   return (tc - fc) == 2 || (tc - fc) == -2;
 }
 
+/** @brief Return true when a pawn reaches the last rank without a piece chosen. @note Called from `game_task`. */
 static bool move_needs_promo_choice(const position_t *pos, uint8_t from,
                                     uint8_t to) {
   uint8_t p = piece_at(pos, from);
@@ -73,6 +81,7 @@ static bool move_needs_promo_choice(const position_t *pos, uint8_t from,
   return false;
 }
 
+/** @brief Return true when the drop is a legal quiet move. @note Called from `game_task`. */
 static bool is_quiet_legal(const position_t *pos, position_move_t mv) {
   if (!position_legal(pos, mv)) {
     return false;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app_navigation.dart';
 import '../../core/localization/context_l10n.dart';
 import '../../core/models/game_status_models.dart';
 import '../../core/theme/app_motion.dart';
@@ -8,6 +9,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/glass_surface.dart';
 import '../../l10n/app_localizations.dart';
 import '../connection/board_session_notifier.dart';
+import '../connection/board_session_state.dart';
+import '../connection/connection_orchestrator.dart';
 import 'pill_link.dart';
 import 'quick_board_sheet.dart';
 
@@ -45,68 +48,84 @@ String? _square(String? raw) {
   return t.toUpperCase();
 }
 
-/// Instruction for `error_recovery`. Piece text only when [ErrorStateJson.piece]
-/// arrived; otherwise the squares, then a generic line.
+bool _blankRecoverySquare(String? raw) {
+  final t = raw?.trim().toLowerCase();
+  if (t == null || t.isEmpty) return true;
+  return t == 'invalid_pos' || t == 'invalid' || t == 'none' || t == '-' || t == '—';
+}
+
+/// Instruction for `error_recovery`. Same or empty squares ask to align pieces
+/// on the marked fields instead of "return the piece from X to X".
 String recoveryInstruction(AppLocalizations l10n, ErrorStateJson? error) {
+  final invalidRaw = error?.invalidPos;
+  final originalRaw = error?.originalPos;
+  final invalidBlank = _blankRecoverySquare(invalidRaw);
+  final originalBlank = _blankRecoverySquare(originalRaw);
+  final same = !invalidBlank &&
+      !originalBlank &&
+      invalidRaw!.trim().toLowerCase() == originalRaw!.trim().toLowerCase();
+  if ((invalidBlank && originalBlank) || same) {
+    return l10n.pillErrorAlignPieces;
+  }
   final piece = localizedPieceName(l10n, error?.piece);
-  final invalid = _square(error?.invalidPos);
-  final original = _square(error?.originalPos);
+  final invalid = _square(invalidRaw);
+  final original = _square(originalRaw);
   if (piece != null) {
     return l10n.pillErrorPiece(piece, invalid ?? '—', original ?? '—');
   }
   if (invalid != null || original != null) {
     return l10n.pillErrorSquares(invalid ?? '—', original ?? '—');
   }
-  return l10n.pillErrorGeneric;
+  return l10n.pillErrorAlignPieces;
 }
 
-/// Floating connection pill. One tap opens the quick board sheet.
+/// Compact glass control in the top-right corner of [AppShell].
+///
+/// Disconnected or searching: Bluetooth icon and "Connect" (pulses while
+/// searching) and opens board discovery. Connected over BLE or Wi-Fi: lamp
+/// icon plus a channel dot and opens the quick board sheet.
 class DynamicStatusPill extends ConsumerStatefulWidget {
+  /// Creates a `DynamicStatusPill`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const DynamicStatusPill({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<DynamicStatusPill> createState() => _DynamicStatusPillState();
 }
 
 class _DynamicStatusPillState extends ConsumerState<DynamicStatusPill>
-    with TickerProviderStateMixin {
-  late final AnimationController _tone = AnimationController(
-    vsync: this,
-    value: 0,
-  );
+    with SingleTickerProviderStateMixin {
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 900),
+    value: 1,
   );
-  bool? _recovery;
-  bool? _connecting;
 
   @override
   void dispose() {
-    _tone.dispose();
     _pulse.dispose();
     super.dispose();
   }
 
-  void _scheduleMotion({required bool recovery, required bool connecting}) {
-    if (_recovery == recovery && _connecting == connecting) return;
-    _recovery = recovery;
-    _connecting = connecting;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      AppMotion.springTo(
-        _tone,
-        target: recovery ? 1 : 0,
-        reduced: AppMotion.reduced(context),
-      );
-      final pulse = connecting && !recovery && !AppMotion.reduced(context);
-      if (pulse) {
-        if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
-      } else {
-        _pulse.stop();
-        _pulse.value = 1;
-      }
-    });
+  bool _linked(BoardSessionState session, PillLink link) {
+    if (session.transport == BoardTransport.mock) return true;
+    if (session.bleGattConnected) return true;
+    if (link == PillLink.wifi || link == PillLink.ble) return true;
+    return session.transport == BoardTransport.wifi &&
+        (session.webSocketActive ||
+            session.pollingActive ||
+            session.wifiChannelActive);
+  }
+
+  bool _wifiChannel(TransportPlane plane, BoardSessionState session) {
+    if (plane == TransportPlane.wifiData) return true;
+    if (session.bleGattConnected &&
+        plane != TransportPlane.wifiData) {
+      return false;
+    }
+    return session.transport == BoardTransport.wifi && session.wifiChannelActive;
   }
 
   @override
@@ -116,161 +135,120 @@ class _DynamicStatusPillState extends ConsumerState<DynamicStatusPill>
     final plane =
         ref.read(boardSessionNotifierProvider.notifier).transportPlane;
     final link = pillLinkFor(plane);
-    final status = session.snapshot?.status;
-    final recovery = status?.boardRuntime == BoardRuntimeState.errorRecovery;
-    final lampOn = status?.lightState == true;
-    final connecting = link == PillLink.connecting;
-
-    _scheduleMotion(recovery: recovery, connecting: connecting);
-
-    final (icon, color, label) = switch (link) {
-      PillLink.wifi => (Icons.wifi_rounded, AppPalette.wifi, l10n.pillLinkWifi),
-      PillLink.ble => (
-          Icons.bluetooth_rounded,
-          AppPalette.ble,
-          l10n.pillLinkBle
-        ),
-      PillLink.connecting => (
-          Icons.wifi_find_rounded,
-          AppPalette.connecting,
-          l10n.pillLinkConnecting
-        ),
-      PillLink.offline => (
-          Icons.wifi_off_rounded,
-          AppPalette.offline,
-          l10n.pillLinkOffline
-        ),
-    };
+    final linked = _linked(session, link);
+    final searching = !linked && (session.busy || link == PillLink.connecting);
+    final wifi = linked && _wifiChannel(plane, session);
+    final pulseOn = searching && !AppMotion.reduced(context);
+    if (pulseOn != _pulse.isAnimating) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (pulseOn) {
+          if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
+        } else {
+          _pulse.stop();
+          _pulse.value = 1;
+        }
+      });
+    }
 
     final scheme = Theme.of(context).colorScheme;
-    final maxWidth = MediaQuery.sizeOf(context).width - 24;
-
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: AnimatedBuilder(
-          animation: Listenable.merge([_tone, _pulse]),
-          builder: (context, _) {
-            final tone = _tone.value;
-            final tint = Color.lerp(
-              scheme.brightness == Brightness.dark
-                  ? AppPalette.elevated.withValues(alpha: 0.72)
-                  : Colors.white.withValues(alpha: 0.78),
-              AppPalette.recovery.withValues(alpha: 0.88),
-              tone,
-            );
-            final iconColor = Color.lerp(color, Colors.white, tone)!;
-            final textColor = Color.lerp(scheme.onSurface, Colors.white, tone)!;
-            return PressablePill(
-              onTap: () {
-                AppHaptics.light();
-                showQuickBoardSheet(context);
-              },
-              child: AnimatedSize(
-                duration: AppMotion.resolve(context, AppMotion.stateChange),
-                curve: AppMotion.standardCurve,
-                alignment: Alignment.topCenter,
-                child: GlassSurface(
-                  tint: tint,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  child: Row(
+    return AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, _) {
+        return PressablePill(
+          onTap: () {
+            AppHaptics.light();
+            if (linked) {
+              showQuickBoardSheet(context);
+            } else {
+              pushBoardDiscoveryRoute(context);
+            }
+          },
+          onLongPress: () {
+            AppHaptics.medium();
+            pushBoardDiscoveryRoute(context);
+          },
+          child: GlassSurface(
+            borderRadius: const BorderRadius.all(Radius.circular(22)),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+            child: linked
+                ? Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.lightbulb_rounded,
+                        size: 18,
+                        color: AppPalette.lamp,
+                      ),
+                      if (session.transport != BoardTransport.mock) ...[
+                        const SizedBox(width: 6),
+                        Icon(
+                          wifi ? Icons.wifi_rounded : Icons.bluetooth_rounded,
+                          size: 14,
+                          color: wifi ? AppPalette.wifi : AppPalette.ble,
+                        ),
+                      ],
+                    ],
+                  )
+                : Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Opacity(
-                        opacity: connecting ? 0.45 + (_pulse.value * 0.55) : 1,
-                        child: Icon(icon, size: 16, color: iconColor),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .labelLarge
-                                  ?.copyWith(
-                                    color: textColor,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                            ),
-                            if (lampOn)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 2),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Container(
-                                      width: 6,
-                                      height: 6,
-                                      decoration: const BoxDecoration(
-                                        color: AppPalette.lamp,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Flexible(
-                                      child: Text(
-                                        l10n.pillLampOn,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelSmall
-                                            ?.copyWith(
-                                              color: Color.lerp(
-                                                AppPalette.lamp,
-                                                Colors.white,
-                                                tone * 0.35,
-                                              ),
-                                            ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            if (recovery)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 2),
-                                child: Text(
-                                  recoveryInstruction(l10n, status?.errorState),
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.copyWith(color: textColor),
-                                ),
-                              ),
-                          ],
+                        opacity: searching ? 0.45 + (_pulse.value * 0.55) : 1,
+                        child: Icon(
+                          Icons.bluetooth_rounded,
+                          size: 18,
+                          color: searching
+                              ? AppPalette.connecting
+                              : scheme.onSurface,
                         ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        l10n.quickConnect,
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
                       ),
                     ],
                   ),
-                ),
-              ),
-            );
-          },
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
 
+/// Pressable pill.
+///
+/// Extends `StatefulWidget`. Public operations include `PressablePill`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class PressablePill extends StatefulWidget {
-  const PressablePill({super.key, required this.child, required this.onTap});
+  /// Creates a `PressablePill`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [child],
+  /// [onTap].
+  const PressablePill({
+    super.key,
+    required this.child,
+    required this.onTap,
+    this.onLongPress,
+  });
 
+  /// The child.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Widget`.
   final Widget child;
+  /// The on tap.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback`.
   final VoidCallback onTap;
+  /// Optional long press callback.
+  final VoidCallback? onLongPress;
 
+  /// Creates the mutable state paired with this widget.
   @override
   State<PressablePill> createState() => _PressablePillState();
 }
@@ -287,6 +265,7 @@ class _PressablePillState extends State<PressablePill> {
         onTapCancel: () => setState(() => _down = false),
         onTapUp: (_) => setState(() => _down = false),
         onTap: widget.onTap,
+        onLongPress: widget.onLongPress,
         child: AnimatedScale(
           scale: _down ? 0.97 : 1,
           duration: AppMotion.resolve(context, AppMotion.microInteraction),

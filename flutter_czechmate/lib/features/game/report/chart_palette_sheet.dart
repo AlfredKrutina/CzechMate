@@ -23,6 +23,11 @@ const _kSwatches = <Color>[
   Color(0xFFFFAB00),
 ];
 
+/// Shows chart palette customize sheet.
+///
+/// Takes [context], [initial], [l10n]. Returns `Future<ChartPaletteColors?>`.
+/// Asynchronous. The future completes when the work finishes, and uncaught errors
+/// propagate to the caller.
 Future<ChartPaletteColors?> showChartPaletteCustomizeSheet(
   BuildContext context, {
   required ChartPaletteColors initial,

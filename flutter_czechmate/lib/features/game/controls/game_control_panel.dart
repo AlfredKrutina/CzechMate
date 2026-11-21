@@ -19,9 +19,18 @@ import '../state/game_ui_notifier.dart';
 import 'new_game_time_sheet.dart';
 import 'resign_action.dart';
 
+/// Game control panel.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include `GameControlPanel`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class GameControlPanel extends ConsumerStatefulWidget {
+  /// Creates a `GameControlPanel`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const GameControlPanel({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<GameControlPanel> createState() => _GameControlPanelState();
 }

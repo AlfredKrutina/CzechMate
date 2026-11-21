@@ -1,6 +1,7 @@
 /**
  * @file uart_commands_table.c
  * @brief UART command name/handler registry.
+ * @details The table is the whole USB Serial JTAG console. Alias slots are fixed at five.
  *
  * This table is the whole USB Serial JTAG console.
  */

@@ -82,9 +82,18 @@ void _openPromotionSheet(
   );
 }
 
+/// Chess board widget.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include `ChessBoardWidget`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class ChessBoardWidget extends ConsumerStatefulWidget {
+  /// Creates a `ChessBoardWidget`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const ChessBoardWidget({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<ChessBoardWidget> createState() => _ChessBoardWidgetState();
 }
@@ -380,6 +389,10 @@ class _BoardPainter extends CustomPainter {
 
 /// Static view of position from FEN (puzzle, library) — same colors/style as on Play.
 class FenBoardPreview extends ConsumerWidget {
+  /// Creates a `FenBoardPreview`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [fen].
   const FenBoardPreview({
     super.key,
     this.fen,
@@ -388,23 +401,47 @@ class FenBoardPreview extends ConsumerWidget {
     this.highlightFrom,
     this.highlightTo,
     this.accentSquares = const [],
+    this.flipped,
   }) : assert(fen != null || cells != null);
 
+  /// The FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? fen;
+  /// The cells.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<List<String>>?`.
   final List<List<String>>? cells;
 
   /// Ignored: coordinates are always drawn. Kept so existing callers compile.
   final bool showCoordinates;
+  /// The highlight from.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? highlightFrom;
+  /// The highlight to.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? highlightTo;
+  /// The accent squares.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> accentSquares;
 
+  /// When set, overrides the saved board flip. `false` keeps white at the bottom.
+  final bool? flipped;
+
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ui = ref.watch(gameUiNotifierProvider);
     final parsed = cells ?? boardFromPlacementFen((fen ?? '').trim());
     final themeColors = BoardStyleColors.fromRaw(ui.boardStyleRaw);
-    final flipped = ui.boardFlipped;
+    final flipped = this.flipped ?? ui.boardFlipped;
     final marks = <BoardSquareMark>[
       if (highlightFrom != null) ...[
         (square: highlightFrom!, color: themeColors.lastMove),

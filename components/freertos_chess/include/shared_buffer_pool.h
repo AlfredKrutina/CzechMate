@@ -73,7 +73,7 @@ extern "C" {
  */
 typedef struct {
     uint32_t pool_size;          ///< Celkovy pocet bufferu v poolu
-    uint32_t buffer_size;        ///< Velikost jednoho bufferu v bajtech
+    uint32_t buffer_size;        ///< Bytes in one slot
     uint32_t current_usage;      ///< Currently allocated buffers
     uint32_t peak_usage;         ///< Maximalni dosazen e pouziti
     uint32_t total_allocations;  ///< Celkovy pocet alokaci

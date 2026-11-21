@@ -1,6 +1,7 @@
 /**
  * @file test_board_pair_policy.c
  * @brief Host test for the pairing window, token slots, and the busy seat.
+ * @details Host-side test, not linked into the ESP-IDF image. No hardware.
  * Not part of the ESP-IDF image.
  */
 #include "board_pair_policy.h"
@@ -10,6 +11,7 @@
 
 static int g_fails;
 
+/** @brief Expect int. */
 static void expect_int(const char *name, int got, int want) {
   if (got != want) {
     fprintf(stderr, "FAIL %s: got %d want %d\n", name, got, want);
@@ -17,6 +19,7 @@ static void expect_int(const char *name, int got, int want) {
   }
 }
 
+/** @brief Expect true. */
 static void expect_true(const char *name, bool ok) {
   if (!ok) {
     fprintf(stderr, "FAIL %s\n", name);
@@ -24,6 +27,7 @@ static void expect_true(const char *name, bool ok) {
   }
 }
 
+/** @brief Fill token. */
 static void fill_token(uint8_t token[BOARD_PAIR_TOKEN_LEN], uint8_t tag) {
   memset(token, tag, BOARD_PAIR_TOKEN_LEN);
   token[0] = tag;

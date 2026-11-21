@@ -1,7 +1,13 @@
 import '../connection/connection_orchestrator.dart';
 
+/// Pill link cases.
+///
+/// Values: `wifi`, `ble`, `connecting`, `offline`.
 enum PillLink { wifi, ble, connecting, offline }
 
+/// Builds a pill for link for.
+///
+/// Takes [plane]. Returns `PillLink`.
 PillLink pillLinkFor(TransportPlane plane) {
   switch (plane) {
     case TransportPlane.wifiData:

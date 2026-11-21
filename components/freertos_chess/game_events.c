@@ -1,6 +1,8 @@
 /**
  * @file game_events.c
  * @brief Game event queue between session and LED task.
+ *
+ * @details freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Game event queue between session and LED task.
  */
 
 #include "game_events.h"
@@ -46,11 +48,13 @@ _Static_assert(sizeof(game_event_msg_t) <= 16, "game_event_msg_t must be slim");
 _Static_assert(GAME_EVENT_CRITICAL_RESERVE < GAME_EVENT_QUEUE_DEPTH,
                "critical reserve exceeds queue depth");
 
+/** @brief Return true when critical. @note File-local helper. */
 static bool event_is_critical(uint8_t kind) {
   return kind == (uint8_t)GAME_EVT_MOVE_REJECTED ||
          kind == (uint8_t)GAME_EVT_RESTORE_BOARD;
 }
 
+/** @brief Take payload slot. @note File-local helper. */
 static uint8_t take_payload_slot(void) {
   uint8_t s = (uint8_t)(s_slot_seq % GAME_EVENT_QUEUE_DEPTH);
   s_slot_seq++;
@@ -81,6 +85,7 @@ static bool queue_room(uint8_t kind) {
   }
 }
 
+/** @brief Post msg. @note File-local helper. */
 static bool post_msg(const game_event_msg_t *msg) {
   if (msg == NULL || game_event_queue == NULL) {
     return false;

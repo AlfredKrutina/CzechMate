@@ -4,13 +4,34 @@ import '../../core/services/prefs_repository.dart';
 /// Backends the coach can call. Credentials always come from prefs or
 /// `--dart-define`, never from source.
 enum AiCoachBackendKind {
+  /// The open ai value.
+  ///
+  /// One case of `AiCoachBackendKind`.
   openAi,
+  /// The gemini value.
+  ///
+  /// One case of `AiCoachBackendKind`.
   gemini,
+  /// The anthropic value.
+  ///
+  /// One case of `AiCoachBackendKind`.
   anthropic,
+  /// The open ai compatible value.
+  ///
+  /// One case of `AiCoachBackendKind`.
   openAiCompatible,
 }
 
+/// Ai coach endpoint.
+///
+/// Public operations include `AiCoachEndpoint`, `classify`, `environmentEndpoints`,
+/// `configured`.
 class AiCoachEndpoint {
+  /// Creates a `AiCoachEndpoint`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [kind], [baseUrl],
+  /// [model], [apiKey].
   const AiCoachEndpoint({
     required this.kind,
     required this.baseUrl,
@@ -18,13 +39,35 @@ class AiCoachEndpoint {
     required this.apiKey,
   });
 
+  /// The kind.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `AiCoachBackendKind`.
   final AiCoachBackendKind kind;
+  /// The base URL.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String baseUrl;
+  /// The model.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String model;
+  /// The API key.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String apiKey;
 
+  /// The open ai base.
+  ///
+  /// Compile-time constant.
   static const openAiBase = 'https://api.openai.com/v1';
+  /// The gemini host.
+  ///
+  /// Compile-time constant.
   static const geminiHost = 'generativelanguage.googleapis.com';
+  /// The anthropic base.
+  ///
+  /// Compile-time constant.
   static const anthropicBase = 'https://api.anthropic.com';
 
   static const _anthropicKey = String.fromEnvironment('ANTHROPIC_API_KEY');

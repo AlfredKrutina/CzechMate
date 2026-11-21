@@ -1,6 +1,8 @@
 /**
  * @file game_promotion.c
  * @brief Promotion anchor LED, detection, and physical button handling.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Promotion anchor LED, detection, and physical button handling.
  */
 
 #include "sdkconfig.h"
@@ -61,6 +63,7 @@ static int64_t s_promo_hall_since_us;
 
 #define PROMO_HALL_STABLE_US (2000000LL)
 
+/** @brief Helper `game_promotion_piece_char`. @note Called from `game_task`. */
 static char game_promotion_piece_char(piece_t piece) {
   switch (piece) {
   case PIECE_WHITE_ROOK:
@@ -79,6 +82,7 @@ static char game_promotion_piece_char(piece_t piece) {
   }
 }
 
+/** @brief Helper `game_promotion_is_final_piece`. @note Called from `game_task`. */
 static bool game_promotion_is_final_piece(piece_t piece) {
   return piece == PIECE_WHITE_QUEEN || piece == PIECE_WHITE_ROOK ||
          piece == PIECE_WHITE_BISHOP || piece == PIECE_WHITE_KNIGHT ||
@@ -255,7 +259,7 @@ void game_promotion_sync_hall_if_pending(void) {
  * @brief Keep promotion square visually anchored while promotion is pending
  *
  * UX goal (swap_then_choose, swap optional):
- * - The player always sees on which square the graduation takes place (and where he can
+ * - The player always sees on which square the promotion takes place (and where he can
  * swap)
  * - Does not extend to other LEDs (only 1 square on the board)
  */
@@ -289,21 +293,21 @@ void game_update_promotion_anchor_led(void) {
 }
 
 /**
- * @brief Checks whether graduation is possible and updates the LED indication of the buttons
+ * @brief Check whether a promotion is waiting and updates the LED indication of the buttons
  *
- * This function checks all pesce on promotion squares (row 0 and 7)
+ * This function scans both last ranks for pawns (row 0 and 7)
  * and updates the promotion_state. Next, it updates the LED indication of all
  * promotion buttons (green = active, blue = inactive).
  *
  * @details
- * The function should be the steering wheel:
+ * Call this:
  * - After each turn
- * - After graduation
+ * - After a promotion
  * - When initializing the game
  *
  * LED indication:
- * - Green (0,255,0): Graduation is possible for the current player
- * - Blue (0,0,255): Graduation is not possible
+ * - Green (0,255,0): this player can promote
+ * - Blue (0,0,255): promotion is not waiting
  * - Reset button (LED 72): Always green
  */
 void game_check_promotion_needed(void) {
@@ -448,7 +452,7 @@ void game_check_promotion_needed(void) {
 }
 
 /**
- * @brief Handles the graduation button event
+ * @brief Handles the promotion button event
  *
  * @param button_id Button ID (0-7 for promotion, 8 for reset)
  *

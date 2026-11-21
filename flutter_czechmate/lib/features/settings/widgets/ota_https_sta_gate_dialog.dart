@@ -4,12 +4,29 @@ import '../../../core/localization/context_l10n.dart';
 
 /// User decision when HTTPS OTA requires STA with Internet.
 enum OtaHttpsStaGateChoice {
+  /// The abort value.
+  ///
+  /// One case of `OtaHttpsStaGateChoice`.
   abort,
+  /// The BLE upload value.
+  ///
+  /// One case of `OtaHttpsStaGateChoice`.
   bleUpload,
+  /// The hotspot BLE value.
+  ///
+  /// One case of `OtaHttpsStaGateChoice`.
   hotspotBle,
+  /// The Wi-Fi tips value.
+  ///
+  /// One case of `OtaHttpsStaGateChoice`.
   wifiTips,
 }
 
+/// Shows OTA HTTPS STA gate dialog.
+///
+/// Takes [context], [bleUploadAvailable]. Returns `Future<OtaHttpsStaGateChoice?>`.
+/// Asynchronous. The future completes when the work finishes, and uncaught errors
+/// propagate to the caller. Changes the navigator stack.
 Future<OtaHttpsStaGateChoice?> showOtaHttpsStaGateDialog(
   BuildContext context, {
   required bool bleUploadAvailable,
@@ -46,6 +63,11 @@ Future<OtaHttpsStaGateChoice?> showOtaHttpsStaGateDialog(
   );
 }
 
+/// Shows OTA HTTPS Wi-Fi tips dialog.
+///
+/// Takes [context]. Returns `Future<void>`. Asynchronous. The future completes when
+/// the work finishes, and uncaught errors propagate to the caller. Changes the
+/// navigator stack.
 Future<void> showOtaHttpsWifiTipsDialog(BuildContext context) {
   final l10n = context.l10n;
   return showDialog<void>(

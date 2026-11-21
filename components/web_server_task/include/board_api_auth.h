@@ -1,6 +1,7 @@
 /**
  * @file board_api_auth.h
  * @brief Board REST API token (NVS) + HTTP Bearer check for sensitive endpoints.
+ * @details Admin HTTP is open on the LAN while the web lock is off. Command tokens are a separate 3-slot book. BLE admin commands still require an encrypted link.
  *
  * ## Auth matrix (HTTP)
  * - Public GET (No Bearer): eg `/api/status`, `/api/board`, `/api/game/snapshot`,

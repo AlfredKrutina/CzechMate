@@ -700,6 +700,7 @@ static bool animation_update_endgame_wave(animation_state_t* anim) {
     return true; // Continue animation
 }
 
+/** @brief Animation update endgame circles. */
 static bool animation_update_endgame_circles(animation_state_t* anim) {
     // Non-blocking circles animation
     static uint32_t frame_counter = 0;
@@ -744,6 +745,7 @@ static bool animation_update_endgame_circles(animation_state_t* anim) {
     return true; // Continue animation
 }
 
+/** @brief Animation update endgame cascade. */
 static bool animation_update_endgame_cascade(animation_state_t* anim) {
     // Non-blocking cascade animation
     static uint32_t frame_counter = 0;
@@ -789,6 +791,7 @@ static bool animation_update_endgame_cascade(animation_state_t* anim) {
     return true; // Continue animation
 }
 
+/** @brief Animation update endgame fireworks. */
 static bool animation_update_endgame_fireworks(animation_state_t* anim) {
     // Non-blocking fireworks animation
     static uint32_t frame_counter = 0;
@@ -834,6 +837,7 @@ static bool animation_update_endgame_fireworks(animation_state_t* anim) {
     return true; // Continue animation
 }
 
+/** @brief Animation update endgame draw spiral. */
 static bool animation_update_endgame_draw_spiral(animation_state_t* anim) {
     // Non-blocking spiral animation for draw
     static uint32_t frame_counter = 0;
@@ -881,6 +885,7 @@ static bool animation_update_endgame_draw_spiral(animation_state_t* anim) {
     return true; // Continue animation
 }
 
+/** @brief Animation update endgame draw pulse. */
 static bool animation_update_endgame_draw_pulse(animation_state_t* anim) {
     // Non-blocking pulse animation for draw
     static uint32_t frame_counter = 0;
@@ -924,6 +929,7 @@ static bool animation_is_valid_id(uint32_t anim_id) {
     return anim_id > 0 && anim_id < next_animation_id;
 }
 
+/** @brief Animation find by id. */
 static animation_state_t* animation_find_by_id(uint32_t anim_id) {
     if (!animation_is_valid_id(anim_id)) {
         return NULL;
@@ -938,6 +944,7 @@ static animation_state_t* animation_find_by_id(uint32_t anim_id) {
     return NULL;
 }
 
+/** @brief Animation cleanup. */
 static void animation_cleanup(animation_state_t* anim) {
     if (!anim) return;
     
@@ -1060,6 +1067,7 @@ esp_err_t animation_start_promotion(uint32_t anim_id, uint8_t promotion_led) {
     return ESP_OK;
 }
 
+/** @brief Animation update promotion. */
 static bool animation_update_promotion(animation_state_t* anim) {
     // Non-blocking promotion animation
     static uint32_t frame_counter = 0;

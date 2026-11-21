@@ -1,8 +1,9 @@
 /**
  * @file game_state_notify.h
  * @brief Thin hook from game_task — status change notification (WebSocket push, etc.).
+ * @details Call after a committed game-state change. The strong override only queues work; it must not build JSON on the caller's stack.
  *
- * Poor implementation in game_state_notify.c; strong in web_server_task.c overrides it.
+ * The weak body in game_state_notify.c is empty. web_server_task.c provides the strong override that queues a snapshot.
  */
 #pragma once
 

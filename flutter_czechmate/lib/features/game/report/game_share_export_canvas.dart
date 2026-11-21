@@ -15,6 +15,12 @@ import 'timing_charts.dart';
 /// Colors for export raster (supports transparent outer background only).
 @immutable
 class GameShareExportTheme {
+  /// Creates a `GameShareExportTheme`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [foreground],
+  /// [muted], [accent], [evalLine], [cumulativeLine], [chartWhite], and 6 more
+  /// arguments.
   const GameShareExportTheme({
     required this.foreground,
     required this.muted,
@@ -30,25 +36,56 @@ class GameShareExportTheme {
     this.chartAxisMuted,
   });
 
+  /// The foreground.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color foreground;
+  /// The muted.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color muted;
 
   /// Branding / recap capsule — aligned with eval line.
   final Color accent;
+  /// The eval line.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color evalLine;
+  /// The cumulative line.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color cumulativeLine;
+  /// The chart white.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color chartWhite;
+  /// The chart black.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color chartBlack;
 
   /// Always opaque — transparent PNG must not wash out squares.
   final Color boardLight;
+  /// The board dark.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color boardDark;
+  /// The divider.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color`.
   final Color divider;
 
   /// Opaque panel behind charts when the outer export background is transparent.
   final Color? chartPlotBackground;
+  /// The chart axis muted.
+  ///
+  /// Final field. The value is fixed after initialization. Type `Color?`.
   final Color? chartAxisMuted;
 
+  /// Creates `GameShareExportTheme` with `GameShareExportTheme.forExport`.
+  ///
+  /// Factory constructor. It may return a cached instance or a subtype. Takes
+  /// [context], [transparentExport], [palette].
   factory GameShareExportTheme.forExport(
     BuildContext context, {
     required bool transparentExport,
@@ -91,6 +128,11 @@ class GameShareExportTheme {
 
 /// Single raster layout for PNG/GIF export — content driven by [GameExportOptions].
 class GameShareExportCanvas extends StatelessWidget {
+  /// Creates a `GameShareExportCanvas`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [options],
+  /// [theme], [model], [boardCells], [resultHeadline], and 24 more arguments.
   const GameShareExportCanvas({
     super.key,
     required this.options,
@@ -122,40 +164,149 @@ class GameShareExportCanvas extends StatelessWidget {
     required this.legendWhite,
     required this.legendBlack,
     required this.noTimingCaption,
+    this.openingLine,
+    this.dateLabel,
+    this.highlightFrom,
+    this.highlightTo,
   });
 
+  /// The options.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `GameExportOptions`.
   final GameExportOptions options;
+  /// The theme.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `GameShareExportTheme`.
   final GameShareExportTheme theme;
+  /// The model.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `GameEndReportModel`.
   final GameEndReportModel model;
+  /// The board cells.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<List<String>>`.
   final List<List<String>> boardCells;
 
+  /// The result headline.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String resultHeadline;
+  /// The localized reason.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String localizedReason;
+  /// Calls the function for.
+  ///
+  /// Takes [sec]. Returns `String`.
   final String Function(int sec) formatDuration;
+  /// Calls the function for.
+  ///
+  /// Takes [sec]. Returns `String`.
   final String Function(double sec) formatAvg;
+  /// The material caption.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String materialCaption;
+  /// The branding label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String brandingLabel;
+  /// The stat time label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String statTimeLabel;
+  /// The stat moves label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String statMovesLabel;
+  /// The stat white avg label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String statWhiteAvgLabel;
+  /// The stat black avg label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String statBlackAvgLabel;
+  /// The recap caption.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? recapCaption;
 
+  /// Evaluates points.
+  ///
+  /// Returns `List<({int moveIndex, double eval, MoveGrade? grade})>`.
   final List<({int moveIndex, double eval, MoveGrade? grade})> evalPoints;
+  /// The eval caption.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String evalCaption;
+  /// The no eval caption.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String noEvalCaption;
 
+  /// The think.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<GameEndThinkPlyPoint>`.
   final List<GameEndThinkPlyPoint> think;
+  /// The cumulative.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<GameEndCumulativePoint>`.
   final List<GameEndCumulativePoint> cumulative;
+  /// The has timing.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool hasTiming;
+  /// The elapsed title.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String elapsedTitle;
+  /// The elapsed subtitle.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String elapsedSubtitle;
+  /// The half move axis.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String halfMoveAxis;
+  /// The per move title.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String perMoveTitle;
+  /// The per move subtitle.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String perMoveSubtitle;
+  /// The legend white.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String legendWhite;
+  /// The legend black.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String legendBlack;
+  /// The no timing caption.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String noTimingCaption;
+
+  /// ECO and opening title, when known.
+  final String? openingLine;
+
+  /// Local date under the result badge.
+  final String? dateLabel;
+
+  /// Last-move origin square.
+  final String? highlightFrom;
+
+  /// Last-move destination square.
+  final String? highlightTo;
 
   TextStyle get _titleSm => TextStyle(
         fontSize: 13,
@@ -164,6 +315,9 @@ class GameShareExportCanvas extends StatelessWidget {
         color: theme.muted,
       );
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final size = options.logicalSize();
@@ -412,28 +566,67 @@ class GameShareExportCanvas extends StatelessWidget {
   }
 
   Widget _resultBlock() {
+    final badge = options.showResult
+        ? Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: theme.accent.withValues(alpha: 0.22),
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: theme.accent.withValues(alpha: 0.75)),
+            ),
+            child: Text(
+              resultHeadline,
+              style: TextStyle(
+                fontSize: options.aspect == GameExportAspect.square ? 16 : 18,
+                fontWeight: FontWeight.w800,
+                color: theme.foreground,
+              ),
+            ),
+          )
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (options.showResult)
-          Text(
-            resultHeadline,
-            style: TextStyle(
-              fontSize: options.aspect == GameExportAspect.square ? 22 : 28,
-              fontWeight: FontWeight.bold,
-              color: theme.foreground,
-              shadows: options.transparentBackground
-                  ? const [Shadow(blurRadius: 10, color: Colors.black54)]
-                  : null,
+        if (openingLine != null && openingLine!.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              openingLine!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: theme.foreground,
+              ),
             ),
           ),
-        if (options.showReason) ...[
-          const SizedBox(height: 4),
-          Text(
-            localizedReason,
-            style: TextStyle(fontSize: 14, color: theme.muted),
+        if (badge != null || options.showReason)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (badge != null) badge,
+              if (options.showReason) ...[
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    localizedReason,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 13, color: theme.muted),
+                  ),
+                ),
+              ],
+            ],
           ),
-        ],
+        if (dateLabel != null && dateLabel!.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              dateLabel!,
+              style: TextStyle(fontSize: 11, color: theme.muted),
+            ),
+          ),
       ],
     );
   }
@@ -481,6 +674,8 @@ class GameShareExportCanvas extends StatelessWidget {
       lightSquare: theme.boardLight,
       darkSquare: theme.boardDark,
       padding: 4,
+      highlightFrom: highlightFrom,
+      highlightTo: highlightTo,
     );
   }
 

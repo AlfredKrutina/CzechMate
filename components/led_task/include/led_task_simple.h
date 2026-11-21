@@ -15,7 +15,7 @@
  * @details
  * Simple LED system provides clean, safe multi-fiber interfaces for LED control
  * without complex queues and a tax system. It uses the WS2812B driver directly
- * with mutex protection for multi-fiber security.
+ * with mutex protection for safety across tasks.
  * 
  * Features:
  * - Instant LED updates without tax delay
@@ -53,7 +53,7 @@ extern "C" {
  * 
  * @details
  * Set the color of a single LED pixel. The feature will update instantly
- * without tax system. It uses mutex for multi-fiber security and is optimized
+ * without tax system. It uses mutex for safety across tasks and is optimized
  * for ESP32-C6 RMT.
  * 
  * @note This function is thread-safe and can be called from any task
@@ -101,10 +101,10 @@ esp_err_t led_system_init(void);
 bool led_system_is_initialized(void);
 
 /**
- * @brief Ziskej barvu LED
+ * @brief Read one LED color
  * 
  * @param index LED index (0-72)
- * @return LED barva jako uint32_t RGB (0x00RRGGBB)
+ * @return Packed RGB as uint32_t (0x00RRGGBB).
  */
 uint32_t led_get_color(uint8_t index);
 
@@ -118,7 +118,7 @@ uint32_t led_get_color(uint8_t index);
 void led_task_start(void *pvParameters);
 
 // ============================================================================
-// KOMPATIBILNI API (pro existujici kod)
+// Compatibility API for existing callers
 // ============================================================================
 
 /**

@@ -1,6 +1,8 @@
 /**
  * @file game_error_recovery.c
  * @brief Invalid move recovery, move command processing, and LED animations.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Invalid move recovery, move command processing, and LED animations.
  */
 
 #include "game_task.h"

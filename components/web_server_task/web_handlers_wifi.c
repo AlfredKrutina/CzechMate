@@ -55,7 +55,7 @@ esp_err_t web_post_wifi_config_handler(httpd_req_t *req) {
   char ssid[33] = {0};
   char password[65] = {0};
 
-  // Najit "ssid"
+  // Find the "ssid" field
   const char *ssid_start = strstr(content, "\"ssid\"");
   if (ssid_start != NULL) {
     ssid_start = strchr(ssid_start, ':');
@@ -74,7 +74,7 @@ esp_err_t web_post_wifi_config_handler(httpd_req_t *req) {
     }
   }
 
-  // Najit "password"
+  // Find the "password" field
   const char *password_start = strstr(content, "\"password\"");
   if (password_start != NULL) {
     password_start = strchr(password_start, ':');
@@ -136,7 +136,7 @@ esp_err_t web_post_wifi_config_handler(httpd_req_t *req) {
     return ESP_FAIL;
   }
 
-  // Ulozit do NVS
+  // Store in NVS
   esp_err_t err = wifi_save_config_to_nvs(ssid, password);
   if (err != ESP_OK) {
     httpd_resp_set_status(req, "500 Internal Server Error");
@@ -175,7 +175,7 @@ esp_err_t web_post_wifi_connect_handler(httpd_req_t *req) {
     return ESP_OK;
   }
 
-  // Zkontrolovat, zda existuje konfigurace
+  // Check whether a saved configuration exists
   char ssid[33] = {0};
   char password[65] = {0};
   esp_err_t load_ret =

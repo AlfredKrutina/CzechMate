@@ -1,6 +1,8 @@
 /**
  * @file game_json_export.c
  * @brief JSON serialization of game state for web server and UART APIs.
+ *
+ * @details Builds the status JSON the app parses (`game_state`, `board_state`, puzzle, opening). Takes `game_mutex` for the snapshot. `GAME_STATE_ERROR_RECOVERY` and `GAME_STATE_WAITING_FOR_BOARD_SETUP` are not names in `game_state`; they leave it `idle` while `board_state` carries `error_recovery` or `setup_required`. Clients must prefer `board_state`.
  */
 
 #include "game_task.h"
@@ -39,6 +41,7 @@ static StaticSemaphore_t s_export_lock_buf;
 static SemaphoreHandle_t s_export_lock;
 static portMUX_TYPE s_export_init_mux = portMUX_INITIALIZER_UNLOCKED;
 
+/** @brief Export snap take. @note Called from `game_task`. */
 static esp_err_t export_snap_take(void) {
   if (s_export_lock == NULL) {
     taskENTER_CRITICAL(&s_export_init_mux);
@@ -56,10 +59,30 @@ static esp_err_t export_snap_take(void) {
   return ESP_OK;
 }
 
+/** @brief Export snap give. @note Called from `game_task`. */
 static void export_snap_give(void) {
   if (s_export_lock != NULL) {
     xSemaphoreGive(s_export_lock);
   }
+}
+
+/** Distinct from->to pair only. Same square or an unset coord exports as "". */
+static void error_recovery_export_squares(char invalid[4], char original[4]) {
+  game_task_error_recovery_t *er = game_state_error_recovery_state();
+  bool inv_ok;
+  bool orig_ok;
+  invalid[0] = '\0';
+  original[0] = '\0';
+  inv_ok = er->invalid_row < 8 && er->invalid_col < 8;
+  orig_ok = er->original_valid_row < 8 && er->original_valid_col < 8;
+  if (!inv_ok || !orig_ok ||
+      (er->invalid_row == er->original_valid_row &&
+       er->invalid_col == er->original_valid_col)) {
+    return;
+  }
+  game_coords_to_notation(er->invalid_row, er->invalid_col, invalid);
+  game_coords_to_notation(er->original_valid_row, er->original_valid_col,
+                          original);
 }
 
 #ifndef NDEBUG
@@ -127,6 +150,7 @@ uint32_t game_get_move_count(void) {
   return count;
 }
 
+/** @brief Helper `game_status_json_append`. @note Called from `game_task`. */
 static esp_err_t game_status_json_append(size_t *offset, char *buffer, size_t size,
                                         const char *fmt, ...) {
   va_list ap;
@@ -153,6 +177,7 @@ static esp_err_t game_status_json_append(size_t *offset, char *buffer, size_t si
   return ESP_OK;
 }
 
+/** @brief Helper `game_json_escape`. @note Called from `game_task`. */
 static void game_json_escape(char *dst, size_t dst_len, const char *src) {
   size_t j = 0;
   if (dst == NULL || dst_len == 0) {
@@ -267,7 +292,8 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
                (*game_state_puzzle_setup_active()) ||
                game_is_opening_trainer_setup_active();
   const char *board_state = "idle";
-  char fen[96];
+  /* position_to_fen() rejects out_cap < 128 and this path then exports "". */
+  char fen[128];
   if (snap_state == GAME_STATE_FINISHED) {
     board_state = "finished";
   } else if (promo) {
@@ -276,10 +302,12 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
     board_state = "error_recovery";
   } else if (snap_state == GAME_STATE_PAUSED) {
     board_state = "paused";
+  } else if (setup) {
+    /* Piece placement (opening/puzzle setup, WAITING_FOR_BOARD_SETUP)
+     * wins over an overlapping tutorial flag. */
+    board_state = "setup_required";
   } else if (tutorial) {
     board_state = "tutorial";
-  } else if (setup) {
-    board_state = "setup_required";
   } else if (snap_state == GAME_STATE_ACTIVE ||
              snap_state == GAME_STATE_PLAYING) {
     board_state = "playing";
@@ -414,12 +442,7 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
   if ((*game_state_error_recovery_state()).waiting_for_move_correction) {
     char invalid_notation[4] = {0};
     char original_notation[4] = {0};
-    game_coords_to_notation((*game_state_error_recovery_state()).invalid_row,
-                               (*game_state_error_recovery_state()).invalid_col,
-                               invalid_notation);
-    game_coords_to_notation((*game_state_error_recovery_state()).original_valid_row,
-                               (*game_state_error_recovery_state()).original_valid_col,
-                               original_notation);
+    error_recovery_export_squares(invalid_notation, original_notation);
 
     char piece_ch[2] = {0, 0};
     piece_t err_piece = (*game_state_error_recovery_state()).piece_type;
@@ -430,13 +453,19 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
                             "\"invalid_pos\":\"%s\","
                             "\"original_pos\":\"%s\","
                             "\"piece\":\"%s\","
-                            "\"error_count\":%d}",
+                            "\"error_count\":%d,"
+                            "\"paused_by_error_recovery\":%s}",
                             invalid_notation, original_notation, piece_ch,
-                            (*game_state_error_recovery_state()).error_count);
+                            (*game_state_error_recovery_state()).error_count,
+                            game_timer_paused_by_error_recovery() ? "true"
+                                                                  : "false");
   } else {
     /* Close error_state object — previously missing } was breaking JSON (restore_state
      * nested in error_state). */
-    GAME_STATUS_JSON_APPEND(",\"error_state\":{\"active\":false,\"piece\":\"\"}");
+    GAME_STATUS_JSON_APPEND(",\"error_state\":{\"active\":false,\"piece\":\"\","
+                            "\"paused_by_error_recovery\":%s}",
+                            game_timer_paused_by_error_recovery() ? "true"
+                                                                  : "false");
   }
 
   GAME_STATUS_JSON_APPEND(",\"gameplay_profile\":\"%s\"",
@@ -571,12 +600,7 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
     if ((*game_state_error_recovery_state()).waiting_for_move_correction) {
       g_kind = "error";
       g_key = "guide.error";
-      game_coords_to_notation(
-          (*game_state_error_recovery_state()).original_valid_row,
-          (*game_state_error_recovery_state()).original_valid_col, g_from);
-      game_coords_to_notation(
-          (*game_state_error_recovery_state()).invalid_row,
-          (*game_state_error_recovery_state()).invalid_col, g_to);
+      error_recovery_export_squares(g_to, g_from);
     } else if (game_led_guide_info(&ginfo) && ginfo.active) {
       g_kind = ginfo.kind[0] != '\0' ? ginfo.kind : "hint";
       g_key = ginfo.message_key[0] != '\0' ? ginfo.message_key : "guide.hint";
@@ -601,7 +625,7 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
         g_zone[zi][1] = (char)('1' + (zsq / 8));
         g_zone[zi][2] = '\0';
       }
-    } else if (tutorial) {
+    } else if (tutorial && !setup) {
       g_kind = "tutorial";
       g_key = "guide.tutorial";
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
@@ -814,5 +838,21 @@ esp_err_t game_get_timer_json(char *buffer, size_t size) {
     return ESP_ERR_INVALID_ARG;
   }
 
-  return timer_get_json(buffer, size);
+  esp_err_t ret = timer_get_json(buffer, size);
+  size_t n;
+  int extra;
+  if (ret != ESP_OK) {
+    return ret;
+  }
+  n = strlen(buffer);
+  if (n == 0 || buffer[n - 1] != '}' || n >= size) {
+    return ret;
+  }
+  extra = snprintf(buffer + n - 1, size - (n - 1),
+                   ",\"paused_by_error_recovery\":%s}",
+                   game_timer_paused_by_error_recovery() ? "true" : "false");
+  if (extra < 0 || (size_t)extra >= size - (n - 1)) {
+    return ESP_ERR_NO_MEM;
+  }
+  return ESP_OK;
 }

@@ -1,3 +1,11 @@
+/**
+ * @file stm32_i2c_bl.c
+ * @brief I2C client for the STM32 ROM bootloader.
+ * @details Blocking transfers. Run them from the UART task or a worker, not
+ * from the NimBLE host or an httpd worker. Auto-flash on boot is skipped when
+ * the Hall application already answers, so a live board is not reset into the
+ * ROM just because the image matches.
+ */
 #include "stm32_i2c_bl.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
@@ -32,6 +40,7 @@ static bool s_i2c_bus_ready;
 static SemaphoreHandle_t s_i2c_lock;
 static chess_i2c_dev_slot_t s_i2c_devs[CHESS_I2C_DEV_SLOTS];
 
+/** @brief Chess i2c recover. */
 static void chess_i2c_recover(void) {
   if (s_i2c_bus != NULL) {
     i2c_master_bus_reset(s_i2c_bus);
@@ -67,12 +76,14 @@ esp_err_t chess_i2c_bus_init(int port, int sda_gpio, int scl_gpio) {
   return ESP_OK;
 }
 
+/** @brief Chess i2c lock. */
 static void chess_i2c_lock(void) {
   if (s_i2c_lock != NULL) {
     xSemaphoreTake(s_i2c_lock, portMAX_DELAY);
   }
 }
 
+/** @brief Chess i2c unlock. */
 static void chess_i2c_unlock(void) {
   if (s_i2c_lock != NULL) {
     xSemaphoreGive(s_i2c_lock);
@@ -130,6 +141,7 @@ static esp_err_t chess_i2c_dev(uint8_t addr7, uint32_t freq_hz,
   return err;
 }
 
+/** @brief Chess i2c checked. */
 static esp_err_t chess_i2c_checked(esp_err_t err) {
   if (err == ESP_ERR_TIMEOUT || err == ESP_ERR_INVALID_STATE) {
     chess_i2c_recover();
@@ -197,6 +209,7 @@ extern bool squares_scanning_enabled;
 
 static bool s_inited;
 
+/** @brief Bl port. */
 static int bl_port(void) {
 #if CONFIG_CHESS_STM32_BL_SHARE_I2C_HALL
   return CONFIG_CHESS_HALL_I2C_PORT_NUM;
@@ -205,6 +218,7 @@ static int bl_port(void) {
 #endif
 }
 
+/** @brief Bl i2c freq hz. */
 static uint32_t bl_i2c_freq_hz(void) {
 #if CONFIG_CHESS_STM32_BL_SHARE_I2C_HALL
   return (uint32_t)CONFIG_CHESS_STM32_BL_SHARED_I2C_FREQ_HZ;
@@ -213,24 +227,29 @@ static uint32_t bl_i2c_freq_hz(void) {
 #endif
 }
 
+/** @brief Bl addr7. */
 static uint8_t bl_addr7(void) {
   return (uint8_t)CONFIG_CHESS_STM32_BL_TARGET_ADDR7;
 }
 
+/** @brief Bl pause scan. */
 static void bl_pause_scan(bool *was_enabled) {
   *was_enabled = squares_scanning_enabled;
   squares_scanning_enabled = false;
   vTaskDelay(pdMS_TO_TICKS(30));
 }
 
+/** @brief Bl resume scan. */
 static void bl_resume_scan(bool was_enabled) {
   squares_scanning_enabled = was_enabled;
 }
 
+/** @brief Bl inter frame. */
 static void bl_inter_frame(void) {
   vTaskDelay(pdMS_TO_TICKS(CONFIG_CHESS_STM32_BL_INTER_FRAME_MS));
 }
 
+/** @brief Bl xor buf. */
 static uint8_t bl_xor_buf(const uint8_t *p, size_t n) {
   uint8_t x = 0;
   for (size_t i = 0; i < n; i++) {
@@ -242,16 +261,19 @@ static uint8_t bl_xor_buf(const uint8_t *p, size_t n) {
 /** Bootloader clock-stretch budget. Replaces legacy i2c_set_timeout(0x1F). */
 #define BL_SCL_WAIT_US 100000u
 
+/** @brief Bl i2c write. */
 static esp_err_t bl_i2c_write(const uint8_t *data, size_t len) {
   return chess_i2c_transmit(bl_addr7(), bl_i2c_freq_hz(), BL_SCL_WAIT_US, data,
                             len, 500);
 }
 
+/** @brief Bl i2c read. */
 static esp_err_t bl_i2c_read(uint8_t *data, size_t len, int timeout_ms) {
   return chess_i2c_receive(bl_addr7(), bl_i2c_freq_hz(), BL_SCL_WAIT_US, data,
                            len, timeout_ms);
 }
 
+/** @brief Bl sda gpio. */
 static int bl_sda_gpio(void) {
 #if CONFIG_CHESS_STM32_BL_SHARE_I2C_HALL
   return CONFIG_CHESS_HALL_I2C_SDA_GPIO;
@@ -260,6 +282,7 @@ static int bl_sda_gpio(void) {
 #endif
 }
 
+/** @brief Bl scl gpio. */
 static int bl_scl_gpio(void) {
 #if CONFIG_CHESS_STM32_BL_SHARE_I2C_HALL
   return CONFIG_CHESS_HALL_I2C_SCL_GPIO;
@@ -361,6 +384,7 @@ static esp_err_t bl_get_id(uint16_t *pid_out) {
   return ESP_OK;
 }
 
+/** @brief Bl wait ack. */
 static esp_err_t bl_wait_ack(uint32_t timeout_ms) {
   const TickType_t end = xTaskGetTickCount() + pdMS_TO_TICKS(timeout_ms);
   unsigned busy_cnt = 0;
@@ -397,6 +421,7 @@ static esp_err_t bl_wait_ack(uint32_t timeout_ms) {
   }
 }
 
+/** @brief Bl send command byte pair. */
 static esp_err_t bl_send_command_byte_pair(uint8_t cmd) {
   ESP_LOGI(TAG, "[bl] command 0x%02X / ~0x%02X → I2C write", cmd,
            (unsigned)(uint8_t)~cmd);
@@ -504,6 +529,7 @@ static void bl_apply_bus_pullups(int sda_gpio, int scl_gpio) {
   }
 }
 
+/** @brief Bl configure nrst pin. */
 static void bl_configure_nrst_pin(int pin, bool output_high) {
   if (pin < 0) {
     return;
@@ -1147,6 +1173,7 @@ static esp_err_t auto_part_crc32(const esp_partition_t *part, size_t len,
 
 #if CONFIG_CHESS_STM32_I2C_BL_ENABLE && CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
 
+/** @brief Bl hall segment addr7. */
 static uint8_t bl_hall_segment_addr7(unsigned seg) {
   switch (seg) {
   case 0:
@@ -1162,6 +1189,7 @@ static uint8_t bl_hall_segment_addr7(unsigned seg) {
   }
 }
 
+/** @brief Bl probe hall segment once. */
 static esp_err_t bl_probe_hall_segment_once(uint8_t seg, int timeout_ms) {
   uint8_t addr = bl_hall_segment_addr7(seg);
   uint8_t reg = (uint8_t)CONFIG_CHESS_HALL_REG_START;
@@ -1171,6 +1199,7 @@ static esp_err_t bl_probe_hall_segment_once(uint8_t seg, int timeout_ms) {
                                     timeout_ms);
 }
 
+/** @brief Bl probe hall segment retries. */
 static esp_err_t bl_probe_hall_segment_retries(uint8_t seg) {
   const unsigned tries =
       (unsigned)CONFIG_CHESS_STM32_BL_HALL_PROBE_RETRIES;
@@ -1257,6 +1286,7 @@ void stm32_i2c_bl_boot_flash_sync_prepare(void) {
   }
 }
 
+/** @brief Stm32 i2c bl boot flash sync signal done. */
 static void stm32_i2c_bl_boot_flash_sync_signal_done(void) {
   if (s_boot_flash_done_sem != NULL) {
     (void)xSemaphoreGive(s_boot_flash_done_sem);

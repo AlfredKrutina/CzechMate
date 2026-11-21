@@ -13,6 +13,7 @@ import '../protocol/board_command_ack.dart';
 import '../protocol/board_command_payload.dart';
 import '../protocol/board_pairing.dart';
 import '../utils/game_snapshot_codec.dart';
+import 'ble_link_exception.dart';
 
 /// GATT UUID z `CZECHMATEBLEUUIDs.swift` / `ble_task.c`.
 final Guid czechmateServiceGuid = Guid('A0B40001-9267-4AB6-BDCC-E8336F8A8D9E');
@@ -29,6 +30,7 @@ bool _uuidMatch(Guid a, Guid b) =>
     a.toString().toLowerCase() == b.toString().toLowerCase();
 
 bool _isBleTransportDropped(Object e) {
+  if (e is BleLinkException) return e.kind == BleLinkFailure.disconnected;
   final msg = '$e'.toLowerCase();
   if (e is FlutterBluePlusException && e.code == 6) return true;
   return msg.contains('disconnect') ||
@@ -38,7 +40,7 @@ bool _isBleTransportDropped(Object e) {
 
 bool _isRetryableGattWrite(Object e) {
   if (e is FlutterBluePlusException) {
-    // iOS CoreBluetooth CBATTError (raw hodnoty z FBP):
+    // iOS CoreBluetooth CBATTError (raw values reported by FlutterBluePlus):
     // 5 insufficientAuthentication, 8 insufficientAuthorization (OTA before SMP),
     // — also often "prepare queue" for long entries;
     // 15 insufficientEncryption
@@ -123,7 +125,27 @@ class BleCzechmateClient {
   void Function(String token)? _onCommandToken;
   bool _requestPairToken = false;
 
+  /// Set after [prepareEncryptedBleLink] sees an encrypted link. Cleared on disconnect.
+  bool _secureLinkReady = false;
+
+  /// Game, puzzle, hint, and `wifi_survey` stay on an open ATT write.
+  /// OTA, STA credentials, AP toggle, and factory reset need SMP.
+  static const Set<String> _encryptedCommands = {
+    'ota_start',
+    'ota_ble_begin',
+    'ota_ble_abort',
+    'ota_ble_status',
+    'wifi_sta_config',
+    'wifi_sta_ip_block',
+    'wifi_ap_set',
+    'factory_reset',
+  };
+
   final Map<int, Completer<Map<String, dynamic>>> _ackWaiters = {};
+
+  /// Renews `session_claim` after `cmd_ack.code == stale`. One retry only.
+  Future<void> Function()? onStaleSession;
+  bool _staleRetry = false;
 
   /// Called when a command ack does not arrive. The caller should read a
   /// snapshot and must not send the same move again.
@@ -165,6 +187,7 @@ class BleCzechmateClient {
     _onNetworkNotify = null;
     _onCommandToken = null;
     _requestPairToken = false;
+    _secureLinkReady = false;
     _assembler.reset();
     _queueDepth = 0;
     _cmdWriteTail = Future<void>.value();
@@ -324,40 +347,116 @@ class BleCzechmateClient {
     }
   }
 
+  /// Parses a network GATT value. A value longer than the ATT payload is cut
+  /// on iOS (`jsonDecode` then fails and the STA address is dropped). When the
+  /// prefix still contains `"sta_ip"`, the fields are read without a full
+  /// document. Non-IPv4 placeholders (`Not connected`) become null.
   static BleNetworkInfo? tryParseNetworkJson(List<int> raw) {
+    if (raw.isEmpty) return null;
+    final text = utf8.decode(raw, allowMalformed: true);
+    Map<String, dynamic>? map;
     try {
-      if (raw.isEmpty) return null;
-      final parsed = jsonDecode(utf8.decode(raw));
-      if (parsed is! Map<String, dynamic>) return null;
-      final staIp = (parsed['sta_ip'] as String?)?.trim();
-      final apIpRaw = (parsed['ap_ip'] as String?)?.trim() ?? '';
-      final staSsid = (parsed['sta_ssid'] as String?)?.trim();
-      final staConnected = parsed['sta_connected'] == true;
-      final online = parsed['online'] == true;
-      final apActiveRaw = parsed['ap_active'];
-      final bool apActive;
-      if (apActiveRaw is bool) {
-        apActive = apActiveRaw;
-      } else {
-        apActive = apIpRaw.isNotEmpty;
+      final parsed = jsonDecode(text);
+      if (parsed is Map) {
+        map = Map<String, dynamic>.from(parsed);
       }
-      final apIp = apActive && apIpRaw.isNotEmpty ? apIpRaw : (apActive ? '192.168.4.1' : null);
-      final apSsid = (parsed['ap_ssid'] as String?)?.trim();
-      final mdnsRaw = parsed['mdns_host'];
-      final mdnsHost = mdnsRaw is String ? mdnsRaw.trim() : null;
-      return BleNetworkInfo(
-        staIp: (staIp == null || staIp.isEmpty) ? null : staIp,
-        apIp: apIp,
-        staSsid: (staSsid == null || staSsid.isEmpty) ? null : staSsid,
-        staConnected: staConnected,
-        online: online,
-        apActive: apActive,
-        apSsid: (apSsid == null || apSsid.isEmpty) ? null : apSsid,
-        mdnsHost: (mdnsHost == null || mdnsHost.isEmpty) ? null : mdnsHost,
-      );
     } catch (_) {
+      map = _salvageNetworkMap(text);
+    }
+    if (map == null) return null;
+    return _networkInfoFromMap(map);
+  }
+
+  static final RegExp _networkStringField = RegExp(
+    r'"([A-Za-z0-9_]+)"\s*:\s*"((?:\\.|[^"\\])*)"',
+  );
+  static final RegExp _networkBoolField = RegExp(
+    r'"([A-Za-z0-9_]+)"\s*:\s*(true|false)',
+  );
+
+  static const Set<String> _networkKeys = {
+    'sta_ip',
+    'sta_connected',
+    'sta_ssid',
+    'ap_ip',
+    'ap_ssid',
+    'ap_active',
+    'online',
+    'mdns_host',
+  };
+
+  static Map<String, dynamic>? _salvageNetworkMap(String text) {
+    if (!text.contains('"sta_') &&
+        !text.contains('"ap_') &&
+        !text.contains('"online"')) {
       return null;
     }
+    final out = <String, dynamic>{};
+    for (final m in _networkStringField.allMatches(text)) {
+      out[m.group(1)!] = m.group(2)!;
+    }
+    for (final m in _networkBoolField.allMatches(text)) {
+      out.putIfAbsent(m.group(1)!, () => m.group(2) == 'true');
+    }
+    if (!out.keys.any(_networkKeys.contains)) return null;
+    return out;
+  }
+
+  static bool _jsonBool(dynamic value) {
+    if (value is bool) return value;
+    if (value is String) return value.toLowerCase() == 'true';
+    return false;
+  }
+
+  static String? _ipv4OrNull(String? raw) {
+    if (raw == null) return null;
+    final s = raw.trim();
+    if (s.isEmpty) return null;
+    if (s.toLowerCase() == 'not connected') return null;
+    final parts = s.split('.');
+    if (parts.length != 4) return null;
+    for (final part in parts) {
+      final v = int.tryParse(part);
+      if (v == null || v < 0 || v > 255) return null;
+    }
+    return s;
+  }
+
+  static BleNetworkInfo? _networkInfoFromMap(Map<String, dynamic> parsed) {
+    if (!parsed.keys.any(_networkKeys.contains)) return null;
+    final staIp = _ipv4OrNull(parsed['sta_ip']?.toString());
+    final apIpRaw = _ipv4OrNull(parsed['ap_ip']?.toString()) ?? '';
+    final staSsid = parsed['sta_ssid']?.toString().trim();
+    final hasStaConnected = parsed.containsKey('sta_connected');
+    final staConnected = hasStaConnected
+        ? _jsonBool(parsed['sta_connected'])
+        : staIp != null;
+    final hasOnline = parsed.containsKey('online');
+    final online = hasOnline
+        ? _jsonBool(parsed['online'])
+        : staConnected && staIp != null;
+    final hasApActive = parsed.containsKey('ap_active');
+    final bool apActive;
+    if (hasApActive) {
+      apActive = _jsonBool(parsed['ap_active']);
+    } else {
+      apActive = apIpRaw.isNotEmpty;
+    }
+    final apIp = apActive && apIpRaw.isNotEmpty
+        ? apIpRaw
+        : (apActive ? '192.168.4.1' : null);
+    final apSsid = parsed['ap_ssid']?.toString().trim();
+    final mdnsHost = parsed['mdns_host']?.toString().trim();
+    return BleNetworkInfo(
+      staIp: staIp,
+      apIp: apIp,
+      staSsid: (staSsid == null || staSsid.isEmpty) ? null : staSsid,
+      staConnected: staConnected,
+      online: online,
+      apActive: apActive,
+      apSsid: (apSsid == null || apSsid.isEmpty) ? null : apSsid,
+      mdnsHost: (mdnsHost == null || mdnsHost.isEmpty) ? null : mdnsHost,
+    );
   }
 
   /// Restores GATT after a line drop and on every BLE fallback.
@@ -518,9 +617,11 @@ class BleCzechmateClient {
     }
   }
 
-  /// OTA and other sensitive BLE commands require active link encryption (SMP) on the board.
-  /// iOS often sends a write early → CBATTError 8 (insufficientAuthorization); Bond will help Android.
+  /// OTA, `wifi_sta_config`, and `factory_reset` need an encrypted link.
+  /// iOS answers an early write with CBATTError 8. This waits for SMP instead
+  /// of surfacing that code. Game commands must not call it.
   Future<void> prepareEncryptedBleLink() async {
+    if (_secureLinkReady) return;
     await ensureGattReadyForCommands();
     final d = _device;
     if (d == null) {
@@ -532,40 +633,77 @@ class BleCzechmateClient {
         await d.createBond(timeout: 75);
       } catch (_) {}
       await Future<void>.delayed(const Duration(milliseconds: 450));
+      _secureLinkReady = true;
       return;
     }
 
     if (defaultTargetPlatform != TargetPlatform.iOS) {
       await Future<void>.delayed(const Duration(milliseconds: 280));
+      _secureLinkReady = true;
       return;
     }
 
-    Object? lastErr;
     for (var i = 0; i < 42; i++) {
       try {
         final st = await fetchOtaBleStatus(
           responseTimeout: const Duration(seconds: 4),
         );
         if (st != null) {
+          _secureLinkReady = true;
           return;
         }
-        lastErr = StateError('ota_ble_status: no cmd_ack');
       } catch (e) {
-        lastErr = e;
-        final fbp = e is FlutterBluePlusException ? e : null;
-        if (!_isRetryableGattWrite(e) &&
-            !(fbp != null && fbp.code == 6) &&
-            i > 10) {
+        if (e is BleLinkException &&
+            e.kind == BleLinkFailure.disconnected &&
+            i > 2) {
           rethrow;
+        }
+        if (e is BleLinkException) {
+          await Future<void>.delayed(Duration(milliseconds: 260 + i * 22));
+          continue;
+        }
+        if (!_isRetryableGattWrite(e) &&
+            !_isBleTransportDropped(e) &&
+            i > 4) {
+          throw const BleLinkException(BleLinkFailure.pairingRequired);
         }
       }
       await Future<void>.delayed(Duration(milliseconds: 260 + i * 22));
     }
-    throw lastErr ??
-        StateError(
-          'Bluetooth encryption not ready. Accept any pairing prompt for the '
-          'board, wait a few seconds, then retry OTA.',
-        );
+    throw const BleLinkException(BleLinkFailure.pairingRequired);
+  }
+
+  static bool _commandNeedsEncryptedLink(String? cmd) =>
+      cmd != null && _encryptedCommands.contains(cmd);
+
+  Object _userBleError(Object e, {required bool sensitive}) {
+    if (e is BleLinkException ||
+        e is StateError ||
+        e is BoardCommandRejected ||
+        e is BoardCommandAckTimeout ||
+        e is TimeoutException) {
+      return e;
+    }
+    if (e is FlutterBluePlusException) {
+      final desc = (e.description ?? '').toLowerCase();
+      final auth = e.code == 5 ||
+          e.code == 8 ||
+          e.code == 15 ||
+          desc.contains('author') ||
+          desc.contains('encrypt');
+      if (e.code == 6 || _isBleTransportDropped(e)) {
+        return const BleLinkException(BleLinkFailure.disconnected);
+      }
+      if (auth && sensitive) {
+        _secureLinkReady = false;
+        return const BleLinkException(BleLinkFailure.pairingRequired);
+      }
+      return const BleLinkException(BleLinkFailure.writeRejected);
+    }
+    if (_isBleTransportDropped(e)) {
+      return const BleLinkException(BleLinkFailure.disconnected);
+    }
+    return const BleLinkException(BleLinkFailure.writeRejected);
   }
 
   Future<void> _pokePairToken() async {
@@ -581,7 +719,12 @@ class BleCzechmateClient {
   Future<void> _writeCmd(
     Map<String, dynamic> cmd, {
     bool waitForAck = true,
-  }) {
+    bool? secure,
+  }) async {
+    final needsSecure = secure ?? _commandNeedsEncryptedLink(cmd['cmd']?.toString());
+    if (needsSecure) {
+      await prepareEncryptedBleLink();
+    }
     return _runOnWriteQueue(() async {
       if (_cmdChar == null) {
         throw StateError('Not connected or missing cmdChar');
@@ -596,14 +739,41 @@ class BleCzechmateClient {
       }
       try {
         await Future<void>.delayed(_kMinGapBetweenBleCmdWrites);
-        await _writeCmdBytesWithRetries(bytes);
+        await _writeCmdBytesWithRetries(bytes, sensitive: needsSecure);
         if (pending != null && id != null) {
           try {
             final ack = await pending.future.timeout(
               const Duration(milliseconds: 900),
             );
             if (ack['ok'] != true) {
-              throw BoardCommandRejected(ack['code']?.toString() ?? 'error');
+              final code = ack['code']?.toString() ?? 'error';
+              final cmdName = cmd['cmd']?.toString() ?? '';
+              connDebugLog(
+                'cmd_ack',
+                'rejected code=$code cmd=$cmdName body=$ack',
+              );
+              if (code == 'stale' &&
+                  cmdName != 'session_claim' &&
+                  !_staleRetry &&
+                  onStaleSession != null) {
+                _staleRetry = true;
+                try {
+                  await onStaleSession!();
+                  return await _writeCmd(
+                    cmd,
+                    waitForAck: waitForAck,
+                    secure: secure,
+                  );
+                } on BoardCommandRejected {
+                  rethrow;
+                } catch (e) {
+                  connDebugLog('cmd_ack', 'session_claim after stale failed: $e');
+                  throw BoardCommandRejected('stale');
+                } finally {
+                  _staleRetry = false;
+                }
+              }
+              throw BoardCommandRejected(code);
             }
           } on TimeoutException {
             _ackWaiters.remove(id);
@@ -628,12 +798,42 @@ class BleCzechmateClient {
     });
   }
 
-  Future<void> _writeCmdBytesWithRetries(List<int> bytes) async {
+  /// One ATT PDU. A Prepare Write on iOS is reported as apple-code 8
+  /// ("Authorization is insufficient") even when the characteristic is open.
+  Future<void> _waitForSinglePdu(int byteLength) async {
+    final d = _device;
+    if (d == null) return;
+    final need = byteLength + 3;
+    if (d.mtuNow >= need) return;
+    try {
+      await d.requestMtu(517);
+    } catch (_) {}
+    final deadline = DateTime.now().add(const Duration(seconds: 2));
+    while (d.mtuNow < need && DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+    }
+  }
+
+  Future<void> _writeCmdBytesWithRetries(
+    List<int> bytes, {
+    required bool sensitive,
+  }) async {
+    await _waitForSinglePdu(bytes.length);
+    final mtu = _device?.mtuNow ?? 23;
+    final needsLongWrite = bytes.length > mtu - 3;
+    if (bytes.length > 700) {
+      throw const BleLinkException(BleLinkFailure.writeRejected);
+    }
     Object? lastError;
-    final maxAttempts = defaultTargetPlatform == TargetPlatform.iOS ? 8 : 4;
+    final maxAttempts = defaultTargetPlatform == TargetPlatform.iOS ? 4 : 3;
     for (var attempt = 0; attempt < maxAttempts; attempt++) {
       try {
-        await _cmdChar!.write(bytes, withoutResponse: false);
+        await _cmdChar!.write(
+          bytes,
+          withoutResponse: false,
+          allowLongWrite: needsLongWrite,
+          timeout: 15,
+        );
         if (attempt > 0 && AppEnvironment.staging) {
           debugPrint('[staging] BLE cmd OK after retry (attempt ${attempt + 1})');
         }
@@ -642,6 +842,7 @@ class BleCzechmateClient {
         lastError = e;
         final fbp = e is FlutterBluePlusException ? e : null;
         if (fbp?.code == 6 && attempt < maxAttempts - 1) {
+          _secureLinkReady = false;
           try {
             await ensureGattReadyForCommands();
           } catch (_) {}
@@ -650,8 +851,9 @@ class BleCzechmateClient {
           );
           continue;
         }
-        if (!_isRetryableGattWrite(e) || attempt == maxAttempts - 1) rethrow;
-        /* iOS 5/15 encryption/auth; 8 prepare queue — longer delays than for short JSON. */
+        if (!_isRetryableGattWrite(e) || attempt == maxAttempts - 1) {
+          throw _userBleError(e, sensitive: sensitive);
+        }
         final baseMs =
             defaultTargetPlatform == TargetPlatform.iOS ? 180 : 60;
         await Future<void>.delayed(
@@ -659,7 +861,10 @@ class BleCzechmateClient {
         );
       }
     }
-    throw lastError ?? StateError('BLE write failed');
+    throw _userBleError(
+      lastError ?? StateError('BLE write failed'),
+      sensitive: sensitive,
+    );
   }
 
   Future<void> postMove(String from, String to, {String? promotion}) async {
@@ -785,7 +990,11 @@ class BleCzechmateClient {
     await _writeCmd({'cmd': 'light_game_mode'});
   }
 
-  /// BLE ekvivalent `POST /api/system/ota` — pouze HTTPS URL na `.bin`.
+  /// BLE form of `POST /api/system/ota`. [httpsFirmwareUrl] must be an HTTPS `.bin`.
+  ///
+  /// Prepares the encrypted link, then writes `ota_start`. Rejects nothing
+  /// locally beyond what `_writeCmd` throws. The board downloads the file
+  /// itself; this call does not upload bytes.
   Future<void> postOtaStart(String httpsFirmwareUrl) async {
     await prepareEncryptedBleLink();
     await _writeCmd(BoardCommandPayload.bleOtaStart(httpsFirmwareUrl));
@@ -843,6 +1052,7 @@ class BleCzechmateClient {
           if (parsed is! Map) return;
           final map = Map<String, dynamic>.from(parsed);
           if (map['cmd'] != 'ota_ble_status') return;
+          if (map['code'] == 'needs_encryption') return;
           if (!completer.isCompleted) {
             completer.complete(OtaBleStatus.fromJson(map));
           }
@@ -853,7 +1063,11 @@ class BleCzechmateClient {
       },
     );
     try {
-      await _writeCmd({'cmd': 'ota_ble_status'}, waitForAck: false);
+      await _writeCmd(
+        {'cmd': 'ota_ble_status'},
+        waitForAck: false,
+        secure: false,
+      );
       return await completer.future.timeout(
         responseTimeout,
         onTimeout: () => null,
@@ -997,7 +1211,7 @@ class BleCzechmateClient {
                   continue;
                 }
                 if (willRethrow) {
-                  rethrow;
+                  throw _userBleError(e, sensitive: true);
                 }
                 final ios = defaultTargetPlatform == TargetPlatform.iOS;
                 final code = fbp?.code ?? -1;
@@ -1089,11 +1303,33 @@ class BleCzechmateClient {
     });
   }
 
-  /// Active scan of the surroundings on the board; the response comes via `cmd_ack` notify (`wifi_survey`).
+  /// Active scan (`wifi_survey`). Open ATT write — no encrypted link.
+  /// The result arrives on `cmd_ack`. Hard stop at [timeout] (default 8s),
+  /// including a hung GATT write.
   Future<BleWifiSurveyResult> fetchWifiSurvey({
-    Duration timeout = const Duration(seconds: 18),
+    Duration timeout = const Duration(seconds: 8),
   }) async {
-    await ensureGattReadyForCommands();
+    try {
+      return await _fetchWifiSurveyBody(timeout).timeout(timeout);
+    } on TimeoutException {
+      connDebugLog('wifi_survey', 'timeout ${timeout.inSeconds}s');
+      return const BleWifiSurveyResult(
+        ok: false,
+        networks: [],
+        message: 'timeout',
+      );
+    } catch (e) {
+      connDebugLog('wifi_survey', e);
+      return BleWifiSurveyResult(
+        ok: false,
+        networks: const [],
+        message: e.toString(),
+      );
+    }
+  }
+
+  Future<BleWifiSurveyResult> _fetchWifiSurveyBody(Duration timeout) async {
+    await ensureGattReadyForCommands().timeout(timeout);
     final ack = _ackChar;
     if (ack == null) {
       throw StateError('BLE wifi_survey: missing cmd_ack characteristic');
@@ -1105,31 +1341,34 @@ class BleCzechmateClient {
 
     void completeOnce(BleWifiSurveyResult r) {
       timer.cancel();
-      if (!completer.isCompleted) {
-        completer.complete(r);
-      }
+      if (!completer.isCompleted) completer.complete(r);
     }
 
     sub = ack.onValueReceived.listen(
       (raw) {
-        acc.addAll(raw);
-        final r = BleWifiSurveyResult.tryParse(acc);
-        if (r != null) {
+        final direct = BleWifiSurveyResult.tryParse(raw);
+        if (direct != null) {
           unawaited(sub.cancel());
-          completeOnce(r);
+          completeOnce(direct);
+          return;
+        }
+        acc.addAll(raw);
+        final joined = BleWifiSurveyResult.tryParse(acc);
+        if (joined != null) {
+          unawaited(sub.cancel());
+          completeOnce(joined);
         }
       },
       onError: (Object e) {
         unawaited(sub.cancel());
-        if (!completer.isCompleted) {
-          completer.completeError(e);
-        }
+        if (!completer.isCompleted) completer.completeError(e);
       },
     );
 
     timer = Timer(timeout, () {
       unawaited(sub.cancel());
       if (!completer.isCompleted) {
+        connDebugLog('wifi_survey', 'ack timeout');
         completer.complete(
           const BleWifiSurveyResult(
             ok: false,
@@ -1140,8 +1379,8 @@ class BleCzechmateClient {
       }
     });
 
-    await _writeCmd({'cmd': 'wifi_survey'}, waitForAck: false);
     try {
+      await _writeCmd({'cmd': 'wifi_survey'}, waitForAck: false).timeout(timeout);
       return await completer.future;
     } finally {
       timer.cancel();
@@ -1157,8 +1396,12 @@ class BleCzechmateClient {
     });
   }
 
-  /// BLE ekvivalent iOS `fetchNetworkInfo` (sta_ip/ap_ip/online).
-  /// One-time READ snapshot (firmware `BLE_GATT_ACCESS_OP_READ_CHR` on snap UUID).
+  /// One-shot GATT read of the snapshot characteristic.
+  ///
+  /// Mirrors the iOS `fetchNetworkInfo` path for `sta_ip`, `ap_ip`, and
+  /// `online`, and uses the firmware read op on the snapshot UUID. Throws
+  /// [StateError] when the characteristic is missing or the device is not
+  /// connected. Does not subscribe to notifications.
   Future<GameSnapshot> readSnapshot() async {
     final c = _snapChar;
     final d = _device;
@@ -1175,15 +1418,29 @@ class BleCzechmateClient {
     return GameSnapshotCodec.decodeBytes(raw);
   }
 
+  /// GATT read of the network characteristic. Retries because iOS often
+  /// returns a short slice until the MTU settles; [tryParseNetworkJson] still
+  /// recovers `sta_ip` from that slice when the field is in the prefix.
   Future<BleNetworkInfo?> fetchNetworkInfo() async {
     final c = _networkChar;
-    if (c == null) return null;
-    try {
-      final raw = await c.read();
-      return tryParseNetworkJson(raw);
-    } catch (_) {
-      return null;
+    final d = _device;
+    if (c == null || d == null || !d.isConnected) return null;
+    Object? lastError;
+    for (var attempt = 0; attempt < 3; attempt++) {
+      try {
+        final raw = await c.read().timeout(const Duration(seconds: 4));
+        final info = tryParseNetworkJson(raw);
+        if (info != null) return info;
+      } catch (e) {
+        lastError = e;
+        connDebugLog('fetchNetworkInfo', connBleErrorDetail(e));
+      }
+      await Future<void>.delayed(Duration(milliseconds: 180 + attempt * 220));
     }
+    if (lastError != null) {
+      connDebugLog('fetchNetworkInfo gave up', connBleErrorDetail(lastError));
+    }
+    return null;
   }
 }
 
@@ -1217,11 +1474,11 @@ class BleWifiSurveyResult {
       if (parsed is! Map<String, dynamic>) {
         return null;
       }
-      if (parsed['channel'] != 'cmd_ack') {
-        return null;
-      }
       final cmd = parsed['cmd']?.toString();
-      if (cmd != 'wifi_survey') {
+      final channel = parsed['channel']?.toString();
+      final isSurvey = cmd == 'wifi_survey' ||
+          (channel == 'cmd_ack' && parsed.containsKey('networks'));
+      if (!isSurvey) {
         return null;
       }
       final success = parsed['ok'] == true;

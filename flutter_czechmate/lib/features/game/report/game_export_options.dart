@@ -8,13 +8,29 @@ import 'game_export_block_id.dart';
 enum GameExportAspect {
   /// Tall summary (~ feed card).
   card,
+  /// The square value.
+  ///
+  /// One case of `GameExportAspect`.
   square,
+  /// The story value.
+  ///
+  /// One case of `GameExportAspect`.
   story,
+  /// The landscape value.
+  ///
+  /// One case of `GameExportAspect`.
   landscape,
 }
 
+/// Game export options.
+///
+/// Public operations include `GameExportOptions`, `logicalSize`, `copyWith`.
 @immutable
 class GameExportOptions {
+  /// Creates a `GameExportOptions`.
+  ///
+  /// Arguments declared with `this.` are stored on the new instance. Takes
+  /// [blockOrder].
   GameExportOptions({
     this.aspect = GameExportAspect.card,
     this.transparentBackground = false,
@@ -34,27 +50,72 @@ class GameExportOptions {
     List<GameExportBlockId>? blockOrder,
   }) : blockOrder = normalizeGameExportBlockOrder(blockOrder);
 
+  /// The aspect.
+  ///
+  /// Final field. The value is fixed after initialization. Type `GameExportAspect`.
   final GameExportAspect aspect;
+  /// The transparent background.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool transparentBackground;
+  /// The show branding.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showBranding;
+  /// The show result.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showResult;
+  /// The show reason.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showReason;
+  /// The show stats.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showStats;
+  /// The show material.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showMaterial;
+  /// The show final board.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showFinalBoard;
+  /// The flip board.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool flipBoard;
+  /// The show eval chart.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showEvalChart;
+  /// The show cumulative chart.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showCumulativeChart;
+  /// The show per move chart.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showPerMoveChart;
+  /// The rounded clip.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool roundedClip;
 
   /// When non-null, shows recap caption (GIF frames).
   final int? recapMoveIndex;
+  /// The recap move total.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int?`.
   final int? recapMoveTotal;
 
   /// Vertical blocks on the export image (drag-reordered in report UI).
   final List<GameExportBlockId> blockOrder;
 
+  /// The minimal.
+  ///
+  /// Final field. The value is fixed after initialization.
   static final minimal = GameExportOptions(
     showBranding: false,
     showReason: false,
@@ -66,6 +127,9 @@ class GameExportOptions {
     aspect: GameExportAspect.square,
   );
 
+  /// The story hero.
+  ///
+  /// Final field. The value is fixed after initialization.
   static final storyHero = GameExportOptions(
     aspect: GameExportAspect.story,
     showEvalChart: true,
@@ -79,6 +143,9 @@ class GameExportOptions {
     aspect: GameExportAspect.landscape,
   );
 
+  /// Logicals size.
+  ///
+  /// Returns `Size`.
   Size logicalSize() {
     switch (aspect) {
       case GameExportAspect.card:
@@ -92,6 +159,10 @@ class GameExportOptions {
     }
   }
 
+  /// Returns a copy with the given fields replaced.
+  ///
+  /// Takes [aspect], [transparentBackground], [showBranding], [showResult],
+  /// [showReason], [showStats], and 11 more arguments. Returns `GameExportOptions`.
   GameExportOptions copyWith({
     GameExportAspect? aspect,
     bool? transparentBackground,

@@ -1,6 +1,8 @@
 /**
  * @file game_led_direct.c
  * @brief Legacy LED entry points; drawing is via game events in led_task.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Legacy LED entry points; drawing is via game events in led_task.
  */
 
 #include "game_task.h"
@@ -12,7 +14,10 @@
 #include "game_snapshot.h"
 #include "game_squares_guard.h"
 #include "game_events.h"
+#include "game_gesture.h"
 #include "led_mapping.h"
+#include "../led_task/include/led_task.h"
+#include "../ha_light_task/include/ha_light_task.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include <string.h>
@@ -20,6 +25,7 @@
 static const char *TAG = "GAME_LED_DIRECT";
 
 static bool s_frame_open;
+static bool s_wake_pending;
 static bool s_frame_patch;
 static uint16_t s_frame_fade;
 static game_evt_hint_pixel_t s_frame_px[64];
@@ -75,6 +81,7 @@ void game_board_flash_poll(void) {
   }
 }
 
+/** @brief Helper `guide_store`. @note Called from `game_task`. */
 static void guide_store(const game_led_guide_info_t *info) {
   portENTER_CRITICAL(&s_guide_mux);
   s_guide = *info;
@@ -152,33 +159,71 @@ void game_coach_hint_clear(void) {
 bool game_coach_hint_is_set(void) { return s_coach_on; }
 
 void game_coach_hint_paint(void) {
-  uint8_t row;
-  uint8_t col;
-  piece_t dest;
-  bool opponent;
-
   if (!s_coach_on || !s_frame_open) {
     return;
   }
+  /* Same pair as the app coach: from #5B8DEF, to #3DDC97.
+   * Held until a move, game_reset_game, or hint_clear. */
   if (s_coach_from < 64) {
     game_led_frame_sq((uint8_t)(s_coach_from / 8u), (uint8_t)(s_coach_from % 8u),
-                      255, 255, 0);
+                      91, 141, 239);
   }
-  if (s_coach_to >= 64) {
+  if (s_coach_to < 64) {
+    game_led_frame_sq((uint8_t)(s_coach_to / 8u), (uint8_t)(s_coach_to % 8u),
+                      61, 220, 151);
+  }
+}
+
+void game_led_wake_commit_pending(void) {
+  if (!s_wake_pending) {
     return;
   }
-  row = (uint8_t)(s_coach_to / 8u);
-  col = (uint8_t)(s_coach_to % 8u);
-  dest = game_get_piece(row, col);
-  opponent = (current_player == PLAYER_WHITE && dest >= PIECE_BLACK_PAWN &&
-              dest <= PIECE_BLACK_KING) ||
-             (current_player == PLAYER_BLACK && dest >= PIECE_WHITE_PAWN &&
-              dest <= PIECE_WHITE_KING);
-  if (opponent) {
-    game_led_frame_sq(row, col, 255, 165, 0);
-  } else {
-    game_led_frame_sq(row, col, 0, 255, 0);
+  s_wake_pending = false;
+  game_event_post_led_ctrl(GAME_EVT_CTRL_FORCE_UPDATE, 0, 0, 0, 0);
+}
+
+void game_led_wake_for_lift(void) {
+  uint8_t r = 0;
+  uint8_t g = 0;
+  uint8_t b = 0;
+  uint8_t bright = 255;
+  bool on = true;
+
+  if (ha_light_get_mode() != HA_MODE_HA) {
+    return;
   }
+  ha_light_get_state(&r, &g, &b, &bright, &on);
+  if (on) {
+    return;
+  }
+  /* Lamp-off holds the strip dark. Release it for the whole lift, not a timer. */
+  game_led_wake_output();
+}
+
+void game_led_wake_output(void) {
+  uint8_t r = 0;
+  uint8_t g = 0;
+  uint8_t b = 0;
+  uint8_t bright = 255;
+  bool on = true;
+
+  game_gesture_release_lamp_hold();
+  led_set_forced_blackout(false);
+  led_set_lamp_hold(false);
+  led_release_direct_hold();
+  game_event_post_led_ctrl(GAME_EVT_CTRL_STOP_ENDGAME, 0, 0, 0, 0);
+  game_event_post_led_ctrl(GAME_EVT_CTRL_LAMP, 0, 0, 0, 0);
+
+  ha_light_get_state(&r, &g, &b, &bright, &on);
+  if (ha_light_get_mode() != HA_MODE_GAME || !on) {
+    (void)ha_light_request_mode(HA_MODE_GAME);
+  }
+  /* Lamp level 0 is a temporary blackout. Game pixels use the 0-100 scale. */
+  if (bright == 0) {
+    led_set_brightness_global(100);
+  }
+  s_wake_pending = true;
+  ESP_LOGI(TAG, "LED wake (on=%d bright=%u)", on ? 1 : 0, (unsigned)bright);
 }
 
 void game_led_flush(void) {
@@ -189,6 +234,7 @@ void game_led_flush(void) {
   n = s_acc_n;
   s_acc_n = 0;
   game_event_post_pixels(s_acc, n, NULL, 0, 0, false, 255U);
+  game_led_wake_commit_pending();
 }
 
 void game_led_frame_begin(uint16_t fade_ms, bool patch) {
@@ -260,6 +306,7 @@ void game_led_frame_end(void) {
   s_frame_open = false;
   game_event_post_pixels(s_frame_px, s_frame_n, s_frame_br, s_frame_bn,
                          s_frame_fade, s_frame_patch, 255U);
+  game_led_wake_commit_pending();
 }
 
 void game_led_clear_board(void) {
@@ -335,6 +382,7 @@ void game_show_promotion_direct(uint8_t row, uint8_t col) {
   (void)col;
 }
 
+/** @brief Paint sq. @note Called from `game_task`. */
 static void paint_sq(uint8_t sq, uint8_t r, uint8_t g, uint8_t b) {
   if (sq >= 64) {
     return;
@@ -346,6 +394,7 @@ void game_process_web_hint(const game_cmd_t *cmd) {
   if (cmd == NULL) {
     return;
   }
+  game_led_wake_output();
   const bool tutorial_step = cmd->kind == GCMD_TUTORIAL_STEP;
   if (cmd->u.hint.clear) {
     game_coach_hint_clear();
@@ -400,9 +449,17 @@ void game_process_web_hint(const game_cmd_t *cmd) {
     return;
   }
   if (game_is_puzzle_setup_active()) {
+    if (!cmd->u.hint.clear && s_coach_on) {
+      game_led_frame_begin(GAME_EVT_HINT_FADE_MS, true);
+      game_coach_hint_paint();
+      game_led_frame_end();
+    } else {
+      game_led_wake_commit_pending();
+    }
     return;
   }
   game_policy_refresh_idle_board_leds();
+  game_led_wake_commit_pending();
 }
 
 void game_show_castling_direct(uint8_t king_from_row, uint8_t king_from_col,

@@ -6,6 +6,8 @@
  * come from hall_i2c_squares and are not a calibrated identification.
  * Callers on the live pickup, drop, castling, and promotion paths must keep
  * using these functions; do not add a second classifier.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Compare engine piece_t with the uncalibrated Hall type/color POC.
  */
 #ifndef GAME_HALL_MATCH_H
 #define GAME_HALL_MATCH_H

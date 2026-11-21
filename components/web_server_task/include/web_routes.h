@@ -1,6 +1,7 @@
 /**
  * @file web_routes.h
  * @brief HTTP URI route registration for web_server_task.
+ * @details Registration only. Handlers live in the web_handlers_*.c files. Port 80.
  */
 
 #ifndef WEB_ROUTES_H

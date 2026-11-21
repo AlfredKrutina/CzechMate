@@ -1,3 +1,10 @@
+/**
+ * @file hall_presence.c
+ * @brief Debounce and lift re-arm for one Hall square.
+ * @details No I2C and no locks. NULL state is ignored by the reset helper.
+ * Thresholds live in hall_presence.h and are provisional until the PCB
+ * crosstalk is measured.
+ */
 #include "hall_presence.h"
 
 #include <stddef.h>
@@ -28,11 +35,13 @@ void hall_presence_note_published_lift(hall_presence_state_t *st) {
     st->lift_vacant_peak = 0;
 }
 
+/** @brief Hall presence signal. */
 static bool hall_presence_signal(const hall_presence_inputs_t *in) {
     return in->energy >= HALL_PRESENCE_REOCCUPY_ENERGY ||
            (in->ctx_valid && in->ctx_energy >= HALL_PRESENCE_REOCCUPY_ENERGY);
 }
 
+/** @brief Hall presence reoccupy need. */
 static uint8_t hall_presence_reoccupy_need(const hall_presence_state_t *st) {
 #if HALL_LIFT_HYSTERESIS
     if (st->lift_block) {
@@ -45,6 +54,7 @@ static uint8_t hall_presence_reoccupy_need(const hall_presence_state_t *st) {
 }
 
 #if HALL_LIFT_HYSTERESIS
+/** @brief Hall presence peak rearm active. */
 static bool hall_presence_peak_rearm_active(const hall_presence_state_t *st) {
     if (!st->lift_block || st->lift_vacant_peak <= 0) {
         return false;

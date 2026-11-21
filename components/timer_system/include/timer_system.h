@@ -5,7 +5,7 @@
  * This component manages the time system for the chess game:
  * - Different types of time checks (bullet, blitz, rapid, classical)
  * - Accurate time measurement with ESP32 timer API
- * - Thread-safe operations with case
+ * - Thread-safe operations with a mutex
  * - Integration with game task
  * - Web API for time control
  * 
@@ -31,7 +31,7 @@ extern "C" {
 #endif
 
 // ============================================================================
-// KONSTANTY A TYPY
+// Constants and types
 // ============================================================================
 
 /**
@@ -57,7 +57,7 @@ typedef enum {
 } time_control_type_t;
 
 /**
- * @brief Konfigurace casove kontroly
+ * @brief Time-control configuration
  */
 typedef struct {
     time_control_type_t type;        ///< Typ casove kontroly
@@ -69,7 +69,7 @@ typedef struct {
 } time_control_config_t;
 
 /**
- * @brief Stav casoveho systemu
+ * @brief Chess-clock state
  */
 typedef struct {
     // Casove udaje
@@ -78,20 +78,20 @@ typedef struct {
     uint32_t move_start_time;       ///< Turn start time (esp_timer_get_time())
     uint32_t last_move_time;        ///< Last move time
     
-    // Stav timeru
+    // Clock state
     bool timer_running;             ///< If the timer is active
     bool is_white_turn;             ///< If there is a bill on the move
     bool game_paused;               ///< Je-li hra pozastavena
     bool time_expired;              ///< Vyprsel-li cas
     
-    // Konfigurace
+    // Configuration
     time_control_config_t config;   ///< Current configuration
     
     // Statistiky
     uint32_t total_moves;           ///< Total number of moves
     uint32_t avg_move_time_ms;      ///< Prumerny cas na tah
     
-    // Upozorneni
+    // Low-time warnings
     bool warning_30s_shown;          ///< Upozorneni na 30s bylo zobrazeno
     bool warning_10s_shown;          ///< Upozorneni na 10s bylo zobrazeno
     bool warning_5s_shown;           ///< Upozorneni na 5s bylo zobrazeno
@@ -211,9 +211,9 @@ uint32_t timer_get_available_controls_count(void);
 /**
  * @brief Ziska seznam dostupnych casovych kontrol
  * 
- * @param controls Ukazatel na pole konfiguraci
- * @param max_count Maximalni pocet konfiguraci
- * @return Pocet ziskanych konfiguraci
+ * @param[out] controls Array that receives the configurations.
+ * @param[in] max_count Capacity of controls.
+ * @return Number of configurations written.
  */
 uint32_t timer_get_available_controls(time_control_config_t* controls, uint32_t max_count);
 

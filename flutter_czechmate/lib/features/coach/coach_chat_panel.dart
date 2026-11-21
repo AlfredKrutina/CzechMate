@@ -11,10 +11,14 @@ import '../../core/localization/context_l10n.dart';
 import '../connection/board_session_notifier.dart';
 import '../settings/coach_ai_settings_screen.dart';
 import 'coach_chat_notifier.dart';
-import 'coach_level_selector.dart';
 
 /// Shared AI coach chat — same conversation as the full-screen [CoachScreen].
 class CoachChatPanel extends ConsumerStatefulWidget {
+  /// Creates a `CoachChatPanel`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [embedded],
+  /// [showDisconnectedBanner].
   const CoachChatPanel({
     super.key,
     this.embedded = false,
@@ -24,8 +28,12 @@ class CoachChatPanel extends ConsumerStatefulWidget {
   /// When true (game side rail), use compact banners instead of [MaterialBanner].
   final bool embedded;
 
+  /// The show disconnected banner.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showDisconnectedBanner;
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<CoachChatPanel> createState() => _CoachChatPanelState();
 }
@@ -97,70 +105,6 @@ class _CoachChatPanelState extends ConsumerState<CoachChatPanel> {
     Widget panel = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showSetup)
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              widget.embedded ? 10 : 16,
-              widget.embedded ? 10 : 12,
-              widget.embedded ? 10 : 16,
-              0,
-            ),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Theme.of(context)
-                    .colorScheme
-                    .tertiaryContainer
-                    .withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .outline
-                      .withValues(alpha: 0.35),
-                ),
-              ),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      CoachChatNotifier.setupBannerText(l10n),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      alignment: WrapAlignment.end,
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: [
-                        TextButton(
-                          onPressed: notifier.dismissSetupBanner,
-                          child: Text(
-                            widget.embedded
-                                ? l10n.coachChatHide
-                                : l10n.coachChatDismiss,
-                          ),
-                        ),
-                        FilledButton.tonal(
-                          onPressed: () {
-                            notifier.dismissSetupBanner();
-                            Navigator.of(context).push<void>(
-                              MaterialPageRoute<void>(
-                                builder: (_) => const CoachAiSettingsScreen(),
-                              ),
-                            );
-                          },
-                          child: Text(l10n.coachSetupBannerAction),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
         if (widget.showDisconnectedBanner && session.snapshot == null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -185,6 +129,20 @@ class _CoachChatPanelState extends ConsumerState<CoachChatPanel> {
                   builder: (context, constraints) {
                     if (constraints.maxHeight < 48) {
                       return const SizedBox.shrink();
+                    }
+                    if (showSetup) {
+                      return _MissingKeyPlaceholder(
+                        onDismiss: notifier.dismissSetupBanner,
+                        onConfigure: () async {
+                          await Navigator.of(context).push<void>(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const CoachAiSettingsScreen(),
+                            ),
+                          );
+                          if (!context.mounted) return;
+                          ref.invalidate(prefsRepositoryProvider);
+                        },
+                      );
                     }
                     final showIcon = constraints.maxHeight >= 120;
                     return Center(
@@ -251,34 +209,6 @@ class _CoachChatPanelState extends ConsumerState<CoachChatPanel> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.tune_rounded,
-                    size: 22,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.coachChatExplanationLevelLabel,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 4),
-                        const CoachLevelDropdown(),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
               CallbackShortcuts(
                 bindings: {
                   const SingleActivator(LogicalKeyboardKey.enter, meta: true):
@@ -350,16 +280,86 @@ class _CoachChatPanelState extends ConsumerState<CoachChatPanel> {
   }
 }
 
+/// Centered prompt shown only while the selected provider has no API key.
+class _MissingKeyPlaceholder extends StatelessWidget {
+  const _MissingKeyPlaceholder({
+    required this.onDismiss,
+    required this.onConfigure,
+  });
+
+  final VoidCallback onDismiss;
+  final Future<void> Function() onConfigure;
+
+  @override
+  Widget build(BuildContext context) {
+    final czech = Localizations.localeOf(context).languageCode == 'cs';
+    return Stack(
+      children: [
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  czech
+                      ? 'Chybí API klíč, takže trenér teď nemůže odpovídat.'
+                      : 'An API key is missing, so the coach cannot reply right now.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () {
+                    onConfigure();
+                  },
+                  child: Text(czech ? 'Nastavit klíč' : 'Set API key'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Align(
+          alignment: Alignment.topRight,
+          child: IconButton(
+            tooltip: context.l10n.coachChatDismiss,
+            onPressed: onDismiss,
+            icon: const Icon(Icons.close),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Coach chat bubble.
+///
+/// Extends `StatelessWidget`. Public operations include `CoachChatBubble`, `build`.
+/// Flutter rebuilds it when the configuration or a watched provider changes.
 class CoachChatBubble extends StatelessWidget {
+  /// Creates a `CoachChatBubble`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [msg],
+  /// [maxWidth].
   const CoachChatBubble({
     super.key,
     required this.msg,
     required this.maxWidth,
   });
 
+  /// The msg.
+  ///
+  /// Final field. The value is fixed after initialization. Type `CoachChatMessage`.
   final CoachChatMessage msg;
+  /// The max width.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double maxWidth;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;

@@ -1,6 +1,8 @@
 /**
  * @file game_physical_undo.c
  * @brief Physical takeback: LEDs, delayed engine rewind, undo metadata.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Physical takeback: LEDs, delayed engine rewind, undo metadata.
  */
 
 #include "game_physical_undo.h"
@@ -62,6 +64,7 @@ typedef struct {
 
 static physical_undo_state_t s_undo;
 
+/** @brief Helper `undo_pop_last_capture_list`. @note Called from `game_task`. */
 static void undo_pop_last_capture_list(piece_t captured, bool mover_is_white) {
   if (captured == PIECE_EMPTY) {
     return;
@@ -154,6 +157,7 @@ bool game_physical_undo_is_active(void) {
   return s_undo.phase != PHYS_UNDO_IDLE;
 }
 
+/** @brief Helper `game_physical_undo_mode_blocks_offer`. @note Called from `game_task`. */
 static bool game_physical_undo_mode_blocks_offer(void) {
   if (castling_state.in_progress || castle_animation_active ||
       guided_capture_state.active ||
@@ -168,6 +172,7 @@ static bool game_physical_undo_mode_blocks_offer(void) {
   return false;
 }
 
+/** @brief Helper `game_physical_undo_load_last`. @note Called from `game_task`. */
 static bool game_physical_undo_load_last(chess_move_t *m, move_type_t *kind,
                                        move_undo_meta_t *meta) {
   if (history_index == 0) {
@@ -180,6 +185,7 @@ static bool game_physical_undo_load_last(chess_move_t *m, move_type_t *kind,
   return true;
 }
 
+/** @brief Helper `game_physical_undo_rook_for_king`. @note Called from `game_task`. */
 static piece_t game_physical_undo_rook_for_king(piece_t king) {
   return (king == PIECE_WHITE_KING) ? PIECE_WHITE_ROOK : PIECE_BLACK_ROOK;
 }
@@ -215,6 +221,7 @@ static void undo_restore_castle_wing(position_t *logic, const chess_move_t *m,
   }
 }
 
+/** @brief Synchronize piece moved flags. @note Called from `game_task`. */
 static void undo_sync_piece_moved_flags(void) {
   piece_moved[0][4] = white_king_moved;
   piece_moved[0][0] = white_rook_a_moved;
@@ -224,6 +231,7 @@ static void undo_sync_piece_moved_flags(void) {
   piece_moved[7][7] = black_rook_h_moved;
 }
 
+/** @brief Helper `game_physical_undo_lift_matches`. @note Called from `game_task`. */
 static bool game_physical_undo_lift_matches(const chess_move_t *m,
                                             move_type_t kind,
                                             const move_undo_meta_t *meta,
@@ -249,6 +257,7 @@ static bool game_physical_undo_lift_matches(const chess_move_t *m,
   return false;
 }
 
+/** @brief Helper `game_physical_undo_build_target_board`. @note Called from `game_task`. */
 static void game_physical_undo_build_target_board(piece_t target[8][8],
                                                   const chess_move_t *m,
                                                   move_type_t kind,
@@ -295,6 +304,7 @@ static void game_physical_undo_build_target_board(piece_t target[8][8],
 }
 
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+/** @brief Helper `game_physical_undo_target_matches_hall`. @note Called from `game_task`. */
 static bool game_physical_undo_target_matches_hall(const piece_t target[8][8]) {
   return game_hall_positions_equal(target);
 }
@@ -311,12 +321,14 @@ bool game_physical_undo_copy_previous(piece_t dest[8][8]) {
   return true;
 }
 
+/** @brief Helper `game_physical_undo_physical_matches_target`. @note Called from `game_task`. */
 static bool game_physical_undo_physical_matches_target(void) {
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
   return game_physical_undo_target_matches_hall(s_undo.target_board);
 #endif
 }
 
+/** @brief Helper `game_physical_undo_show_armed_leds`. @note Called from `game_task`. */
 static void game_physical_undo_show_armed_leds(void) {
   game_led_clear_board();
   game_led_frame_sq(s_undo.lift_row, s_undo.lift_col, 255, 255, 0);
@@ -325,6 +337,7 @@ static void game_physical_undo_show_armed_leds(void) {
   }
 }
 
+/** @brief Helper `game_physical_undo_show_pending_leds`. @note Called from `game_task`. */
 static void game_physical_undo_show_pending_leds(void) {
   game_led_clear_board();
   const chess_move_t *m = &s_undo.move;
@@ -365,6 +378,7 @@ static void game_physical_undo_show_pending_leds(void) {
   }
 }
 
+/** @brief Helper `game_physical_undo_try_complete_engine`. @note Called from `game_task`. */
 static bool game_physical_undo_try_complete_engine(void) {
   if (!game_physical_undo_physical_matches_target()) {
     game_physical_undo_show_pending_leds();
@@ -541,6 +555,7 @@ bool game_physical_undo_intercept_pickup(uint8_t row, uint8_t col) {
   return true;
 }
 
+/** @brief Helper `game_physical_undo_arm_from_last`. @note Called from `game_task`. */
 static void game_physical_undo_arm_from_last(const chess_move_t *m,
                                              move_type_t kind,
                                              const move_undo_meta_t *meta,
@@ -574,6 +589,7 @@ static void game_physical_undo_arm_from_last(const chess_move_t *m,
   lifted_piece = piece;
 }
 
+/** @brief Helper `game_physical_undo_drop_is_last_reverse`. @note Called from `game_task`. */
 static bool game_physical_undo_drop_is_last_reverse(uint8_t to_row,
                                                     uint8_t to_col,
                                                     chess_move_t *m,

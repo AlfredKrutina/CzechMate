@@ -87,7 +87,7 @@ _Static_assert(HA_MQTT_OUT_BYTES == HA_MQTT_PAYLOAD_MAX,
 static char s_mqtt_payload[HA_MQTT_PAYLOAD_MAX];
 
 // ============================================================================
-// NVS KONFIGURACE PRO MQTT
+// NVS keys for MQTT
 // ============================================================================
 
 // NVS namespace and keys for MQTT configuration
@@ -161,6 +161,7 @@ static struct {
 /** Color that was on the lamp before it was switched off. Never black. */
 static uint8_t s_lit_r = 255, s_lit_g = 255, s_lit_b = 255, s_lit_br = 255;
 
+/** @brief Remember lit color. */
 static void remember_lit_color(uint8_t r, uint8_t g, uint8_t b, uint8_t br) {
   if ((r | g | b) == 0) {
     return;
@@ -186,13 +187,13 @@ static struct {
                  .password = MQTT_DEFAULT_PASSWORD,
                  .loaded = false};
 
-// Externi fronty
+// External queues
 extern QueueHandle_t game_command_queue;
 
 // Internal queue for HA task
 static QueueHandle_t ha_light_cmd_queue = NULL;
 
-// Mutex pro thread-safe pristup k ha_light_state (HTTP handler cte, HA task
+// Mutex for ha_light_state. HTTP handlers read it; the HA task
 // pise)
 static SemaphoreHandle_t ha_light_state_mutex = NULL;
 
@@ -228,6 +229,7 @@ static void ha_pattern_nvs_erase_once(void);
  */
 static TaskHandle_t s_ha_light_task_hdl;
 
+/** @brief Ha light wdt feed if own task. */
 static void ha_light_wdt_feed_if_own_task(void) {
   (void)chess_task_wdt_reset_if_owner(TAG, s_ha_light_task_hdl);
 }
@@ -814,7 +816,7 @@ static void ha_light_handle_mqtt_command(const char *topic, const char *data,
 }
 
 /**
- * @brief Publikuje stav do MQTT
+ * @brief Publish the lamp state to MQTT
  */
 static bool ha_light_publish_state(void) {
   if (!mqtt_connected || mqtt_client == NULL) {
@@ -913,6 +915,7 @@ static const char *ha_game_event_name(uint8_t fact) {
   }
 }
 
+/** @brief Ha game remember. */
 static void ha_game_remember(uint8_t fact, uint8_t reason) {
   switch (fact) {
   case HA_GAME_MOVE:
@@ -952,6 +955,7 @@ static void ha_game_remember(uint8_t fact, uint8_t reason) {
   }
 }
 
+/** @brief Ha game publish event. */
 static void ha_game_publish_event(const char *event) {
   if (!mqtt_connected || mqtt_client == NULL || event == NULL) {
     return;
@@ -962,6 +966,7 @@ static void ha_game_publish_event(const char *event) {
   esp_mqtt_client_publish(mqtt_client, HA_TOPIC_GAME_EVENT, event, 0, 0, 0);
 }
 
+/** @brief Ha game publish state. */
 static bool ha_game_publish_state(void) {
   if (!mqtt_connected || mqtt_client == NULL) {
     return false;
@@ -978,6 +983,7 @@ static bool ha_game_publish_state(void) {
   return ha_mqtt_send(HA_TOPIC_GAME_STATE, 1);
 }
 
+/** @brief Ha game apply. */
 static void ha_game_apply(uint8_t fact, uint8_t reason) {
   ha_game_remember(fact, reason);
   const char *event = ha_game_event_name(fact);
@@ -1025,6 +1031,7 @@ static void ha_game_ids(char *light_id, size_t light_cap, char *game_id,
   snprintf(game_id, game_cap, "esp32_chess_game_%s", mac_str);
 }
 
+/** @brief Ha game publish sensor. */
 static bool ha_game_publish_sensor(void) {
   char light_id[64];
   char game_id[64];
@@ -1051,6 +1058,7 @@ static bool ha_game_publish_sensor(void) {
   return ha_mqtt_send(topic, 1);
 }
 
+/** @brief Ha game publish trigger. */
 static bool ha_game_publish_trigger(unsigned index) {
   if (index >= sizeof(s_game_events) / sizeof(s_game_events[0])) {
     return false;
@@ -1161,18 +1169,21 @@ static void mqtt_ensure_config_loaded(void) {
 static bool s_mqtt_hold_logged;
 static uint32_t s_mqtt_gate_since_ms;
 
+/** @brief Ha mqtt read mem. */
 static void ha_mqtt_read_mem(size_t *free_b, size_t *largest) {
   *free_b = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
   *largest =
       heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
 }
 
+/** @brief Ha mqtt start ok. */
 static bool ha_mqtt_start_ok(size_t free_b, size_t largest) {
   return free_b >= (HA_MQTT_NEED_BYTES + (size_t)CHESS_WIFI_HEAP_FLOOR_BYTES) &&
          largest >= (HA_MQTT_BIGGEST_BLOCK_BYTES +
                      (size_t)CHESS_WIFI_LARGEST_FLOOR_BYTES);
 }
 
+/** @brief Ha mqtt log hold. */
 static void ha_mqtt_log_hold(size_t free_b, size_t largest) {
   if (s_mqtt_hold_logged) {
     return;
@@ -1191,6 +1202,7 @@ static void ha_mqtt_log_hold(size_t free_b, size_t largest) {
                       (size_t)CHESS_WIFI_LARGEST_FLOOR_BYTES));
 }
 
+/** @brief Ha mqtt release client. */
 static void ha_mqtt_release_client(size_t free_b, size_t largest) {
   ESP_LOGW(TAG,
            "MQTT stop: free %u B largest %u B crossed WiFi floor "
@@ -1206,6 +1218,7 @@ static void ha_mqtt_release_client(size_t free_b, size_t largest) {
   s_mqtt_hold_logged = false;
 }
 
+/** @brief Ha mqtt stop if low. */
 static void ha_mqtt_stop_if_low(void) {
   if (mqtt_client == NULL) {
     return;
@@ -1301,6 +1314,7 @@ static esp_err_t ha_light_init_mqtt(void) {
   return ESP_OK;
 }
 
+/** @brief Ha mqtt consider start. */
 static void ha_mqtt_consider_start(uint32_t now_ms) {
   if (mqtt_client != NULL) {
     return;
@@ -1343,6 +1357,7 @@ static void ha_pattern_nvs_erase_once(void) {
   nvs_close(handle);
 }
 
+/** @brief Lamp nvs load. */
 static void lamp_nvs_load(void) {
   nvs_handle_t handle;
   esp_err_t ret = nvs_open(LAMP_NVS_NAMESPACE, NVS_READONLY, &handle);
@@ -1383,6 +1398,7 @@ static void lamp_nvs_load(void) {
   remember_lit_color(r, g, b, brightness);
 }
 
+/** @brief Lamp nvs save. */
 static void lamp_nvs_save(void) {
   chess_task_wdt_reset_safe(TAG);
   bool st;
@@ -1419,6 +1435,7 @@ static void lamp_nvs_save(void) {
   }
 }
 
+/** @brief Lamp nvs save auto timeout. */
 static void lamp_nvs_save_auto_timeout(void) {
   nvs_handle_t handle;
   if (nvs_open(LAMP_NVS_NAMESPACE, NVS_READWRITE, &handle) != ESP_OK) {
@@ -1429,6 +1446,7 @@ static void lamp_nvs_save_auto_timeout(void) {
   nvs_close(handle);
 }
 
+/** @brief Lamp nvs save mode. */
 static void lamp_nvs_save_mode(void) {
   nvs_handle_t handle;
   if (nvs_open(LAMP_NVS_NAMESPACE, NVS_READWRITE, &handle) != ESP_OK) {
@@ -1700,9 +1718,18 @@ void ha_light_task_start(void *pvParameters) {
     if (ha_light_cmd_queue &&
         xQueueReceive(ha_light_cmd_queue, &cmd, pdMS_TO_TICKS(100)) == pdTRUE) {
       if (cmd.type == HA_CMD_WEB_LAMP) {
+        bool was_on = ha_light_state.state;
+        bool now_on_cmd = (cmd.u.web_lamp.state != 0);
+        /* Same as MQTT: the shrink wave needs the color that is still lit. */
+        bool leaving_light =
+            !now_on_cmd && was_on && (current_mode == HA_MODE_HA);
+        if (leaving_light) {
+          game_gesture_request_lamp_off_wave();
+        }
         if (ha_light_state_mutex != NULL &&
             xSemaphoreTake(ha_light_state_mutex, pdMS_TO_TICKS(100)) ==
                 pdTRUE) {
+          was_on = ha_light_state.state;
           remember_lit_color(ha_light_state.r, ha_light_state.g, ha_light_state.b,
                              ha_light_state.brightness);
           ha_light_state.state = (cmd.u.web_lamp.state != 0);
@@ -1717,7 +1744,18 @@ void ha_light_task_start(void *pvParameters) {
           xSemaphoreGive(ha_light_state_mutex);
         }
         lamp_nvs_save();
-        ha_light_switch_to_ha_mode();
+        bool now_on = (cmd.u.web_lamp.state != 0);
+        bool entering_light =
+            now_on && (current_mode != HA_MODE_HA || !was_on);
+        if (entering_light) {
+          /* WAVE_DONE commits HA mode. Poll turns the lamp on if no wave. */
+          game_gesture_request_lamp_wave();
+        } else if (leaving_light) {
+          /* State is already off. The shrink wave commits the black lamp. */
+          ha_light_publish_state();
+        } else {
+          ha_light_switch_to_ha_mode();
+        }
       } else if (cmd.type == HA_CMD_MQTT_STATE) {
         bool was_on = ha_light_state.state;
         bool now_on_cmd = (cmd.u.web_lamp.state != 0);

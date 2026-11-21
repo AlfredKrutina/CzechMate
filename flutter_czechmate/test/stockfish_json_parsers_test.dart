@@ -41,6 +41,17 @@ void main() {
       expect(m.evalPawns, closeTo(0.47, 0.001));
     });
 
+    test('keeps mate when evaluation is null', () {
+      final m = StockfishJsonParsers.fromStockfishOnline(jsonDecode(r'''
+{"success":true,"evaluation":null,"mate":1,"bestmove":"bestmove e2e4"}
+''') as Map<String, dynamic>);
+      expect(m.from, 'e2');
+      expect(m.to, 'e4');
+      expect(m.mate, 1);
+      expect(m.text, '#1');
+      expect(m.evalPawns, isNotNull);
+    });
+
     test('throws when success false', () {
       expect(
         () => StockfishJsonParsers.fromStockfishOnline(jsonDecode(r'''
@@ -60,6 +71,30 @@ void main() {
       expect(m.from, 'e2');
       expect(m.to, 'e4');
       expect(m.evalPawns, closeTo(0.19, 0.001));
+    });
+
+    test('keeps a positive mate as #N instead of dropping the score', () {
+      final m = StockfishJsonParsers.fromLichessCloudEval(jsonDecode(r'''
+{"fen":"...","depth":40,"pvs":[{"moves":"h6g7 f8g7","mate":3}]}
+''') as Map<String, dynamic>);
+      expect(m.from, 'h6');
+      expect(m.to, 'g7');
+      expect(m.mate, 3);
+      expect(m.text, '#3');
+      expect(m.evalPawns, StockfishJsonParsers.mateEvalPawns(3));
+      expect(m.evalPawns, greaterThan(50));
+    });
+
+    test('keeps a negative mate as -#N', () {
+      final m = StockfishJsonParsers.fromLichessCloudEval(jsonDecode(r'''
+{"pvs":[{"moves":"a7a8q","mate":-2}]}
+''') as Map<String, dynamic>);
+      expect(m.from, 'a7');
+      expect(m.to, 'a8');
+      expect(m.mate, -2);
+      expect(m.text, '-#2');
+      expect(m.evalPawns, lessThan(0));
+      expect(m.evalPawns, StockfishJsonParsers.mateEvalPawns(-2));
     });
 
     test('throws on error field', () {

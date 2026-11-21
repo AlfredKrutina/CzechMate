@@ -14,7 +14,17 @@ import '../../core/localization/context_l10n.dart';
 import '../../l10n/app_localizations.dart';
 import 'board_guide.dart';
 
+/// Onboarding screen is a full-screen route.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include `OnboardingScreen`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class OnboardingScreen extends ConsumerStatefulWidget {
+  /// Creates a `OnboardingScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [onDone],
+  /// [guideOnly].
   const OnboardingScreen({super.key, this.onDone, this.guideOnly = false});
 
   /// Called when user dismisses onboarding. Null = use Navigator.pop.
@@ -23,6 +33,7 @@ class OnboardingScreen extends ConsumerStatefulWidget {
   /// Only the board guide chapter (opened again from Help / Settings).
   final bool guideOnly;
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }

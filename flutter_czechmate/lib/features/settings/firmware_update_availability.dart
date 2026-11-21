@@ -10,6 +10,12 @@ import '../connection/board_session_state.dart';
 
 /// Manifest vs board check status (no auto mesh on build — calls [refresh]).
 class FirmwareAvailState {
+  /// Creates a `FirmwareAvailState`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [false],
+  /// [manifest], [boardVersion], [boardOtaSupported], [otaLastBootFailed],
+  /// [otaFailedFirmwareVersion], and 2 more arguments.
   const FirmwareAvailState({
     this.loading = false,
     this.manifest,
@@ -21,8 +27,18 @@ class FirmwareAvailState {
     this.error,
   });
 
+  /// The loading.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool loading;
+  /// The manifest.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `FirmwareManifest?`.
   final FirmwareManifest? manifest;
+  /// The board version.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? boardVersion;
 
   /// Null = unknown (no HTTP info yet or older firmware without `ota_supported`).
@@ -30,14 +46,29 @@ class FirmwareAvailState {
 
   /// The board reports `ota_last_boot_failed` from `GET /api/system/firmware`.
   final bool? otaLastBootFailed;
+  /// The OTA failed firmware version.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? otaFailedFirmwareVersion;
+  /// The OTA failed slot.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? otaFailedSlot;
 
+  /// The error.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? error;
 
+  /// The has board version.
+  ///
+  /// Returns `bool`.
   bool get hasBoardVersion =>
       boardVersion != null && boardVersion!.trim().isNotEmpty;
 
+  /// The update available.
+  ///
+  /// Returns `bool`.
   bool get updateAvailable {
     final m = manifest;
     final b = boardVersion;
@@ -93,6 +124,11 @@ class FirmwareAvailState {
         (sameSemverAsManifest || manifestOlderThanBoard);
   }
 
+  /// Returns a copy with the given fields replaced.
+  ///
+  /// Takes [loading], [manifest], [boardVersion], [boardOtaSupported],
+  /// [otaLastBootFailed], [otaFailedFirmwareVersion], and 7 more arguments. Returns
+  /// `FirmwareAvailState`.
   FirmwareAvailState copyWith({
     bool? loading,
     FirmwareManifest? manifest,
@@ -129,12 +165,25 @@ class FirmwareAvailState {
   }
 }
 
+/// The firmware update availability provider.
+///
+/// Final field. The value is fixed after initialization. Cached provider of
+/// `FirmwareUpdateAvailabilityNotifier, FirmwareAvailState`. The instance lives
+/// until the container disposes or overrides it.
 final firmwareUpdateAvailabilityProvider =
     NotifierProvider<FirmwareUpdateAvailabilityNotifier, FirmwareAvailState>(
   FirmwareUpdateAvailabilityNotifier.new,
 );
 
+/// Riverpod notifier for the firmware update availability.
+///
+/// Extends `Notifier<FirmwareAvailState>`. Public operations include `build`,
+/// `refresh`. Assigning `state` notifies listeners. The notifier is disposed with
+/// its provider.
 class FirmwareUpdateAvailabilityNotifier extends Notifier<FirmwareAvailState> {
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Returns `FirmwareAvailState`.
   @override
   FirmwareAvailState build() => const FirmwareAvailState();
 

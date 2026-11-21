@@ -17,13 +17,13 @@
  *
  * @details
  * Game task is the center of the game system. Manages the entire game state,
- * performs move validation, enforces sach rules and communicates
+ * performs move validation, enforces the chess rules and communicates
  * with the last tasks through the queues.
  *
  * Main functions:
- * - Standard Sacha rules (all pieces)
+ * - Laws of chess for every piece
  * - Special moves (castling, en passant, promotion)
- * - Detection of sach, mat and heel
+ * - Check, checkmate, and stalemate
  * - Drag history and undo functionality
  * - Game statistics and material balance
  * - Integration with LEDs for visual feedback
@@ -43,26 +43,26 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-// Integrace timer systemu
+// Shared chess clock (timer_system).
 #include "../../timer_system/include/timer_system.h"
 
 // ============================================================================
-// KONSTANTY A DEFINICE
+// Constants
 // ============================================================================
 
-// Spolecne typy jsou definovany v chess_types.h
+// Shared types live in chess_types.h.
 #include "chess_types.h"
 
-// Struktury chess_move_t a move_suggestion_t jsou definovany v chess_types.h
+// chess_move_t and move_suggestion_t live in chess_types.h.
 
 // ============================================================================
-// PROTOTYPY UTILITY FUNKCI
+// Notation helpers
 // ============================================================================
 
 /**
  * @brief Converts chess notation to chessboard coordinates
  *
- * @param notation Sach's notation (eg "e2")
+ * @param notation Algebraic square, for example "e2"
  * @param[out] row Output row (0-7)
  * @param[out] col Output column (0-7)
  * @return true if the conversion is successful, false on error
@@ -92,7 +92,7 @@ void game_process_chess_move(const game_cmd_t *cmd);
 // ============================================================================
 
 /**
- * @brief Export the state of the inbox to a JSON string
+ * @brief Export the board to a JSON string
  *
  * @param[out] buffer Output buffer for JSON string
  * @param size Buffer size
@@ -123,7 +123,7 @@ uint32_t game_get_move_count(void);
 esp_err_t game_get_status_json(char *buffer, size_t size);
 
 /**
- * @brief Forced LED refresh according to the state of the game (highlight, sach, errors, graduation).
+ * @brief Forced LED refresh according to the state of the game (highlights, check, errors, promotion).
  * @details Call after returning from HA, after fade-out boot when restoring NVS (main), etc.
  */
 void game_refresh_leds(void);
@@ -138,7 +138,7 @@ void game_refresh_leds(void);
 esp_err_t game_get_history_json(char *buffer, size_t size);
 
 /**
- * @brief Export the collected figures to a JSON string
+ * @brief Export captured pieces to a JSON string
  *
  * @param[out] buffer Output buffer for JSON string
  * @param size Buffer size
@@ -156,13 +156,13 @@ esp_err_t game_get_captured_json(char *buffer, size_t size);
 esp_err_t game_get_advantage_json(char *buffer, size_t size);
 
 // ============================================================================
-// PROTOTYPY TASK FUNKCI
+// Task entry
 // ============================================================================
 
 /**
  * @brief Start game task
  *
- * The main functions of the game task. Initializes the inbox and runs indefinitely
+ * The main functions of the game task. Initializes the board and runs indefinitely
  * command and event processing loops.
  *
  * @param pvParameters Task parameters (not used)
@@ -174,7 +174,7 @@ void game_task_start(void *pvParameters);
 // ============================================================================
 
 /**
- * @brief Initialize the inbox to the default position
+ * @brief Initialize the board to the start position
  *
  * Set all pieces to the standard starting position.
  */
@@ -199,6 +199,11 @@ void game_logic_copy_globals(struct position *out);
 
 /** Install one session mode, or NULL for ordinary play. */
 struct game_mode;
+/**
+ * @brief Install the active session mode. NULL restores ordinary play.
+ * @param[in] mode Mode vtable. Not copied; the caller keeps it alive. NULL clears.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_mode_set(const struct game_mode *mode);
 
 /**
@@ -211,7 +216,7 @@ bool game_logic_play(uint8_t from_row, uint8_t from_col, uint8_t to_row,
 /**
  * @brief Reset the game to its initial state
  *
- * Clears history, resets statistics, and reinitializes the inbox.
+ * Clears history, resets statistics, and reinitializes the board.
  */
 void game_reset_game(void);
 
@@ -230,6 +235,10 @@ bool game_start_new_game_from_fen(const char *fen);
 
 /** True while a FEN game is waiting for physical occupancy to match the position. */
 bool game_is_fen_setup_pending(void);
+/**
+ * @brief Drop a FEN that was waiting for the physical board to match.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_clear_fen_setup_pending(void);
 /** Occupancy of the Hall matrix matches the logical board (empty vs piece). */
 bool game_physical_matches_logical_board(void);
@@ -251,7 +260,7 @@ void game_reset_error_recovery_state(void);
 // ============================================================================
 
 /**
- * @brief Verify if the position is valid on the inbox
+ * @brief Return true when the square is on the board
  *
  * @param row Row (0-7)
  * @param col Column (0-7)
@@ -260,17 +269,34 @@ void game_reset_error_recovery_state(void);
 bool game_is_valid_position(int row, int col);
 
 /**
- * @brief Get a figure for the given position
+ * @brief Return the piece on a square
  *
  * @param row Row (0-7)
  * @param col Column (0-7)
- * @return The type of the figure at the position
+ * @return Piece on that square
  */
 piece_t game_get_piece(int row, int col);
+/**
+ * @brief Write one square of the logical board.
+ * @param[in] row Rank index, 0 = rank 1.
+ * @param[in] col File index, 0 = file a.
+ * @param[in] piece Engine piece.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_set_piece(int row, int col, piece_t piece);
 /** One square from the published session snapshot. Does not read s_logic. */
 piece_t game_session_snap_piece(int row, int col);
+/**
+ * @brief Return the reason code of the finished game.
+ * @return End-game reason, or 0 when the game is not finished.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 uint8_t game_endgame_reason(void);
+/**
+ * @brief Return true while the captured en-passant pawn still has to leave the board.
+ * @return true while that physical capture is unfinished.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_ep_capture_waiting(void);
 
 /**
@@ -283,23 +309,23 @@ bool game_ep_capture_waiting(void);
 bool game_is_empty(int row, int col);
 
 /**
- * @brief Check if the figure is beaten
+ * @brief Return true when the piece has been captured
  *
- * @param piece The piece to verify
- * @return true if the figure was beaten
+ * @param[in] piece Piece to test
+ * @return true when that piece is in the captured list
  */
 bool game_is_white_piece(piece_t piece);
 
 /**
- * @brief Check if the figure is black
+ * @brief Return true for a black piece
  *
- * @param piece The piece to verify
- * @return true if the figure is black
+ * @param[in] piece Piece to test
+ * @return true for a black piece
  */
 bool game_is_black_piece(piece_t piece);
 
 /**
- * @brief Check if two figures are of the same color
+ * @brief Return true when two pieces share a color
  *
  * @param piece1 The first piece
  * @param piece2 The second piece
@@ -312,19 +338,19 @@ bool game_is_same_color(piece_t piece1, piece_t piece2);
 // ============================================================================
 
 /**
- * @brief Validate move based on figure type
+ * @brief Validate a move for the piece that is moving
  *
  * @param move Move to validate
- * @param piece The figure that moves
+ * @param[in] piece Moving piece
  * @return MOVE_ERROR_NONE for a valid move, otherwise error code
  */
 move_error_t game_is_valid_move(const chess_move_t *move);
 
 /**
- * @brief Expanded move validation for figure
+ * @brief Validate an extended move
  *
  * @param move Move to validate
- * @param piece The figurine
+ * @param[in] piece Piece
  * @return MOVE_ERROR_NONE for a valid move, otherwise error code
  */
 move_error_t game_validate_piece_move_enhanced(const chess_move_t *move,
@@ -383,10 +409,10 @@ move_error_t game_validate_king_move_enhanced(const chess_move_t *move);
 // Helper functions for extended validation
 
 /**
- * @brief Check if the move would leave the king in check
+ * @brief Check if the move would leave the mover's king in check
  *
  * @param move The move to verify
- * @return true if the move would leave the king in check
+ * @return true if the move would leave the mover's king in check
  */
 bool game_would_move_leave_king_in_check(const chess_move_t *move);
 
@@ -416,18 +442,18 @@ bool game_is_insufficient_material(void);
 // Showing move instructions
 
 /**
- * @brief Display suggested moves for the figure
+ * @brief Show suggested destinations for the piece
  *
- * @param row Row of figurines (0-7)
- * @param col Column of the figure (0-7)
+ * @param[in] row Rank index (0-7)
+ * @param[in] col File index (0-7)
  */
 void game_show_move_suggestions(uint8_t row, uint8_t col);
 
 /**
- * @brief Get available moves for a figure
+ * @brief List legal destinations for the piece on a square
  *
- * @param row Row of figurines (0-7)
- * @param col Column of the figure (0-7)
+ * @param[in] row Rank index (0-7)
+ * @param[in] col File index (0-7)
  * @param[out] suggestions Field for suggested moves
  * @param max_suggestions Maximum number of suggestions
  * @return The number of moves found
@@ -444,9 +470,9 @@ move_suggestion_t *game_move_suggestions_work(void);
 // ============================================================================
 
 /**
- * @brief Made a sach move
+ * @brief Publish a check animation
  *
- * Performs the move if valid. Updates inbox, history
+ * Performs the move if valid. Updates the board, history
  * and post LED feedback.
  *
  * @param move The move to perform
@@ -519,49 +545,173 @@ bool game_squares_allow_second_sequential_lift(void);
  * @details Controls move highlighting, LED chess, guided capture, etc.
  */
 void game_set_led_guidance_level(uint8_t level);
+/**
+ * @brief Return the in-game LED help level (1..5).
+ * @return Guidance level stored for the session.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 uint8_t game_get_led_guidance_level(void);
 
 /** Web tutorial assembly from a blank board (LED + instructions). */
 void game_enter_board_setup_tutorial(void);
+/**
+ * @brief Leave the board-setup tutorial.
+ * @param[in] apply_full_start_position true loads the standard start position.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_exit_board_setup_tutorial(bool apply_full_start_position);
+/**
+ * @brief Return true during the board-setup tutorial.
+ * @return true while the tutorial mode is installed.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_is_board_setup_tutorial_active(void);
 /** Physical occupancy of rows 0–1 and 6–7 full, 2–5 empty (matrix). */
 bool game_is_physical_board_starting_occupancy(void);
 /** Ends the tutorial and starts a new game only if the physical position fits. */
 bool game_finish_board_setup_tutorial_from_web(void);
+/**
+ * @brief Start a built-in puzzle when the physical board already matches its FEN.
+ * @param[in] puzzle_id Built-in puzzle id.
+ * @return true when play starts.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_puzzle_start(uint8_t puzzle_id);
+/**
+ * @brief Leave the puzzle session and release its mode.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_puzzle_cancel(void);
+/**
+ * @brief Return true while a puzzle line is being played.
+ * @return true during puzzle play.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_is_puzzle_active(void);
+/**
+ * @brief Stage a puzzle and wait until the sensors match its FEN.
+ * @param[in] puzzle_id Built-in puzzle id.
+ * @return true when setup is entered.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_puzzle_enter_setup(uint8_t puzzle_id);
+/**
+ * @brief Return true while puzzle pieces are still being placed.
+ * @return true during puzzle setup.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_is_puzzle_setup_active(void);
 /** Copy a solver-first UCI line. Does not move pieces; queue apply/start after. */
 bool game_puzzle_stage_line(const char *fen, const char *title,
                             const char solution[][8], uint8_t count);
+/**
+ * @brief Remember a built-in puzzle without starting the clock.
+ * @param[in] puzzle_id Built-in puzzle id.
+ * @return true when the id is known.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_puzzle_stage_builtin(uint8_t puzzle_id);
+/**
+ * @brief Load the staged puzzle FEN into the logical board.
+ * @return true when the staged FEN loads.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_puzzle_apply_staged_setup(void);
+/**
+ * @brief Start the staged puzzle if the sensors match.
+ * @return true when play starts.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_puzzle_try_start_staged(void);
+/**
+ * @brief Return true when a new game must not wipe an active puzzle.
+ * @return true while a puzzle owns the session.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_puzzle_blocks_new_game(void);
+/**
+ * @brief Return true after the solver's last ply was accepted.
+ * @return true when the line is complete.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_puzzle_is_solved(void);
+/**
+ * @brief Return true while the opponent ply must be played on the wood.
+ * @return true while that ply is pending.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_puzzle_awaiting_opponent(void);
+/**
+ * @brief Return true while logic and sensors are being brought back together.
+ * @return true during the hold.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_puzzle_sync_hold(void);
 bool game_puzzle_drop_is_expected(uint8_t from_row, uint8_t from_col,
                                  uint8_t to_row, uint8_t to_col);
+/**
+ * @brief Advance the puzzle line after a move the engine accepted.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_puzzle_after_accepted_move(void);
+/**
+ * @brief Light the expected puzzle move.
+ * @return true when a hint was published.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 bool game_puzzle_hint(void);
+/**
+ * @brief Refresh puzzle LEDs from the current ply.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_puzzle_service_leds(void);
+/**
+ * @brief Repaint the puzzle source and destination.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_puzzle_refresh_play_leds(void);
+/**
+ * @brief Show destinations after a lift during a puzzle.
+ * @param[in] square Square 0..63, a1 = 0, rank-major.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_puzzle_paint_lift(uint8_t square);
 /** Hall: accept the expected puzzle ply from a stable occupancy snapshot. */
 void game_puzzle_service_hall_move(void);
+/**
+ * @brief Return true when ordinary move hints must stay off.
+ * @return true while the puzzle owns the hint layer.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_puzzle_suppress_move_hints(void);
 const char *game_puzzle_staged_fen(void);
 const char *game_puzzle_title(void);
+/**
+ * @brief Return the current ply index in the puzzle line.
+ * @return Zero-based ply index.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 uint8_t game_puzzle_ply(void);
+/**
+ * @brief Return how many plies the staged line contains.
+ * @return Ply count.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 uint8_t game_puzzle_ply_total(void);
 const char *game_puzzle_expected_from(void);
 const char *game_puzzle_expected_to(void);
 const char *game_puzzle_last_uci(void);
+/**
+ * @brief Return the id of the current puzzle session.
+ * @return Session id, or 0 when none is active.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 uint16_t game_puzzle_session_id(void);
+/**
+ * @brief Return true when Hall occupancy matches the puzzle FEN.
+ * @return true on a physical match.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_puzzle_status_physical_match(void);
 
 /** Compare reed matrix occupancy (0/1) to FEN piece placement. */
@@ -569,9 +719,29 @@ bool game_physical_squares_matches_fen(const char *fen);
 
 /** Opening trainer — multi-ply line with virtual opponent replies. */
 void game_opening_cancel(void);
+/**
+ * @brief Return true while an opening line is being trained.
+ * @return true during opening play.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_is_opening_trainer_active(void);
+/**
+ * @brief Return true while the opening start position is being set up.
+ * @return true during opening setup.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_is_opening_trainer_setup_active(void);
+/**
+ * @brief Return true when the sensors match the opening start FEN.
+ * @return true on a match.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_opening_physical_matches_start(void);
+/**
+ * @brief Wait until the physical board matches the opening start.
+ * @return true when setup begins.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_opening_enter_setup_phase(void);
 bool game_opening_load_config(const char *line_id, const char *start_fen,
                               const char line_uci[][6], uint8_t line_uci_count,
@@ -581,30 +751,107 @@ bool game_opening_load_config(const char *line_id, const char *start_fen,
                               uint8_t checkpoint_count, uint8_t mode,
                               uint8_t player_side_white,
                               uint8_t opponent_mode);
+/**
+ * @brief Start the staged opening if the start position matches.
+ * @return true when the player's first ply is ready.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_opening_start(void);
 /** Load the built-in Italian line when none is loaded, then start or enter setup. */
 bool game_opening_ensure_and_start(void);
+/**
+ * @brief Light the expected opening move.
+ * @return true when a hint was published.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 bool game_opening_hint(void);
+/**
+ * @brief Accept a checkpoint once the physical board matches.
+ * @return true when the checkpoint clears.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_opening_checkpoint_ack(void);
+/**
+ * @brief Return true while the opponent move must be made on the board.
+ * @return true while that ply is waiting.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_opening_awaiting_opponent_physical(void);
+/**
+ * @brief Return true when the opponent's plies are physical, not virtual.
+ * @return true in physical-opponent mode.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_opening_is_physical_opponent_mode(void);
+/**
+ * @brief Return true when the lifted square is the opponent ply's source.
+ * @param[in] from_row Source rank, 0 = rank 1.
+ * @param[in] from_col Source file, 0 = file a.
+ * @return true when the lift matches the line.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_opening_validate_opponent_pickup(uint8_t from_row, uint8_t from_col);
+/**
+ * @brief Update opening LEDs after the opponent piece leaves its square.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_opening_on_opponent_piece_lifted(void);
+/**
+ * @brief Advance the line after the opponent's physical move.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_opening_advance_after_opponent_physical(void);
 bool game_opening_validate_expected_move(uint8_t from_row, uint8_t from_col,
                                          uint8_t to_row, uint8_t to_col);
+/**
+ * @brief Advance the line after the player's correct move.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_opening_advance_after_correct(void);
 /** Hall: accept the expected trainer ply from a stable occupancy snapshot. */
 void game_opening_service_hall_move(void);
+/**
+ * @brief Record a move played on the wrong ply.
+ * @return true when the trainer consumed the error.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_opening_on_wrong_player_move(void);
 void game_opening_record_wrong_uci(uint8_t from_row, uint8_t from_col,
                                    uint8_t to_row, uint8_t to_col);
+/**
+ * @brief Record an illegal attempt on the player's ply.
+ * @return true when the trainer consumed the error.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_opening_on_illegal_player_move(void);
+/**
+ * @brief Apply one UCI move from the opening line on the logical board.
+ * @param[in] uci UCI move. Not retained.
+ * @return true when the move is legal in the current position.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_opening_apply_uci(const char *uci);
+/**
+ * @brief Return true when the sensors match the checkpoint position.
+ * @return true on a match.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_opening_validate_checkpoint_physical(void);
+/**
+ * @brief Return true when opening status must include the sensor snapshot.
+ * @return true when the app should read the matrix.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_opening_status_needs_squares(void);
 const char *game_opening_feedback_key(void);
 const char *game_opening_opponent_mode_key(void);
+/**
+ * @brief Append the opening object to a JSON buffer the caller owns.
+ * @param[out] buf Caller-owned JSON buffer.
+ * @param[in] buf_size Capacity of `buf` in bytes.
+ * @param[in,out] offset In/out write offset in `buf`.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task. `buf` is caller-owned and is not retained.
+ */
 void game_opening_export_status_json(char *buf, size_t buf_size, size_t *offset);
 
 /**
@@ -630,7 +877,7 @@ uint32_t game_get_squares_guard_dropped_mask_high(void);
 /**
  * @brief Emergency cancel matrix guard (game + matrix layer) and restore LED hint.
  * @details Use only when the board is physically level, but the guard is left hanging.
- * Prefer automatic cleaning after comparing figures.
+ * Prefer clearing the guard when the sensors match the logical pieces again.
  */
 void game_force_clear_squares_guard(void);
 
@@ -669,17 +916,17 @@ bool game_was_boot_new_game_triggered(void);
 uint32_t game_get_move_count(void);
 
 /**
- * @brief List the current position of the inbox
+ * @brief Print the board in ASCII
  *
- * Displays the inbox in ASCII format with labels.
+ * ASCII board with file and rank labels.
  */
 void game_print_board(void);
 
 /**
- * @brief Get the figure name as a string
+ * @brief Return the English piece name
  *
- * @param piece The figurine
- * @return Name of the figure (e.g. "Bily pesec", "Black lady")
+ * @param[in] piece Piece
+ * @return English name such as "White Pawn" or "Black Queen". Not retained.
  */
 const char *game_get_piece_name(piece_t piece);
 
@@ -694,6 +941,10 @@ const char *game_get_piece_name(piece_t piece);
  */
 bool game_submit(const game_cmd_t *cmd);
 
+/**
+ * @brief Drain `game_command_queue` and run each command.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_process_commands(void);
 
 /**
@@ -723,7 +974,7 @@ void game_clear_highlights_direct(void);
 // SMOOTH ANIMATION FEATURE - USED IN game_led_direct.c
 // ============================================================================
 
-/** @brief Display the raised figure directly through the LED */
+/** @brief Show the lifted piece through led_task */
 void game_show_piece_lift_direct(uint8_t row, uint8_t col);
 
 // ============================================================================
@@ -821,7 +1072,7 @@ game_state_t game_check_end_game_conditions(void);
 /**
  * @brief Highlight all moving pieces of the current player
  *
- * Display a soft yellow animation on all figures that can move.
+ * Display a soft yellow on every piece that can move.
  */
 void game_highlight_movable_pieces(void);
 
@@ -907,10 +1158,10 @@ void rook_animation_timer_callback(TimerHandle_t xTimer);
 void game_highlight_invalid_target_area(uint8_t row, uint8_t col);
 
 /**
- * @brief Highlight valid moves for a specific figure
+ * @brief Highlight legal moves for one piece
  *
- * @param row Row of figurines (0-7)
- * @param col Column of the figure (0-7)
+ * @param[in] row Rank index (0-7)
+ * @param[in] col File index (0-7)
  */
 void game_highlight_valid_moves_for_piece(uint8_t row, uint8_t col);
 
@@ -992,6 +1243,25 @@ esp_err_t game_resume_timer(void);
 esp_err_t game_reset_timer(void);
 
 /**
+ * Pause a running clock for an illegal move or physical restore.
+ * No-op when the clock is already stopped or the user paused it.
+ * Sets paused_by_error_recovery and bumps state_version.
+ */
+void game_timer_pause_for_error_recovery(void);
+
+/**
+ * Resume only a clock that error recovery paused.
+ * A manual pause leaves the clock stopped.
+ */
+void game_timer_resume_after_error_recovery(void);
+
+/** True while the clock is stopped because of error recovery, not the user. */
+bool game_timer_paused_by_error_recovery(void);
+
+/** User pause or resume takes ownership. Error recovery must not resume over it. */
+void game_timer_note_user_clock_control(void);
+
+/**
  * @brief Get the player's remaining time
  *
  * @param is_white_turn Is the white on turn?
@@ -1036,10 +1306,10 @@ esp_err_t game_update_timer_display(void);
 bool game_is_timer_active(void);
 
 /**
- * @brief Find out if graduation is available for players
+ * @brief Return true when a promotion is waiting
  *
  * @param player Player (PLAYER_WHITE or PLAYER_BLACK)
- * @return true if graduation is pending completion for the given player
+ * @return true when that player still has to choose a promotion piece
  */
 bool game_is_promotion_available(player_t player);
 
@@ -1071,55 +1341,269 @@ typedef struct {
   const char *solution_to;
 } game_puzzle_definition_t;
 
+/**
+ * @brief Return the halfmove clock used by the fifty-move rule.
+ * @return Halfmoves since the last pawn move or capture.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 uint32_t game_get_fifty_move_counter(void);
+/**
+ * @brief Store the halfmove clock. Values above 65535 are later saturated in `position_t`.
+ * @param[in] value New halfmove count.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_set_fifty_move_counter(uint32_t value);
+/**
+ * @brief Map a piece to its FEN character.
+ * @param[in] piece Engine piece.
+ * @return FEN letter, or a space for an empty square.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 char piece_to_char(piece_t piece);
+/**
+ * @brief Reset the task watchdog for `game_task` when it is already subscribed.
+ * @return ESP_OK, or the watchdog error. Not subscribed is not fatal.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 esp_err_t game_task_wdt_reset_safe(void);
+/**
+ * @brief Ask `led_task` to play the end-of-game animation.
+ * @param[in] winner Side that won.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_trigger_victory_animation(player_t winner);
+/**
+ * @brief Apply the promotion piece selected by a button.
+ * @param[in] button_id Promotion button id.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_process_promotion_button(uint8_t button_id);
+/**
+ * @brief Replace the pending pawn with the chosen piece and finish the turn.
+ * @param[in] choice Promotion piece.
+ * @return true when a promotion was pending.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 bool game_execute_promotion(promotion_choice_t choice);
+/**
+ * @brief Switch side after a promotion choice has been written.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_promotion_finish_turn(void);
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+/**
+ * @brief Refresh the Hall snapshot when a promotion is still waiting.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_promotion_sync_hall_if_pending(void);
 #endif
+/**
+ * @brief Remember the pawn that en passant captured and that must still be lifted.
+ * @param[in] row Rank index, 0 = rank 1.
+ * @param[in] col File index, 0 = file a.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_ep_capture_arm(uint8_t row, uint8_t col);
+/**
+ * @brief Clear the en-passant prompt once that pawn has left the board.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_ep_capture_service(void);
+/**
+ * @brief Return true when this square is the en-passant pawn that must be lifted.
+ * @param[in] row Rank index, 0 = rank 1.
+ * @param[in] col File index, 0 = file a.
+ * @return true for that square.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_ep_capture_is_victim(uint8_t row, uint8_t col);
+/**
+ * @brief Write the square of the en-passant pawn that is still on the board.
+ * @param[out] row Rank index, 0 = rank 1.
+ * @param[out] col File index, 0 = file a.
+ * @return true when a victim square is armed. `row` and `col` are outputs.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_ep_capture_victim_square(uint8_t *row, uint8_t *col);
+/**
+ * @brief Forget any armed en-passant capture.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_ep_capture_reset(void);
+/**
+ * @brief Append a captured piece to the session list (cap 16).
+ * @param[in] piece Engine piece.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_add_captured_piece(piece_t piece);
+/**
+ * @brief Update win/draw counters for this result.
+ * @param[in] result_type How the game ended.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_update_endgame_statistics(game_result_type_t result_type);
+/**
+ * @brief Print the end-game report on the log/UART path.
+ * @param[in] result_type How the game ended.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_print_endgame_report_uart(game_result_type_t result_type);
+/**
+ * @brief Sample the material balance into the advantage history.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_record_material_advantage(void);
+/**
+ * @brief Return true when a check may play the check animation.
+ * @return true when the guidance level allows it.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_led_guidance_show_check_anim(void);
+/**
+ * @brief Fill the legal-move buffer for one side.
+ * @param[in] player `PLAYER_WHITE` or `PLAYER_BLACK`.
+ * @return Number of legal moves stored.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 uint32_t game_generate_legal_moves(player_t player);
+/**
+ * @brief Return true when a session mode must not sit under the matrix guard.
+ * @return true when the guard should abort instead of pausing.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_task_squares_guard_mode_conflict_active(void);
+/**
+ * @brief Stop accepting moves while the matrix guard is paused.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_task_squares_guard_freeze_move_flow(void);
+/**
+ * @brief Scan the last ranks for a pawn that still needs a piece.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_check_promotion_needed(void);
+/**
+ * @brief Bump the session revision so web and BLE clients refresh.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_bump_revision_and_notify(void);
+/**
+ * @brief Return true when the logical board is the standard start.
+ * @return true for the start position.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_is_board_in_starting_position(void);
+/**
+ * @brief Light squares whose pieces are missing during setup.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_show_missing_pieces_led(void);
+/**
+ * @brief Clear the logical board after a full physical reset.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_apply_empty_logical_board_after_full_reset(void);
 const game_puzzle_definition_t *game_get_puzzle_definition(uint8_t puzzle_id);
+/**
+ * @brief Return true when the sensors match this FEN's occupancy.
+ * @param[in] fen NUL-terminated FEN. Not retained.
+ * @return true on a match. `fen` is not retained.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_puzzle_physical_matches_fen(const char *fen);
 const char *game_puzzle_feedback_key(void);
 const char *game_puzzle_feedback_message(void);
+/**
+ * @brief Return true when row and column are inside 0..7.
+ * @param[in] row Rank index, 0 = rank 1.
+ * @param[in] col File index, 0 = file a.
+ * @return true for an on-board square.
+ */
 bool game_is_valid_square(int row, int col);
+/**
+ * @brief Return true when the piece belongs to the player.
+ * @param[in] piece Engine piece.
+ * @param[in] player `PLAYER_WHITE` or `PLAYER_BLACK`.
+ * @return true for that side's piece.
+ */
 bool game_is_own_piece(piece_t piece, player_t player);
+/**
+ * @brief Stop the invalid-move blink.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_stop_error_blink(void);
+/**
+ * @brief Advance the king-hold resignation timer. Called from the game loop.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void resignation_tick(void);
+/**
+ * @brief Handle a queued promotion choice.
+ * @param[in] cmd Queued command. NULL is ignored.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_process_promotion_command(const game_cmd_t *cmd);
+/**
+ * @brief Handle a hint requested by the app.
+ * @param[in] cmd Queued command. NULL is ignored.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_process_web_hint(const game_cmd_t *cmd);
+/**
+ * @brief Light the square that is waiting for a promotion piece.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_update_promotion_anchor_led(void);
 void game_cmd_reply(const char *message, bool is_error,
                     QueueHandle_t response_queue);
+/**
+ * @brief Return true when the command came from the matrix, not from UART or HTTP.
+ * @param[in] cmd Queued command. NULL is ignored.
+ * @return true for a sensor command (NULL reply queue).
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_cmd_is_squares_origin(const game_cmd_t *cmd);
+/**
+ * @brief Return true when a lift may light legal destinations.
+ * @return true when the guidance level allows destinations.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_led_guidance_show_destinations(void);
+/**
+ * @brief Return true when movable pieces may be shown in yellow.
+ * @return true when the guidance level allows it.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_led_guidance_show_movable_yellow(void);
+/**
+ * @brief Start the ten-second king-hold resignation for one side.
+ * @param[in] player `PLAYER_WHITE` or `PLAYER_BLACK`.
+ * @param[in] row Rank index, 0 = rank 1.
+ * @param[in] col File index, 0 = file a.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void resignation_start(player_t player, uint8_t row, uint8_t col);
+/**
+ * @brief Stop the resignation timer.
+ * @param[in] finalize true commits the resignation; false cancels it.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void resignation_stop(bool finalize);
+/**
+ * @brief Clear the guided-capture prompt.
+ * @note Runs in `game_task` (stack `GAME_TASK_STACK_SIZE`, 6 KB). Session globals belong to that task; another task must hold `game_mutex`.
+ */
 void game_reset_guided_capture_state(void);
+/**
+ * @brief Light the capture the player is being asked to finish.
+ * @note Runs in `game_task`. Posts a game event for `led_task`. Does not write WS2812 pixels in this task.
+ */
 void game_show_guided_capture_leds(void);
+/**
+ * @brief Return true when a chess clock is running for this session.
+ * @return true when the timer system is active.
+ * @note Runs in `game_task`. Read-only. Hold `game_mutex` if called from another task.
+ */
 bool game_timer_is_enabled(void);
 
 

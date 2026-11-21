@@ -223,7 +223,20 @@ void main() {
 
       expect(String.fromCharCodes(square.sublist(0, 6)), 'GIF89a');
       expect(square.last, 0x3B);
-      expect(_gifSize(square), (width: 108, height: 108));
+      final squareLayout = GameGifExporter.layoutFor(
+        const GameGifExportRequest(
+          sanMoves: ['e4', 'e5'],
+          aspect: ShareGifAspect.square,
+          tempo: ShareGifTempo.x1,
+          showEvalBar: true,
+          showClosingCard: true,
+          resultLabel: '1-0',
+          whiteEvalCp: [12, 30, -10],
+          squarePixels: 12,
+        ),
+      );
+      expect(squareLayout.width, squareLayout.height);
+      expect(_gifSize(square), (width: squareLayout.width, height: squareLayout.height));
       final decoded = img.decodeGif(square);
       expect(decoded, isNotNull);
       expect(decoded!.frames.length, 4);
@@ -244,9 +257,47 @@ void main() {
       );
 
       expect(String.fromCharCodes(stories.sublist(0, 6)), 'GIF89a');
-      expect(_gifSize(stories), (width: 108, height: 192));
+      final storiesLayout = GameGifExporter.layoutFor(
+        const GameGifExportRequest(
+          sanMoves: ['e4', 'e5'],
+          aspect: ShareGifAspect.stories,
+          tempo: ShareGifTempo.x2,
+          showEvalBar: false,
+          showClosingCard: false,
+          squarePixels: 12,
+        ),
+      );
+      expect(
+        storiesLayout.height / storiesLayout.width,
+        closeTo(16 / 9, 0.05),
+      );
+      expect(
+        _gifSize(stories),
+        (width: storiesLayout.width, height: storiesLayout.height),
+      );
       expect(img.decodeGif(stories)!.frames.length, 3);
       expect(square, isNot(equals(stories)));
+    });
+
+    test('encodes a GIF inside an isolate and shrinks long games', () async {
+      final bytes = await GameGifExporter.buildAsync(
+        const GameGifExportRequest(
+          sanMoves: ['e4', 'e5'],
+          squarePixels: 12,
+          showClosingCard: true,
+        ),
+      );
+      expect(String.fromCharCodes(bytes.sublist(0, 6)), 'GIF89a');
+      expect(bytes.last, 0x3B);
+
+      final shrunk = GameGifExporter.memorySafeSquare(
+        GameGifExportRequest(
+          sanMoves: List<String>.filled(400, 'e4'),
+          squarePixels: 48,
+        ),
+      );
+      expect(shrunk, lessThan(16));
+      expect(shrunk, greaterThanOrEqualTo(4));
     });
 
     test('rejects an illegal ply before encoding', () {

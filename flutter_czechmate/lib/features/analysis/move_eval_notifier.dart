@@ -11,7 +11,15 @@ import '../../core/utils/user_facing_error_message.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
 
+/// State value for the move eval state.
+///
+/// Public operations include `MoveEvalState`, `copyWith`.
 class MoveEvalState {
+  /// Creates a `MoveEvalState`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [entries],
+  /// [lastMessage], [lastGrade], [lastBusy].
   const MoveEvalState({
     this.entries = const [],
     this.lastMessage,
@@ -19,11 +27,28 @@ class MoveEvalState {
     this.lastBusy = false,
   });
 
+  /// The entries.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<MoveEvalHistoryEntry>`.
   final List<MoveEvalHistoryEntry> entries;
+  /// The last message.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? lastMessage;
+  /// The last grade.
+  ///
+  /// Final field. The value is fixed after initialization. Type `MoveGrade?`.
   final MoveGrade? lastGrade;
+  /// The last busy.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool lastBusy;
 
+  /// Returns a copy with the given fields replaced.
+  ///
+  /// Takes [entries], [lastMessage], [lastGrade], [lastBusy], [clearLast]. Returns
+  /// `MoveEvalState`.
   MoveEvalState copyWith({
     List<MoveEvalHistoryEntry>? entries,
     String? lastMessage,
@@ -40,11 +65,25 @@ class MoveEvalState {
   }
 }
 
+/// The move eval notifier provider.
+///
+/// Final field. The value is fixed after initialization. State notifier provider of
+/// `MoveEvalNotifier` exposing `MoveEvalState`. Created once per container and
+/// disposed with it.
 final moveEvalNotifierProvider = StateNotifierProvider<MoveEvalNotifier, MoveEvalState>((ref) {
   return MoveEvalNotifier(ref);
 });
 
+/// Riverpod notifier for the move eval.
+///
+/// Extends `StateNotifier<MoveEvalState>`. Public operations include
+/// `MoveEvalNotifier`, `clearHistory`. Assigning `state` notifies listeners. The
+/// notifier is disposed with its provider.
 class MoveEvalNotifier extends StateNotifier<MoveEvalState> {
+  /// Creates a `MoveEvalNotifier`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [MoveEvalState].
   MoveEvalNotifier(this._ref) : super(const MoveEvalState()) {
     // Without immediate exit, `_prevSnap` will remain null until the first session change —
     // then the first move on the board comes with `prevSnap == null` and eval is skipped (including demo).
@@ -59,6 +98,9 @@ class MoveEvalNotifier extends StateNotifier<MoveEvalState> {
   int _taskGen = 0;
   GameSnapshot? _prevSnap;
 
+  /// Clears history.
+  ///
+  /// Synchronous. Publishes a new state value to listeners.
   void clearHistory() {
     _prevSnap = null;
     state = const MoveEvalState();

@@ -38,7 +38,7 @@
 extern "C" {
 #endif
 
-// Predni deklarace
+// Forward declarations
 // Game commands are game_cmd_t in game_cmd.h. UART does not enqueue them.
 
 // ============================================================================
@@ -78,14 +78,14 @@ typedef struct {
 } uart_command_t;
 
 // ============================================================================
-// EXTERNI PROMENNE
+// External variables
 // ============================================================================
 
 /** @brief Queue for UART output */
 extern QueueHandle_t uart_output_queue;
 
 // ============================================================================
-// PROTOTYPY HLAVNICH FUNKCI
+// Main prototypes
 // ============================================================================
 
 /**
@@ -121,22 +121,92 @@ void uart_write_char_immediate(char c);
 command_result_t uart_cmd_help(const char* args);
 command_result_t uart_cmd_status(const char* args);
 command_result_t uart_cmd_clear(const char* args);
+/**
+ * @brief Restart the chip. @p args is ignored.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_reset(const char* args);
+/**
+ * @brief Cycle every LED through a color test.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_ledtest(const char* args);
+/**
+ * @brief Play one named animation, or ALL.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_anim(const char* args);
+/**
+ * @brief Loop the animation show until DEMO OFF.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_demo(const char* args);
+/**
+ * @brief Print the Hall image, or light one square.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_hall(const char* args);
+/**
+ * @brief Stop the Hall print.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_hall_stop(const char* args);
+/**
+ * @brief Magnet bench. The argument is a square such as e4.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_mag(const char* args);
+/**
+ * @brief STM32 ROM bootloader subcommands. See STM32 HELP.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_stm32(const char* args);
+/**
+ * @brief Set the log level. The argument is none, error, warn, info, debug, or verbose.
+ * @param[in] args Rest of the command line. May be empty. Not NULL from the parser.
+ * @return CMD_SUCCESS or a command_result_t error.
+ * @note UART task. Do not call from the NimBLE host.
+ */
 command_result_t uart_cmd_log(const char* args);
 
 // ============================================================================
 // HELPFUL FUNCTIONS
 // ============================================================================
 
+/**
+ * @brief Write one red error line.
+ * @param[in] message Text. NULL is ignored.
+ * @note Console output. Keep it off the NimBLE host stack when the line is large.
+ */
 void uart_send_error(const char* message);
+/**
+ * @brief printf-style console line. The format string is trusted firmware, not user text.
+ * @param[in] format printf format.
+ * @return Nothing.
+ * @note UART task or a caller that already serialized console access.
+ */
 void uart_send_formatted(const char* format, ...);
+/**
+ * @brief Write one plain line and a newline.
+ * @param[in] message Text. NULL is ignored.
+ * @note Console output. Keep it off the NimBLE host stack when the line is large.
+ */
 void uart_send_line(const char* str);
 
 /**

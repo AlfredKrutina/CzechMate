@@ -1,6 +1,7 @@
 /**
  * @file cmd_wire.c
  * @brief One write session and one cached command id for BLE and HTTP.
+ * @details One in-flight command id for BLE and HTTP. s_lock is a portMUX spinlock: callers must not block while holding it. The 1024-byte stack buffer is used only when the framed ack fits.
  */
 
 #include "cmd_wire.h"
@@ -39,6 +40,7 @@ static char s_req_cmd[40];
 static void lock(void) { portENTER_CRITICAL(&s_lock); }
 static void unlock(void) { portEXIT_CRITICAL(&s_lock); }
 
+/** @brief Cache clear locked. */
 static void cache_clear_locked(void) {
   s_cache_valid = false;
   s_cache_id = 0;
@@ -139,6 +141,7 @@ bool cmd_wire_is_session_exempt(const char *cmd) {
          strcmp(cmd, "session_release") == 0;
 }
 
+/** @brief Claim locked. */
 static bool claim_locked(uint32_t epoch, const char *transport) {
   if (transport == NULL || epoch == 0) {
     return false;
@@ -147,9 +150,12 @@ static bool claim_locked(uint32_t epoch, const char *transport) {
       strcmp(transport, "ws") != 0) {
     return false;
   }
-  if (!s_active || epoch > s_epoch ||
+  /* A reconnected phone often restarts its epoch below the previous BLE claim. */
+  bool ble_takeover = strcmp(transport, "ble") == 0 && s_active &&
+                      strcmp(s_transport, "ble") == 0;
+  if (!s_active || epoch > s_epoch || ble_takeover ||
       (epoch == s_epoch && strcmp(s_transport, transport) == 0)) {
-    if (!s_active || epoch > s_epoch) {
+    if (!s_active || epoch > s_epoch || (ble_takeover && epoch != s_epoch)) {
       s_active = true;
       s_epoch = epoch;
       strncpy(s_transport, transport, sizeof(s_transport) - 1);
@@ -170,6 +176,7 @@ static bool claim_locked(uint32_t epoch, const char *transport) {
   return false;
 }
 
+/** @brief Release locked. */
 static bool release_locked(bool has_epoch, uint32_t epoch) {
   if (!s_active) {
     return true;
@@ -186,6 +193,7 @@ static bool release_locked(bool has_epoch, uint32_t epoch) {
   return true;
 }
 
+/** @brief Epoch ok locked. */
 static bool epoch_ok_locked(const char *cmd, bool has_epoch, uint32_t epoch) {
   if (cmd_wire_is_session_exempt(cmd) || !s_active) {
     return true;
@@ -193,11 +201,13 @@ static bool epoch_ok_locked(const char *cmd, bool has_epoch, uint32_t epoch) {
   return has_epoch && epoch == s_epoch;
 }
 
+/** @brief Cache hit locked. */
 static bool cache_hit_locked(uint32_t id, const char *cmd) {
   return s_cache_valid && id != 0 && id == s_cache_id && cmd != NULL &&
          strcmp(s_cache_cmd, cmd) == 0;
 }
 
+/** @brief Cache store locked. */
 static void cache_store_locked(uint32_t id, const char *cmd) {
   if (id == 0 || cmd == NULL || cmd[0] == '\0') {
     return;
@@ -240,8 +250,16 @@ cmd_wire_gate_t cmd_wire_gate(const char *cmd, const char *json,
     err = release_locked(has_epoch, epoch) ? ESP_OK : ESP_ERR_INVALID_VERSION;
     result = (err == ESP_OK) ? CMD_WIRE_DONE_OK : CMD_WIRE_DONE_ERR;
   } else if (!epoch_ok_locked(cmd, has_epoch, epoch)) {
-    err = ESP_ERR_INVALID_VERSION;
-    result = CMD_WIRE_DONE_ERR;
+    /* Same BLE link, new epoch after the app reconnects without session_claim. */
+    if (s_active && strcmp(s_transport, "ble") == 0 && has_epoch &&
+        epoch != 0 &&
+        (transport[0] == '\0' || strcmp(transport, "ble") == 0)) {
+      s_epoch = epoch;
+      cache_clear_locked();
+    } else {
+      err = ESP_ERR_INVALID_VERSION;
+      result = CMD_WIRE_DONE_ERR;
+    }
   } else if (s_req_cacheable && has_id && cache_hit_locked(id, cmd)) {
     err = ESP_OK;
     result = CMD_WIRE_DONE_OK;
@@ -358,6 +376,8 @@ void cmd_wire_on_ble_disconnect(void) {
   unlock();
 }
 
+void cmd_wire_on_ble_connect(void) { cmd_wire_on_ble_disconnect(); }
+
 bool cmd_wire_prefix_id(char *dst, size_t cap, const char *json, uint32_t id,
                         bool has_id) {
   int n;
@@ -424,6 +444,7 @@ void cmd_wire_notify_with_current(const char *json) {
   cmd_wire_notify_with_id(json, id, has_id);
 }
 
+/** @brief Http remember. */
 static void http_remember(const char *request, const char *cmd) {
   uint32_t id = 0;
   if (cmd == NULL || !cmd_wire_correlation_id(request, &id)) {
@@ -494,6 +515,7 @@ void cmd_wire_http_send(httpd_req_t *req, const char *status, const char *json,
   httpd_resp_send(req, out, HTTPD_RESP_USE_STRLEN);
 }
 
+/** @brief Http take body. */
 static bool http_take_body(httpd_req_t *req, char *body, size_t cap) {
   int n;
   if (req == NULL || body == NULL || cap < 2) {
@@ -514,6 +536,7 @@ static bool http_take_body(httpd_req_t *req, char *body, size_t cap) {
   return true;
 }
 
+/** @brief Http session handler. */
 static esp_err_t http_session_handler(httpd_req_t *req, bool claim) {
   char body[128];
   uint32_t epoch = 0;

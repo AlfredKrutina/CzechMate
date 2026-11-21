@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// One rounded group on the graphite surface. No cards inside: rows are
-/// separated by hairlines. The optional title is small and muted.
+/// One rounded group on the graphite surface. Rows keep their own rounded
+/// hairline; a few pixels between them stop those borders from sitting on
+/// each other. The optional title is small and muted.
 class QuietGroup extends StatelessWidget {
   const QuietGroup({super.key, this.title, required this.children});
+
+  /// Gap between stacked rows. Large enough that centered hairline strokes
+  /// do not cross, small enough that the group stays compact.
+  static const double rowGap = 3;
 
   final String? title;
   final List<Widget> children;
@@ -37,13 +42,16 @@ class QuietGroup extends StatelessWidget {
             color: cs.surfaceContainer,
             borderRadius: BorderRadius.circular(AppTheme.radius + 4),
             clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                for (var i = 0; i < children.length; i++) ...[
-                  if (i > 0) const Divider(indent: 56),
-                  children[i],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Column(
+                children: [
+                  for (var i = 0; i < children.length; i++) ...[
+                    if (i > 0) const SizedBox(height: rowGap),
+                    children[i],
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ],

@@ -57,6 +57,35 @@ GameStatus _status({
 }
 
 void main() {
+  group('interpolateTabletopMs', () {
+    test('counts down from the sample and freezes when paused', () {
+      expect(
+        tabletopElapsed(
+          frameNow: const Duration(milliseconds: 1300),
+          anchorFrame: const Duration(milliseconds: 1000),
+          sampleLag: const Duration(milliseconds: 50),
+        ),
+        const Duration(milliseconds: 350),
+      );
+      expect(
+        interpolateTabletopMs(
+          sampleMs: 14800,
+          elapsed: const Duration(milliseconds: 350),
+          counting: true,
+        ),
+        14450,
+      );
+      expect(
+        interpolateTabletopMs(
+          sampleMs: 14800,
+          elapsed: const Duration(seconds: 3),
+          counting: false,
+        ),
+        14800,
+      );
+    });
+  });
+
   group('formatTabletopMs', () {
     test('tenths below 20 seconds', () {
       expect(formatTabletopMs(14800), '0:14.8');
@@ -86,8 +115,9 @@ void main() {
       connected: true,
     )!;
     expect(fromStatus.whiteToMove, isFalse);
-    expect(fromStatus.whiteMs, 15000);
-    expect(formatTabletopMs(fromStatus.whiteMs), '0:15.0');
+    expect(fromStatus.whiteMs, 0);
+    expect(fromStatus.blackMs, 0);
+    expect(fromStatus.timeControlEnabled, isFalse);
     expect(fromStatus.moveCount, 7);
     expect(fromStatus.ticking, isTrue);
     expect(fromStatus.connected, isTrue);
@@ -110,6 +140,21 @@ void main() {
       totalMoves: 12,
       avgMoveTimeMs: 0,
     );
+    final sampledEarly = tabletopFeedFromStatus(
+      status: _status(player: 'White', moves: 3),
+      timer: timer,
+      connected: true,
+      sampledAt: DateTime.utc(2026, 1, 1),
+    )!;
+    final sampledLate = tabletopFeedFromStatus(
+      status: _status(player: 'White', moves: 3),
+      timer: timer,
+      connected: true,
+      sampledAt: DateTime.utc(2026, 1, 2),
+    )!;
+    expect(sampledEarly, sampledLate);
+    expect(sampledEarly.hashCode, sampledLate.hashCode);
+
     final session = BoardSessionState(
       transport: BoardTransport.wifi,
       timer: timer,
@@ -128,6 +173,19 @@ void main() {
     expect(fromSession.whiteMs, 14000);
     expect(fromSession.moveCount, 12);
     expect(fromSession.ticking, isTrue);
+  });
+
+  testWidgets('tenths advance every 100ms between board samples', (tester) async {
+    await tester.pumpWidget(_host(const TabletopClockScreen(
+      offline: true,
+      initialWhite: Duration(milliseconds: 14800),
+      initialBlack: Duration(minutes: 5),
+    )));
+    expect(find.text('0:14.8'), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('0:14.5'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('shows tenths under 20s with tabular figures', (tester) async {
@@ -230,8 +288,30 @@ void main() {
 
   testWidgets('a board move switches the clock and the move count',
       (tester) async {
+    BoardTimerState clock({required bool white}) {
+      return BoardTimerState(
+        whiteTimeMs: 300000,
+        blackTimeMs: 280000,
+        timerRunning: false,
+        isWhiteTurn: white,
+        gamePaused: true,
+        timeExpired: false,
+        config: const TimerConfigPart(
+          type: 1,
+          name: '5+0',
+          description: '',
+          initialTimeMs: 300000,
+          incrementMs: 0,
+          isFast: true,
+        ),
+        totalMoves: white ? 8 : 9,
+        avgMoveTimeMs: 0,
+      );
+    }
+
     await tester.pumpWidget(_host(TabletopClockScreen(
       status: _status(player: 'White', moves: 8, gameState: 'paused'),
+      timer: clock(white: true),
       boardConnected: true,
     )));
     expect(find.byKey(const Key('tabletop-active-white')), findsOneWidget);
@@ -241,6 +321,7 @@ void main() {
 
     await tester.pumpWidget(_host(TabletopClockScreen(
       status: _status(player: 'Black', moves: 9, gameState: 'paused'),
+      timer: clock(white: false),
       boardConnected: true,
     )));
     expect(find.byKey(const Key('tabletop-active-black')), findsOneWidget);
@@ -294,5 +375,55 @@ void main() {
     await tester.pump();
     await tester.pumpWidget(const SizedBox());
     await tester.pump();
+  });
+
+  testWidgets('heartbeats within 250ms do not rewind a running clock',
+      (tester) async {
+    BoardTimerState sample(int whiteMs) {
+      return BoardTimerState(
+        whiteTimeMs: whiteMs,
+        blackTimeMs: 300000,
+        timerRunning: true,
+        isWhiteTurn: true,
+        gamePaused: false,
+        timeExpired: false,
+        config: const TimerConfigPart(
+          type: 1,
+          name: '5+0',
+          description: '',
+          initialTimeMs: 300000,
+          incrementMs: 0,
+          isFast: true,
+        ),
+        totalMoves: 4,
+        avgMoveTimeMs: 0,
+      );
+    }
+
+    Widget clock(int whiteMs) {
+      return _host(TabletopClockScreen(
+        status: _status(player: 'White', moves: 4),
+        timer: sample(whiteMs),
+        boardConnected: true,
+      ));
+    }
+
+    await tester.pumpWidget(clock(14800));
+    expect(find.text('0:14.8'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('0:14.4'), findsOneWidget);
+
+    await tester.pumpWidget(clock(14300));
+    await tester.pump();
+    expect(find.text('0:14.4'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('0:14.2'), findsOneWidget);
+
+    await tester.pumpWidget(clock(10000));
+    await tester.pump();
+    expect(find.text('0:10.0'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('0:09.7'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 }

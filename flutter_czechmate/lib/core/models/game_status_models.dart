@@ -72,6 +72,7 @@ class ErrorStateJson {
     this.originalPos,
     this.errorCount,
     this.piece,
+    this.pausedByErrorRecovery,
   });
 
   final bool active;
@@ -83,6 +84,10 @@ class ErrorStateJson {
   /// Null when the board omits it or sends `""` (ambiguous multi-square restore).
   final String? piece;
 
+  /// Firmware `paused_by_error_recovery` on `error_state` or the timer JSON.
+  /// Null when the frame omits the key.
+  final bool? pausedByErrorRecovery;
+
   factory ErrorStateJson.fromJson(Map<String, dynamic> json) {
     return ErrorStateJson(
       active: json['active'] as bool? ?? false,
@@ -90,6 +95,7 @@ class ErrorStateJson {
       originalPos: json['original_pos'] as String?,
       errorCount: (json['error_count'] as num?)?.toInt(),
       piece: optionalStatusPiece(json['piece']),
+      pausedByErrorRecovery: readPausedByErrorRecovery(json),
     );
   }
 
@@ -100,6 +106,18 @@ class ErrorStateJson {
       originalPos: originalPos,
       errorCount: errorCount,
       piece: piece,
+      pausedByErrorRecovery: pausedByErrorRecovery,
+    );
+  }
+
+  ErrorStateJson withPausedByErrorRecovery(bool? pausedByErrorRecovery) {
+    return ErrorStateJson(
+      active: active,
+      invalidPos: invalidPos,
+      originalPos: originalPos,
+      errorCount: errorCount,
+      piece: piece,
+      pausedByErrorRecovery: pausedByErrorRecovery,
     );
   }
 }
@@ -481,12 +499,20 @@ class GameStatus {
 
   bool get isErrorRecoveryActive => errorState?.active == true;
 
+  /// Clock held by error recovery. From `error_state` or a nested `timer`.
+  bool? get pausedByErrorRecovery => errorState?.pausedByErrorRecovery;
+
   factory GameStatus.fromJson(Map<String, dynamic> json) {
-    final error = json['error_state'] is Map
+    var error = json['error_state'] is Map
         ? ErrorStateJson.fromJson(
             Map<String, dynamic>.from(json['error_state'] as Map),
           )
         : null;
+    final paused = readPausedByErrorRecovery(json);
+    if (paused != null && error?.pausedByErrorRecovery == null) {
+      error = (error ?? const ErrorStateJson(active: false))
+          .withPausedByErrorRecovery(paused);
+    }
     final rawBoard = json['board_state'];
     final explicitBoard = rawBoard is String ? rawBoard.trim() : '';
     final explicit = explicitBoard.isNotEmpty;
@@ -636,6 +662,20 @@ class GameStatus {
   }
 
   GameStatus copyWithPieceLifted(PieceLifted? pl) {
+    return _copy(pieceLifted: pl, replacePiece: true);
+  }
+
+  /// Local echo after a guidance command, before the next board snapshot.
+  GameStatus withLedGuidanceLevel(int level) {
+    return _copy(ledGuidanceLevel: level, replaceGuidance: true);
+  }
+
+  GameStatus _copy({
+    PieceLifted? pieceLifted,
+    bool replacePiece = false,
+    int? ledGuidanceLevel,
+    bool replaceGuidance = false,
+  }) {
     return GameStatus(
       gameState: gameState,
       currentPlayer: currentPlayer,
@@ -650,14 +690,15 @@ class GameStatus {
       brightness: brightness,
       castlingInProgress: castlingInProgress,
       gameEnd: gameEnd,
-      pieceLifted: pl,
+      pieceLifted: replacePiece ? pieceLifted : this.pieceLifted,
       errorState: errorState,
       restoreState: restoreState,
       boardSetupTutorial: boardSetupTutorial,
       puzzle: puzzle,
       openingTraining: openingTraining,
       guidedCaptureHintsEnabled: guidedCaptureHintsEnabled,
-      ledGuidanceLevel: ledGuidanceLevel,
+      ledGuidanceLevel:
+          replaceGuidance ? ledGuidanceLevel : this.ledGuidanceLevel,
       matrixGuardActive: matrixGuardActive,
       matrixGuardConflicts: matrixGuardConflicts,
       matrixGuardLiftedLow: matrixGuardLiftedLow,
@@ -711,6 +752,25 @@ class GameStatus {
       } else if ((nextErr.piece == null || nextErr.piece!.isEmpty) &&
           piece != null) {
         nextErr = nextErr.withPiece(piece);
+      }
+      if (nextErr.pausedByErrorRecovery == null) {
+        final paused = readPausedByErrorRecovery(
+          Map<String, dynamic>.from(rootErr),
+        );
+        if (paused != null) {
+          nextErr = nextErr.withPausedByErrorRecovery(paused);
+        }
+      }
+    }
+    final rootTimer = root['timer'];
+    if (rootTimer is Map &&
+        (nextErr == null || nextErr.pausedByErrorRecovery == null)) {
+      final paused = readPausedByErrorRecovery(
+        Map<String, dynamic>.from(rootTimer),
+      );
+      if (paused != null) {
+        nextErr = (nextErr ?? const ErrorStateJson(active: false))
+            .withPausedByErrorRecovery(paused);
       }
     }
     if (nextFen == fen &&
@@ -775,6 +835,48 @@ String? optionalStatusPiece(Object? raw) {
   final t = raw.trim();
   if (t.isEmpty) return null;
   return t;
+}
+
+/// Bool from firmware JSON. Accepts bool, 0/1, and `"true"` / `"false"`.
+bool? optionalStatusBool(Object? raw) {
+  if (raw is bool) return raw;
+  if (raw is num) {
+    if (raw == 1) return true;
+    if (raw == 0) return false;
+    return null;
+  }
+  if (raw is String) {
+    switch (raw.trim().toLowerCase()) {
+      case 'true':
+      case '1':
+        return true;
+      case 'false':
+      case '0':
+        return false;
+    }
+  }
+  return null;
+}
+
+/// `paused_by_error_recovery` on an `error_state` object, a timer object,
+/// or a status frame that nests either of them. Missing or junk → null.
+bool? readPausedByErrorRecovery(Map<String, dynamic> json) {
+  final direct = optionalStatusBool(json['paused_by_error_recovery']);
+  if (direct != null) return direct;
+  final error = json['error_state'];
+  if (error is Map) {
+    final nested = optionalStatusBool(
+      Map<String, dynamic>.from(error)['paused_by_error_recovery'],
+    );
+    if (nested != null) return nested;
+  }
+  final timer = json['timer'];
+  if (timer is Map) {
+    return optionalStatusBool(
+      Map<String, dynamic>.from(timer)['paused_by_error_recovery'],
+    );
+  }
+  return null;
 }
 
 String? optionalStatusFen(Object? raw) {

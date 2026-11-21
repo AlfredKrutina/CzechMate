@@ -144,7 +144,7 @@ class BoardApiClient {
       req.headers['If-None-Match'] = ifNoneMatch;
     }
     final streamed = await _client.send(req).timeout(_timeout);
-    final body = await streamed.stream.toBytes();
+    final body = await streamed.stream.toBytes().timeout(_timeout);
     if (streamed.statusCode == 304) return null;
     _validate(streamed.statusCode, body, treat403WebLock: false);
     return GameSnapshotCodec.decodeBytes(body);

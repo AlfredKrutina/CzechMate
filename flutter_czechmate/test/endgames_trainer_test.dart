@@ -6,24 +6,33 @@ import 'package:czechmate/features/endgame/endgame_trainer_session.dart';
 
 void main() {
   test('catalog covers mates, pawns, rooks and minor pieces', () {
-    expect(EndgameCatalog.positions, hasLength(10));
+    expect(EndgameCatalog.positions, hasLength(19));
     expect(EndgameCatalog.byTheme(EndgameTheme.basicMate).map((e) => e.id), [
       'mate_queen',
       'mate_rook',
       'mate_two_bishops',
+      'mate_bishops_corner',
+      'queen_vs_rook_pawn',
     ]);
     expect(EndgameCatalog.byTheme(EndgameTheme.pawn).map((e) => e.id), [
       'pawn_opposition',
       'pawn_square',
       'pawn_key_squares',
+      'pawn_two_vs_one',
     ]);
     expect(EndgameCatalog.byTheme(EndgameTheme.rook).map((e) => e.id), [
       'rook_lucena',
       'rook_philidor',
+      'rook_lucena_bridge',
+      'rook_philidor_sixth',
+      'rook_distant_passer',
     ]);
     expect(EndgameCatalog.byTheme(EndgameTheme.minor).map((e) => e.id), [
       'minor_bishop_knight',
       'minor_bad_bishop',
+      'minor_good_knight',
+      'minor_opposite_bishops',
+      'minor_same_bishops',
     ]);
 
     for (final position in EndgameCatalog.positions) {
@@ -119,5 +128,125 @@ void main() {
     );
     expect(signals.promotion, isTrue);
     expect(signals.mate, isFalse);
+  });
+
+  test('queen versus king is not a draw when the board clock is stale', () {
+    const start = '4k3/8/8/8/8/8/8/3QK3 w - - 0 1';
+    const stale = '4k3/8/8/8/8/8/8/3QK3 w - - 120 40';
+    final signals = EndgameSignals.evaluate(
+      startFen: start,
+      fen: stale,
+      playerWhite: true,
+    );
+    expect(signals.mate, isFalse);
+    expect(signals.draw, isFalse);
+    expect(signals.promotion, isFalse);
+
+    const mate = 'k7/1Q6/1K6/8/8/8/8/8 b - - 0 1';
+    final mateSignals = EndgameSignals.evaluate(
+      startFen: start,
+      fen: mate,
+      playerWhite: true,
+    );
+    expect(mateSignals.mate, isTrue);
+    expect(mateSignals.draw, isFalse);
+
+    const stalemate = '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1';
+    final staleMate = EndgameSignals.evaluate(
+      startFen: start,
+      fen: stalemate,
+      playerWhite: true,
+    );
+    expect(staleMate.mate, isFalse);
+    expect(staleMate.draw, isTrue);
+
+    const kings = '4k3/8/8/8/8/8/8/4K3 w - - 0 1';
+    final bare = EndgameSignals.evaluate(
+      startFen: start,
+      fen: kings,
+      playerWhite: true,
+    );
+    expect(bare.draw, isTrue);
+
+    final session = EndgameTrainerSession(EndgameCatalog.byId('mate_queen')!);
+    session.begin();
+    session.onSetupDiff(missing: const [], extra: const []);
+    session.beginSharpPlay();
+    expect(
+      session.applyOutcome(
+        mate: signals.mate,
+        promotion: signals.promotion,
+        draw: signals.draw,
+      ),
+      isFalse,
+    );
+    expect(session.phase, EndgamePhase.playing);
+    expect(
+      session.commands.where((command) => command['cmd'] == 'new_game_fen'),
+      hasLength(1),
+    );
+  });
+
+  test('a standard new game is not the next endgame ply', () {
+    const start = '4k3/8/8/8/8/8/8/3QK3 w - - 0 1';
+    const after = '4k3/8/8/8/Q7/8/8/4K3 b - - 1 1';
+    const standard =
+        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    expect(
+      endgameContinuationFen(
+        startFen: start,
+        localFen: after,
+        boardFen: standard,
+      ),
+      isNull,
+    );
+    final continued = endgameContinuationFen(
+      startFen: start,
+      localFen: start,
+      boardFen: after,
+    );
+    expect(continued, isNotNull);
+    expect(continued!.split(' ').first, after.split(' ').first);
+
+    final samePieces = endgameContinuationFen(
+      startFen: start,
+      localFen: after,
+      boardFen: '4k3/8/8/8/Q7/8/8/4K3 b - - 80 9',
+    );
+    expect(samePieces, after);
+  });
+
+  test('every catalog position is a legal unfinished start', () {
+    const files = 'abcdefgh';
+    final squares = <String>{
+      for (final file in files.split(''))
+        for (var rank = 1; rank <= 8; rank++) '$file$rank',
+    };
+
+    for (final p in EndgameCatalog.positions) {
+      final chess = ch.Chess();
+      expect(chess.load(p.startFen), isTrue, reason: p.id);
+      expect(chess.in_checkmate, isFalse, reason: p.id);
+      expect(chess.in_stalemate, isFalse, reason: p.id);
+
+      final side = p.startFen.trim().split(RegExp(r'\s+'))[1];
+      expect(side, p.playerWhite ? 'w' : 'b', reason: p.id);
+
+      final signals = EndgameSignals.evaluate(
+        startFen: p.startFen,
+        fen: p.startFen,
+        playerWhite: p.playerWhite,
+      );
+      expect(signals.mate, isFalse, reason: p.id);
+      expect(signals.draw, isFalse, reason: p.id);
+
+      for (final square in p.keySquares) {
+        expect(squares.contains(square), isTrue, reason: '${p.id} $square');
+      }
+      expect(p.nameCs.trim(), isNotEmpty, reason: p.id);
+      expect(p.nameEn.trim(), isNotEmpty, reason: p.id);
+      expect(p.cardCs.trim(), isNotEmpty, reason: p.id);
+      expect(p.cardEn.trim(), isNotEmpty, reason: p.id);
+    }
   });
 }

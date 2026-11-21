@@ -1,12 +1,85 @@
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../protocol/board_command_ack.dart';
+import '../services/ble_link_exception.dart';
 import '../services/board_api_exception.dart';
+
+/// User-facing sentence for a firmware `cmd_ack.code`.
+String boardCommandAckText(AppLocalizations l, String code) {
+  switch (code.trim().toLowerCase()) {
+    case 'busy':
+      return l.cmdAckBusy;
+    case 'blocked':
+      return l.cmdAckBlocked;
+    case 'invalid_argument':
+    case 'error':
+      return l.cmdAckInvalid;
+    case 'needs_encryption':
+      return l.cmdAckNeedsEncryption;
+    case 'stale':
+      return l.cmdAckStale;
+    default:
+      return l.userFacingErrBleCommandRejected;
+  }
+}
+
+/// Maps a BLE stack failure to a short sentence. Never returns
+/// `FlutterBluePlusException`, `writeCharacteristic`, or `apple-code`.
+String bleUserFacingError(AppLocalizations l, Object error) {
+  if (error is BleLinkException) return bleLinkFailureText(l, error.kind);
+  if (error is FlutterBluePlusException) {
+    final desc = (error.description ?? '').toLowerCase();
+    if (desc.contains('removed pairing') ||
+        desc.contains('pairing information')) {
+      return l.userFacingErrBlePairingReset;
+    }
+    if (_bleTextIsAuthorization(desc) ||
+        error.code == 5 ||
+        error.code == 8 ||
+        error.code == 15) {
+      return l.userFacingErrBlePairingRequired;
+    }
+    return l.userFacingErrBle;
+  }
+  return _bleTextOrGeneric(l, error.toString());
+}
+
+bool _bleTextIsAuthorization(String lower) {
+  return lower.contains('apple-code: 8') ||
+      lower.contains('apple-code:8') ||
+      lower.contains('authorization is insufficient') ||
+      lower.contains('insufficient authorization') ||
+      lower.contains('insufficient encryption') ||
+      lower.contains('insufficient authentication');
+}
+
+String _bleTextOrGeneric(AppLocalizations l, String raw) {
+  final lower = raw.toLowerCase();
+  if (lower.contains('removed pairing') ||
+      lower.contains('pairing information')) {
+    return l.userFacingErrBlePairingReset;
+  }
+  if (_bleTextIsAuthorization(lower)) return l.userFacingErrBlePairingRequired;
+  if (lower.contains('flutterblueplusexception') ||
+      lower.contains('flutter_blue_plus') ||
+      lower.contains('apple-code') ||
+      lower.contains('writecharacteristic')) {
+    return l.userFacingErrBle;
+  }
+  return l.userFacingErrGeneric;
+}
 
 /// Maps exceptions and low-level errors to short, localized copy for UI (no stack traces).
 String userFacingErrorSummary(AppLocalizations l, Object? error) {
   if (error == null) return '';
-  if (error is StateError) return error.message;
+  if (error is BoardCommandRejected) return boardCommandAckText(l, error.code);
+  if (error is BleLinkException) return bleLinkFailureText(l, error.kind);
+  if (error is StateError) {
+    final hidden = _hiddenBleStackText(l, error.message);
+    if (hidden != null) return hidden;
+    return error.message;
+  }
   if (error is UnsupportedError) {
     final msg = error.message ?? '';
     if (msg.toLowerCase().contains('flutter_blue_plus')) {
@@ -47,20 +120,16 @@ String userFacingErrorSummary(AppLocalizations l, Object? error) {
   }
 
   if (error is FlutterBluePlusException) {
-    final desc = (error.description ?? '').toLowerCase();
-    // iOS CoreBluetooth / stack: bond invalidated (firmware reset, cleared NVS, …).
-    if (desc.contains('removed pairing') ||
-        desc.contains('pairing information')) {
-      return l.userFacingErrBlePairingReset;
-    }
-    return l.userFacingErrBle;
+    return bleUserFacingError(l, error);
   }
 
   final s = error.toString();
+  final ack = RegExp(r'BoardCommandRejected\(([^)]+)\)').firstMatch(s);
+  if (ack != null) return boardCommandAckText(l, ack.group(1)!);
+  final hiddenBle = _hiddenBleStackText(l, s);
+  if (hiddenBle != null) return hiddenBle;
 
-  if (s.contains('FlutterBluePlusException') ||
-      s.contains('flutter_blue_plus') ||
-      s.contains('Bluetooth')) {
+  if (s.contains('Bluetooth')) {
     return l.userFacingErrBle;
   }
   if (s.contains('WebSocketChannelException') ||
@@ -98,4 +167,15 @@ String userFacingErrorSummary(AppLocalizations l, Object? error) {
   }
 
   return l.userFacingErrGeneric;
+}
+
+/// Non-null when [raw] is a BLE stack dump that must not reach the UI.
+String? _hiddenBleStackText(AppLocalizations l, String raw) {
+  final lower = raw.toLowerCase();
+  final bleDump = lower.contains('flutterblueplusexception') ||
+      lower.contains('apple-code') ||
+      lower.contains('writecharacteristic') ||
+      _bleTextIsAuthorization(lower);
+  if (!bleDump) return null;
+  return _bleTextOrGeneric(l, raw);
 }

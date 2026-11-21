@@ -1,3 +1,11 @@
+/**
+ * @file hall_i2c_squares.c
+ * @brief I2C Hall matrix scan for the 8x8 board.
+ * @details Owns the bus while CONFIG_CHESS_MATRIX_INPUT_I2C_HALL is set.
+ * Scan and publish run on the squares task. Do not start an STM32 bootloader
+ * transfer on the same bus during a scan. The published 64-square image is
+ * what game_task reads.
+ */
 #include "hall_i2c_squares.h"
 #include "hall_i2c_spec.h"
 #include "hall_presence.h"
@@ -194,6 +202,7 @@ static const hall_poc_threshold_t s_poc_thresholds[] = {
 static uint16_t s_gain_q8[64];
 static uint8_t s_gain_n[64];
 
+/** @brief Hall type nominal. */
 static int32_t hall_type_nominal(hall_piece_type_t type) {
   switch (type) {
   case HALL_PIECE_TYPE_PAWN:
@@ -207,6 +216,7 @@ static int32_t hall_type_nominal(hall_piece_type_t type) {
   }
 }
 
+/** @brief Hall gain reset. */
 static void hall_gain_reset(void) {
   for (int i = 0; i < 64; i++) {
     s_gain_q8[i] = HALL_GAIN_ONE;
@@ -214,6 +224,7 @@ static void hall_gain_reset(void) {
   }
 }
 
+/** @brief Hall gain normalize. */
 static int32_t hall_gain_normalize(uint8_t sq, int32_t energy) {
   if (sq >= 64 || s_gain_n[sq] < HALL_GAIN_APPLY) {
     return energy;
@@ -277,6 +288,7 @@ typedef struct {
 /** Per-square state — hysteresis and debounce are NOT global across the board. */
 static hall_poc_square_state_t s_poc_state[64];
 
+/** @brief Hall poc reset lift track. */
 static void hall_poc_reset_lift_track(hall_poc_square_state_t *st) {
   st->lift_vacant_peak = 0;
   st->lift_ctx_fresh = false;
@@ -383,6 +395,7 @@ static const uint8_t s_hall_square[4][16] = {
     {7, 15, 23, 31, 6, 14, 22, 30, 5, 13, 21, 29, 4, 12, 20, 28},
 };
 
+/** @brief Hall map segment field to square. */
 static uint8_t hall_map_segment_field_to_square(unsigned seg, unsigned field) {
   if (seg > 3u || field > 15u) {
     return 0xFFu;
@@ -390,6 +403,7 @@ static uint8_t hall_map_segment_field_to_square(unsigned seg, unsigned field) {
   return s_hall_square[seg][field];
 }
 
+/** @brief Segment addr. */
 static uint8_t segment_addr(unsigned seg) {
   switch (seg) {
   case 0:
@@ -405,6 +419,7 @@ static uint8_t segment_addr(unsigned seg) {
   }
 }
 
+/** @brief Hall poc sort 5. */
 static void hall_poc_sort_5(int arr[5]) {
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4 - i; j++) {
@@ -427,6 +442,7 @@ static int hall_poc_trimmed_mean_u16(const uint16_t samples[5]) {
     return (arr[1] + arr[2] + arr[3]) / 3;
 }
 
+/** @brief Hall poc ring push. */
 static void hall_poc_ring_push(hall_poc_square_state_t *st, uint16_t r0, uint16_t r1) {
     if (st->ring_count < HALL_POC_SAMPLES_PER_CYCLE) {
         st->ring_r0[st->ring_count] = r0;
@@ -509,6 +525,7 @@ static const hall_poc_threshold_t* hall_poc_classify(int32_t energy,
  * queen 973*1251 fails the 1000 axis. Kings are past 1.8M. */
 #define HALL_ROOK_CENTER_PRODUCT     1400000
 
+/** @brief Hall name royal. */
 static hall_piece_type_t hall_name_royal(int32_t c0, int32_t c1) {
     int32_t lo = abs(c0);
     int32_t hi = abs(c1);
@@ -560,6 +577,7 @@ static hall_piece_type_t hall_name_rook_or_royal(int32_t c0, int32_t c1) {
     return hall_name_royal(c0, c1);
 }
 
+/** @brief Hall crc32. */
 static uint32_t hall_crc32(const uint8_t *data, size_t len) {
   uint32_t h = 2166136261u;
   if (data == NULL) {
@@ -572,6 +590,7 @@ static uint32_t hall_crc32(const uint8_t *data, size_t len) {
   return h;
 }
 
+/** @brief Hall baseline blob ok. */
 static bool hall_baseline_blob_ok(const hall_baseline_blob_t *blob, size_t len) {
   if (blob == NULL || len != sizeof(*blob) || blob->version != HALL_BASE_VERSION) {
     return false;
@@ -580,6 +599,7 @@ static bool hall_baseline_blob_ok(const hall_baseline_blob_t *blob, size_t len) 
   return crc == blob->crc32;
 }
 
+/** @brief Hall baseline popcount. */
 static int hall_baseline_popcount(const hall_baseline_blob_t *blob) {
   int n = 0;
   for (int i = 0; i < 8; i++) {
@@ -592,6 +612,7 @@ static int hall_baseline_popcount(const hall_baseline_blob_t *blob) {
   return n;
 }
 
+/** @brief Hall baseline load key. */
 static bool hall_baseline_load_key(const char *key, hall_baseline_blob_t *out) {
   nvs_handle_t handle;
   esp_err_t err = nvs_open(HALL_BASE_NVS_NS, NVS_READONLY, &handle);
@@ -605,6 +626,7 @@ static bool hall_baseline_load_key(const char *key, hall_baseline_blob_t *out) {
          hall_baseline_popcount(out) > 0;
 }
 
+/** @brief Hall baseline apply. */
 static void hall_baseline_apply(const hall_baseline_blob_t *blob) {
   for (int sq = 0; sq < 64; sq++) {
     if ((blob->valid[sq / 8] & (uint8_t)(1u << (sq % 8))) == 0) {
@@ -619,6 +641,7 @@ static void hall_baseline_apply(const hall_baseline_blob_t *blob) {
   }
 }
 
+/** @brief Hall baseline load. */
 static void hall_baseline_load(void) {
   hall_baseline_blob_t a = {0};
   hall_baseline_blob_t b = {0};
@@ -646,6 +669,7 @@ static void hall_baseline_load(void) {
            (unsigned)s_baseline_slot);
 }
 
+/** @brief Hall baseline flush. */
 static void hall_baseline_flush(void) {
   if (!s_baseline_dirty) {
     return;
@@ -699,6 +723,7 @@ static void hall_baseline_flush(void) {
            (unsigned long)blob.seq, n, key);
 }
 
+/** @brief Hall sort i32. */
 static void hall_sort_i32(int32_t *arr, int n) {
   for (int i = 1; i < n; i++) {
     int32_t v = arr[i];
@@ -711,6 +736,7 @@ static void hall_sort_i32(int32_t *arr, int n) {
   }
 }
 
+/** @brief Hall reach has. */
 static bool hall_reach_has(const int8_t *tab, int n, int lo, int hi) {
   for (int i = 0; i < n; i++) {
     if (tab[i * 2] == (int8_t)lo && tab[i * 2 + 1] == (int8_t)hi) {
@@ -720,6 +746,7 @@ static bool hall_reach_has(const int8_t *tab, int n, int lo, int hi) {
   return false;
 }
 
+/** @brief Hall piece reaches. */
 static bool hall_piece_reaches(hall_piece_type_t type, int d_row, int d_col) {
   int ar = d_row < 0 ? -d_row : d_row;
   int ac = d_col < 0 ? -d_col : d_col;
@@ -745,6 +772,7 @@ static bool hall_piece_reaches(hall_piece_type_t type, int d_row, int d_col) {
   }
 }
 
+/** @brief Hall influencer type. */
 static hall_piece_type_t hall_influencer_type(int n) {
   if (s_logical_known && s_logical_empty[n] == 0 && s_logical_type[n] != 0) {
     return (hall_piece_type_t)s_logical_type[n];
@@ -758,6 +786,7 @@ static hall_piece_type_t hall_influencer_type(int n) {
   return HALL_PIECE_TYPE_NONE;
 }
 
+/** @brief Hall area clear. */
 static bool hall_area_clear(uint8_t sq) {
   if (s_poc_state[sq].occupied) {
     return false;
@@ -784,6 +813,7 @@ static bool hall_area_clear(uint8_t sq) {
   return true;
 }
 
+/** @brief Hall clean neighborhood. */
 static bool hall_clean_neighborhood(uint8_t sq, const uint8_t logical_empty[64]) {
   (void)logical_empty;
   return hall_area_clear(sq);
@@ -871,6 +901,7 @@ void hall_i2c_squares_set_logical_empty(const uint8_t empty_squares[64],
   }
 }
 
+/** @brief Hall mask neighbors. */
 static void hall_mask_neighbors(uint8_t sq) {
   hall_piece_type_t type = s_poc_state[sq].current_piece;
   if (type == HALL_PIECE_TYPE_NONE) {
@@ -898,10 +929,12 @@ static void hall_mask_neighbors(uint8_t sq) {
   }
 }
 
+/** @brief Hall zero contaminated. */
 static bool hall_zero_contaminated(uint8_t sq) {
   return !hall_area_clear(sq);
 }
 
+/** @brief Hall zero begin. */
 static void hall_zero_begin(hall_poc_square_state_t *st, int32_t new0, int32_t new1) {
   if (!st->zero_pending) {
     st->zero_has_backup = st->confirmed_empty;
@@ -915,6 +948,7 @@ static void hall_zero_begin(hall_poc_square_state_t *st, int32_t new0, int32_t n
   st->zero_quarantine = HALL_ZERO_QUARANTINE_SCANS;
 }
 
+/** @brief Hall zero commit. */
 static void hall_zero_commit(hall_poc_square_state_t *st) {
   st->zero_pending = false;
   st->zero_quarantine = 0;
@@ -927,6 +961,7 @@ static void hall_zero_commit(hall_poc_square_state_t *st) {
   s_baseline_need_soon = true;
 }
 
+/** @brief Hall zero discard. */
 static void hall_zero_discard(uint8_t sq) {
   hall_poc_square_state_t *st = &s_poc_state[sq];
   st->zero_quarantine = 0;
@@ -1568,6 +1603,7 @@ typedef struct {
 
 static hall_scan_scratch_t s_hall_scan;
 
+/** @brief Hall cfg segment count. */
 static unsigned hall_cfg_segment_count(void) {
 #if defined(CONFIG_CHESS_HALL_SEGMENT_COUNT)
   unsigned seg_max = (unsigned)CONFIG_CHESS_HALL_SEGMENT_COUNT;
@@ -1763,6 +1799,7 @@ static int16_t s_dbg_peak_s1[4][16];
 static uint8_t s_dbg_settle[4][16];
 static uint8_t s_dbg_named[4][16];
 
+/** @brief Hall dbg piece type. */
 static hall_piece_type_t hall_dbg_piece_type(int32_t energy) {
   for (int i = 0; i < HALL_POC_THRESHOLD_COUNT; i++) {
     if (energy >= s_poc_thresholds[i].min_energy &&
@@ -1796,6 +1833,7 @@ void hall_i2c_squares_request_rest_measure(void) {
   s_dbg_rest_request = true;
 }
 
+/** @brief Hall dbg rest save. */
 static void hall_dbg_rest_save(void) {
   nvs_handle_t handle;
   if (nvs_open(HALL_BASE_NVS_NS, NVS_READWRITE, &handle) != ESP_OK) {
@@ -2137,6 +2175,7 @@ void hall_i2c_squares_note_confirmed(uint8_t square, hall_piece_type_t type,
 #endif
 }
 
+/** @brief Hall mag light locked. */
 static void hall_mag_light_locked(void) {
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
   if (!s_mag_on || s_mag_sq >= 64u) {

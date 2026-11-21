@@ -117,16 +117,16 @@
  * Sekce 6:  Animation Functions ..................... radek 1500
  * Sekce 7:  Main LED Task Loop ...................... radek 2800
  *
- * TIP: Ctrl+G pro skok na radek
+ * TIP: Ctrl+G jumps to a line in the editor.
  *
  * =============================================================================
  * DEPENDENCIES
  * =============================================================================
  *
  * - ESP-IDF led_strip driver: WS2812B control
- * - game_task: Informace o stavu hry
+ * - game_task: Game-state updates
  * - button_task: Button press/release eventy
- * - unified_animation_manager: Koordinace animaci
+ * - unified_animation_manager: Animation coordination
  *
  * =============================================================================
  * CRITICAL RULES
@@ -495,6 +495,7 @@ static uint8_t led_breathe_sq_gain(uint16_t period, uint16_t phase, uint8_t floo
   return (uint8_t)((uint32_t)floor + ((255U - floor) * lifted) / 255U);
 }
 
+/** @brief Led smoothstep. */
 static uint8_t led_smoothstep(uint16_t elapsed, uint16_t dur) {
   uint32_t t;
   if (dur == 0U || elapsed >= dur) {
@@ -504,10 +505,12 @@ static uint8_t led_smoothstep(uint16_t elapsed, uint16_t dur) {
   return (uint8_t)((t * t * (765U - 2U * t)) / 65025U);
 }
 
+/** @brief Led lerp u8. */
 static uint8_t led_lerp_u8(uint8_t a, uint8_t b, uint8_t t) {
   return (uint8_t)((int)a + (((int)b - (int)a) * (int)t) / 255);
 }
 
+/** @brief Led scale u8. */
 static uint8_t led_scale_u8(uint8_t c, uint8_t gain) {
   return (uint8_t)(((uint16_t)c * gain) / 255U);
 }
@@ -1223,6 +1226,7 @@ void led_enhanced_castling_clear(void);
  */
 static uint8_t s_board_show;
 
+/** @brief Led show begin. */
 static void led_show_begin(void) {
   if (s_board_show < 255) {
     s_board_show++;
@@ -1231,6 +1235,7 @@ static void led_show_begin(void) {
   led_required_step_guide_yield();
 }
 
+/** @brief Led show end. */
 static void led_show_end(void) {
   if (s_board_show > 0) {
     s_board_show--;
@@ -2382,6 +2387,7 @@ static void led_blend_add(uint16_t acc[64][3], float row, float col, float red,
   }
 }
 
+/** @brief Led blend flush. */
 static void led_blend_flush(uint16_t acc[64][3]) {
   led_frame_begin();
   led_clear_board_only();
@@ -2734,6 +2740,7 @@ static float endgame_ring(float dist, float radius) {
   return expf(-(d * d) / 1.8f);
 }
 
+/** @brief Endgame amp. */
 static float endgame_amp(float radius) {
   if (radius < 0.f || radius > 16.f) {
     return 0.f;
@@ -2912,7 +2919,7 @@ void led_stop_endgame_animation(void) {
   ESP_LOGI(TAG, "🛑 Stopping endless endgame animation...");
   endgame_animation_active = false;
 
-  // Zastavit endgame wave animaci
+  // Stop the endgame wave animation
   endgame_wave.active = false;
   endgame_wave.initialized = false;
   endgame_wave.radius = 0;
@@ -3038,10 +3045,12 @@ void led_set_lamp_hold(bool hold) {
 
 bool led_lamp_board_held(void) { return s_lamp_hold; }
 
+/** @brief Led game pixels blocked. */
 static bool led_game_pixels_blocked(void) {
   return s_lamp_hold || led_gesture_anim_busy();
 }
 
+/** @brief Led tgt lock. */
 static bool led_tgt_lock(void) {
   if (led_unified_mutex == NULL) {
     return true;
@@ -3050,12 +3059,14 @@ static bool led_tgt_lock(void) {
          pdTRUE;
 }
 
+/** @brief Led tgt unlock. */
 static void led_tgt_unlock(void) {
   if (led_unified_mutex != NULL) {
     xSemaphoreGive(led_unified_mutex);
   }
 }
 
+/** @brief Led target kick. */
 static void led_target_kick(void) {
   if (led_task_handle != NULL &&
       xTaskGetCurrentTaskHandle() != led_task_handle) {
@@ -3238,6 +3249,7 @@ static void led_tgt_store(led_tgt_t *t, uint8_t r, uint8_t g, uint8_t b,
 
 uint32_t led_board_picture_gen(void) { return s_pic_gen; }
 
+/** @brief Led pic note if idle. */
 static void led_pic_note_if_idle(void) {
   if (!s_picture_open && s_frame_changed) {
     s_pic_gen++;
@@ -3624,6 +3636,7 @@ static const char *get_ansi_color_from_rgb(uint8_t r, uint8_t g, uint8_t b) {
   return "\033[0m";    // Default (reset)
 }
 
+/** @brief Led smoothstep u8. */
 static uint8_t led_smoothstep_u8(uint8_t x) {
   uint32_t v = (uint32_t)x;
   uint32_t s = (v * v * (765U - 2U * v)) / (255U * 255U);
@@ -3708,6 +3721,7 @@ static void led_process_button_blink_timers(void) {
   }
 }
 
+/** @brief Led logical color. */
 static uint32_t led_logical_color(int index) {
   if (led_changed_flags[index]) {
     return led_pending_changes[index];
@@ -3771,6 +3785,7 @@ static void led_decode_output(uint32_t color, uint8_t *red, uint8_t *green,
   led_move_neutral_white(red, green, blue, white);
 }
 
+/** @brief Led frame begin. */
 static void led_frame_begin(void) {
   portENTER_CRITICAL(&s_led_compose_mux);
   if (s_led_compose < 255) {
@@ -3779,6 +3794,7 @@ static void led_frame_begin(void) {
   portEXIT_CRITICAL(&s_led_compose_mux);
 }
 
+/** @brief Led frame end. */
 static void led_frame_end(void) {
   portENTER_CRITICAL(&s_led_compose_mux);
   if (s_led_compose > 0) {
@@ -3787,6 +3803,7 @@ static void led_frame_end(void) {
   portEXIT_CRITICAL(&s_led_compose_mux);
 }
 
+/** @brief Led release held picture. */
 static void led_release_held_picture(bool force) {
   TickType_t now = xTaskGetTickCount();
   portENTER_CRITICAL(&s_led_compose_mux);
@@ -3798,6 +3815,7 @@ static void led_release_held_picture(bool force) {
   portEXIT_CRITICAL(&s_led_compose_mux);
 }
 
+/** @brief Led frame busy. */
 static bool led_frame_busy(void) {
   portENTER_CRITICAL(&s_led_compose_mux);
   bool busy = s_led_compose > 0;
@@ -3980,6 +3998,7 @@ void led_takeback_clear(void) {
   s_tb_n = 0;
 }
 
+/** @brief Led takeback gain. */
 static uint8_t led_takeback_gain(uint32_t now) {
   uint32_t elapsed = (uint32_t)(now - s_tb_t0);
   uint32_t period;
@@ -4001,6 +4020,7 @@ static uint8_t led_takeback_gain(uint32_t now) {
   return k_breathe_gain[(s_tb_phase / 256U) & 15U];
 }
 
+/** @brief Led takeback has. */
 static bool led_takeback_has(uint8_t led) {
   uint8_t i;
   for (i = 0; i < s_tb_n; i++) {
@@ -4072,6 +4092,7 @@ void led_resign_ring_stop(void) {
 
 bool led_resign_ring_busy(void) { return s_ring_on; }
 
+/** @brief Led ring slot. */
 static int led_ring_slot(uint8_t led) {
   uint8_t i;
   for (i = 0; i < s_ring_n; i++) {
@@ -4197,6 +4218,7 @@ static void led_render_one(const led_tgt_t *t, uint16_t now16, uint8_t gain,
   }
 }
 
+/** @brief Led visual busy. */
 static bool led_visual_busy(void) {
   uint8_t i;
   for (i = 0; i < LED_BOARD_N; i++) {
@@ -4207,6 +4229,7 @@ static bool led_visual_busy(void) {
   return false;
 }
 
+/** @brief Led render targets. */
 static void led_render_targets(void) {
   uint8_t rgb[LED_BOARD_N][3];
   uint8_t dirty[LED_BOARD_N];
@@ -4308,6 +4331,7 @@ static void led_render_targets(void) {
   s_force_hw = 0U;
 }
 
+/** @brief Led privileged batch commit. */
 static void led_privileged_batch_commit(void) {
   led_release_held_picture(false);
   led_render_targets();
@@ -4340,7 +4364,7 @@ static void led_set_pixel_with_duration(uint8_t led_index, uint8_t r, uint8_t g,
         led_durations[led_index].original_color = led_states[led_index];
       }
 
-      // Nastavit duration tracking
+      // Start duration tracking
       led_durations[led_index].led_index = led_index;
       led_durations[led_index].duration_color = new_color;
       led_durations[led_index].start_time = current_time;
@@ -4666,6 +4690,7 @@ static uint32_t s_boot_t0;
 static bool s_boot_timed;
 static bool s_boot_faded;
 
+/** @brief Boot center dist. */
 static uint8_t boot_center_dist(uint8_t row, uint8_t col) {
   int dr = (int)row * 2 - 7;
   int dc = (int)col * 2 - 7;
@@ -4678,6 +4703,7 @@ static uint8_t boot_center_dist(uint8_t row, uint8_t col) {
   return (uint8_t)(dr > dc ? dr : dc);
 }
 
+/** @brief Boot scale. */
 static uint8_t boot_scale(uint8_t channel, uint8_t amount, uint8_t gain) {
   return (uint8_t)(((uint32_t)channel * amount * gain) / (255u * 255u));
 }

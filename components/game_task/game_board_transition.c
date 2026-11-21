@@ -1,6 +1,8 @@
 /**
  * @file game_board_transition.c
  * @brief Bridge board machine output to position_t and post-move side effects.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Bridge board machine output to position_t and post-move side effects.
  */
 
 #include "game_board_transition.h"
@@ -83,6 +85,7 @@ game_board_move_class_t game_board_classify_move(const chess_move_t *move) {
   return GAME_BOARD_MOVE_QUIET;
 }
 
+/** @brief Helper `pos_move_to_chess`. @note Called from `game_task`. */
 static void pos_move_to_chess(const position_move_t *pm, chess_move_t *out) {
   out->from_row = pm->from / 8u;
   out->from_col = pm->from % 8u;
@@ -111,6 +114,7 @@ bool game_board_apply_machine_move(const board_machine_out_t *out,
   return true;
 }
 
+/** @brief Helper `char_to_promo`. @note Called from `game_task`. */
 static position_promo_t char_to_promo(char c) {
   switch (c) {
   case 'r':

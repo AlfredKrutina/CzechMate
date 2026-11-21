@@ -1,6 +1,8 @@
 /**
  * @file game_castling.c
  * @brief Castling detection, rook guidance, legacy animation, LED refresh.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Castling detection, rook guidance, legacy animation, LED refresh.
  */
 
 #include "game_task.h"

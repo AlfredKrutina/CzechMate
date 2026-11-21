@@ -1,6 +1,7 @@
 /**
  * @file transport_policy.h
  * @brief V2 connection session policy: BLE primary realtime, WiFi bulk/failover.
+ * @details Decides which link (UART, BLE, HTTP) may carry a command class. No sockets and no NimBLE calls; the caller applies the result.
  *
  * Central place for decisions that used to be spread across ble_task and
  * web_server_task. Keeps the matrix/game tasks free of network I/O.

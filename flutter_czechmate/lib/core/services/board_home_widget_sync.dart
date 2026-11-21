@@ -3,11 +3,18 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
 
-/// Home widget (iOS / Android) — data via `home_widget`; see native `ChessBoardHomeWidget` / `ChessBoardHomeWidgetProvider`.
+/// Writes the home-screen widget snapshot on iOS and Android.
+///
+/// Uses the `home_widget` plugin. Native counterparts are
+/// `ChessBoardHomeWidget` and `ChessBoardHomeWidgetProvider`. Web and
+/// desktop calls return without writing. Identical payloads are dropped for
+/// 1200 ms, and that window starts before the plugin write finishes.
 class BoardHomeWidgetSync {
+  /// Creates a syncer. Call [ensureInitialized] before the first write, or
+  /// let [syncPayload] do it.
   BoardHomeWidgetSync();
 
-  /// Must match App Group on iOS + entitlements on Runner and ChessLiveActivityExtension.
+  /// iOS App Group id. Must match the Runner and widget-extension entitlements.
   static const appGroupId = 'group.com.example.flutterCzechmate.widget';
 
   static const _androidProvider =
@@ -19,6 +26,10 @@ class BoardHomeWidgetSync {
   DateTime? _lastPush;
   String? _lastSig;
 
+  /// Sets the iOS App Group once. No-op on web, desktop, and after success.
+  ///
+  /// A failed `setAppGroupId` leaves the service uninitialized so a later
+  /// call can retry. Two overlapping calls can both pass the guard.
   Future<void> ensureInitialized() async {
     if (kIsWeb || !(Platform.isIOS || Platform.isAndroid)) return;
     if (_initialized) return;
@@ -28,7 +39,16 @@ class BoardHomeWidgetSync {
     _initialized = true;
   }
 
-  /// Same dictionary as [LiveActivityService.extensionPayload].
+  /// Writes [payload] into the widget and asks the OS to redraw it.
+  ///
+  /// The map matches `LiveActivityService.extensionPayload`. `phase` selects
+  /// which keys are stored: `clock` writes times and flags, `no_timer` clears
+  /// the clocks but keeps move count and pause, and any other phase clears
+  /// the clock keys. Null values are left unset because the plugin would
+  /// forward them as `NSNull` and UserDefaults can abort. A numeric field
+  /// that is not a [num] throws, and keys already written in that call stay
+  /// written. The 1200 ms duplicate filter is recorded before the awaits, so
+  /// a failed write still suppresses an immediate retry of the same map.
   Future<void> syncPayload(Map<String, dynamic> payload) async {
     if (kIsWeb || !(Platform.isIOS || Platform.isAndroid)) return;
     await ensureInitialized();

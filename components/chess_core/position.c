@@ -1,6 +1,8 @@
 /**
  * @file position.c
  * @brief Reset, apply, undo, and status. Check trials use a static copy.
+ *
+ * @details Apply, undo, and status. Check trials copy into `s_core_apply` and write back only on success. Do not pass `s_core_apply` itself as `p`: a failed in-check test would already have mutated the only copy. Repetition replay reuses `s_core_trial`.
  */
 
 #include "position_internal.h"
@@ -50,18 +52,22 @@ void position_reset(position_t *p) {
   }
 }
 
+/** @brief Return true when row and column are inside 0..7. @note File-local. Do not call reentrantly; see `position.h`. */
 static int on_board(int row, int col) {
   return row >= 0 && row < 8 && col >= 0 && col < 8;
 }
 
+/** @brief Return true for a white piece byte. @note File-local. Do not call reentrantly; see `position.h`. */
 static int white_piece(uint8_t piece) {
   return piece >= POS_WHITE_PAWN && piece <= POS_WHITE_KING;
 }
 
+/** @brief Return true for a black piece byte. @note File-local. Do not call reentrantly; see `position.h`. */
 static int black_piece(uint8_t piece) {
   return piece >= POS_BLACK_PAWN && piece <= POS_BLACK_KING;
 }
 
+/** @brief Return true when the piece belongs to the side to move. @note File-local. Do not call reentrantly; see `position.h`. */
 static int same_side(uint8_t piece, uint8_t side) {
   if (side == 0) {
     return white_piece(piece);
@@ -69,6 +75,7 @@ static int same_side(uint8_t piece, uint8_t side) {
   return black_piece(piece);
 }
 
+/** @brief Map a promotion choice onto the concrete white or black piece. @note File-local. Do not call reentrantly; see `position.h`. */
 static uint8_t promo_piece(uint8_t pawn, position_promo_t promo) {
   int white = pawn == POS_WHITE_PAWN;
   switch (promo) {
@@ -85,6 +92,7 @@ static uint8_t promo_piece(uint8_t pawn, position_promo_t promo) {
   }
 }
 
+/** @brief Append one history record. At 200 plies the oldest record is dropped. @note File-local. Do not call reentrantly; see `position.h`. */
 static void push_hist(position_t *p, position_move_t mv, uint8_t captured) {
   position_hist_t *h;
 
@@ -103,6 +111,7 @@ static void push_hist(position_t *p, position_move_t mv, uint8_t captured) {
   h->fullmove_before = p->fullmove;
 }
 
+/** @brief Clear the castling right that belongs to this corner. @note File-local. Do not call reentrantly; see `position.h`. */
 static void clear_right_on_square(position_t *p, int row, int col) {
   if (row == 0 && col == 0) {
     p->castling &= (uint8_t)~POS_CASTLE_WQ;
@@ -115,6 +124,7 @@ static void clear_right_on_square(position_t *p, int row, int col) {
   }
 }
 
+/** @brief Flip the side to move. After Black, increment the fullmove number. @note File-local. Do not call reentrantly; see `position.h`. */
 static void switch_side(position_t *p) {
   if (p->side == 1) {
     if (p->fullmove < 65535) {
@@ -124,6 +134,7 @@ static void switch_side(position_t *p) {
   p->side ^= 1u;
 }
 
+/** @brief Move the king and rook when the path and rights allow it. @note File-local. Do not call reentrantly; see `position.h`. */
 static int try_castle(position_t *p, int fr, int fc, int tr, int tc) {
   int white = p->side == 0;
   int home = white ? 0 : 7;
@@ -181,6 +192,7 @@ static int try_castle(position_t *p, int fr, int fc, int tr, int tc) {
   return 1;
 }
 
+/** @brief Return true when a sliding piece can travel to the target. @note File-local. Do not call reentrantly; see `position.h`. */
 static int slider_ok(const position_t *p, int fr, int fc, int tr, int tc, int bishop,
                      int rook) {
   int dr = tr - fr;
@@ -219,6 +231,7 @@ static int slider_ok(const position_t *p, int fr, int fc, int tr, int tc, int bi
   return 1;
 }
 
+/** @brief Apply a move in place. A last-rank pawn with no piece stays a pawn and does not switch side. @note File-local. Do not call reentrantly; see `position.h`. */
 static int apply_on(position_t *p, position_move_t mv) {
   int fr;
   int fc;
@@ -456,6 +469,7 @@ bool position_undo(position_t *p) {
   return true;
 }
 
+/** @brief Return true when neither side has enough material to mate. @note File-local. Do not call reentrantly; see `position.h`. */
 static int insufficient(const position_t *p) {
   int white_pieces = 0;
   int black_pieces = 0;
@@ -514,8 +528,9 @@ static int insufficient(const position_t *p) {
   if (white_pieces == 0 && black_pieces == 0) {
     return 1;
   }
-  if ((white_pieces == 1 && black_pieces == 0) ||
-      (white_pieces == 0 && black_pieces == 1)) {
+  /* Minor only. Queen, rook, and pawn also increment the piece count. */
+  if ((white_pieces == 1 && black_pieces == 0 && white_minors == 1) ||
+      (white_pieces == 0 && black_pieces == 1 && black_minors == 1)) {
     return 1;
   }
   if (white_pieces == 1 && black_pieces == 1 && white_bishop && black_bishop &&
@@ -525,13 +540,16 @@ static int insufficient(const position_t *p) {
   if (white_pieces == 1 && black_pieces == 1 && white_knight && black_knight) {
     return 1;
   }
-  if ((white_pieces == 2 && black_pieces == 0 && white_minors == 2 && white_knight) ||
-      (white_pieces == 0 && black_pieces == 2 && black_minors == 2 && black_knight)) {
+  if ((white_pieces == 2 && black_pieces == 0 && white_minors == 2 &&
+       white_knight && !white_bishop) ||
+      (white_pieces == 0 && black_pieces == 2 && black_minors == 2 &&
+       black_knight && !black_bishop)) {
     return 1;
   }
   return 0;
 }
 
+/** @brief Hash pieces, side, castling, and the en-passant square. @note File-local. Do not call reentrantly; see `position.h`. */
 static uint32_t pos_hash(const position_t *p) {
   uint32_t hash = 0;
   int row;
@@ -554,6 +572,7 @@ static uint32_t pos_hash(const position_t *p) {
   return hash;
 }
 
+/** @brief Count the current position inside the retained history. Uses s_core_trial. @note File-local. Do not call reentrantly; see `position.h`. */
 static int repeated(const position_t *p) {
   position_t *replay = position_core_trial();
   uint32_t target;

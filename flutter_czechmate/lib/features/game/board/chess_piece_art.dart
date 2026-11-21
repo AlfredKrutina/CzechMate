@@ -34,6 +34,9 @@ String? piecePngAssetPath(String fenGlyph) {
   }
 }
 
+/// Pieces is white from FEN.
+///
+/// Takes [fenGlyph]. Returns `bool`. Returns immediately when `fenGlyph.isEmpty`.
 bool pieceIsWhiteFromFen(String fenGlyph) {
   if (fenGlyph.isEmpty) return true;
   final u = fenGlyph.codeUnitAt(0);
@@ -86,6 +89,11 @@ const double kPieceFrameFraction = 0.9;
 
 /// Parity with iOS `ChessPieceArtView`: PNG Staunton art on a transparent tile.
 class ChessPieceArt extends StatelessWidget {
+  /// Creates a `ChessPieceArt`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key], [fenGlyph],
+  /// [squareSide], [algebraic].
   const ChessPieceArt({
     super.key,
     required this.fenGlyph,
@@ -93,10 +101,22 @@ class ChessPieceArt extends StatelessWidget {
     required this.algebraic,
   });
 
+  /// The FEN glyph.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String fenGlyph;
+  /// The square side.
+  ///
+  /// Final field. The value is fixed after initialization. Type `double`.
   final double squareSide;
+  /// The algebraic.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String algebraic;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final path = piecePngAssetPath(fenGlyph);

@@ -12,25 +12,50 @@ import 'ai_coach_gateway.dart';
 import 'ai_coach_prompt.dart';
 import '../../core/localization/locale_bridge.dart';
 import '../../core/services/prefs_repository.dart';
-import '../../l10n/app_localizations.dart';
 import '../../core/utils/fen_from_board.dart';
 import '../../core/utils/user_facing_error_message.dart';
 import '../connection/board_session_notifier.dart';
 import 'coach_manager.dart';
 
+/// Coach chat message.
+///
+/// Public operations include `CoachChatMessage`.
 class CoachChatMessage {
+  /// Creates a `CoachChatMessage`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [text], [isUser],
+  /// [isError].
   const CoachChatMessage({
     required this.text,
     required this.isUser,
     this.isError = false,
   });
 
+  /// The text.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String text;
+  /// The is user.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool isUser;
+  /// The is error.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool isError;
 }
 
+/// State value for the coach chat state.
+///
+/// Public operations include `CoachChatState`, `copyWith`.
 class CoachChatState {
+  /// Creates a `CoachChatState`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [messages],
+  /// [busy], [lastSuccessProvider], [hideSetupBanner], [liveContext],
+  /// [lockLiveContext], and 1 more arguments.
   const CoachChatState({
     this.messages = const [],
     this.busy = false,
@@ -41,14 +66,44 @@ class CoachChatState {
     this.cloudLabel,
   });
 
+  /// The messages.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `List<CoachChatMessage>`.
   final List<CoachChatMessage> messages;
+  /// The busy.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool busy;
+  /// The last success provider.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `CoachAiProviderId?`. Riverpod provider. Override it on a `ProviderScope` when
+  /// `main` or a test must inject a value.
   final CoachAiProviderId? lastSuccessProvider;
+  /// The hide setup banner.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool hideSetupBanner;
+  /// The live context.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `AiCoachLiveContext?`.
   final AiCoachLiveContext? liveContext;
+  /// The lock live context.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool lockLiveContext;
+  /// The cloud label.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String?`.
   final String? cloudLabel;
 
+  /// Returns a copy with the given fields replaced.
+  ///
+  /// Takes [messages], [busy], [lastSuccessProvider], [hideSetupBanner],
+  /// [clearLastSuccessProvider], [liveContext], and 3 more arguments. Returns
+  /// `CoachChatState`.
   CoachChatState copyWith({
     List<CoachChatMessage>? messages,
     bool? busy,
@@ -74,7 +129,18 @@ class CoachChatState {
   }
 }
 
+/// Riverpod notifier for the coach chat.
+///
+/// Extends `StateNotifier<CoachChatState>`. Public operations include
+/// `CoachChatNotifier`, `adoptLiveContext`, `unlockLiveContext`,
+/// `refreshLiveContext`, `dismissSetupBanner`, `submit`.
+/// Assigning `state` notifies listeners. The notifier is disposed with its
+/// provider.
 class CoachChatNotifier extends StateNotifier<CoachChatState> {
+  /// Creates a `CoachChatNotifier`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [CoachChatState].
   CoachChatNotifier(this._ref) : super(const CoachChatState());
 
   final Ref _ref;
@@ -90,11 +156,18 @@ class CoachChatNotifier extends StateNotifier<CoachChatState> {
     refreshLiveContext();
   }
 
+  /// Unlocks live context.
+  ///
+  /// Synchronous. Checks `mounted` before touching the element across an async gap.
+  /// Publishes a new state value to listeners. Returns immediately when `!mounted`.
   void unlockLiveContext() {
     if (!mounted) return;
     state = state.copyWith(lockLiveContext: false);
   }
 
+  /// Refreshes live context.
+  ///
+  /// Returns `AiCoachLiveContext`. Publishes a new state value to listeners.
   AiCoachLiveContext refreshLiveContext() {
     if (state.lockLiveContext && state.liveContext != null) {
       return state.liveContext!;
@@ -111,6 +184,9 @@ class CoachChatNotifier extends StateNotifier<CoachChatState> {
     return refreshLiveContext();
   }
 
+  /// Dismisses setup banner.
+  ///
+  /// Synchronous. Publishes a new state value to listeners.
   void dismissSetupBanner() {
     state = state.copyWith(hideSetupBanner: true);
   }
@@ -140,20 +216,22 @@ class CoachChatNotifier extends StateNotifier<CoachChatState> {
   String _localFallback(int level) {
     switch (level) {
       case 1:
-        return 'Try to castle early for king safety and develop pieces toward the center. '
-            'In Settings → Coach & AI, add providers to the priority list and API keys for cloud coaching.';
+        return 'Zkus brzy rošádu, ať je král v bezpečí, a vyvíjej figury do středu.';
       case 2:
-        return 'Look for tactical themes — forks, pins, skewers. '
-            'Configure providers under Settings → Coach & AI for analysis of this exact position.';
+        return 'Hledej taktické motivy — vidličky, vazy a špejly.';
       case 3:
-        return 'Focus on weak squares and pawn structure. '
-            'Add cloud providers under Settings → Coach & AI for deeper analysis.';
+        return 'Sleduj slabá pole a pěšcovou strukturu.';
       default:
-        return 'Try to calculate lines three moves ahead. '
-            'Use Settings → Coach & AI to set provider priority (OpenAI, Google, Groq, xAI, Ollama).';
+        return 'Zkus počítat varianty aspoň tři tahy dopředu.';
     }
   }
 
+  /// Submits.
+  ///
+  /// Takes [rawQuestion]. Returns `Future<void>`. Asynchronous. Some failures are
+  /// caught inside the method; others propagate to the caller. Dependencies are
+  /// read when this body runs and are not subscribed for rebuilds. Publishes a new
+  /// state value to listeners. Returns immediately when `q.isEmpty`.
   Future<void> submit(String rawQuestion) async {
     final q = rawQuestion.trim();
     if (q.isEmpty) return;
@@ -231,25 +309,22 @@ class CoachChatNotifier extends StateNotifier<CoachChatState> {
     }
   }
 
-  String providerChipLabel(PrefsRepository prefs, AppLocalizations l10n) {
-    final label = state.cloudLabel;
-    if (label != null && label.isNotEmpty) return label;
-    if (prefs.coachAiPriority.isEmpty) return l10n.coachOfflineLabel;
-    if (state.lastSuccessProvider != null) {
-      return state.lastSuccessProvider!.shortLabel;
-    }
-    return prefs.coachAiPriority.map((e) => e.shortLabel).join(' → ');
-  }
-
+  /// True while a chosen provider still has no API key (or Ollama URL).
+  ///
+  /// Hidden after [dismissSetupBanner], and false when the chain is empty
+  /// (offline tips) or any selected provider is already configured.
   bool shouldShowSetupBanner(PrefsRepository prefs) {
     if (state.hideSetupBanner) return false;
     if (prefs.coachAiPriority.isEmpty) return false;
     return !CoachAiCompletionService.anyProviderConfigured(prefs);
   }
-
-  static String setupBannerText(AppLocalizations l10n) => l10n.coachSetupBannerBody;
 }
 
+/// The coach chat provider.
+///
+/// Final field. The value is fixed after initialization. State notifier provider of
+/// `CoachChatNotifier` exposing `CoachChatState`. Created once per container and
+/// disposed with it.
 final coachChatProvider =
     StateNotifierProvider<CoachChatNotifier, CoachChatState>((ref) {
   return CoachChatNotifier(ref);

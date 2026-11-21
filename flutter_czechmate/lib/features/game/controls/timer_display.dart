@@ -6,7 +6,14 @@ import '../../../core/models/board_timer_state.dart';
 import '../../connection/board_session_notifier.dart';
 import '../state/game_ui_notifier.dart';
 
+/// Timer display.
+///
+/// Extends `ConsumerWidget`. Public operations include `TimerDisplay`, `build`.
+/// Flutter rebuilds it when the configuration or a watched provider changes.
 class TimerDisplay extends ConsumerWidget {
+  /// Creates a `TimerDisplay`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const TimerDisplay({super.key});
 
   static String _fmtMs(int ms) {
@@ -16,6 +23,10 @@ class TimerDisplay extends ConsumerWidget {
     return '$m:$r';
   }
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ui = ref.watch(gameUiNotifierProvider);

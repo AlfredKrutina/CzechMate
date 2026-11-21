@@ -2090,6 +2090,42 @@ abstract class AppLocalizations {
   /// **'Board scan failed or timed out.'**
   String get boardWifiProvisionSurveyFailed;
 
+  /// No description provided for @boardWifiSurveyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No Wi‑Fi networks found around the board.'**
+  String get boardWifiSurveyEmpty;
+
+  /// No description provided for @cmdAckBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The board is busy'**
+  String get cmdAckBusy;
+
+  /// No description provided for @cmdAckBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The command is blocked by the board lock'**
+  String get cmdAckBlocked;
+
+  /// No description provided for @cmdAckInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid move or parameter'**
+  String get cmdAckInvalid;
+
+  /// No description provided for @cmdAckNeedsEncryption.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing is missing (encrypted link)'**
+  String get cmdAckNeedsEncryption;
+
+  /// No description provided for @cmdAckStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Stale session, renewing the connection…'**
+  String get cmdAckStale;
+
   /// No description provided for @boardWifiProvisionDoneSnack.
   ///
   /// In en, this message translates to:
@@ -4622,6 +4658,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bluetooth connection failed. Turn Bluetooth on, stay near the board, and try again.'**
   String get userFacingErrBle;
+
+  /// No description provided for @userFacingErrBlePairingRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This action needs Bluetooth pairing. Accept the pairing prompt for the board and try again.'**
+  String get userFacingErrBlePairingRequired;
+
+  /// No description provided for @userFacingErrBleCommandRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The board rejected the Bluetooth command. Stay close and try again.'**
+  String get userFacingErrBleCommandRejected;
 
   /// No description provided for @userFacingErrNetworkReach.
   ///
@@ -7423,6 +7471,12 @@ abstract class AppLocalizations {
   /// **'Short on-device tips only (no cloud)'**
   String get settingsCoachSubtitleOfflineTips;
 
+  /// No description provided for @quickPairSwitchBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair / Switch board'**
+  String get quickPairSwitchBoard;
+
   /// No description provided for @gameResign.
   ///
   /// In en, this message translates to:
@@ -8313,6 +8367,210 @@ abstract class AppLocalizations {
   /// **'KiB'**
   String get settingsLinkDiagUnitKib;
 
+  /// No description provided for @shareStudioSectionStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Card style'**
+  String get shareStudioSectionStyle;
+
+  /// No description provided for @shareStudioStyleGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark glass'**
+  String get shareStudioStyleGlass;
+
+  /// No description provided for @shareStudioStyleWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Wooden tournament'**
+  String get shareStudioStyleWood;
+
+  /// No description provided for @shareStudioStyleMinimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Light minimal'**
+  String get shareStudioStyleMinimal;
+
+  /// No description provided for @shareStudioSectionAspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Aspect'**
+  String get shareStudioSectionAspect;
+
+  /// No description provided for @shareStudioAspectSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square 1:1'**
+  String get shareStudioAspectSquare;
+
+  /// No description provided for @shareStudioAspectPortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait 4:5'**
+  String get shareStudioAspectPortrait;
+
+  /// No description provided for @shareStudioAspectStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Tall 9:16'**
+  String get shareStudioAspectStory;
+
+  /// No description provided for @shareStudioSectionBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Board'**
+  String get shareStudioSectionBoard;
+
+  /// No description provided for @shareStudioBoardWood.
+  ///
+  /// In en, this message translates to:
+  /// **'Wood'**
+  String get shareStudioBoardWood;
+
+  /// No description provided for @shareStudioBoardSlate.
+  ///
+  /// In en, this message translates to:
+  /// **'Slate'**
+  String get shareStudioBoardSlate;
+
+  /// No description provided for @shareStudioSectionSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom'**
+  String get shareStudioSectionSide;
+
+  /// No description provided for @shareStudioWhiteBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get shareStudioWhiteBottom;
+
+  /// No description provided for @shareStudioBlackBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get shareStudioBlackBottom;
+
+  /// No description provided for @shareStudioSectionTempo.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get shareStudioSectionTempo;
+
+  /// No description provided for @shareStudioTempoHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'0.5×'**
+  String get shareStudioTempoHalf;
+
+  /// No description provided for @shareStudioTempoNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'1×'**
+  String get shareStudioTempoNormal;
+
+  /// No description provided for @shareStudioTempoFast.
+  ///
+  /// In en, this message translates to:
+  /// **'2×'**
+  String get shareStudioTempoFast;
+
+  /// No description provided for @shareStudioShareGif.
+  ///
+  /// In en, this message translates to:
+  /// **'Share animation'**
+  String get shareStudioShareGif;
+
+  /// No description provided for @shareStudioSharePgn.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PGN'**
+  String get shareStudioSharePgn;
+
+  /// No description provided for @shareStudioCopyPgn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy PGN'**
+  String get shareStudioCopyPgn;
+
+  /// No description provided for @shareStudioCopyFen.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy FEN'**
+  String get shareStudioCopyFen;
+
+  /// No description provided for @shareStudioCopiedPgn.
+  ///
+  /// In en, this message translates to:
+  /// **'PGN copied to the clipboard.'**
+  String get shareStudioCopiedPgn;
+
+  /// No description provided for @shareStudioCopiedFen.
+  ///
+  /// In en, this message translates to:
+  /// **'FEN copied to the clipboard.'**
+  String get shareStudioCopiedFen;
+
+  /// No description provided for @shareStudioGifWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Building animation {done}/{total}'**
+  String shareStudioGifWorking(int done, int total);
+
+  /// No description provided for @shareStudioGifFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not build the animation.'**
+  String get shareStudioGifFailed;
+
+  /// No description provided for @shareStudioNoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'This game has no moves to export.'**
+  String get shareStudioNoMoves;
+
+  /// No description provided for @shareStudioMoveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} moves'**
+  String shareStudioMoveCount(int n);
+
+  /// No description provided for @shareStudioOpeningUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Game'**
+  String get shareStudioOpeningUnknown;
+
+  /// No description provided for @endReasonTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get endReasonTimeout;
+
+  /// No description provided for @endReasonAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreement'**
+  String get endReasonAgreement;
+
+  /// No description provided for @endReasonRepetition.
+  ///
+  /// In en, this message translates to:
+  /// **'Repetition'**
+  String get endReasonRepetition;
+
+  /// No description provided for @endReasonFiftyMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Fifty-move rule'**
+  String get endReasonFiftyMove;
+
+  /// No description provided for @endReasonInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient material'**
+  String get endReasonInsufficient;
+
   /// No description provided for @navLearn.
   ///
   /// In en, this message translates to:
@@ -8943,6 +9201,12 @@ abstract class AppLocalizations {
   /// **'Put the piece back on its square'**
   String get pillErrorGeneric;
 
+  /// No description provided for @pillErrorAlignPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Align the pieces on the marked squares'**
+  String get pillErrorAlignPieces;
+
   /// No description provided for @piecePawn.
   ///
   /// In en, this message translates to:
@@ -9024,13 +9288,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideLegal.
   ///
   /// In en, this message translates to:
-  /// **'Legal moves'**
+  /// **'Moves'**
   String get guideLegal;
 
   /// No description provided for @guideFull.
   ///
   /// In en, this message translates to:
-  /// **'Full hints'**
+  /// **'Full'**
   String get guideFull;
 
   /// No description provided for @quickConnect.
@@ -9045,11 +9309,53 @@ abstract class AppLocalizations {
   /// **'Set up Wi‑Fi'**
   String get quickSetupWifi;
 
+  /// No description provided for @quickWifiChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get quickWifiChange;
+
+  /// No description provided for @quickWifiStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi‑Fi: {ssid} ({ip})'**
+  String quickWifiStatus(String ssid, String ip);
+
   /// No description provided for @quickLinkLive.
   ///
   /// In en, this message translates to:
   /// **'Connected'**
   String get quickLinkLive;
+
+  /// No description provided for @settingsIpFilterSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save IP filter'**
+  String get settingsIpFilterSave;
+
+  /// No description provided for @settingsHallRestDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement complete'**
+  String get settingsHallRestDoneTitle;
+
+  /// No description provided for @settingsHallRestDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The empty board has been measured. You can put the pieces back.'**
+  String get settingsHallRestDoneBody;
+
+  /// No description provided for @settingsCoachActiveProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Active provider'**
+  String get settingsCoachActiveProvider;
+
+  /// No description provided for @settingsCoachAddBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a backup provider'**
+  String get settingsCoachAddBackup;
 }
 
 class _AppLocalizationsDelegate

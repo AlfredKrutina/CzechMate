@@ -1,7 +1,11 @@
 /**
  * @file ota_update.c
- * OTA transports: HTTPS from the Internet (STA + CA bundle), HTTP from the LAN
- * (e.g. phone on AP 192.168.4.x hosts .bin — STA not needed), BLE `OB` stream.
+ * @brief OTA byte path for HTTPS, LAN HTTP, and the BLE OB stream.
+ * @details Worker tasks own the flash loop. The caller of a start function
+ * returns after the worker is created. The OTA semaphore stays held until the
+ * worker finishes or start fails. HTTPS from the Internet needs STA and the CA
+ * bundle. HTTP from the LAN (phone on AP 192.168.4.x hosts the .bin, STA not
+ * needed) and the BLE `OB` stream share the same inactive slot.
  *
  * State, journal and boot confirmation live in the `ota_guard` component; this file
  * only moves bytes into the inactive slot and reports phases to the guard:
@@ -33,6 +37,7 @@
 #include "esp_timer.h"
 
 #include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "shared_buffer_pool.h"
@@ -48,11 +53,13 @@ static const char *TAG = "ota_update";
 static int s_ota_led_last_pct = -1;
 static TickType_t s_ota_led_last_tick;
 
+/** @brief Ota ui led reset throttle. */
 static void ota_ui_led_reset_throttle(void) {
   s_ota_led_last_pct = -1;
   s_ota_led_last_tick = 0;
 }
 
+/** @brief Ota ui led pulse. */
 static void ota_ui_led_pulse(int percent) {
   TickType_t now = xTaskGetTickCount();
   bool pct_changed = (percent != s_ota_led_last_pct);
@@ -76,8 +83,10 @@ static char s_last_err[128];
 
 typedef enum {
   BLE_OTA_IDLE = 0,
+  BLE_OTA_BEGINNING, /**< esp_ota_begin is queued on the OTA worker */
   BLE_OTA_RX,
   BLE_OTA_SUSPENDED, /**< Link lost; we hold the esp_ota handle, return to RX at the next chunk */
+  BLE_OTA_ABORTING,
   BLE_OTA_FINALIZED, /**< Image verified, boot slot switched, restart scheduled */
 } ble_ota_rx_state_t;
 
@@ -90,6 +99,10 @@ static uint16_t s_ble_ota_next_idx;
 static uint16_t s_ble_ota_chunk_total_expect;
 static bool s_ble_ota_have_chunk_meta;
 static bool s_ble_ota_crc;
+static bool s_ble_ota_sem_held;
+static bool s_ble_ota_write_inflight;
+static bool s_ble_ota_chunk_committed;
+static uint16_t s_ble_ota_committed_idx;
 
 static esp_timer_handle_t s_ble_ota_suspend_timer;
 
@@ -102,10 +115,12 @@ static esp_timer_handle_t s_ble_ota_suspend_timer;
 /** Max POST body `/api/system/ota` (JSON + long HTTPS URL). */
 #define OTA_HTTP_POST_BODY_CAP 4096
 
+/** @brief Ota set last err. */
 static void ota_set_last_err(const char *reason) {
   snprintf(s_last_err, sizeof(s_last_err), "%s", reason != NULL ? reason : "");
 }
 
+/** @brief Ble ota session reset. */
 static void ble_ota_session_reset(void) {
   s_ble_ota_rx = BLE_OTA_IDLE;
   s_ble_ota_part = NULL;
@@ -114,15 +129,23 @@ static void ble_ota_session_reset(void) {
   s_ble_ota_rcvd = 0;
   s_ble_ota_total = 0;
   s_ble_ota_crc = false;
+  s_ble_ota_write_inflight = false;
+  s_ble_ota_chunk_committed = false;
+  s_ble_ota_committed_idx = 0;
 }
 
+/** @brief Ble ota suspend timer cancel. */
 static void ble_ota_suspend_timer_cancel(void) {
   if (s_ble_ota_suspend_timer != NULL) {
     esp_timer_stop(s_ble_ota_suspend_timer);
   }
 }
 
+/** @brief Ble ota release session. */
 static void ble_ota_release_session(const char *reason, bool as_error) {
+  if (s_ble_ota_rx == BLE_OTA_IDLE && s_ble_ota_handle == 0 && !s_ble_ota_sem_held) {
+    return;
+  }
   ble_ota_suspend_timer_cancel();
   if (s_ble_ota_handle != 0) {
     esp_ota_abort(s_ble_ota_handle);
@@ -138,17 +161,15 @@ static void ble_ota_release_session(const char *reason, bool as_error) {
     ESP_LOGW(TAG, "BLE stream OTA aborted: %s", reason);
   }
   led_ota_restore_board_after_update_abort();
-  xSemaphoreGive(s_ota_sem);
-}
-
-static void ble_ota_suspend_timer_cb(void *arg) {
-  (void)arg;
-  if (s_ble_ota_rx == BLE_OTA_SUSPENDED) {
-    ESP_LOGW(TAG, "BLE OTA: suspend timeout (24h) — abort");
-    ble_ota_release_session("resume_timeout", false);
+  if (s_ble_ota_sem_held) {
+    s_ble_ota_sem_held = false;
+    xSemaphoreGive(s_ota_sem);
   }
 }
 
+static void ble_ota_suspend_timer_cb(void *arg);
+
+/** @brief Ble ota suspend timer arm. */
 static void ble_ota_suspend_timer_arm(void) {
   if (s_ble_ota_suspend_timer == NULL) {
     const esp_timer_create_args_t targs = {.callback = ble_ota_suspend_timer_cb,
@@ -162,6 +183,7 @@ static void ble_ota_suspend_timer_arm(void) {
   esp_timer_start_once(s_ble_ota_suspend_timer, BLE_OTA_SUSPEND_TIMEOUT_US);
 }
 
+/** @brief Ota ensure sem initialized. */
 static esp_err_t ota_ensure_sem_initialized(void) {
   if (s_ota_sem != NULL) {
     return ESP_OK;
@@ -174,8 +196,35 @@ static esp_err_t ota_ensure_sem_initialized(void) {
   return ESP_OK;
 }
 
+#define BLE_OTA_JOB_BEGIN 1
+#define BLE_OTA_JOB_WRITE 2
+#define BLE_OTA_JOB_ABORT 3
+
+static char s_abort_reason[48];
+static bool s_abort_as_error;
+static QueueHandle_t s_ble_ota_q;
+static TaskHandle_t s_ble_ota_task;
+static uint8_t s_ble_ota_job_buf[768];
+static size_t s_ble_ota_job_len;
+static uint16_t s_ble_ota_job_idx;
+static uint16_t s_ble_ota_job_total;
+
+static esp_err_t ble_ota_enqueue(uint8_t job);
+static bool ble_ota_on_worker(void);
+
+/** @brief Ble ota fail unlock. */
 static esp_err_t ble_ota_fail_unlock(const char *reason_tag) {
-  ble_ota_release_session(reason_tag, true);
+  snprintf(s_abort_reason, sizeof(s_abort_reason), "%s",
+           reason_tag != NULL ? reason_tag : "fail");
+  s_abort_as_error = true;
+  if (ble_ota_on_worker()) {
+    ble_ota_release_session(s_abort_reason, true);
+    return ESP_FAIL;
+  }
+  s_ble_ota_rx = BLE_OTA_ABORTING;
+  if (ble_ota_enqueue(BLE_OTA_JOB_ABORT) != ESP_OK) {
+    return ESP_FAIL;
+  }
   return ESP_FAIL;
 }
 
@@ -226,17 +275,30 @@ static bool ota_confirm_pending(void) {
   return st.rollback_active && !st.confirmed;
 }
 
+/** @brief Url is https. */
 static bool url_is_https(const char *url) {
   return url != NULL && strlen(url) >= 12 &&
          strncmp(url, "https://", 8) == 0;
 }
 
+/** @brief Url is http. */
 static bool url_is_http(const char *url) {
   return url != NULL && strlen(url) >= 10 &&
          strncmp(url, "http://", 7) == 0;
 }
 
-/** http:// is only a phone on the AP /24 or the STA interface's own /24. */
+/** RFC1918 after the literal IPv4 is parsed: 10/8, 172.16/12, 192.168/16. */
+static bool ipv4_octets_private_lan(unsigned a, unsigned b) {
+  if (a == 10U) {
+    return true;
+  }
+  if (a == 172U && b >= 16U && b <= 31U) {
+    return true;
+  }
+  return a == 192U && b == 168U;
+}
+
+/** http:// is a phone on the AP /24, the STA /24, or any parsed private LAN IP. */
 static bool ipv4_same_subnet(uint32_t host, uint32_t network, uint32_t mask) {
   if (mask == 0) {
     mask = esp_ip4addr_aton("255.255.255.0");
@@ -244,6 +306,7 @@ static bool ipv4_same_subnet(uint32_t host, uint32_t network, uint32_t mask) {
   return (host & mask) == (network & mask);
 }
 
+/** @brief Http url on local lan. */
 static bool http_url_on_local_lan(const char *url) {
   const char *p;
   char host[48];
@@ -271,6 +334,9 @@ static bool http_url_on_local_lan(const char *url) {
   if (strcmp(canon, host) != 0 || esp_netif_str_to_ip4(host, &want) != ESP_OK) {
     return false;
   }
+  if (ipv4_octets_private_lan(a, b)) {
+    return true;
+  }
 
   ap = esp_netif_get_handle_from_ifkey("WIFI_AP_DEF");
   if (ap != NULL && esp_netif_get_ip_info(ap, &info) == ESP_OK &&
@@ -291,6 +357,7 @@ static bool http_url_on_local_lan(const char *url) {
   return false;
 }
 
+/** @brief Ota worker fail. */
 static void ota_worker_fail(const char *reason) {
   ota_set_last_err(reason);
   ota_guard_error(reason);
@@ -299,6 +366,7 @@ static void ota_worker_fail(const char *reason) {
   xSemaphoreGive(s_ota_sem);
 }
 
+/** @brief Ota https worker task. */
 static void ota_https_worker_task(void *arg) {
   char *url = (char *)arg;
   esp_https_ota_handle_t https_ota_handle = NULL;
@@ -581,6 +649,7 @@ http_fail:
   vTaskDelete(NULL);
 }
 
+/** @brief Schedule ota. */
 static esp_err_t schedule_ota(const char *url) {
   if (ota_ensure_sem_initialized() != ESP_OK) {
     return ESP_FAIL;
@@ -599,7 +668,9 @@ static esp_err_t schedule_ota(const char *url) {
   } else if (!url_is_http(url) || !http_url_on_local_lan(url)) {
     if (url_is_http(url)) {
       ESP_LOGW(TAG,
-               "OTA http rejected: only 192.168.4.0/24 (AP) or the STA /24");
+               "OTA http rejected: need a private LAN IP "
+               "(10/8, 172.16/12, 192.168/16), AP 192.168.4.0/24, or the STA /24; "
+               "internet URLs require https://");
     }
     return ESP_ERR_INVALID_ARG;
   }
@@ -651,6 +722,7 @@ static void firmware_json_add_rollback_fields(cJSON *root) {
   }
 }
 
+/** @brief Firmware json add guard fields. */
 static void firmware_json_add_guard_fields(cJSON *root) {
   ota_guard_status_t st;
   ota_guard_get_status(&st);
@@ -662,6 +734,7 @@ static void firmware_json_add_guard_fields(cJSON *root) {
   cJSON_AddStringToObject(root, "running_slot", st.running_slot);
 }
 
+/** @brief Web get firmware. */
 static esp_err_t web_get_firmware(httpd_req_t *req) {
   const esp_app_desc_t *app = esp_app_get_description();
   if (app == NULL) {
@@ -731,6 +804,7 @@ static esp_err_t web_get_ota_status(httpd_req_t *req) {
   return ESP_OK;
 }
 
+/** @brief Web post ota. */
 static esp_err_t web_post_ota(httpd_req_t *req) {
   if (board_api_auth_admin_http_denied(req)) {
     return ESP_OK;
@@ -855,6 +929,156 @@ esp_err_t ota_update_register_http_handlers(httpd_handle_t hd) {
   return httpd_register_uri_handler(hd, &post_ota);
 }
 
+/** @brief Ble ota on worker. */
+static bool ble_ota_on_worker(void) {
+  return s_ble_ota_task != NULL && xTaskGetCurrentTaskHandle() == s_ble_ota_task;
+}
+
+/** @brief Ble ota worker begin. */
+static void ble_ota_worker_begin(void) {
+  const esp_partition_t *p = s_ble_ota_part;
+  esp_ota_handle_t handle = 0;
+  esp_err_t err = ESP_ERR_INVALID_STATE;
+  if (p != NULL && s_ble_ota_rx != BLE_OTA_ABORTING) {
+    /* Sector erase runs as chunks are written, not inside esp_ota_begin. */
+#if defined(OTA_WITH_SEQUENTIAL_WRITES)
+    err = esp_ota_begin(p, OTA_WITH_SEQUENTIAL_WRITES, &handle);
+#else
+    err = esp_ota_begin(p, OTA_SIZE_UNKNOWN, &handle);
+#endif
+  }
+  if (s_ble_ota_rx == BLE_OTA_ABORTING) {
+    if (err == ESP_OK) {
+      s_ble_ota_handle = handle;
+    }
+    ble_ota_release_session(s_abort_reason[0] != '\0' ? s_abort_reason : "abort",
+                            s_abort_as_error);
+    return;
+  }
+  if (err != ESP_OK) {
+    s_ble_ota_handle = 0;
+    ble_ota_release_session(ota_guard_reason_from_err(err), true);
+    return;
+  }
+  s_ble_ota_handle = handle;
+  s_ble_ota_rx = BLE_OTA_RX;
+  ota_guard_begin("ble", p);
+  ota_ui_led_reset_throttle();
+  led_ota_progress_ui(0);
+  ESP_LOGI(TAG, "BLE OTA worker begin size=%u label=%s", (unsigned)s_ble_ota_total,
+           p->label);
+}
+
+/** @brief Ble ota worker write. */
+static void ble_ota_worker_write(void) {
+  uint16_t idx = s_ble_ota_job_idx;
+  uint16_t chunk_total = s_ble_ota_job_total;
+  size_t payload_len = s_ble_ota_job_len;
+  if (s_ble_ota_rx == BLE_OTA_ABORTING || s_ble_ota_handle == 0) {
+    s_ble_ota_write_inflight = false;
+    return;
+  }
+  esp_err_t werr = esp_ota_write(s_ble_ota_handle, s_ble_ota_job_buf, payload_len);
+  if (s_ble_ota_rx == BLE_OTA_ABORTING) {
+    s_ble_ota_write_inflight = false;
+    return;
+  }
+  if (werr != ESP_OK) {
+    s_ble_ota_write_inflight = false;
+    (void)ble_ota_fail_unlock(ota_guard_reason_from_err(werr));
+    return;
+  }
+  s_ble_ota_rcvd += (uint32_t)payload_len;
+  int pcent = 0;
+  if (s_ble_ota_total > 0) {
+    pcent = (int)((uint64_t)s_ble_ota_rcvd * 100ULL / (uint64_t)s_ble_ota_total);
+  }
+  if (pcent > 99) {
+    pcent = 99;
+  }
+  ota_guard_progress(pcent);
+  ota_ui_led_pulse(pcent);
+  if (s_ble_ota_rcvd == s_ble_ota_total) {
+    if (chunk_total == 0 || idx != (uint16_t)(chunk_total - 1U)) {
+      s_ble_ota_write_inflight = false;
+      (void)ble_ota_fail_unlock("last_chunk_idx");
+      return;
+    }
+    if (ble_ota_finalize_and_restart() != ESP_OK) {
+      s_ble_ota_write_inflight = false;
+      return;
+    }
+  }
+  s_ble_ota_committed_idx = idx;
+  s_ble_ota_chunk_committed = true;
+  s_ble_ota_next_idx = (uint16_t)(idx + 1U);
+  s_ble_ota_write_inflight = false;
+}
+
+/** @brief Ble ota worker. */
+static void ble_ota_worker(void *arg) {
+  (void)arg;
+  for (;;) {
+    uint8_t job = 0;
+    if (xQueueReceive(s_ble_ota_q, &job, portMAX_DELAY) != pdTRUE) {
+      continue;
+    }
+    if (job == BLE_OTA_JOB_BEGIN) {
+      ble_ota_worker_begin();
+    } else if (job == BLE_OTA_JOB_WRITE) {
+      ble_ota_worker_write();
+    } else if (job == BLE_OTA_JOB_ABORT) {
+      s_ble_ota_write_inflight = false;
+      ble_ota_release_session(s_abort_reason[0] != '\0' ? s_abort_reason : "abort",
+                              s_abort_as_error);
+    }
+  }
+}
+
+/** @brief Ble ota worker start. */
+static esp_err_t ble_ota_worker_start(void) {
+  if (s_ble_ota_q == NULL) {
+    s_ble_ota_q = xQueueCreate(4, sizeof(uint8_t));
+    if (s_ble_ota_q == NULL) {
+      return ESP_ERR_NO_MEM;
+    }
+  }
+  if (s_ble_ota_task == NULL) {
+    if (xTaskCreate(ble_ota_worker, "ble_ota", 8192, NULL, 8, &s_ble_ota_task) !=
+        pdPASS) {
+      s_ble_ota_task = NULL;
+      return ESP_ERR_NO_MEM;
+    }
+  }
+  return ESP_OK;
+}
+
+/** @brief Ble ota enqueue. */
+static esp_err_t ble_ota_enqueue(uint8_t job) {
+  if (ble_ota_worker_start() != ESP_OK) {
+    return ESP_ERR_NO_MEM;
+  }
+  if (xQueueSend(s_ble_ota_q, &job, 0) != pdTRUE) {
+    return ESP_ERR_TIMEOUT;
+  }
+  return ESP_OK;
+}
+
+/** @brief Ble ota suspend timer cb. */
+static void ble_ota_suspend_timer_cb(void *arg) {
+  (void)arg;
+  if (s_ble_ota_rx != BLE_OTA_SUSPENDED) {
+    return;
+  }
+  ESP_LOGW(TAG, "BLE OTA: suspend timeout (24h) — abort");
+  snprintf(s_abort_reason, sizeof(s_abort_reason), "resume_timeout");
+  s_abort_as_error = false;
+  s_ble_ota_rx = BLE_OTA_ABORTING;
+  if (ble_ota_enqueue(BLE_OTA_JOB_ABORT) != ESP_OK) {
+    ble_ota_release_session("resume_timeout", false);
+  }
+}
+
 esp_err_t ota_update_try_start_url(const char *url) { return schedule_ota(url); }
 
 esp_err_t ota_update_ble_begin_from_json(const char *json_buf) {
@@ -866,9 +1090,6 @@ esp_err_t ota_update_ble_begin_from_json(const char *json_buf) {
   }
   if (!ota_partition_layout_ok()) {
     return ESP_ERR_NOT_SUPPORTED;
-  }
-  if (s_ble_ota_rx == BLE_OTA_RX || s_ble_ota_rx == BLE_OTA_FINALIZED) {
-    return ESP_ERR_INVALID_STATE;
   }
   if (ota_confirm_pending()) {
     return ESP_ERR_OTA_ROLLBACK_INVALID_STATE;
@@ -910,16 +1131,35 @@ esp_err_t ota_update_ble_begin_from_json(const char *json_buf) {
     return ESP_ERR_INVALID_SIZE;
   }
 
-  /* Explicit new begin while a disconnected session is parked: the client chose
-   * to restart from zero instead of resuming — drop the old session first. */
-  if (s_ble_ota_rx == BLE_OTA_SUSPENDED) {
-    ESP_LOGW(TAG, "BLE OTA: new begin replaces suspended session");
-    ble_ota_release_session("replaced_by_new_begin", false);
+  if (s_ble_ota_rx == BLE_OTA_BEGINNING || s_ble_ota_rx == BLE_OTA_ABORTING) {
+    return ESP_ERR_TIMEOUT;
   }
-
-  if (xSemaphoreTake(s_ota_sem, pdMS_TO_TICKS(3000)) != pdTRUE) {
+  if (s_ble_ota_rx == BLE_OTA_FINALIZED) {
     return ESP_ERR_INVALID_STATE;
   }
+  if (s_ble_ota_rx == BLE_OTA_RX && s_ble_ota_handle != 0 && s_ble_ota_rcvd == 0 &&
+      s_ble_ota_total == total) {
+    return ESP_OK;
+  }
+  if (s_ble_ota_rx == BLE_OTA_RX) {
+    return ESP_ERR_INVALID_STATE;
+  }
+  /* New begin replaces a parked session. Abort runs on the worker; retry begin. */
+  if (s_ble_ota_rx == BLE_OTA_SUSPENDED) {
+    ESP_LOGW(TAG, "BLE OTA: new begin replaces suspended session");
+    snprintf(s_abort_reason, sizeof(s_abort_reason), "replaced_by_new_begin");
+    s_abort_as_error = false;
+    s_ble_ota_rx = BLE_OTA_ABORTING;
+    if (ble_ota_enqueue(BLE_OTA_JOB_ABORT) != ESP_OK) {
+      return ESP_ERR_INVALID_STATE;
+    }
+    return ESP_ERR_TIMEOUT;
+  }
+
+  if (xSemaphoreTake(s_ota_sem, 0) != pdTRUE) {
+    return ESP_ERR_INVALID_STATE;
+  }
+  s_ble_ota_sem_held = true;
 
   s_last_err[0] = '\0';
   s_ble_ota_have_chunk_meta = false;
@@ -929,31 +1169,31 @@ esp_err_t ota_update_ble_begin_from_json(const char *json_buf) {
   s_ble_ota_total = total;
   s_ble_ota_crc = want_crc;
   s_ble_ota_part = p;
-
-  esp_err_t err = esp_ota_begin(p, total, &s_ble_ota_handle);
-  if (err != ESP_OK) {
-    s_ble_ota_part = NULL;
-    s_ble_ota_handle = 0;
+  s_ble_ota_handle = 0;
+  s_ble_ota_chunk_committed = false;
+  s_ble_ota_write_inflight = false;
+  s_ble_ota_rx = BLE_OTA_BEGINNING;
+  if (ble_ota_enqueue(BLE_OTA_JOB_BEGIN) != ESP_OK) {
+    s_ble_ota_sem_held = false;
     xSemaphoreGive(s_ota_sem);
-    return err;
+    ble_ota_session_reset();
+    return ESP_ERR_NO_MEM;
   }
-
-  s_ble_ota_rx = BLE_OTA_RX;
-  ota_guard_begin("ble", p);
-  ota_ui_led_reset_throttle();
-  led_ota_progress_ui(0);
-#if CHESS_DEBUG_MODE
-  ESP_LOGI(TAG, "[STAGING] BLE stream OTA begin size=%u label=%s", (unsigned)total,
-           p->label);
-#endif
-  return ESP_OK;
+  /* Slot open is still on the worker. Client retries until it returns ESP_OK. */
+  return ESP_ERR_TIMEOUT;
 }
 
 esp_err_t ota_update_ble_abort(void) {
-  if (s_ble_ota_rx != BLE_OTA_RX && s_ble_ota_rx != BLE_OTA_SUSPENDED) {
+  if (s_ble_ota_rx != BLE_OTA_RX && s_ble_ota_rx != BLE_OTA_SUSPENDED &&
+      s_ble_ota_rx != BLE_OTA_BEGINNING) {
     return ESP_ERR_INVALID_STATE;
   }
-  ble_ota_release_session("client_abort", false);
+  snprintf(s_abort_reason, sizeof(s_abort_reason), "client_abort");
+  s_abort_as_error = false;
+  s_ble_ota_rx = BLE_OTA_ABORTING;
+  if (ble_ota_enqueue(BLE_OTA_JOB_ABORT) != ESP_OK) {
+    return ESP_ERR_TIMEOUT;
+  }
   s_last_err[0] = '\0';
   return ESP_OK;
 }
@@ -1012,12 +1252,15 @@ esp_err_t ota_update_ble_feed_chunk(const uint8_t *data, size_t len) {
   if (data[0] != BLE_OTA_MAGIC0 || data[1] != BLE_OTA_MAGIC1) {
     return ESP_ERR_INVALID_ARG;
   }
+  if (s_ble_ota_rx == BLE_OTA_BEGINNING || s_ble_ota_rx == BLE_OTA_ABORTING) {
+    return ESP_ERR_TIMEOUT;
+  }
   if (s_ble_ota_rx == BLE_OTA_SUSPENDED) {
     s_ble_ota_rx = BLE_OTA_RX;
     ble_ota_suspend_timer_cancel();
     ota_guard_resumed();
   }
-  if (s_ble_ota_rx != BLE_OTA_RX || s_ble_ota_handle == 0) {
+  if (s_ble_ota_rx != BLE_OTA_RX && s_ble_ota_rx != BLE_OTA_FINALIZED) {
     return ESP_ERR_INVALID_STATE;
   }
 
@@ -1054,39 +1297,51 @@ esp_err_t ota_update_ble_feed_chunk(const uint8_t *data, size_t len) {
     return ESP_ERR_INVALID_STATE;
   }
 
+  /* Retry of the previous index: ACK only after that chunk is fully in flash. */
+  if ((uint32_t)chunk_idx + 1U == (uint32_t)s_ble_ota_next_idx) {
+    if (s_ble_ota_chunk_committed && s_ble_ota_committed_idx == chunk_idx &&
+        !s_ble_ota_write_inflight) {
+      return ESP_OK;
+    }
+    return ESP_ERR_TIMEOUT;
+  }
+
+  if (s_ble_ota_handle == 0 || s_ble_ota_rx != BLE_OTA_RX) {
+    if (s_ble_ota_write_inflight) {
+      return ESP_ERR_TIMEOUT;
+    }
+    return (s_ble_ota_rx == BLE_OTA_FINALIZED) ? ESP_ERR_INVALID_STATE
+                                              : ESP_ERR_TIMEOUT;
+  }
+
   if (chunk_idx != s_ble_ota_next_idx) {
     (void)ble_ota_fail_unlock("chunk_order");
     return ESP_ERR_INVALID_STATE;
+  }
+
+  if (s_ble_ota_write_inflight) {
+    return ESP_ERR_TIMEOUT;
   }
 
   if (s_ble_ota_rcvd + payload_len > s_ble_ota_total) {
     (void)ble_ota_fail_unlock("overflow");
     return ESP_ERR_INVALID_SIZE;
   }
-
-  esp_err_t werr = esp_ota_write(s_ble_ota_handle, data + 6, payload_len);
-  if (werr != ESP_OK) {
-    return ble_ota_fail_unlock(ota_guard_reason_from_err(werr));
+  if (payload_len > sizeof(s_ble_ota_job_buf)) {
+    return ESP_ERR_INVALID_SIZE;
   }
 
-  s_ble_ota_rcvd += (uint32_t)payload_len;
-  s_ble_ota_next_idx++;
-
-  int pcent = (int)((uint64_t)s_ble_ota_rcvd * 100ULL / (uint64_t)s_ble_ota_total);
-  if (pcent > 99) {
-    pcent = 99;
+  memcpy(s_ble_ota_job_buf, data + 6, payload_len);
+  s_ble_ota_job_len = payload_len;
+  s_ble_ota_job_idx = chunk_idx;
+  s_ble_ota_job_total = chunk_total;
+  s_ble_ota_write_inflight = true;
+  if (ble_ota_enqueue(BLE_OTA_JOB_WRITE) != ESP_OK) {
+    s_ble_ota_write_inflight = false;
+    return ESP_ERR_TIMEOUT;
   }
-  ota_guard_progress(pcent);
-  ota_ui_led_pulse(pcent);
-
-  if (s_ble_ota_rcvd == s_ble_ota_total) {
-    if (chunk_idx != chunk_total - 1) {
-      return ble_ota_fail_unlock("last_chunk_idx");
-    }
-    return ble_ota_finalize_and_restart();
-  }
-
-  return ESP_OK;
+  /* ATT success is the retry, once the worker has committed this index. */
+  return ESP_ERR_TIMEOUT;
 }
 
 esp_err_t ota_update_ble_try_dispatch(const char *json_buf) {

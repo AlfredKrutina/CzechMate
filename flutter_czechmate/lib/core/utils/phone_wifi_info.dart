@@ -1,6 +1,10 @@
 import 'package:network_info_plus/network_info_plus.dart';
 
-/// Normalizace SSID z Android/iOS API (uvozovky, sentinel hodnoty).
+/// Cleans an SSID returned by the Android or iOS Wi-Fi API.
+///
+/// Trims whitespace, strips one pair of surrounding double quotes, and
+/// maps null, empty, and sentinel values (`<unknown ssid>`, `null`, `ssid`,
+/// `[SSID]`) to null. Any other non-empty string is returned as-is.
 String? normalizeWifiSsidRaw(String? raw) {
   if (raw == null) return null;
   var s = raw.trim();
@@ -22,6 +26,11 @@ String? normalizeWifiSsidRaw(String? raw) {
 class PhoneWifiInfo {
   PhoneWifiInfo._();
 
+  /// SSID of the Wi-Fi interface this device is associated with.
+  ///
+  /// Returns null when the platform plugin throws, permission is missing,
+  /// Wi-Fi is off, or the OS reports a sentinel name. Completes on the
+  /// caller’s zone; it does not cache the result.
   static Future<String?> tryCurrentWifiSsid() async {
     try {
       final name = await NetworkInfo().getWifiName();

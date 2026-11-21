@@ -95,6 +95,12 @@ EXTRA_ROWS: list[tuple[str, str, str]] = [
         "Tento SSID se ve výsledku skenu na desce neobjevil — zkontroluj vzdálenost nebo zkus síť na 2,4 GHz. Můžeš to i tak zkusit; hra může jet přes Bluetooth.",
     ),
     ("boardWifiProvisionSurveyFailed", "Board scan failed or timed out.", "Sken na desce selhal nebo vypršel čas."),
+    ("boardWifiSurveyEmpty", "No Wi‑Fi networks found around the board.", "V okolí desky nebyla nalezena žádná síť."),
+    ("cmdAckBusy", "The board is busy", "Deska je zaneprázdněná"),
+    ("cmdAckBlocked", "The command is blocked by the board lock", "Příkaz je blokovaný zámkem desky"),
+    ("cmdAckInvalid", "Invalid move or parameter", "Neplatný tah nebo parametr"),
+    ("cmdAckNeedsEncryption", "Pairing is missing (encrypted link)", "Chybí spárování (šifrované spojení)"),
+    ("cmdAckStale", "Stale session, renewing the connection…", "Zastaralá relace, obnovuji spojení…"),
     ("boardWifiProvisionDoneSnack", "Wi‑Fi credentials sent — wait until the board joins the network.", "Údaje k Wi‑Fi odeslány — počkej, až se deska připojí."),
     (
         "boardWifiProvisionStaTimeoutHint",
@@ -679,6 +685,16 @@ EXTRA_ROWS: list[tuple[str, str, str]] = [
         "Bluetooth spojení selhalo. Zapni Bluetooth, zůstaň blízko desky a zkus to znovu.",
     ),
     (
+        "userFacingErrBlePairingRequired",
+        "This action needs Bluetooth pairing. Accept the pairing prompt for the board and try again.",
+        "Tahle akce potřebuje spárovaný Bluetooth. Potvrď párování desky a zkus to znovu.",
+    ),
+    (
+        "userFacingErrBleCommandRejected",
+        "The board rejected the Bluetooth command. Stay close and try again.",
+        "Deska příkaz přes Bluetooth odmítla. Zůstaň blízko a zkus to znovu.",
+    ),
+    (
         "userFacingErrNetworkReach",
         "Couldn't reach the board or server. Check Wi‑Fi, move closer, and make sure the board is on.",
         "Desku nebo server se nepodařilo kontaktovat. Zkontroluj Wi‑Fi, přibliž se a ověř, že je deska zapnutá.",
@@ -1225,6 +1241,7 @@ EXTRA_ROWS: list[tuple[str, str, str]] = [
     ("settingsLinkNoResponseYet", "No board response yet", "Deska zatím neodpovídá"),
     ("settingsLinkConnectedLive", "Connected (live)", "Připojeno (živě)"),
     ("settingsCoachSubtitleOfflineTips", "Short on-device tips only (no cloud)", "Jen krátké tipy v zařízení (bez cloudu)"),
+    ("quickPairSwitchBoard", "Pair / Switch board", "Párovat / Přepnout desku"),
 ]
 
 # Fix placeholders for analysisDepthLabel - use String for simplicity
@@ -1634,6 +1651,40 @@ EXTRA_ROWS.extend([
     ("settingsLinkDiagUnitDbm", "dBm", "dBm"),
     ("settingsLinkDiagUnitMs", "ms", "ms"),
     ("settingsLinkDiagUnitKib", "KiB", "KiB"),
+    ("shareStudioSectionStyle", "Card style", "Styl karty"),
+    ("shareStudioStyleGlass", "Dark glass", "Tmavá skleněná"),
+    ("shareStudioStyleWood", "Wooden tournament", "Dřevěná turnajová"),
+    ("shareStudioStyleMinimal", "Light minimal", "Světlá minimalistická"),
+    ("shareStudioSectionAspect", "Aspect", "Poměr stran"),
+    ("shareStudioAspectSquare", "Square 1:1", "Čtverec 1:1"),
+    ("shareStudioAspectPortrait", "Portrait 4:5", "Portrét 4:5"),
+    ("shareStudioAspectStory", "Tall 9:16", "Na výšku 9:16"),
+    ("shareStudioSectionBoard", "Board", "Šachovnice"),
+    ("shareStudioBoardWood", "Wood", "Dřevo"),
+    ("shareStudioBoardSlate", "Slate", "Břidlice"),
+    ("shareStudioSectionSide", "Bottom", "Dole"),
+    ("shareStudioWhiteBottom", "White", "Bílý"),
+    ("shareStudioBlackBottom", "Black", "Černý"),
+    ("shareStudioSectionTempo", "Speed", "Rychlost"),
+    ("shareStudioTempoHalf", "0.5×", "0.5×"),
+    ("shareStudioTempoNormal", "1×", "1×"),
+    ("shareStudioTempoFast", "2×", "2×"),
+    ("shareStudioShareGif", "Share animation", "Sdílet animaci"),
+    ("shareStudioSharePgn", "Share PGN", "Sdílet PGN"),
+    ("shareStudioCopyPgn", "Copy PGN", "Zkopírovat PGN"),
+    ("shareStudioCopyFen", "Copy FEN", "Zkopírovat FEN"),
+    ("shareStudioCopiedPgn", "PGN copied to the clipboard.", "PGN zkopírováno do schránky."),
+    ("shareStudioCopiedFen", "FEN copied to the clipboard.", "FEN zkopírováno do schránky."),
+    ("shareStudioGifWorking", "Building animation {done}/{total}", "Sestavuji animaci {done}/{total}"),
+    ("shareStudioGifFailed", "Could not build the animation.", "Animaci se nepodařilo sestavit."),
+    ("shareStudioNoMoves", "This game has no moves to export.", "V partii nejsou tahy k exportu."),
+    ("shareStudioMoveCount", "{n} moves", "{n} tahů"),
+    ("shareStudioOpeningUnknown", "Game", "Partie"),
+    ("endReasonTimeout", "Time", "Čas"),
+    ("endReasonAgreement", "Agreement", "Dohoda"),
+    ("endReasonRepetition", "Repetition", "Opakování pozice"),
+    ("endReasonFiftyMove", "Fifty-move rule", "Pravidlo 50 tahů"),
+    ("endReasonInsufficient", "Insufficient material", "Nedostatek materiálu"),
 ])
 EXTRA_PLACEHOLDER_META["devWifiRssiLine"] = {"placeholders": {"rssi": {"type": "int"}}}
 EXTRA_PLACEHOLDER_META["devCpuFreqLine"] = {"placeholders": {"mhz": {"type": "int"}}}
@@ -1670,6 +1721,10 @@ EXTRA_PLACEHOLDER_META["firmwareCachedDiffersFromManifestHint"] = {
 EXTRA_PLACEHOLDER_META["firmwareDeveloperReflashChipTitle"] = {"placeholders": {"ver": {"type": "String"}}}
 EXTRA_PLACEHOLDER_META["firmwareDeveloperDowngradeChipTitle"] = {"placeholders": {"ver": {"type": "String"}}}
 EXTRA_PLACEHOLDER_META["firmwareSavedFirmwareChipTitle"] = {"placeholders": {"ver": {"type": "String"}}}
+EXTRA_PLACEHOLDER_META["shareStudioGifWorking"] = {
+    "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
+}
+EXTRA_PLACEHOLDER_META["shareStudioMoveCount"] = {"placeholders": {"n": {"type": "int"}}}
 EXTRA_PLACEHOLDER_META["powerLimitBanner"] = {
     "placeholders": {
         "count": {"type": "String"},

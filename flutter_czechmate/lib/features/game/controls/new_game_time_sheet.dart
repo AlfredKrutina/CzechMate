@@ -33,11 +33,25 @@ Future<void> showNewGameWithTimeSheet(BuildContext context) async {
   );
 }
 
+/// New game time sheet is a modal sheet.
+///
+/// Extends `ConsumerStatefulWidget`. Public operations include `NewGameTimeSheet`,
+/// `createState`. The paired state is created by `createState` and disposed with
+/// the element.
 class NewGameTimeSheet extends ConsumerStatefulWidget {
+  /// Creates a `NewGameTimeSheet`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key],
+  /// [scrollController].
   const NewGameTimeSheet({super.key, required this.scrollController});
 
+  /// The scroll controller.
+  ///
+  /// Final field. The value is fixed after initialization. Type `ScrollController`.
   final ScrollController scrollController;
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<NewGameTimeSheet> createState() => _NewGameTimeSheetState();
 }

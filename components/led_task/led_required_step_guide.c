@@ -1,6 +1,7 @@
 /**
  * @file led_required_step_guide.c
  * @brief Re-applies mandatory-step colors after droppable hint events.
+ * @details Re-applies a copied plan after a hint event drops pixels. LED-task context. Does not allocate.
  */
 
 #include "led_required_step_guide.h"
@@ -17,6 +18,7 @@ static led_required_step_plan_t s_plan;
 static bool s_need_push;
 static uint32_t s_pushed_gen;
 
+/** @brief Push plan. */
 static void push_plan(void) {
   uint8_t i;
   if (!s_plan.active || s_plan.count == 0) {

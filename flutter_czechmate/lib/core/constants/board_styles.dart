@@ -4,16 +4,35 @@ import 'package:flutter/material.dart';
 /// cooler high-contrast alternative. Older stored styles fall back to wood.
 const List<String> kOfferedBoardStyles = ['wooden', 'slate'];
 
+/// Settings value to persist for [raw].
+///
+/// Returns [raw] when it is `wooden` or `slate`. Every other string,
+/// including retired styles such as `midnight`, returns `wooden` so the
+/// settings screen only offers the current pair.
 String offeredBoardStyle(String raw) =>
     kOfferedBoardStyles.contains(raw) ? raw : 'wooden';
 
+/// Square and highlight colors for one board style.
+///
+/// Highlight colors are shared across styles. Square fills change with the
+/// style name passed to [BoardStyleColors.fromRaw].
 class BoardStyleColors {
+  /// Light-square fill.
   final Color light;
+
+  /// Dark-square fill.
   final Color dark;
+
+  /// Overlay for the selected square.
   final Color selected;
+
+  /// Overlay for the last-move squares.
   final Color lastMove;
+
+  /// Overlay for an illegal placement.
   final Color error;
 
+  /// Creates a palette. All channels are required and stored as given.
   const BoardStyleColors({
     required this.light,
     required this.dark,
@@ -22,6 +41,12 @@ class BoardStyleColors {
     required this.error,
   });
 
+  /// Palette for a stored style name.
+  ///
+  /// Known names are `wooden`, `slate`, and the retired styles still decoded
+  /// so an old preference keeps its colors: `modernDark`, `iceBlue`,
+  /// `forestGreen`, `marbleGray`, `midnight`, and `coral`. Any other string
+  /// uses the wooden palette. Does not throw.
   static BoardStyleColors fromRaw(String raw) {
     const valid = Color(0x738FB3E8);
     const last = Color(0x66F2D27A);

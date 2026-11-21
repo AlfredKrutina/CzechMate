@@ -1,3 +1,10 @@
+/**
+ * @file hall_presence.h
+ * @brief Per-square Hall occupancy debounce.
+ * @details Pure state machine. The caller owns hall_presence_state_t and must
+ * not share one state across tasks without a lock. Energies are raw front-end
+ * counts. step() is called once per square per scan from the squares task.
+ */
 #ifndef HALL_PRESENCE_H
 #define HALL_PRESENCE_H
 
@@ -26,17 +33,17 @@
 #endif
 
 typedef struct {
-    bool occupied;
-    bool reported;
-    bool lift_block;
-    bool piece_is_none;
-    uint8_t prove_scans;
-    uint8_t vacant_scans;
-    uint8_t stable_scans;
-    uint8_t mask_scans;
-    int32_t lift_vacant_peak;
-    bool lift_ctx_fresh;
-    uint16_t lift_block_scans;
+    bool occupied;            /**< Debounced piece present. */
+    bool reported;            /**< Occupancy already published upstream. */
+    bool lift_block;          /**< Hold vacant until re-arm conditions pass. */
+    bool piece_is_none;       /**< Expected piece type is empty. */
+    uint8_t prove_scans;      /**< Scans still required to prove a change. */
+    uint8_t vacant_scans;     /**< Consecutive vacant scans. */
+    uint8_t stable_scans;     /**< Consecutive scans in the current state. */
+    uint8_t mask_scans;       /**< Scans left in the post-lift mask. */
+    int32_t lift_vacant_peak; /**< Highest energy seen while vacant. */
+    bool lift_ctx_fresh;      /**< Context sample is from this lift. */
+    uint16_t lift_block_scans; /**< Scans spent in lift_block. */
 } hall_presence_state_t;
 
 typedef struct {
@@ -54,10 +61,26 @@ typedef struct {
     bool present;
 } hall_presence_result_t;
 
+/**
+ * @brief Clear one square's debounce state to vacant.
+ * @param[out] st State to reset. NULL is ignored.
+ * @note No lock. The caller owns @p st.
+ */
 void hall_presence_reset_state(hall_presence_state_t *st);
 
+/**
+ * @brief Remember that a lift was published, so re-arm can start.
+ * @param[in,out] st Square state. NULL is ignored.
+ */
 void hall_presence_note_published_lift(hall_presence_state_t *st);
 
+/**
+ * @brief Advance one square by one scan.
+ * @param[in] in Energies and context for this scan. Not NULL.
+ * @param[in,out] st Debounce state owned by the caller.
+ * @param[out] out Occupancy result for this scan.
+ * @note Squares task. No lock and no I2C. One call per square per scan.
+ */
 void hall_presence_step(const hall_presence_inputs_t *in,
                         hall_presence_state_t *st,
                         hall_presence_result_t *out);

@@ -20,6 +20,10 @@ final Uri kMqttHaDocumentationUri = Uri.parse(
   'https://alfredkrutina.github.io/CzechMate/',
 );
 
+/// Opens MQTT ha documentation.
+///
+/// Returns `Future<void>`. Asynchronous. The future completes when the work
+/// finishes, and uncaught errors propagate to the caller.
 Future<void> openMqttHaDocumentation() async {
   if (await canLaunchUrl(kMqttHaDocumentationUri)) {
     await launchUrl(
@@ -31,8 +35,14 @@ Future<void> openMqttHaDocumentation() async {
 
 /// MQTT broker fields + board status.
 class HomeAssistantMqttScreen extends ConsumerStatefulWidget {
+  /// Creates a `HomeAssistantMqttScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const HomeAssistantMqttScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<HomeAssistantMqttScreen>`.
   @override
   ConsumerState<HomeAssistantMqttScreen> createState() =>
       _HomeAssistantMqttScreenState();

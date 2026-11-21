@@ -2,7 +2,7 @@
  * @file game_led_animations.c
  * @brief ESP32-C6 Chess System - Advanced LED animation
  *
- * Complete implementation of advanced LED animations for the Sacha system:
+ * Complete implementation of advanced LED animations for the chess system:
  * - 5 endgame animations including wave animation
  * - Soft animations for figurines and buttons
  * - Full error handling
@@ -13,7 +13,7 @@
  * @date 2025-09-04
  *
  * @details
- * This module contains all advanced LED animations for the sach system.
+ * This module contains all advanced LED animations for the chess system.
  * Contains endgame animations, smooth effects and optimized color transitions.
  * All animations are smooth and memory efficient.
  */
@@ -43,11 +43,11 @@ static endgame_animation_type_t current_endgame_animation =
     ENDGAME_ANIM_VICTORY_WAVE;
 static uint8_t winning_king_position = 0;
 
-// Timer pro animace
+// Animation timers
 static TimerHandle_t animation_timer = NULL;
 static TimerHandle_t subtle_animation_timer = NULL;
 
-// Stav pro vlnovou animaci
+// Wave-animation state
 static wave_animation_state_t wave_state = {0};
 
 // Smooth animations
@@ -55,7 +55,7 @@ static subtle_animation_state_t subtle_pieces[64] = {0};
 static subtle_animation_state_t subtle_buttons[9] = {0};
 
 // ============================================================================
-// BARVY A PALETY PRO ANIMACE
+// Colors and palettes
 // ============================================================================
 
 // Basic RGB colors
@@ -68,7 +68,7 @@ static const rgb_color_t COLOR_PURPLE = {128, 0, 128};
 static const rgb_color_t COLOR_WHITE = {255, 255, 255};
 static const rgb_color_t COLOR_GOLD = {255, 215, 0};
 
-// Palety pro vlnovou animaci
+// Palettes for the wave animation
 static const rgb_color_t wave_blue_palette[] = {
     {0, 100, 255},   // Light blue
     {0, 150, 255},   // Blue
@@ -175,7 +175,7 @@ static void endgame_animation_victory_wave(uint32_t frame) {
       float distance = get_board_distance(wave_state.center_pos, led);
       float wave_radius = wave_state.waves[wave_idx].radius;
 
-      // Kontrola zda je LED v dosahu vlny
+      // True when this LED is inside the wave radius
       if (distance >= wave_radius - 0.5f && distance <= wave_radius + 0.5f) {
         rgb_color_t wave_color;
 
@@ -548,7 +548,7 @@ esp_err_t start_subtle_button_animation(uint8_t button_id,
 }
 
 /**
- * @brief Aplikuje jemnou animaci na LED
+ * @brief Apply one frame of the subtle animation
  */
 static void apply_subtle_animation(uint8_t led_index,
                                    subtle_animation_state_t *anim) {
@@ -639,7 +639,7 @@ static void subtle_animation_timer_callback(TimerHandle_t timer) {
 // ============================================================================
 
 /**
- * @brief Timer callback pro endgame animace
+ * @brief Timer callback that advances endgame animations
  */
 static void animation_timer_callback(TimerHandle_t timer) {
   if (!endgame_animation_running)

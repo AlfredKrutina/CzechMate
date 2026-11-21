@@ -1,6 +1,8 @@
 /**
  * @file game_events.h
  * @brief Session-to-LED events (no WS2812 in game_task).
+ *
+ * @details freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Session-to-LED events (no WS2812 in game_task).
  */
 
 #ifndef GAME_EVENTS_H
@@ -146,22 +148,83 @@ typedef struct {
 #define GAME_EVENT_QUEUE_DEPTH 12
 #define GAME_EVENT_NO_SLOT 0xFFu
 
+/**
+ * @brief Queue one LED event.
+ * @param[in] ev Event to copy into the queue.
+ * @return false when the queue is full or `ev` is NULL.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 bool game_event_post(const game_event_t *ev);
 /** Reconstruct full event for led_task (uses static slot storage). */
 void game_event_resolve(const game_event_msg_t *msg, game_event_t *out);
 
+/**
+ * @brief Ask `led_task` to mark a rejected drop.
+ * @param[in] square Square 0..63, a1 = 0, rank-major.
+ * @param[in] persist_red true keeps the red square until it is cleared.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 void game_event_post_move_rejected(uint8_t square, bool persist_red);
+/**
+ * @brief Clear the rejected-drop marker.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 void game_event_post_move_rejected_clear(void);
+/**
+ * @brief Ask `led_task` to show check on the king square.
+ * @param[in] king_square King square 0..63.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 void game_event_post_check(uint8_t king_square);
+/**
+ * @brief Ask `led_task` to show the end of the game.
+ * @param[in] king_square King square 0..63.
+ * @param[in] end_result End-game code consumed by `led_task`.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 void game_event_post_game_end(uint8_t king_square, uint8_t end_result);
+/**
+ * @brief Ask `led_task` to show a restore plan.
+ * @param[in] plan Restore plan. Copied if the queue accepts it.
+ * @param[in] op Restore operation code.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it. `plan` is copied; the caller keeps it.
+ */
 void game_event_post_restore(const game_restore_plan_t *plan, uint8_t op);
+/**
+ * @brief Clear move-hint LEDs.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 void game_event_post_hints_clear(void);
+/**
+ * @brief Store the mandatory-step pixels and ask led_task to show them.
+ * @param[in] px Hint pixels. Copied into the event.
+ * @param[in] count Number of entries in the list.
+ * @param[in] fade_ms Fade time in milliseconds.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 void game_event_post_required_step_guide(const game_evt_hint_pixel_t *px,
                                          uint8_t count, uint16_t fade_ms);
+/**
+ * @brief Clear the mandatory-step LED layer.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 void game_event_post_required_step_clear(void);
 /** Drop the mirror only. No LED event, so a full queue cannot keep a stale guide. */
 void game_event_required_step_disarm(void);
+/**
+ * @brief Return true when a mandatory-step mirror is stored.
+ * @return true while the mirror is armed.
+ * @note Reads the mirror. Does not post an event.
+ */
 bool game_event_required_step_mirror_active(void);
+/**
+ * @brief Copy the mirrored mandatory-step pixels into the caller buffer.
+ * @param[out] out Caller-owned output.
+ * @param[in] max_out Capacity of `out` in elements.
+ * @param[in] fade_ms Fade time in milliseconds.
+ * @return Number of pixels copied.
+ * @note Caller owns `out`.
+ */
 uint8_t game_event_required_step_mirror_copy(game_evt_hint_pixel_t *out,
                                              uint8_t max_out, uint16_t *fade_ms);
 /** Built in game_task from position_t and movegen. */
@@ -174,7 +237,19 @@ void game_event_publish_lift_hints(uint8_t lift_sq);
 void game_event_post_pixels(const game_evt_hint_pixel_t *px, uint8_t count,
                             const game_evt_breathe_t *breathes, uint8_t breathe_count,
                             uint16_t fade_ms, bool patch, uint8_t hint_lift_sq);
+/**
+ * @brief Tell `led_task` which move was accepted.
+ * @param[in] from Source square 0..63.
+ * @param[in] to Destination square 0..63.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it.
+ */
 void game_event_post_move_accepted(uint8_t from, uint8_t to);
+/**
+ * @brief Light squares that must sit still before a takeback commits.
+ * @param[in] squares Square list. Not retained after return.
+ * @param[in] count Number of entries in the list.
+ * @note Copies the event into the LED queue (depth `GAME_EVENT_QUEUE_DEPTH`). The caller keeps ownership of any input buffer; the queue does not borrow it. `squares` is copied up to the event cap.
+ */
 void game_event_post_takeback(const uint8_t *squares, uint8_t count);
 /** led_a/led_b are chain LED indices, matching the animation commands. */
 void game_event_post_board_anim(uint8_t anim, uint8_t led_a, uint8_t led_b);
@@ -183,11 +258,40 @@ void game_event_post_led_ctrl(uint8_t op, uint8_t a, uint8_t b, uint8_t c,
 
 void game_led_overlay_report(bool board_show, bool lamp_held, bool gesture_busy,
                              bool booting);
+/**
+ * @brief Return true when an overlay owns the board and restore must wait.
+ * @return true while that overlay is active.
+ * @note Read by `led_task` and `game_task`.
+ */
 bool game_led_overlay_blocks_restore(void);
+/**
+ * @brief Return true while a lamp gesture owns the LEDs.
+ * @return true during the lamp hold.
+ * @note LED-task state.
+ */
 bool game_led_lamp_held(void);
+/**
+ * @brief Return true while a button-gesture animation is running.
+ * @return true while the gesture owns the LEDs.
+ * @note LED-task state.
+ */
 bool game_led_gesture_busy(void);
+/**
+ * @brief Return true during the boot animation.
+ * @return true until boot LEDs finish.
+ * @note LED-task state.
+ */
 bool game_led_boot_active(void);
+/**
+ * @brief Return the generation of the board picture.
+ * @return Monotonic generation.
+ * @note LED-task state.
+ */
 uint32_t game_led_board_picture_gen(void);
+/**
+ * @brief Bump the board-picture generation so a stale frame is dropped.
+ * @note Called when the picture is replaced.
+ */
 void game_led_board_picture_bump(void);
 
 #endif /* GAME_EVENTS_H */

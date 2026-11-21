@@ -9,9 +9,20 @@ import '../../share/share_from_snapshot.dart';
 import '../state/game_ui_notifier.dart';
 import '../widgets/launcher_copy.dart';
 
+/// Move history view.
+///
+/// Extends `ConsumerWidget`. Public operations include `MoveHistoryView`, `build`.
+/// Flutter rebuilds it when the configuration or a watched provider changes.
 class MoveHistoryView extends ConsumerWidget {
+  /// Creates a `MoveHistoryView`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const MoveHistoryView({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;

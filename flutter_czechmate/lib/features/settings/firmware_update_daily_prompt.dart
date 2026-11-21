@@ -18,6 +18,13 @@ class FirmwareUpdateDailyPrompt {
 
   static bool _offeredThisSession = false;
 
+  /// Attempts to show.
+  ///
+  /// Takes [context], [ref]. Returns `Future<void>`. Asynchronous. The future
+  /// completes when the work finishes, and uncaught errors propagate to the caller.
+  /// Dependencies are read when this body runs and are not subscribed for rebuilds.
+  /// Checks `mounted` before touching the element across an async gap. Changes the
+  /// navigator stack.
   static Future<void> tryShow(BuildContext context, WidgetRef ref) async {
     if (_offeredThisSession) {
       return;

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -32,9 +33,19 @@ enum _DailyOverflowAction {
   addToLibrary,
   openLichess,
   refreshDaily,
+  copyFen,
 }
 
+/// Puzzle library item.
+///
+/// Public operations include `PuzzleLibraryItem`, `toJson`,
+/// `PuzzleLibraryItem.fromJson`.
 class PuzzleLibraryItem {
+  /// Creates a `PuzzleLibraryItem`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [id], [title],
+  /// [fen], [solution], [themes], [rating], and 1 more arguments.
   PuzzleLibraryItem({
     required this.id,
     required this.title,
@@ -45,17 +56,38 @@ class PuzzleLibraryItem {
     this.lineKind,
   });
 
+  /// The ID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String id;
+  /// The title.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String title;
+  /// The FEN.
+  ///
+  /// Final field. The value is fixed after initialization. Type `String`.
   final String fen;
+  /// The solution.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> solution;
+  /// The themes.
+  ///
+  /// Final field. The value is fixed after initialization. Type `List<String>`.
   final List<String> themes;
+  /// The rating.
+  ///
+  /// Final field. The value is fixed after initialization. Type `int?`.
   final int? rating;
 
   /// `lichess` keeps the raw daily FEN (opponent setup move is solution[0]).
   /// `player` is already the solver-to-move position.
   final String? lineKind;
 
+  /// Serializes this value into a JSON-compatible map.
+  ///
+  /// Returns `Map<String, dynamic>`.
   Map<String, dynamic> toJson() => {
         'id': id,
         'title': title,
@@ -66,6 +98,9 @@ class PuzzleLibraryItem {
         if (lineKind != null) 'lineKind': lineKind,
       };
 
+  /// Creates `PuzzleLibraryItem` with `PuzzleLibraryItem.fromJson`.
+  ///
+  /// Factory constructor. It may return a cached instance or a subtype. Takes [j].
   factory PuzzleLibraryItem.fromJson(Map<String, dynamic> j) {
     return PuzzleLibraryItem(
       id: j['id'] as String? ?? '',
@@ -127,6 +162,129 @@ String _sideToMove(AppLocalizations l10n, String fen) {
   return l10n.puzzleSideUnknown;
 }
 
+String _copyFenLabel(AppLocalizations l10n) =>
+    l10n.localeName.startsWith('cs') ? 'Kopírovat FEN' : 'Copy FEN';
+
+String _fenCopiedLabel(AppLocalizations l10n) =>
+    l10n.localeName.startsWith('cs') ? 'FEN zkopírováno.' : 'FEN copied.';
+
+String _fenPlacement(String fen) {
+  final head = fen.trim().split(RegExp(r'\s+'));
+  return head.isEmpty ? '' : head.first.toLowerCase();
+}
+
+const _puzzleThemeEn = <String, String>{
+  'advancedPawn': 'Advanced pawn',
+  'advantage': 'Advantage',
+  'anastasiaMate': 'Anastasia mate',
+  'arabianMate': 'Arabian mate',
+  'attackingF2F7': 'Attack on f2/f7',
+  'attraction': 'Attraction',
+  'backRankMate': 'Back-rank mate',
+  'bishopEndgame': 'Bishop endgame',
+  'bodenMate': 'Boden mate',
+  'capturingDefender': 'Capturing defender',
+  'castling': 'Castling',
+  'clearance': 'Clearance',
+  'crushing': 'Crushing',
+  'defensiveMove': 'Defensive move',
+  'deflection': 'Deflection',
+  'discoveredAttack': 'Discovered attack',
+  'doubleBishopMate': 'Double bishop mate',
+  'doubleCheck': 'Double check',
+  'dovetailMate': 'Dovetail mate',
+  'enPassant': 'En passant',
+  'equality': 'Equality',
+  'exposedKing': 'Exposed king',
+  'hangingPiece': 'Hanging piece',
+  'hookMate': 'Hook mate',
+  'interference': 'Interference',
+  'intermezzo': 'Intermezzo',
+  'knightEndgame': 'Knight endgame',
+  'long': 'Long',
+  'master': 'Master',
+  'masterVsMaster': 'Master vs master',
+  'mateIn2': 'Mate in 2',
+  'mateIn3': 'Mate in 3',
+  'mateIn4': 'Mate in 4',
+  'mateIn5': 'Mate in 5',
+  'oneMove': 'One move',
+  'pawnEndgame': 'Pawn endgame',
+  'pin': 'Pin',
+  'promotion': 'Promotion',
+  'queenEndgame': 'Queen endgame',
+  'queenRookEndgame': 'Queen and rook endgame',
+  'queensideAttack': 'Queenside attack',
+  'quietMove': 'Quiet move',
+  'rookEndgame': 'Rook endgame',
+  'sacrifice': 'Sacrifice',
+  'short': 'Short',
+  'skewer': 'Skewer',
+  'smotheredMate': 'Smothered mate',
+  'superGM': 'Super GM',
+  'trappedPiece': 'Trapped piece',
+  'underPromotion': 'Underpromotion',
+  'veryLong': 'Very long',
+  'xRayAttack': 'X-ray attack',
+  'zugzwang': 'Zugzwang',
+};
+
+const _puzzleThemeCs = <String, String>{
+  'advancedPawn': 'Volný pěšec',
+  'advantage': 'Výhoda',
+  'anastasiaMate': 'Anastáziin mat',
+  'arabianMate': 'Arabský mat',
+  'attackingF2F7': 'Útok na f2/f7',
+  'attraction': 'Přilákání',
+  'backRankMate': 'Mat na poslední řadě',
+  'bishopEndgame': 'Střelcová koncovka',
+  'bodenMate': 'Bodenův mat',
+  'capturingDefender': 'Braní obránce',
+  'castling': 'Rošáda',
+  'clearance': 'Uvolnění',
+  'crushing': 'Drtivá výhoda',
+  'defensiveMove': 'Obranný tah',
+  'deflection': 'Odlákání',
+  'discoveredAttack': 'Odtažný útok',
+  'doubleBishopMate': 'Mat dvěma střelci',
+  'doubleCheck': 'Dvojšach',
+  'dovetailMate': 'Holubička',
+  'enPassant': 'Braní mimochodem',
+  'equality': 'Rovnováha',
+  'exposedKing': 'Obnažený král',
+  'hangingPiece': 'Visící figura',
+  'hookMate': 'Hákový mat',
+  'interference': 'Přerušení',
+  'intermezzo': 'Mezivklad',
+  'knightEndgame': 'Jezdcová koncovka',
+  'long': 'Dlouhá',
+  'master': 'Mistr',
+  'masterVsMaster': 'Mistr proti mistrovi',
+  'mateIn2': 'Mat 2. tahem',
+  'mateIn3': 'Mat 3. tahem',
+  'mateIn4': 'Mat 4. tahem',
+  'mateIn5': 'Mat 5. tahem',
+  'oneMove': 'Jeden tah',
+  'pawnEndgame': 'Pěšcová koncovka',
+  'pin': 'Vazba',
+  'promotion': 'Proměna',
+  'queenEndgame': 'Dámská koncovka',
+  'queenRookEndgame': 'Dáma a věž',
+  'queensideAttack': 'Útok na dámském křídle',
+  'quietMove': 'Tichý tah',
+  'rookEndgame': 'Věžová koncovka',
+  'sacrifice': 'Oběť',
+  'short': 'Krátká',
+  'skewer': 'Špíz',
+  'smotheredMate': 'Dušený mat',
+  'superGM': 'Super GM',
+  'trappedPiece': 'Chycená figura',
+  'underPromotion': 'Podproměna',
+  'veryLong': 'Velmi dlouhá',
+  'xRayAttack': 'Rentgen',
+  'zugzwang': 'Zugzwang',
+};
+
 String _localizedPuzzleTheme(AppLocalizations l10n, String raw) {
   switch (raw) {
     case 'mateIn1':
@@ -143,20 +301,19 @@ String _localizedPuzzleTheme(AppLocalizations l10n, String raw) {
       return l10n.puzzleThemeMiddlegame;
     case 'tactic':
       return l10n.puzzleThemeTactic;
-    default:
-      final spaced = raw
-          .replaceAllMapped(
-              RegExp(r'([a-z])([A-Z])'), (m) => '${m.group(1)} ${m.group(2)}')
-          .replaceAll('_', ' ')
-          .trim()
-          .split(RegExp(r'\s+'))
-          .where((w) => w.isNotEmpty)
-          .map((w) {
-        if (w.length == 1) return w.toUpperCase();
-        return '${w[0].toUpperCase()}${w.substring(1).toLowerCase()}';
-      }).join(' ');
-      return spaced.isEmpty ? raw : spaced;
+    case 'mate':
+      return l10n.puzzleThemeMate;
+    case 'fork':
+      return l10n.puzzleThemeFork;
+    case 'mix':
+    case 'mixed':
+      return l10n.puzzleThemeMixed;
   }
+  final cs = l10n.localeName.startsWith('cs');
+  final table = cs ? _puzzleThemeCs : _puzzleThemeEn;
+  final known = table[raw];
+  if (known != null) return known;
+  return raw;
 }
 
 Widget _puzzleBoardPreview(BuildContext context, String fen,
@@ -192,11 +349,17 @@ Widget _themeChips(BuildContext context, List<String> themes) {
 
 /// Parity iOS `PuzzleView` — Daily (Lichess), Library (prefs), Training (built-in + mix).
 class PuzzleScreen extends ConsumerStatefulWidget {
+  /// Creates a `PuzzleScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key],
+  /// [initialTab].
   const PuzzleScreen({super.key, this.initialTab = 0});
 
   /// 0 daily, 1 library, 2 timed training.
   final int initialTab;
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<PuzzleScreen> createState() => _PuzzleScreenState();
 }
@@ -209,6 +372,8 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
   String? _dailyErr;
   bool _librarySavedBanner = false;
   String? _libraryRemovingId;
+  String? _appliedFenKey;
+  String? _appliedFen;
   final _libTitle = TextEditingController();
   final _rnd = Random();
   Timer? _trainingTimer;
@@ -244,6 +409,8 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
     setState(() {
       _dailyBusy = true;
       _dailyErr = null;
+      _appliedFenKey = null;
+      _appliedFen = null;
     });
     try {
       final p = await PuzzleService.fetchDaily();
@@ -453,6 +620,23 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
     );
   }
 
+  String _shownFen(String sourceFen) {
+    if (_appliedFenKey == sourceFen &&
+        _appliedFen != null &&
+        _appliedFen!.trim().isNotEmpty) {
+      return _appliedFen!;
+    }
+    return sourceFen;
+  }
+
+  Future<void> _copyFen(String fen) async {
+    final text = fen.trim();
+    if (text.isEmpty || !mounted) return;
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    showAppSnackBar(context, _fenCopiedLabel(context.l10n));
+  }
+
   Future<void> _sendToBoard(
     WidgetRef ref, {
     required String fen,
@@ -484,12 +668,30 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
             solution: line.moves,
             title: title,
           );
+      if (!mounted) return;
       ref.read(gameUiNotifierProvider.notifier).armBoardPuzzle(
             fen: line.startFen,
             title: title,
             solutionUci: line.moves,
             rating: rating,
           );
+      final ui = ref.read(gameUiNotifierProvider);
+      final previewOk = line.moves.isEmpty
+          ? ui.sandboxMessage != context.l10n.gameSandboxCouldNotLoadFen
+          : _fenPlacement(ui.puzzleChallenge?.startFen ?? '') ==
+              _fenPlacement(line.startFen);
+      if (!previewOk) {
+        showAppSnackBar(
+          context,
+          context.l10n.gameSandboxCouldNotLoadFen,
+          errorStyle: true,
+        );
+        return;
+      }
+      setState(() {
+        _appliedFenKey = fen;
+        _appliedFen = line.startFen;
+      });
       if (AppEnvironment.staging) {
         debugPrint(
           '[staging] puzzle sent plies=${line.moves.length} kind=$lineKind',
@@ -535,7 +737,7 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
           _ => l10n.trainDaily,
         }),
         actions: [
-          if (compactDailyOverflow)
+          if (_tabs.index == 0 && _daily != null)
             PopupMenuButton<_DailyOverflowAction>(
               tooltip: l10n.puzzleMoreActionsTooltip,
               icon: const Icon(Icons.more_vert),
@@ -571,6 +773,8 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
                     await _openLichess();
                   case _DailyOverflowAction.refreshDaily:
                     await _loadDaily();
+                  case _DailyOverflowAction.copyFen:
+                    await _copyFen(_shownFen(d.fen));
                 }
               },
               itemBuilder: (ctx) {
@@ -578,7 +782,13 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
                 final inLib = _dailyInLibrary(prefs, d);
                 final canWizard = session.transport == BoardTransport.wifi ||
                     session.transport == BoardTransport.ble;
+                final copyItem = PopupMenuItem(
+                  value: _DailyOverflowAction.copyFen,
+                  child: Text(_copyFenLabel(l10n)),
+                );
+                if (!compactDailyOverflow) return [copyItem];
                 return [
+                  copyItem,
                   PopupMenuItem(
                     value: _DailyOverflowAction.loadBoard,
                     child: Text(l10n.puzzleLoadToBoard),
@@ -729,10 +939,7 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
             ],
           ),
           if (_daily!.themes.isNotEmpty) _themeChips(context, _daily!.themes),
-          _puzzleBoardPreview(context, _daily!.fen),
-          const SizedBox(height: 4),
-          SelectableText(_daily!.fen,
-              style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+          _puzzleBoardPreview(context, _shownFen(_daily!.fen)),
           const SizedBox(height: 16),
           Row(
             children: [
@@ -912,10 +1119,20 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
                   children: [
                     ListTile(
                       title: Text(it.title),
-                      subtitle: Text(it.fen.length > 48
-                          ? '${it.fen.substring(0, 48)}…'
-                          : it.fen),
-                      isThreeLine: true,
+                      subtitle: Text(_sideToMove(l10n, it.fen)),
+                      trailing: PopupMenuButton<String>(
+                        tooltip: l10n.puzzleMoreActionsTooltip,
+                        icon: const Icon(Icons.more_vert),
+                        onSelected: (value) {
+                          if (value == 'fen') unawaited(_copyFen(it.fen));
+                        },
+                        itemBuilder: (ctx) => [
+                          PopupMenuItem(
+                            value: 'fen',
+                            child: Text(_copyFenLabel(l10n)),
+                          ),
+                        ],
+                      ),
                       onTap: () => _tryPuzzleOnScreen(
                         ref,
                         fen: it.fen,
@@ -1119,12 +1336,27 @@ class _PuzzleScreenState extends ConsumerState<PuzzleScreen>
                       style: Theme.of(context).textTheme.titleMedium),
                   Text(_sideToMove(l10n, _trainingPick!.fen),
                       style: Theme.of(context).textTheme.bodySmall),
-                  const SizedBox(height: 6),
-                  SelectableText(_trainingPick!.fen,
-                      style: const TextStyle(
-                          fontFamily: 'monospace', fontSize: 11)),
-                  _puzzleBoardPreview(context, _trainingPick!.fen,
+                  _puzzleBoardPreview(
+                      context, _shownFen(_trainingPick!.fen),
                       maxSide: 360),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: PopupMenuButton<String>(
+                      tooltip: l10n.puzzleMoreActionsTooltip,
+                      icon: const Icon(Icons.more_vert),
+                      onSelected: (value) {
+                        if (value == 'fen') {
+                          unawaited(_copyFen(_shownFen(_trainingPick!.fen)));
+                        }
+                      },
+                      itemBuilder: (ctx) => [
+                        PopupMenuItem(
+                          value: 'fen',
+                          child: Text(_copyFenLabel(l10n)),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 10),
                   PressableScale(
                     child: FilledButton(

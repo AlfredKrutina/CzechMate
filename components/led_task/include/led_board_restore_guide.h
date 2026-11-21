@@ -1,6 +1,7 @@
 /**
  * @file led_board_restore_guide.h
  * @brief Smooth per-piece setup glow for the Hall board-restore guide.
+ * @details Called from the LED task tick. apply() copies the plan; the caller may reuse its buffer. clear/cancel do not paint a full frame.
  */
 
 #ifndef LED_BOARD_RESTORE_GUIDE_H
@@ -24,7 +25,17 @@ typedef game_restore_path_t led_restore_guide_path_t;
 typedef game_restore_mark_t led_restore_guide_mark_t;
 typedef game_restore_plan_t led_restore_guide_plan_t;
 
+/**
+ * @brief Copy a restore plan and mark it for the next LED tick.
+ * @param[in] plan Caller-owned plan. NULL clears the guide.
+ * The pixels are copied; the caller may reuse the buffer.
+ * @note LED task, or a task that only posts the plan. Must not block.
+ */
 void led_board_restore_guide_apply(const led_restore_guide_plan_t *plan);
+/**
+ * @brief Drop the restore plan without painting black.
+ * @note The next full frame owns the squares.
+ */
 void led_board_restore_guide_clear(void);
 /** Drop the plan and fade whatever is still lit. */
 void led_board_restore_guide_fade_out(void);

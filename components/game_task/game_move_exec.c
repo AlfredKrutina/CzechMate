@@ -1,6 +1,8 @@
 /**
  * @file game_move_exec.c
  * @brief Move execution, position analysis, and castling completion animation.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Move execution, position analysis, and castling completion animation.
  */
 
 #include "game_move_exec.h"
@@ -699,6 +701,7 @@ static bool s_ep_wait;
 static uint8_t s_ep_row;
 static uint8_t s_ep_col;
 
+/** @brief Helper `game_ep_capture_show`. @note Called from `game_task`. */
 static void game_ep_capture_show(void) {
   game_led_clear_board();
   game_led_frame_begin(0, false);

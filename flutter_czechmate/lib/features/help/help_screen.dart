@@ -4,9 +4,19 @@ import '../../core/layout/form_factor.dart';
 import '../../core/localization/context_l10n.dart';
 import '../onboarding/onboarding_screen.dart';
 
+/// Help screen is a full-screen route.
+///
+/// Extends `StatelessWidget`. Public operations include `HelpScreen`, `build`.
+/// Flutter rebuilds it when the configuration or a watched provider changes.
 class HelpScreen extends StatelessWidget {
+  /// Creates a `HelpScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const HelpScreen({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

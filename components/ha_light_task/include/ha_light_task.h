@@ -38,13 +38,13 @@ extern "C" {
 #endif
 
 // ============================================================================
-// KONSTANTY
+// Constants
 // ============================================================================
 
 #include "freertos_chess.h"
 
 // ============================================================================
-// KONSTANTY
+// Constants
 // ============================================================================
 
 // Default idle time for automatic switching to HA mode (lamp) - can be changed from the website, saved in NVS
@@ -155,13 +155,13 @@ void ha_light_last_lit_color(uint8_t *r, uint8_t *g, uint8_t *b,
  */
 bool ha_light_request_web_lamp(bool state, uint8_t r, uint8_t g, uint8_t b);
 
-/** Doba (v sekundach) po ktere se pri necinosti prepne do rezimu lampa (5..7200). */
+/** Idle seconds before the board becomes a lamp. Range 5..7200. */
 uint32_t ha_light_get_activity_timeout_sec(void);
 /** Set and save to NVS; sec will be limited to 5..7200. */
 esp_err_t ha_light_set_activity_timeout_sec(uint32_t sec);
 
 // ============================================================================
-// PROTOTYPY FUNKCI
+// Function prototypes
 // ============================================================================
 
 /**

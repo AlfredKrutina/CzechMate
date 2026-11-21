@@ -153,7 +153,7 @@ extern void demo_report_activity(void);
 static const char *TAG = "SQUARES_TASK";
 
 // ============================================================================
-// LOKALNI PROMENNE A KONSTANTY
+// Local variables and constants
 // ============================================================================
 
 // Matrix status
@@ -161,13 +161,13 @@ static uint8_t squares_state[64] = {0};    // The current state of the matrix
 static uint8_t squares_previous[64] = {0}; // Antecedent state of the matrix
 static uint8_t squares_changes[64] = {0};  // Detekce zmen
 
-// Stav tasku
+// Task state
 static bool task_running = false;
 static bool simulation_mode = false; // Zmeneno na false pro realny hardware
 bool squares_scanning_enabled = true; // Matrix scanning enabled by default
                                      // settings (external for timer callback)
 
-// Stav skenovani
+// Scan state
 static uint8_t current_row = 0;
 static uint32_t last_scan_time = 0;
 static uint32_t scan_count = 0;
@@ -184,6 +184,7 @@ static uint8_t squares_guard_expected_state[64] = {0};
 static hall_piece_type_t squares_hall_last_type[64];
 static hall_piece_color_t squares_hall_last_color[64];
 
+/** @brief Squares hall refresh last occupied snapshot. */
 static void squares_hall_refresh_last_occupied_snapshot(void) {
   for (int i = 0; i < 64; i++) {
     if (squares_state[i] != 0 &&
@@ -523,6 +524,7 @@ static void squares_send_guard_command(uint32_t lifted_mask_low,
 }
 
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+/** @brief Squares send hall place. */
 static void squares_send_hall_place(uint8_t square) {
   extern QueueHandle_t game_command_queue;
   if (game_command_queue == NULL) {
@@ -542,6 +544,7 @@ static void squares_send_hall_place(uint8_t square) {
 
 static bool s_segments_seen_ok;
 
+/** @brief Squares hall publish changes. */
 static void squares_hall_publish_changes(void) {
   bool segments_ok = hall_i2c_squares_segments_ok();
   if (segments_ok) {

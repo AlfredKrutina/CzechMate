@@ -42,20 +42,20 @@ extern "C" {
 #endif
 
 // ============================================================================
-// KONFIGURACNI KONSTANTY
+// Buffer sizes
 // ============================================================================
 
-/** @brief Velikost radkoveho bufferu (misto velkych bufferu) */
+/** @brief Line buffer size, instead of one large string */
 #define STREAM_LINE_BUFFER_SIZE     256
 /** @brief Maximum number of current output targets */
 #define STREAM_MAX_OUTPUT_TARGETS   4
 
 // ============================================================================
-// DEFINICE TYPU
+// Stream types
 // ============================================================================
 
 /**
- * @brief Output current types
+ * @brief Where a stream writes
  */
 typedef enum {
     STREAM_UART = 0,    ///< UART/USB Serial JTAG output
@@ -64,34 +64,34 @@ typedef enum {
 } stream_type_t;
 
 /**
- * @brief Typy koncu radku
+ * @brief Line ending
  */
 typedef enum {
-    STREAM_LF = 0,      ///< Unix konec radku (\n)
-    STREAM_CRLF         ///< Windows konec radku (\r\n)
+    STREAM_LF = 0,      ///< Unix line feed
+    STREAM_CRLF         ///< CRLF
 } stream_line_ending_t;
 
 /**
  * @brief Configuration of streaming output
  */
 typedef struct {
-    stream_type_t type;              ///< Output current type
-    int uart_port;                   ///< Cislo UART portu (pro UART proudy)
-    void* web_client;                ///< Handle web klienta (pro web proudy)
-    QueueHandle_t queue;             ///< Handle fronty (pro queue proudy)
+    stream_type_t type;              ///< Destination kind
+    int uart_port;                   ///< UART port number
+    void* web_client;                ///< HTTP client handle. Not owned.
+    QueueHandle_t queue;             ///< Destination queue. Not owned.
     bool auto_flush;                 ///< Auto flush after write
-    stream_line_ending_t line_ending;///< Typ konce radku
+    stream_line_ending_t line_ending;///< Line ending
 } streaming_output_t;
 
 /**
- * @brief Statistiky streamovani
+ * @brief Write counters
  */
 typedef struct {
-    uint32_t total_writes;          ///< Celkovy pocet zapisu
-    uint32_t total_bytes_written;   ///< Celkovy pocet zapsanych bajtu
-    uint32_t write_errors;          ///< Pocet chyb pri zapisu
-    uint32_t truncated_writes;      ///< Pocet zkracenych zapisu
-    uint32_t mutex_timeouts;        ///< Pocet mutex timeout chyb
+    uint32_t total_writes;          ///< Write calls
+    uint32_t total_bytes_written;   ///< Bytes accepted
+    uint32_t write_errors;          ///< Failed writes
+    uint32_t truncated_writes;      ///< Writes cut to the line buffer
+    uint32_t mutex_timeouts;        ///< Mutex timeouts
 } streaming_stats_t;
 
 // ============================================================================
@@ -206,7 +206,7 @@ esp_err_t stream_set_line_ending(stream_line_ending_t ending);
 // ============================================================================
 
 /**
- * @brief Stream inbox header (column labels and top border)
+ * @brief Stream the board header (file labels and the top border)
  * 
  * @return ESP_OK on success, error code on failure
  */
@@ -302,7 +302,7 @@ bool streaming_is_healthy(void);
 } while(0)
 
 /**
- * @brief A helper macro for streaming the inbox LED from the status LED field
+ * @brief A helper macro for streaming board LEDs from the status field
  * 
  * Use:
  * @code
@@ -347,7 +347,7 @@ bool streaming_is_healthy(void);
         if (_stream_result == ESP_OK)
 
 /**
- * @brief Ukoncovaci makro pro STREAM_CHUNKED_REPORT
+ * @brief Closes `STREAM_CHUNKED_REPORT` and logs a failed write
  */
 #define STREAM_REPORT_END() \
         _stream_result |= stream_writeln("════════════════════════════════════════════════════════════════"); \

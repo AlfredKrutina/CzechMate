@@ -1,6 +1,7 @@
 /**
  * @file led_unified_api.h
  * @brief Unused LED prototypes. Not the live API.
+ * @details Dead prototypes kept so old includes still compile. No .c file and no callers. Do not add new callers.
  *
  * @note This header has no .c and no callers. Do not treat led_set(),
  * led_clear(), led_animate(), or the other prototypes below as the product
@@ -23,16 +24,16 @@ extern "C" {
  * led_set_pixel_safe / led_execute_command_new. */
 
 /**
- * @brief RGB barevna struktura
+ * @brief RGB color
  */
 typedef struct {
     uint8_t r, g, b; ///< Red, Green, Blue component (0-255)
 } led_color_t;
 
 // Predefined colors for consistency
-/** @brief Barva - vypnuto (cerna) */
+/** @brief LED off (black). */
 #define LED_COLOR_OFF      ((led_color_t){0, 0, 0})
-/** @brief Barva - bila */
+/** @brief White. */
 #define LED_COLOR_WHITE    ((led_color_t){255, 255, 255})
 /** @brief Color - red */
 #define LED_COLOR_RED      ((led_color_t){255, 0, 0})
@@ -42,9 +43,9 @@ typedef struct {
 #define LED_COLOR_BLUE     ((led_color_t){0, 0, 255})
 /** @brief Color - yellow */
 #define LED_COLOR_YELLOW   ((led_color_t){255, 255, 0})
-/** @brief Barva - azurova (cyan) */
+/** @brief Cyan. */
 #define LED_COLOR_CYAN     ((led_color_t){0, 255, 255})
-/** @brief Barva - fialova (magenta) */
+/** @brief Magenta. */
 #define LED_COLOR_MAGENTA  ((led_color_t){255, 0, 255})
 
 /* Prototypes only. Nothing implements or calls them. */
@@ -116,7 +117,7 @@ esp_err_t led_animate(const char* type, uint8_t from_pos, uint8_t to_pos);
 esp_err_t led_stop_animations(void);
 
 // ============================================================================
-// SACH'S SPECIFIC LED FUNCTIONS
+// Chess-specific LED functions
 // ============================================================================
 
 /**

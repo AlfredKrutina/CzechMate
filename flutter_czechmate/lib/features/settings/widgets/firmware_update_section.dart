@@ -28,8 +28,14 @@ import 'ota_https_sta_gate_dialog.dart';
 
 /// OTA: manifest from Git in the app; download .bin to app on this device + transfer to board via hotspot HTTP, LAN or pure BLE.
 class FirmwareUpdateSection extends ConsumerStatefulWidget {
+  /// Creates a `FirmwareUpdateSection`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const FirmwareUpdateSection({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<FirmwareUpdateSection>`.
   @override
   ConsumerState<FirmwareUpdateSection> createState() =>
       _FirmwareUpdateSectionState();

@@ -4,6 +4,8 @@
  *
  * The wave only previews colors. ha_light_request_mode() runs after the wave
  * covers every square, so a reset mid-wave leaves the previous mode.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Applies gesture results: lamp/game commit, new game, pairing, sleep.
  */
 
 #include "freertos_chess.h"
@@ -95,12 +97,14 @@ static const uint8_t k_demo_colors[][3] = {
     {255, 255, 0}, /* yellow */
 };
 
+/** @brief Show stop leds. @note Called from `game_task`. */
 static void demo_show_stop_leds(void) {
-  led_gesture_stop_pair_pulse();
+  led_gesture_stop_pair_pulse(false);
   game_event_post_led_ctrl(GAME_EVT_CTRL_STOP_ENDGAME, 0, 0, 0, 0);
   game_event_post_led_ctrl(GAME_EVT_CTRL_LAMP, 0, 0, 0, 0);
 }
 
+/** @brief Play move. @note Called from `game_task`. */
 static void demo_play_move(uint8_t from_row, uint8_t from_col, uint8_t to_row,
                            uint8_t to_col) {
   static uint8_t to_led;
@@ -119,17 +123,20 @@ static void demo_play_castle(uint8_t row, uint8_t from_col, uint8_t to_col) {
                              chess_pos_to_led_index(row, from_col), king_to);
 }
 
+/** @brief Play promote. @note Called from `game_task`. */
 static void demo_play_promote(uint8_t row, uint8_t col) {
   game_led_flush();
   game_event_post_board_anim(GAME_EVT_ANIM_PROMOTE,
                              chess_pos_to_led_index(row, col), 0);
 }
 
+/** @brief Play end. @note Called from `game_task`. */
 static void demo_play_end(void) {
   game_led_flush();
   game_event_post_game_end(chess_pos_to_led_index(6, 1), 0);
 }
 
+/** @brief Paint . @note Called from `game_task`. */
 static void demo_paint(uint8_t index) {
   game_led_flush();
   game_event_post_led_ctrl(GAME_EVT_CTRL_LAMP, 1, 0, 0, 0);
@@ -138,6 +145,7 @@ static void demo_paint(uint8_t index) {
                            255);
 }
 
+/** @brief Helper `demo_wave`. @note Called from `game_task`. */
 static bool demo_wave(bool inward, uint8_t index) {
   uint32_t color = ((uint32_t)k_demo_colors[index][0] << 16) |
                    ((uint32_t)k_demo_colors[index][1] << 8) |
@@ -149,6 +157,7 @@ static bool demo_wave(bool inward, uint8_t index) {
   return led_gesture_start_wave(colors, inward, color);
 }
 
+/** @brief Show tick. @note Called from `game_task`. */
 static void demo_show_tick(void) {
   if (s_demo_phase == DEMO_OFF) {
     return;
@@ -234,7 +243,7 @@ static void demo_show_tick(void) {
     if ((int32_t)(now - s_demo_until) < 0) {
       break;
     }
-    led_gesture_stop_pair_pulse();
+    led_gesture_stop_pair_pulse(true);
     s_demo_sent = false;
     s_demo_phase = DEMO_CLOSE;
     break;
@@ -316,6 +325,7 @@ static volatile uint32_t s_dwell_expect;
 static volatile uint32_t s_dwell_due;
 static bool s_drop_snake_done;
 
+/** @brief Helper `new_game_dwell_cb`. @note Called from `game_task`. */
 static void new_game_dwell_cb(void *arg) {
   uint32_t expect = s_dwell_expect;
   (void)arg;
@@ -324,6 +334,7 @@ static void new_game_dwell_cb(void *arg) {
   }
 }
 
+/** @brief Helper `new_game_dwell_ensure`. @note Called from `game_task`. */
 static void new_game_dwell_ensure(void) {
   if (s_dwell_timer != NULL) {
     return;
@@ -338,6 +349,7 @@ static void new_game_dwell_ensure(void) {
   }
 }
 
+/** @brief Helper `new_game_dwell_cancel`. @note Called from `game_task`. */
 static void new_game_dwell_cancel(void) {
   uint32_t seq = s_dwell_seq + 1u;
   if (seq == 0u) {
@@ -351,6 +363,7 @@ static void new_game_dwell_cancel(void) {
   }
 }
 
+/** @brief Helper `new_game_dwell_arm`. @note Called from `game_task`. */
 static void new_game_dwell_arm(void) {
   uint32_t seq = s_dwell_seq + 1u;
   new_game_dwell_ensure();
@@ -371,6 +384,7 @@ static void new_game_dwell_arm(void) {
   }
 }
 
+/** @brief Helper `new_game_dwell_take`. @note Called from `game_task`. */
 static bool new_game_dwell_take(void) {
   uint32_t due = s_dwell_due;
   if (due == 0u || due != s_dwell_seq || due != s_dwell_expect) {
@@ -389,6 +403,7 @@ void game_gesture_cancel_new_game_dwell(void) {
   }
 }
 
+/** @brief Helper `new_game_dwell_watch`. @note Called from `game_task`. */
 static void new_game_dwell_watch(void) {
   if (s_dwell_expect == 0u && !s_new_game_after_boot) {
     return;
@@ -405,6 +420,7 @@ static void new_game_dwell_watch(void) {
   }
 }
 
+/** @brief Commit sweep new game. @note Called from `game_task`. */
 static void commit_sweep_new_game(void) {
   if (ha_light_get_mode() == HA_MODE_HA) {
     (void)ha_light_request_mode(HA_MODE_GAME);
@@ -420,10 +436,12 @@ static void commit_sweep_new_game(void) {
 #endif
 }
 
+/** @brief Helper `rgb_of`. @note Called from `game_task`. */
 static uint32_t rgb_of(uint8_t r, uint8_t g, uint8_t b) {
   return ((uint32_t)r << 16) | ((uint32_t)g << 8) | (uint32_t)b;
 }
 
+/** @brief Fill checker. @note Called from `game_task`. */
 static void fill_checker(uint32_t out[64]) {
   for (uint8_t row = 0; row < 8; row++) {
     for (uint8_t col = 0; col < 8; col++) {
@@ -433,6 +451,7 @@ static void fill_checker(uint32_t out[64]) {
   }
 }
 
+/** @brief Fill game colors. @note Called from `game_task`. */
 static void fill_game_colors(uint32_t out[64]) {
   /* Quiet board only. Movable-piece yellow, lift highlights, and destination
    * greens belong to the game LED refresh after the wave commits. */
@@ -443,12 +462,14 @@ static void fill_game_colors(uint32_t out[64]) {
   memset(out, 0, 64 * sizeof(uint32_t));
 }
 
+/** @brief Helper `lamp_rgb_from`. @note Called from `game_task`. */
 static uint32_t lamp_rgb_from(uint8_t r, uint8_t g, uint8_t b, uint8_t bright) {
   uint8_t cr = 0, cg = 0, cb = 0;
   led_correct_sk6812(r, g, b, bright, &cr, &cg, &cb);
   return rgb_of(cr, cg, cb);
 }
 
+/** @brief Helper `lamp_rgb`. @note Called from `game_task`. */
 static uint32_t lamp_rgb(void) {
   uint8_t r = 255, g = 255, b = 255, bright = 255;
   bool on = true;
@@ -470,6 +491,7 @@ static uint32_t lamp_rgb_entering(void) {
   return lamp_rgb_from(r, g, b, bright);
 }
 
+/** @brief Fill mode colors. @note Called from `game_task`. */
 static void fill_mode_colors(ha_mode_t mode, uint32_t out[64]) {
   if (mode == HA_MODE_HA) {
     uint32_t color = lamp_rgb_entering();
@@ -481,6 +503,7 @@ static void fill_mode_colors(ha_mode_t mode, uint32_t out[64]) {
   fill_game_colors(out);
 }
 
+/** @brief Helper `gesture_power_off`. @note Called from `game_task`. */
 static void gesture_power_off(void) {
   gpio_num_t pin = (gpio_num_t)CONFIG_CHESS_GESTURE_BUTTON_GPIO;
   game_led_flush();
@@ -562,6 +585,7 @@ static void gesture_power_off(void) {
 #endif
 }
 
+/** @brief Begin mode wave. @note Called from `game_task`. */
 static bool gesture_begin_mode_wave(ha_mode_t next) {
   uint32_t colors[64];
   s_new_game_after_boot = false;
@@ -581,6 +605,18 @@ static bool gesture_begin_mode_wave(ha_mode_t next) {
            next == HA_MODE_HA ? "game" : "lamp",
            next == HA_MODE_HA ? "lamp" : "game");
   return true;
+}
+
+void game_gesture_release_lamp_hold(void) {
+  bool lamp_wave = s_wave_wait &&
+                   (s_pending_lamp_off || s_pending_mode == HA_MODE_HA);
+  s_off_wave_req = false;
+  s_lamp_wave_req = false;
+  s_pending_lamp_off = false;
+  if (lamp_wave) {
+    s_wave_wait = false;
+    s_pending_mode = HA_MODE_GAME;
+  }
 }
 
 void game_gesture_request_lamp_wave(void) {
@@ -605,10 +641,12 @@ void game_gesture_request_lamp_off_wave(void) {
   s_off_wave_req = true;
 }
 
+/** @brief Helper `gesture_in_puzzle`. @note Called from `game_task`. */
 static bool gesture_in_puzzle(void) {
   return game_is_puzzle_active() || game_is_puzzle_setup_active();
 }
 
+/** @brief Helper `gesture_next_puzzle`. @note Called from `game_task`. */
 static void gesture_next_puzzle(void) {
   uint8_t id = (*game_state_puzzle_active_id()) != 0 ? (*game_state_puzzle_active_id()) : (*game_state_puzzle_setup_id());
   uint8_t next = 1;
@@ -620,6 +658,7 @@ static void gesture_next_puzzle(void) {
   }
 }
 
+/** @brief Begin opening. @note Called from `game_task`. */
 static void gesture_begin_opening(void) {
   uint32_t colors[64];
   s_new_game_after_boot = false;
@@ -637,6 +676,7 @@ static void gesture_begin_opening(void) {
   (void)game_opening_ensure_and_start();
 }
 
+/** @brief Helper `handle_event`. @note Called from `game_task`. */
 static void handle_event(gesture_event_t ev) {
   if (gesture_in_puzzle() && ev == GESTURE_SNAKE_START) {
     s_new_game_after_boot = false;
@@ -695,6 +735,7 @@ static void handle_event(gesture_event_t ev) {
     if (ble_task_pairing_window_is_open() &&
         ble_task_claim_pairing_success()) {
       ESP_LOGI(TAG, "[STAGING] single click closes pairing");
+      ble_task_publish_pairing_result(false);
       ble_task_finish_pairing_window();
       break;
     }
@@ -768,6 +809,7 @@ static void handle_event(gesture_event_t ev) {
   }
 }
 
+/** @brief Helper `handle_result`. @note Called from `game_task`. */
 static void handle_result(led_gesture_result_t result) {
   switch (result) {
   case LED_GESTURE_WAVE_DONE:
@@ -909,8 +951,13 @@ void game_gesture_poll(void) {
         (void)led_gesture_start_pair_pulse();
         ESP_LOGI(TAG, "[STAGING] pairing pulse on");
       } else {
-        led_gesture_stop_pair_pulse();
-        ESP_LOGI(TAG, "[STAGING] pairing pulse off");
+        bool paired = false;
+        if (!ble_task_take_pairing_result(&paired)) {
+          paired = false;
+        }
+        led_gesture_stop_pair_pulse(paired);
+        ESP_LOGI(TAG, "[STAGING] pairing pulse off (%s)",
+                 paired ? "ok" : "fail");
       }
       s_pair_pulse_on = want_pulse;
     }
@@ -927,6 +974,12 @@ void game_gesture_request_lamp_wave(void) {
 
 void game_gesture_request_lamp_off_wave(void) {
   (void)ha_light_request_mode(HA_MODE_HA);
+}
+
+void game_gesture_release_lamp_hold(void) {
+  if (ha_light_get_mode() == HA_MODE_HA) {
+    (void)ha_light_request_mode(HA_MODE_GAME);
+  }
 }
 
 void game_gesture_poll(void) {

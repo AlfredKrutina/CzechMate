@@ -5,9 +5,21 @@ import '../../core/constants/board_styles.dart';
 import '../../core/localization/context_l10n.dart';
 import '../game/state/game_ui_notifier.dart';
 
+/// Settings board appearance page is a page in the settings or connection flow.
+///
+/// Extends `ConsumerWidget`. Public operations include
+/// `SettingsBoardAppearancePage`, `build`. Flutter rebuilds it when the
+/// configuration or a watched provider changes.
 class SettingsBoardAppearancePage extends ConsumerWidget {
+  /// Creates a `SettingsBoardAppearancePage`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const SettingsBoardAppearancePage({super.key});
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context], [ref]. Returns `Widget`. Watched providers rebuild this
+  /// object when they change.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ui = ref.watch(gameUiNotifierProvider);

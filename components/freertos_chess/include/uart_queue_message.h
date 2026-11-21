@@ -4,6 +4,8 @@
  *
  * freertos_chess.c creates a queue with item size = sizeof(uart_message_t).
  * uart_task.c sends/receives the same type — mustn't mess with magic numbers.
+ *
+ * @details freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Common message type for UART output queue (one true for sizeof).
  */
 #pragma once
 
@@ -18,7 +20,7 @@ typedef enum {
   UART_MSG_DEBUG = 5
 } uart_msg_type_t;
 
-/** Velikost textu ve fronte (kompatibilni s drivejsi optimalizaci ~128 B/polozka). */
+/** Bytes in one UART queue item, including the NUL. Matches the earlier 128-byte slot. */
 #define UART_MESSAGE_TEXT_MAX 128
 
 typedef struct {

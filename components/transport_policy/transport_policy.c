@@ -1,6 +1,7 @@
 /**
  * @file transport_policy.c
  * @brief V2 session policy: one place for BLE-vs-WiFi transport decisions.
+ * @details Pure policy. No static mutable transport state that another task must lock.
  *
  * Rules:
  * - Boot with BLE advertising on; start WiFi only if NVS already has STA
@@ -95,6 +96,7 @@ void transport_policy_ensure_wifi_started(void) {
   }
 }
 
+/** @brief Transport policy prefer ble coex. */
 static void transport_policy_prefer_ble_coex(void) {
 #if CONFIG_ESP_COEX_ENABLED
   esp_err_t err = esp_coex_preference_set(ESP_COEX_PREFER_BT);
@@ -108,6 +110,7 @@ static void transport_policy_prefer_ble_coex(void) {
 #endif
 }
 
+/** @brief Transport policy prefer wifi coex. */
 static void transport_policy_prefer_wifi_coex(void) {
 #if CONFIG_ESP_COEX_ENABLED
   esp_err_t err = esp_coex_preference_set(ESP_COEX_PREFER_WIFI);
@@ -121,6 +124,7 @@ static void transport_policy_prefer_wifi_coex(void) {
 #endif
 }
 
+/** @brief Transport policy request ble params. */
 static void transport_policy_request_ble_params(uint16_t conn_handle) {
 #if CONFIG_BT_ENABLED
   struct ble_gap_upd_params params = {

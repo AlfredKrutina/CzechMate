@@ -8,8 +8,14 @@ import '../connection/board_session_notifier.dart';
 
 /// Advanced: third-octet filter stored in prefs and pushed to the board over BLE.
 class SettingsIpFilterPage extends ConsumerStatefulWidget {
+  /// Creates a `SettingsIpFilterPage`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const SettingsIpFilterPage({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<SettingsIpFilterPage>`.
   @override
   ConsumerState<SettingsIpFilterPage> createState() =>
       _SettingsIpFilterPageState();
@@ -79,7 +85,7 @@ class _SettingsIpFilterPageState extends ConsumerState<SettingsIpFilterPage> {
           const SizedBox(height: 16),
           FilledButton(
             onPressed: _busy ? null : _save,
-            child: Text(l10n.lampStudioSaveTimer),
+            child: Text(l10n.settingsIpFilterSave),
           ),
         ],
       ),

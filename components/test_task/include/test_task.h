@@ -35,7 +35,7 @@
 
 
 // ============================================================================
-// KONSTANTY A DEFINICE
+// Constants and definitions
 // ============================================================================
 
 /**
@@ -55,11 +55,11 @@ typedef enum {
     TEST_CMD_RUN_ALL,     ///< Run all tests
     TEST_CMD_RUN_SUITE,   ///< Run specific test suite
     TEST_CMD_RUN_SINGLE,  ///< Run single test
-    TEST_CMD_GET_STATUS   ///< Ziskej status testu
+    TEST_CMD_GET_STATUS   ///< Read the test status
 } test_command_type_t;
 
 // ============================================================================
-// PROTOTYPY TASK FUNKCI
+// Task prototypes
 // ============================================================================
 
 /**
@@ -199,12 +199,12 @@ test_result_t test_execute_integration_test(void);
 void test_process_commands(void);
 
 /**
- * @brief Vypis status testu
+ * @brief Print the test-task status
  */
 void test_print_status(void);
 
 /**
- * @brief Vypis detailni vysledky testu
+ * @brief Print detailed test results
  */
 void test_print_detailed_results(void);
 
@@ -219,7 +219,7 @@ void test_reset_results(void);
 void test_run_performance_benchmark(void);
 
 // ============================================================================
-// EXTERNI PROMENNE
+// External variables
 // ============================================================================
 
 /**

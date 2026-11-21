@@ -1,6 +1,9 @@
 /**
  * @file web_handlers_system.c
  * @brief System HTTP handlers (settings, MQTT, demo, factory reset, light).
+ * @details Runs on the httpd worker (about 8 KiB stack). Factory reset still
+ * accepts the confirm phrase as a substring, then erases NVS from a short worker.
+ * Do not build large JSON on this stack.
  */
 
 #include "web_server_task.h"
@@ -144,7 +147,7 @@ esp_err_t web_get_mqtt_status_handler(httpd_req_t *req) {
 esp_err_t web_post_mqtt_config_handler(httpd_req_t *req) {
   ESP_LOGI(TAG, "POST /api/mqtt/config");
 
-  // Kontrola web lock
+  // Refuse the request when the web lock is on
   if (web_is_locked()) {
     ESP_LOGW(TAG, "MQTT config blocked: web interface is locked");
     httpd_resp_set_type(req, "application/json");
@@ -168,7 +171,7 @@ esp_err_t web_post_mqtt_config_handler(httpd_req_t *req) {
   }
   content[ret] = '\0';
 
-  // Parsovat JSON - hledat "host", "port", "username", "password"
+  // Scan the JSON for host, port, username, and password
   char host[128] = {0};
   uint16_t port = 1883; // Default
   char username[64] = {0};
@@ -365,10 +368,10 @@ esp_err_t web_post_settings_brightness_handler(httpd_req_t *req) {
       if (brightness_val > 100)
         brightness_val = 100;
 
-      // 1. Nastavit LED driver hned
+      // 1. Update the LED driver immediately
       led_set_brightness_global((uint8_t)brightness_val);
 
-      // 2. Ulozit do configu (load-modify-save)
+      // 2. Store it in the config (load, modify, save)
       system_config_t config;
       // Default init v pripade chyby loadu
       config.brightness_level = 100;
@@ -380,7 +383,7 @@ esp_err_t web_post_settings_brightness_handler(httpd_req_t *req) {
         // Config does not exist, create new ones with defaults and new brightness
         config.brightness_level = (uint8_t)brightness_val;
         // The last defaults (if config_load failed, the config struct is
-        // nedefinovany, ale my ukladame jen brightness do NVS v teto verzi
+        // Other fields are ignored. This version stores only brightness in NVS.
         // config_manageru? Ne, config_manager uklada celou struct?
         // config_save_to_nvs saves key-value pairs. So it's safe.
         config_save_to_nvs(&config);
@@ -578,10 +581,10 @@ esp_err_t web_post_settings_start_pos_check_handler(httpd_req_t *req) {
   bool enabled = (strstr(content, "\"enabled\":true") != NULL) ||
                  (strstr(content, "\"enabled\": true") != NULL);
 
-  // Nastavit v game_task
+  // Forward the setting to game_task
   game_set_starting_position_check(enabled);
 
-  // Ulozit do NVS
+  // Store in NVS
   system_config_t config;
   if (config_load_from_nvs(&config) == ESP_OK) {
     config.starting_position_check_enabled = enabled;
@@ -751,6 +754,7 @@ bool json_body_has_factory_confirm(const char *json) {
   return strstr(json, CZECHMATE_FACTORY_RESET_CONFIRM) != NULL;
 }
 
+/** @brief Factory reset worker. */
 static void factory_reset_worker(void *ignored) {
   (void)ignored;
   vTaskDelay(pdMS_TO_TICKS(500));
@@ -912,7 +916,7 @@ esp_err_t web_post_factory_reset_handler(httpd_req_t *req) {
 esp_err_t web_post_timer_config_handler(httpd_req_t *req) {
   ESP_LOGI(TAG, "POST /api/timer/config");
 
-  // Kontrola web lock
+  // Refuse the request when the web lock is on
   if (web_is_locked()) {
     ESP_LOGW(TAG, "Timer config blocked: web interface is locked");
     httpd_resp_set_type(req, "application/json");
@@ -924,7 +928,7 @@ esp_err_t web_post_timer_config_handler(httpd_req_t *req) {
     return ESP_OK;
   }
 
-  // Precist JSON data
+  // Read the JSON body
   char content[256];
   int ret = httpd_req_recv(req, content, sizeof(content) - 1);
   if (ret <= 0) {
@@ -941,8 +945,8 @@ esp_err_t web_post_timer_config_handler(httpd_req_t *req) {
   game_cmd_t cmd = {0};
   cmd.kind = GCMD_TIMER_SET;
 
-  // Vylepsene JSON parsovani pouzitim sscanf pro spolehlivejsi parsovani
-  // Nejprve najit pole "type"
+  // sscanf scan of the JSON object. Whitespace after the colon is not accepted.
+  // Locate the "type" field first
   char *type_str = strstr(content, "\"type\":");
   if (type_str == NULL) {
     httpd_resp_set_status(req, "400 Bad Request");
@@ -950,7 +954,7 @@ esp_err_t web_post_timer_config_handler(httpd_req_t *req) {
     return ESP_FAIL;
   }
 
-  // Parsovat hodnotu type
+  // Parse the type value
   int type_value;
   if (sscanf(type_str, "\"type\":%d", &type_value) != 1) {
     httpd_resp_set_status(req, "400 Bad Request");
@@ -1023,7 +1027,7 @@ esp_err_t web_post_timer_config_handler(httpd_req_t *req) {
 esp_err_t web_post_timer_pause_handler(httpd_req_t *req) {
   ESP_LOGI(TAG, "POST /api/timer/pause");
 
-  // Kontrola web lock
+  // Refuse the request when the web lock is on
   if (web_is_locked()) {
     ESP_LOGW(TAG, "Timer pause blocked: web interface is locked");
     httpd_resp_set_type(req, "application/json");
@@ -1064,7 +1068,7 @@ esp_err_t web_post_timer_pause_handler(httpd_req_t *req) {
 esp_err_t web_post_timer_resume_handler(httpd_req_t *req) {
   ESP_LOGI(TAG, "POST /api/timer/resume");
 
-  // Kontrola web lock
+  // Refuse the request when the web lock is on
   if (web_is_locked()) {
     ESP_LOGW(TAG, "Timer resume blocked: web interface is locked");
     httpd_resp_set_type(req, "application/json");
@@ -1105,7 +1109,7 @@ esp_err_t web_post_timer_resume_handler(httpd_req_t *req) {
 esp_err_t web_post_timer_reset_handler(httpd_req_t *req) {
   ESP_LOGI(TAG, "POST /api/timer/reset");
 
-  // Kontrola web lock
+  // Refuse the request when the web lock is on
   if (web_is_locked()) {
     ESP_LOGW(TAG, "Timer reset blocked: web interface is locked");
     httpd_resp_set_type(req, "application/json");

@@ -4,6 +4,8 @@
  *
  * Compiled only for CONFIG_CHESS_MATRIX_INPUT_I2C_HALL. Uses the uncalibrated
  * Hall POC (see hall_i2c_squares.h). LED output goes through led_task.
+ *
+ * @details game_task component. Runs in `game_task` unless a function note says otherwise. Other tasks take `game_mutex` before reading session globals. LED changes are game events, not WS2812 writes. Hall type/color board-restore matching and the LED guide around it.
  */
 #ifndef GAME_HALL_RESTORE_GUIDE_H
 #define GAME_HALL_RESTORE_GUIDE_H

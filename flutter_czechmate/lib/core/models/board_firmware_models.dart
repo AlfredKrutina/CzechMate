@@ -140,7 +140,13 @@ String? _manifestSha256(Object? raw) {
   return t;
 }
 
-/// Free comparison of `1.0.10` vs `v1.2` (padding zeros).
+/// Compares two loose version strings.
+///
+/// A leading `v` or `V` is stripped. The string is split on `.`, `-`, and
+/// `+`, and the first three numeric fields are compared. Missing fields are
+/// zero. A non-numeric field becomes zero, so `1.0.0-rc1` compares equal to
+/// `1.0.0`. Returns negative when [a] is older, positive when [a] is newer,
+/// and zero when the three fields match. Does not throw.
 int compareSemverLoose(String a, String b) {
   String norm(String s) {
     var t = s.trim();

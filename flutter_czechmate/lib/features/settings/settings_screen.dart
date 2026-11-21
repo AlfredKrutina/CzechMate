@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../app_navigation.dart';
 import '../../app_providers.dart';
@@ -29,12 +31,15 @@ import 'settings_connection_page.dart';
 import 'settings_diagnostics_page.dart';
 import 'settings_factory_page.dart';
 import 'settings_ip_filter_page.dart';
-import 'settings_watch_page.dart';
 
 /// Four groups: Board, App, Coach and AI, Advanced.
 class SettingsScreen extends ConsumerStatefulWidget {
+  /// Creates a `SettingsScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const SettingsScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
 }
@@ -131,6 +136,46 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       session.disconnect();
     }
     ref.invalidate(prefsRepositoryProvider);
+  }
+
+  Future<void> _setLiveActivity(bool v) async {
+    final prefs = ref.read(prefsRepositoryProvider);
+    if (v && !kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      await Permission.notification.request();
+    }
+    await prefs.setLiveActivityEnabled(v);
+    if (v && !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      final allowed = await ref
+          .read(liveActivityServiceProvider)
+          .iosLiveActivitiesAllowedByUser();
+      if (!allowed && mounted) {
+        showAppSnackBar(context, context.l10n.settingsLiveActivityIosDisabledSnack);
+      }
+    }
+    if (!v) {
+      await ref.read(liveActivityServiceProvider).endAll();
+    }
+    ref.invalidate(prefsRepositoryProvider);
+  }
+
+  Future<void> _setWearMirror(bool v) async {
+    if (v) await Permission.notification.request();
+    await ref.read(prefsRepositoryProvider).setWearDataLayerMirrorEnabled(v);
+    ref.invalidate(prefsRepositoryProvider);
+  }
+
+  Future<void> _setWatchMirror(bool v) async {
+    await ref.read(prefsRepositoryProvider).setWatchCompanionMirrorEnabled(v);
+    ref.invalidate(prefsRepositoryProvider);
+  }
+
+  Future<void> _measureEmptyBoard() {
+    final run = ref.read(boardSessionNotifierProvider.notifier).postHallRest;
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => _HallRestDialog(run: run),
+    );
   }
 
   @override
@@ -294,25 +339,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 QuietRow(
                   icon: Icons.sensors_outlined,
                   title: l10n.settingsHallRestTitle,
-                  onTap: () async {
-                    try {
-                      await ref
-                          .read(boardSessionNotifierProvider.notifier)
-                          .postHallRest();
-                      if (!context.mounted) return;
-                      showGlassSnackBar(
-                        context,
-                        context.l10n.settingsHallRestStarted,
-                      );
-                    } catch (_) {
-                      if (!context.mounted) return;
-                      showGlassSnackBar(
-                        context,
-                        context.l10n.settingsHallRestFailed,
-                        errorStyle: true,
-                      );
-                    }
-                  },
+                  onTap: _measureEmptyBoard,
                 ),
                 QuietRow(
                   icon: Icons.restart_alt_rounded,
@@ -342,11 +369,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   icon: Icons.filter_alt_outlined,
                   title: l10n.settingsBoardIpFilter,
                   onTap: () => _pushPage(const SettingsIpFilterPage()),
-                ),
-                QuietRow(
-                  icon: Icons.watch_outlined,
-                  title: l10n.settingsBoardWatch,
-                  onTap: () => _pushPage(const SettingsWatchPage()),
                 ),
               ],
             ),
@@ -397,6 +419,41 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onChanged: _setAutoSummary,
                   ),
                 ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.live_tv_outlined),
+                  title: Text(l10n.settingsLiveActivityTitle),
+                  subtitle: Text(l10n.settingsLiveActivitySubtitle),
+                  value: prefs.liveActivityEnabled,
+                  onChanged: (v) => _setLiveActivity(v),
+                ),
+                if (!kIsWeb &&
+                    (defaultTargetPlatform == TargetPlatform.iOS ||
+                        defaultTargetPlatform == TargetPlatform.android))
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                    child: Text(
+                      l10n.settingsHomeScreenWidgetHint,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                    ),
+                  ),
+                if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+                  SwitchListTile(
+                    secondary: const Icon(Icons.watch_outlined),
+                    title: Text(l10n.settingsWearMirrorTitle),
+                    subtitle: Text(l10n.settingsWearMirrorSubtitle),
+                    value: prefs.wearDataLayerMirrorEnabled,
+                    onChanged: (v) => _setWearMirror(v),
+                  ),
+                if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS)
+                  SwitchListTile(
+                    secondary: const Icon(Icons.watch_outlined),
+                    title: Text(l10n.settingsWatchMirrorTitle),
+                    subtitle: Text(l10n.settingsWatchMirrorSubtitle),
+                    value: prefs.watchCompanionMirrorEnabled,
+                    onChanged: (v) => _setWatchMirror(v),
+                  ),
                 QuietRow(
                   icon: Icons.grid_on_outlined,
                   title: l10n.uiBoardDisplay,
@@ -457,39 +514,42 @@ class _AdvancedBoardGroupState extends State<_AdvancedBoardGroup> {
         color: cs.surfaceContainer,
         borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
-        child: Column(
-          children: [
-            InkWell(
-              onTap: () => setState(() => _open = !_open),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                child: Row(
-                  children: [
-                    Icon(Icons.unfold_more_rounded, color: cs.onSurfaceVariant),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Text(
-                        widget.title,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: cs.onSurfaceVariant,
-                          fontWeight: FontWeight.w600,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Column(
+            children: [
+              InkWell(
+                onTap: () => setState(() => _open = !_open),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  child: Row(
+                    children: [
+                      Icon(Icons.unfold_more_rounded, color: cs.onSurfaceVariant),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Text(
+                          widget.title,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: cs.onSurfaceVariant,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
-                    ),
-                    Icon(
-                      _open ? Icons.expand_less : Icons.expand_more,
-                      color: cs.onSurfaceVariant,
-                    ),
-                  ],
+                      Icon(
+                        _open ? Icons.expand_less : Icons.expand_more,
+                        color: cs.onSurfaceVariant,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            if (_open)
-              for (var i = 0; i < widget.children.length; i++) ...[
-                const Divider(height: 1, indent: 56),
-                widget.children[i],
-              ],
-          ],
+              if (_open)
+                for (var i = 0; i < widget.children.length; i++) ...[
+                  const SizedBox(height: QuietGroup.rowGap),
+                  widget.children[i],
+                ],
+            ],
+          ),
         ),
       ),
     );
@@ -528,6 +588,86 @@ class _InlineSegment<T> extends StatelessWidget {
         onSelectionChanged: (s) {
           if (s.isNotEmpty) onChanged(s.first);
         },
+      ),
+    );
+  }
+}
+
+/// Progress, then a completion or failure confirmation for empty-board measure.
+class _HallRestDialog extends StatefulWidget {
+  const _HallRestDialog({required this.run});
+
+  final Future<void> Function() run;
+
+  @override
+  State<_HallRestDialog> createState() => _HallRestDialogState();
+}
+
+class _HallRestDialogState extends State<_HallRestDialog> {
+  /// `null` while the command is in flight.
+  bool? _ok;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      var ok = false;
+      try {
+        await widget.run();
+        ok = true;
+      } catch (_) {
+        ok = false;
+      }
+      if (!mounted) return;
+      setState(() => _ok = ok);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final running = _ok == null;
+    final ok = _ok ?? false;
+    return PopScope(
+      canPop: !running,
+      child: AlertDialog(
+        title: Text(
+          running || !ok
+              ? l10n.settingsHallRestTitle
+              : l10n.settingsHallRestDoneTitle,
+        ),
+        content: running
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const LinearProgressIndicator(),
+                  const SizedBox(height: 16),
+                  Text(l10n.settingsHallRestStarted),
+                ],
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(ok ? Icons.check_circle_outline : Icons.error_outline),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      ok
+                          ? l10n.settingsHallRestDoneBody
+                          : l10n.settingsHallRestFailed,
+                    ),
+                  ),
+                ],
+              ),
+        actions: running
+            ? null
+            : [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(l10n.commonOk),
+                ),
+              ],
       ),
     );
   }

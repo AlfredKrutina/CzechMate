@@ -1,6 +1,8 @@
 /**
  * @file game_physical.c
  * @brief Physical pickup/drop/castle/promote command processing.
+ *
+ * @details Physical pickup, drop, castling, and promotion commands. Runs in `game_task`. @warning Several error paths allocate `char error_msg[1024]` on the 6 KB `game_task` stack. `game_cmd_reply` then copies only 63 bytes into `game_response_t.data`. Shrink or static-allocate those buffers before the call chain gets deeper.
  */
 
 #include "game_physical.h"
@@ -59,6 +61,7 @@ static void game_finish_rejected_drop(const game_cmd_t *cmd, uint8_t from_row,
                                       uint8_t from_col, uint8_t to_row,
                                       uint8_t to_col, piece_t piece);
 
+/** @brief Helper `hand_manhattan`. @note Called from `game_task`. */
 static int hand_manhattan(uint8_t r0, uint8_t c0, uint8_t r1, uint8_t c1) {
   int dr = (int)r0 - (int)r1;
   int dc = (int)c0 - (int)c1;
@@ -71,6 +74,7 @@ static int hand_manhattan(uint8_t r0, uint8_t c0, uint8_t r1, uint8_t c1) {
   return dr + dc;
 }
 
+/** @brief Helper `hand_flash_pair`. @note Called from `game_task`. */
 static void hand_flash_pair(uint8_t r0, uint8_t c0, uint8_t r1, uint8_t c1) {
   for (int n = 0; n < 2; n++) {
     game_led_frame_sq(r0, c0, 255, 180, 0);
@@ -144,6 +148,7 @@ static int hand_choose_landing(uint8_t to_row, uint8_t to_col) {
   return best;
 }
 
+/** @brief Helper `game_stamp_misplaced_piece`. @note Called from `game_task`. */
 static void game_stamp_misplaced_piece(uint8_t from_row, uint8_t from_col,
                                        uint8_t to_row, uint8_t to_col,
                                        piece_t piece) {
@@ -156,10 +161,12 @@ static void game_stamp_misplaced_piece(uint8_t from_row, uint8_t from_col,
 }
 
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+/** @brief Helper `hall_piece_is_white`. @note Called from `game_task`. */
 static bool hall_piece_is_white(piece_t piece) {
   return piece >= PIECE_WHITE_PAWN && piece <= PIECE_WHITE_KING;
 }
 
+/** @brief Show hand moves. @note Called from `game_task`. */
 static void hall_show_hand_moves(void) {
   if (game_hall_hand_count() <= 0) {
     piece_lifted = false;
@@ -240,6 +247,7 @@ static void hall_show_hand_moves(void) {
   }
 }
 
+/** @brief Helper `hall_rook_park_square`. @note Called from `game_task`. */
 static bool hall_rook_park_square(piece_t piece, uint8_t to_row, uint8_t to_col) {
   if (piece != PIECE_WHITE_ROOK && piece != PIECE_BLACK_ROOK) {
     return false;
@@ -263,6 +271,7 @@ static bool hall_rook_park_square(piece_t piece, uint8_t to_row, uint8_t to_col)
   return false;
 }
 
+/** @brief Helper `hall_put_back`. @note Called from `game_task`. */
 static bool hall_put_back(game_hall_pick_t *pick, uint8_t to_row, uint8_t to_col,
                           const game_cmd_t *cmd) {
   if ((pick->piece == PIECE_WHITE_ROOK || pick->piece == PIECE_BLACK_ROOK)) {
@@ -378,6 +387,7 @@ void game_reset_guided_capture_state(void) {
          sizeof(guided_capture_state.attacker_pieces));
 }
 
+/** @brief Helper `game_guided_capture_has_mode_conflict`. @note Called from `game_task`. */
 static bool game_guided_capture_has_mode_conflict(void) {
   if ((*game_state_promotion_state()).pending || castling_state.in_progress ||
       castle_animation_active || (*game_state_resignation_state()).active ||
@@ -432,6 +442,7 @@ static bool game_find_legal_attackers_to_square(uint8_t target_row,
   return guided_capture_state.attacker_count > 0;
 }
 
+/** @brief Helper `game_refresh_guided_attackers`. @note Called from `game_task`. */
 static bool game_refresh_guided_attackers(void) {
   if (!guided_capture_state.active) {
     return false;
@@ -494,6 +505,7 @@ void game_show_guided_capture_leds(void) {
   game_required_step_refresh();
 }
 
+/** @brief Helper `game_exit_guided_capture`. @note Called from `game_task`. */
 static void game_exit_guided_capture(bool restore_highlights) {
   game_reset_guided_capture_state();
   game_hall_hand_reset();
@@ -507,6 +519,7 @@ static void game_exit_guided_capture(bool restore_highlights) {
   }
 }
 
+/** @brief Enter guided capture. @note Called from `game_task`. */
 static void game_enter_guided_capture(uint8_t target_row, uint8_t target_col,
                                       piece_t target_piece) {
   guided_capture_state.active = true;
@@ -521,6 +534,7 @@ static void game_enter_guided_capture(uint8_t target_row, uint8_t target_col,
 
 static uint32_t s_pickup_handle_ms;
 
+/** @brief Helper `game_log_pickup_latency`. @note Called from `game_task`. */
 static void game_log_pickup_latency(const game_cmd_t *cmd) {
   if (cmd == NULL || cmd->event_ms == 0 || s_pickup_handle_ms == 0) {
     return;
@@ -599,8 +613,8 @@ void game_process_pickup_command(const game_cmd_t *cmd) {
   }
 
   // PROMOTION (swap_then_choose, swap optional):
-  // - Allow physical UP/DN only on graduation field (no normal pickup flow).
-  // - Ignore outside the graduation field (the game is logically suspended) and send
+  // - Allow physical UP/DN only on promotion rank (no normal pickup flow).
+  // - Ignore outside the promotion rank (the game is logically suspended) and send
   // a short message.
   if ((*game_state_promotion_state()).pending) {
     // Notation string security check
@@ -1130,13 +1144,14 @@ void game_process_pickup_command(const game_cmd_t *cmd) {
     }
 
     // CRITICAL: Set (*game_state_error_recovery_state()) for proper recovery flow
-    (*game_state_error_recovery_state()).has_invalid_piece = true;
+    (*game_state_error_recovery_state()).has_invalid_piece = false;
     game_policy_error_recovery_enter_lock();
     (*game_state_error_recovery_state()).piece_type = piece;
-    (*game_state_error_recovery_state()).invalid_row = from_row;
-    (*game_state_error_recovery_state()).invalid_col = from_col;
-    (*game_state_error_recovery_state()).original_valid_row =
-        from_row; // Original position = where to return
+    /* Piece is in hand, not on a second square. 0xFF keeps JSON from
+     * exporting the same square as both original_pos and invalid_pos. */
+    (*game_state_error_recovery_state()).invalid_row = 0xFF;
+    (*game_state_error_recovery_state()).invalid_col = 0xFF;
+    (*game_state_error_recovery_state()).original_valid_row = from_row;
     (*game_state_error_recovery_state()).original_valid_col = from_col;
     (*game_state_error_recovery_state()).error_count++;
 
@@ -1519,6 +1534,7 @@ void game_finish_rejected_drop_no_reply(uint8_t from_row, uint8_t from_col,
   game_show_invalid_move_error_with_blink(to_row, to_col);
 }
 
+/** @brief Helper `game_finish_rejected_drop`. @note Called from `game_task`. */
 static void game_finish_rejected_drop(const game_cmd_t *cmd, uint8_t from_row,
                                       uint8_t from_col, uint8_t to_row,
                                       uint8_t to_col, piece_t piece) {
@@ -1847,8 +1863,8 @@ void game_process_drop_command(const game_cmd_t *cmd) {
   }
 
   // PROMOTION (swap_then_choose, swap optional):
-  // - Allow physical DN only on the graduation field (without normal drop/move flow).
-  // - Ignore outside the graduation field and send a short message.
+  // - Allow physical DN only on the promotion rank (without normal drop/move flow).
+  // - Ignore outside the promotion rank and send a short message.
   if ((*game_state_promotion_state()).pending) {
     bool is_promo_square = (to_row == (*game_state_promotion_state()).square_row &&
                             to_col == (*game_state_promotion_state()).square_col);
@@ -2007,7 +2023,7 @@ void game_process_drop_command(const game_cmd_t *cmd) {
         lifted_piece_col = 0;
         lifted_piece = PIECE_EMPTY;
 
-        // If the capture move triggered graduation, DO NOT turn on the normal post-move LED,
+        // If the capture move triggered promotion, DO NOT turn on the normal post-move LED,
         // so as not to overwhelm the promotion UX (promo square anchor + green buttons).
         if ((*game_state_promotion_state()).pending) {
           ESP_LOGI(TAG,

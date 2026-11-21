@@ -4,6 +4,12 @@ import '../../../core/localization/context_l10n.dart';
 
 /// Common SSID/password fields + actions for STA provisioning via BLE (sheet and Settings).
 class BoardWifiProvisionFields extends StatelessWidget {
+  /// Creates a `BoardWifiProvisionFields`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Arguments
+  /// declared with `this.` are stored on the new instance. Takes [key],
+  /// [ssidController], [pwdController], [onSendCredentials], [onUsePhoneSsid],
+  /// [onScanBoardNetworks], and 7 more arguments.
   const BoardWifiProvisionFields({
     super.key,
     required this.ssidController,
@@ -22,12 +28,35 @@ class BoardWifiProvisionFields extends StatelessWidget {
     this.showSectionHeader = true,
   });
 
+  /// The SSID controller.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `TextEditingController`.
   final TextEditingController ssidController;
+  /// The pwd controller.
+  ///
+  /// Final field. The value is fixed after initialization. Type
+  /// `TextEditingController`.
   final TextEditingController pwdController;
+  /// The on send credentials.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback`.
   final VoidCallback onSendCredentials;
+  /// The on use phone SSID.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback`.
   final VoidCallback onUsePhoneSsid;
+  /// The on scan board networks.
+  ///
+  /// Final field. The value is fixed after initialization. Type `VoidCallback?`.
   final VoidCallback? onScanBoardNetworks;
+  /// The scan busy.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool scanBusy;
+  /// The send busy.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool sendBusy;
 
   /// `null` — no scan result yet; `true` / `false` — visibility of the current SSID field.
@@ -35,10 +64,22 @@ class BoardWifiProvisionFields extends StatelessWidget {
 
   /// SSID displayed in the "visible" chip (current network of the device / array).
   final String? surveyDisplaySsidForChip;
+  /// The actions enabled.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool actionsEnabled;
+  /// The dense subtitle.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool denseSubtitle;
+  /// The show section header.
+  ///
+  /// Final field. The value is fixed after initialization. Type `bool`.
   final bool showSectionHeader;
 
+  /// Builds the subtree for the current configuration.
+  ///
+  /// Takes [context]. Returns `Widget`.
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;

@@ -16,8 +16,14 @@ import '../connection/board_session_state.dart';
 
 /// Manual URL, connection test and commands **Wi‑Fi STA / NVS** (`/api/wifi/*`) — HTTP on board.
 class ManualConnectionScreen extends ConsumerStatefulWidget {
+  /// Creates a `ManualConnectionScreen`.
+  ///
+  /// Can be a compile-time constant when every argument is constant. Takes [key].
   const ManualConnectionScreen({super.key});
 
+  /// Creates the mutable state paired with this widget.
+  ///
+  /// Returns `ConsumerState<ManualConnectionScreen>`.
   @override
   ConsumerState<ManualConnectionScreen> createState() =>
       _ManualConnectionScreenState();

@@ -126,11 +126,12 @@ void main() {
     }
   });
 
-  test('drops an older state_version and keeps equals, newer and unknowns', () {
+  test('drops an older or missing state_version and keeps equals and newer', () {
     expect(ConnectionOrchestrator.isStaleStateVersion(4, 5), isTrue);
     expect(ConnectionOrchestrator.isStaleStateVersion(5, 5), isFalse);
     expect(ConnectionOrchestrator.isStaleStateVersion(6, 5), isFalse);
-    expect(ConnectionOrchestrator.isStaleStateVersion(null, 5), isFalse);
+    expect(ConnectionOrchestrator.isStaleStateVersion(null, 5), isTrue);
+    expect(ConnectionOrchestrator.isStaleStateVersion(null, null), isFalse);
     expect(ConnectionOrchestrator.isStaleStateVersion(6, null), isFalse);
     expect(ConnectionOrchestrator.isStaleStateVersion(0, 1), isTrue);
   });
