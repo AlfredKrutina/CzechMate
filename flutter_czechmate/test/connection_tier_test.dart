@@ -73,4 +73,33 @@ void main() {
       ConnectionTier.live,
     );
   });
+
+  test('BLE with stale or missing snapshot is offline even when GATT flag is up',
+      () {
+    expect(
+      connectionTierOf(BoardSessionState(
+        transport: BoardTransport.ble,
+        bleGattConnected: true,
+        snapshotReceivedAt: DateTime.now(),
+      )),
+      ConnectionTier.live,
+    );
+    expect(
+      connectionTierOf(BoardSessionState(
+        transport: BoardTransport.ble,
+        bleGattConnected: true,
+        snapshotReceivedAt: DateTime.now().subtract(const Duration(seconds: 301)),
+      )),
+      ConnectionTier.offline,
+    );
+    expect(
+      connectionTierOf(BoardSessionState(
+        transport: BoardTransport.ble,
+        bleGattConnected: true,
+        snapshotReceivedAt: null,
+        transportStartedAt: DateTime.now().subtract(const Duration(seconds: 60)),
+      )),
+      ConnectionTier.offline,
+    );
+  });
 }

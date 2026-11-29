@@ -99,9 +99,6 @@ ConnectionTier connectionTierOf(BoardSessionState s) {
 
   if (last != null) {
     if (now.difference(last) <= staleLimit) return ConnectionTier.live;
-    if (s.transport == BoardTransport.ble && s.bleGattConnected) {
-      return ConnectionTier.live;
-    }
     if (s.webSocketActive) return ConnectionTier.live;
     return ConnectionTier.offline;
   }
@@ -111,7 +108,9 @@ ConnectionTier connectionTierOf(BoardSessionState s) {
       now.difference(started) <= const Duration(seconds: 55)) {
     return ConnectionTier.connecting;
   }
-  if (transportSessionAlive) return ConnectionTier.live;
+  if (transportSessionAlive && s.transport != BoardTransport.ble) {
+    return ConnectionTier.live;
+  }
   return ConnectionTier.offline;
 }
 
@@ -172,6 +171,16 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     }
   }
 
+  bool _isNetworkHintError(Object e) {
+    final s = e.toString();
+    return s.contains('SocketException') ||
+        s.contains('Failed host lookup') ||
+        s.contains('Network is unreachable') ||
+        s.contains('ClientException') ||
+        s.contains('TimeoutException') ||
+        s.contains('timed out');
+  }
+
   Future<void> _requestHint(
       BoardSessionState session, GameUiNotifier uiN) async {
     final snap = session.snapshot;
@@ -182,21 +191,36 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       final prefs = ref.read(prefsRepositoryProvider);
       final depth = prefs.hintDepth.clamp(1, 18);
       final fen = fenFromSnapshot(snap);
-      final line = await ref
-          .read(localChessEngineProvider)
-          .bestMove(fen, depth: depth);
+      final dynamic line;
+      try {
+        line = await ref
+            .read(localChessEngineProvider)
+            .bestMove(fen, depth: depth);
+      } catch (e) {
+        if (!mounted) return;
+        final onBoardAp = session.wifiBaseUrl?.contains('192.168.4.') ?? false;
+        if (onBoardAp && _isNetworkHintError(e)) {
+          _showErrorToast(l10n.gameHintWifiNoInternetUseBle);
+        } else {
+          _showErrorToast(l10n.gameHintFailed(userFacingErrorSummary(l10n, e)));
+        }
+        return;
+      }
+
       uiN.showHintOverlay(line.from, line.to);
       if (session.transport == BoardTransport.wifi ||
           session.transport == BoardTransport.ble ||
           session.transport == BoardTransport.mock) {
-        await ref.read(boardSessionNotifierProvider.notifier).postHintMove(
-              from: line.from,
-              to: line.to,
-            );
+        try {
+          await ref.read(boardSessionNotifierProvider.notifier).postHintMove(
+                from: line.from,
+                to: line.to,
+              );
+        } catch (_) {
+          if (!mounted) return;
+          _showErrorToast(l10n.gameHintBoardLedFailed(line.from, line.to));
+        }
       }
-    } catch (e) {
-      if (!mounted) return;
-      _showErrorToast(l10n.gameHintFailed(userFacingErrorSummary(l10n, e)));
     } finally {
       if (mounted) setState(() => _hintBusy = false);
     }

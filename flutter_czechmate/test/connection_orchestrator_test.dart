@@ -234,4 +234,33 @@ void main() {
       expect(orch.phase, TransportPlane.bleRealtime);
     });
   });
+
+  test('background reconnect runs in bleRealtime when BLE is stale', () {
+    fakeAsync((async) {
+      orch.transition(TransportPlane.bleRealtime);
+      var stale = true;
+      var calls = 0;
+      orch.startBackgroundReconnect(
+        () async {
+          calls++;
+          if (calls >= 2) {
+            stale = false;
+            return true;
+          }
+          return false;
+        },
+        isBleStale: () => stale,
+      );
+      async.flushMicrotasks();
+      expect(calls, 1);
+
+      async.elapse(const Duration(seconds: 1));
+      async.flushMicrotasks();
+      expect(calls, 2);
+
+      async.elapse(const Duration(seconds: 10));
+      async.flushMicrotasks();
+      expect(calls, 2);
+    });
+  });
 }

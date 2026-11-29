@@ -52,6 +52,7 @@ void ble_store_config_init(void);
 #endif
 
 static bool s_snap_notify_enabled;
+static bool s_clear_bonds_on_disconnect;
 
 static const char *TAG = "BLE_NIMBLE";
 
@@ -777,6 +778,24 @@ static void pair_expire_npl_cb(struct ble_npl_event *ev) {
 
 /** @brief Pair window arm. */
 static void pair_window_arm(void) {
+  /* Clear old bonds and tokens so any new phone can pair cleanly. */
+  s_admit_unknown = false;
+  s_new_pair_done = false;
+  s_pending_pair_json_ready = false;
+  s_clear_bonds_on_disconnect = false;
+  uint16_t conn_to_drop = s_conn_handle;
+  if (conn_to_drop != BLE_HS_CONN_HANDLE_NONE &&
+      ble_gap_terminate(conn_to_drop, BLE_ERR_REM_USER_CONN_TERM) == 0) {
+    ESP_LOGI(TAG, "[STAGING] pairing: terminating active link handle=%d",
+             (int)conn_to_drop);
+    s_clear_bonds_on_disconnect = true;
+  } else {
+    int sc = ble_store_clear();
+    if (sc != 0) {
+      ESP_LOGW(TAG, "[STAGING] pairing: ble_store_clear rc=%d", sc);
+    }
+    board_pair_clear_ble();
+  }
   if (s_pair_window_timer == NULL) {
     const esp_timer_create_args_t args = {
         .callback = &pair_expire_timer_cb,
@@ -1145,6 +1164,10 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
             s_cmd_ack_notify_enabled) {
           ble_task_notify_cmd_ack_json(s_pending_pair_json);
         }
+        if (edesc.sec_state.encrypted && s_snap_notify_enabled) {
+          web_server_note_full_snapshot_needed();
+          czechmate_on_game_state_changed();
+        }
       }
     }
     return 0;
@@ -1177,6 +1200,10 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
           board_pair_on_ble_up(done.peer_id_addr.type, done.peer_id_addr.val);
           if (s_cmd_ack_notify_enabled && ble_task_conn_is_encrypted()) {
             ble_task_notify_cmd_ack_json(s_pending_pair_json);
+          }
+          if (s_snap_notify_enabled && ble_task_conn_is_encrypted()) {
+            web_server_note_full_snapshot_needed();
+            czechmate_on_game_state_changed();
           }
           ESP_LOGI(TAG, "[STAGING] pairing: token issued, window closed");
         } else {
@@ -1273,6 +1300,14 @@ static int czechmate_gap_event(struct ble_gap_event *event, void *arg) {
     s_new_pair_done = false;
     s_pending_pair_json_ready = false;
     board_pair_on_ble_down();
+    if (s_clear_bonds_on_disconnect) {
+      s_clear_bonds_on_disconnect = false;
+      int sc = ble_store_clear();
+      if (sc != 0) {
+        ESP_LOGW(TAG, "[STAGING] pairing: ble_store_clear rc=%d", sc);
+      }
+      board_pair_clear_ble();
+    }
     s_snap_notify_enabled = false;
     s_net_notify_enabled = false;
     s_cmd_ack_notify_enabled = false;

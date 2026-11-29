@@ -20,7 +20,9 @@ import '../../core/models/board_firmware_models.dart';
 import '../../core/models/status_models.dart' hide TimerConfigPart;
 import 'connection_orchestrator.dart';
 import '../../core/services/ble_czechmate_client.dart';
+import '../../core/services/ble_link_exception.dart';
 import '../../core/services/board_api_client.dart';
+import '../../core/services/board_api_exception.dart';
 import '../../core/services/mock_board_simulator.dart';
 import '../../core/services/prefs_repository.dart';
 import '../../core/services/web_socket_manager.dart';
@@ -90,6 +92,10 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   Timer? _bleHandoffTimer;
   bool _bleHandoffPollInFlight = false;
   int _bleHandoffPollCount = 0;
+  Timer? _bleWatchdogTimer;
+  Future<void>? _bleRecoveryFuture;
+  DateTime? _lastBleLivenessOkAt;
+  static const Duration _bleStaleThreshold = Duration(seconds: 25);
 
   /// `sta_ip` already probed and unreachable. Do not enter LanProbing again.
   String? _lanMissIp;
@@ -165,9 +171,113 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     _clearBleHandoffCooldown();
     _stopMockClock();
     _stopBleHandoffTimer();
+    _stopBleWatchdogTimer();
     _stopWifiTransport();
     unawaited(_ble.disconnect());
     super.dispose();
+  }
+
+  void _stopBleWatchdogTimer() {
+    _bleWatchdogTimer?.cancel();
+    _bleWatchdogTimer = null;
+  }
+
+  void _startBleWatchdog() {
+    _stopBleWatchdogTimer();
+    _bleWatchdogTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      unawaited(_bleWatchdogTick());
+    });
+  }
+
+  DateTime? _latestBleActivityAt() {
+    DateTime? latest = state.snapshotReceivedAt;
+    final liveness = _lastBleLivenessOkAt;
+    if (liveness != null && (latest == null || liveness.isAfter(latest))) {
+      latest = liveness;
+    }
+    final started = state.transportStartedAt;
+    if (started != null && (latest == null || started.isAfter(latest))) {
+      latest = started;
+    }
+    return latest;
+  }
+
+  Future<void> _bleWatchdogTick() async {
+    if (state.transport != BoardTransport.ble ||
+        !state.bleGattConnected ||
+        state.busy) {
+      return;
+    }
+    if (_orch.phase == TransportPlane.wifiData ||
+        _orch.phase == TransportPlane.lanProbing) {
+      return;
+    }
+    final last = _latestBleActivityAt();
+    if (last != null && DateTime.now().difference(last) > _bleStaleThreshold) {
+      await _verifyBleLivenessOrReconnect(reason: 'watchdog stale');
+    }
+  }
+
+  bool _isPairingOrTokenRejection(Object e) {
+    if (e is BleLinkException && e.kind == BleLinkFailure.pairingRequired) {
+      return true;
+    }
+    if (e is BoardApiException && e.isNotInPairingMode) {
+      return true;
+    }
+    if (e is BoardCommandRejected) {
+      final code = e.code.toLowerCase();
+      return code == 'not_pairing' ||
+          code == 'unauthorized' ||
+          code == 'token' ||
+          code == 'pairing_required';
+    }
+    return false;
+  }
+
+  void _clearStaleTokenIfRejected(Object e) {
+    if (_isPairingOrTokenRejection(e)) {
+      connDebugLog('pairing', 'clearing stale command token after rejection');
+      unawaited(_prefs.setBoardCommandToken(null));
+    }
+  }
+
+  Future<void> _verifyBleLivenessOrReconnect({required String reason}) {
+    final existing = _bleRecoveryFuture;
+    if (existing != null) return existing;
+    if (state.transport != BoardTransport.ble ||
+        !state.bleGattConnected ||
+        state.busy) {
+      return Future<void>.value();
+    }
+    late final Future<void> run;
+    run = _verifyBleLivenessOrReconnectBody(reason: reason).whenComplete(() {
+      if (identical(_bleRecoveryFuture, run)) {
+        _bleRecoveryFuture = null;
+      }
+    });
+    _bleRecoveryFuture = run;
+    return run;
+  }
+
+  Future<void> _verifyBleLivenessOrReconnectBody({
+    required String reason,
+  }) async {
+    try {
+      await _ble.ensureGattReadyForCommands();
+      await _claimWriteSession('ble');
+      _lastBleLivenessOkAt = DateTime.now();
+      state = state.copyWith(clearError: true);
+      connDebugLog('ble liveness', '$reason verified OK');
+    } catch (e) {
+      connDebugLog('ble liveness', '$reason failed: $e');
+      _clearStaleTokenIfRejected(e);
+      _stopBleWatchdogTimer();
+      _lastBleLivenessOkAt = null;
+      state = state.copyWith(bleGattConnected: false, lastError: e);
+      _orch.transition(TransportPlane.disconnected, reason: 'ble liveness failed');
+      await reconnectSavedBle(preserveGameOnFailure: true);
+    }
   }
 
   void _stopBleHandoffTimer() {
@@ -268,6 +378,12 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       await connectMock();
       return;
     }
+    if (state.transport == BoardTransport.ble &&
+        state.bleGattConnected &&
+        !_resumeHasWorkingTransport()) {
+      await _verifyBleLivenessOrReconnect(reason: 'resume stale');
+      if (_resumeHasWorkingTransport()) return;
+    }
     await _runResumeTransportAttemptsOnce(preserveGame: true);
     if (_prefs.useMockBoard) return;
     if (state.busy || _resumeHasWorkingTransport()) return;
@@ -291,7 +407,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     }
   }
 
-  /// Wifi active polling or BLE GATT — no "dead" branch after resume.
+  /// Wifi active polling or BLE GATT with a fresh snapshot — no "dead" branch after resume.
   bool _resumeHasWorkingTransport() {
     if (state.transport == BoardTransport.mock) return true;
     if (state.busy) return false;
@@ -299,7 +415,14 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       return state.webSocketActive || state.pollingActive;
     }
     if (state.transport == BoardTransport.ble) {
-      return state.bleGattConnected;
+      if (!state.bleGattConnected) return false;
+      final snapAt = state.snapshotReceivedAt;
+      final livenessAt = _lastBleLivenessOkAt;
+      final last = (snapAt != null && livenessAt != null)
+          ? (snapAt.isAfter(livenessAt) ? snapAt : livenessAt)
+          : (snapAt ?? livenessAt);
+      if (last == null) return false;
+      return DateTime.now().difference(last) <= _bleStaleThreshold;
     }
     return false;
   }
@@ -504,16 +627,20 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     final url = _prefs.lastBoardBaseUrl?.trim();
     final hasWifi = url != null && url.isNotEmpty;
     if (!hasBle && !hasWifi) return;
-    _orch.startBackgroundReconnect(() async {
-      if (_suppressAutoReconnect || _prefs.useMockBoard) return true;
-      if (_resumeHasWorkingTransport() &&
-          _orch.phase != TransportPlane.disconnected &&
-          _orch.phase != TransportPlane.bleConnecting) {
-        return true;
-      }
-      await _runResumeTransportAttemptsOnce(preserveGame: true);
-      return _resumeHasWorkingTransport();
-    });
+    _orch.startBackgroundReconnect(
+      () async {
+        if (_suppressAutoReconnect || _prefs.useMockBoard) return true;
+        if (_resumeHasWorkingTransport() &&
+            _orch.phase != TransportPlane.disconnected &&
+            _orch.phase != TransportPlane.bleConnecting) {
+          return true;
+        }
+        await _runResumeTransportAttemptsOnce(preserveGame: true);
+        return _resumeHasWorkingTransport();
+      },
+      isBleStale: () =>
+          state.transport == BoardTransport.ble && !_resumeHasWorkingTransport(),
+    );
   }
 
   Future<void> _releaseWriteSession() async {
@@ -1271,6 +1398,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     }
     _stopWifiTransport();
     await _ble.disconnect();
+    _lastBleLivenessOkAt = null;
     state = state.copyWith(
       transport: BoardTransport.ble,
       transportStartedAt: DateTime.now(),
@@ -1320,18 +1448,36 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       await _prefs.setLastBleDisplayName(label ?? device.platformName);
       await _prefs.setUseMockBoard(false);
       await _prefs.setLastBoardLinkKind('bluetooth');
-      state = state.copyWith(busy: false, bleGattConnected: true);
       try {
         await _claimWriteSession('ble');
+        _lastBleLivenessOkAt = DateTime.now();
         _orch.transition(TransportPlane.bleRealtime, reason: 'session_claim ble');
+        state = state.copyWith(busy: false, bleGattConnected: true);
       } catch (e) {
         connDebugLog('session_claim', 'ble failed: $e');
-        state = state.copyWith(lastError: e);
-        _orch.transition(
-          TransportPlane.bleRealtime,
-          reason: 'gatt up, claim failed',
-        );
+        _clearStaleTokenIfRejected(e);
+        if (_isPairingOrTokenRejection(e) ||
+            defaultTargetPlatform == TargetPlatform.iOS) {
+          rethrow;
+        }
+        try {
+          final snap = await _ble.readSnapshot();
+          _lastBleLivenessOkAt = DateTime.now();
+          _orch.transition(
+            TransportPlane.bleRealtime,
+            reason: 'gatt read verified after claim error',
+          );
+          _applySnapshot(snap, '', lane: SnapshotLane.ble, force: true);
+          state = state.copyWith(
+            busy: false,
+            bleGattConnected: true,
+            lastError: e,
+          );
+        } catch (_) {
+          rethrow;
+        }
       }
+      _startBleWatchdog();
       _orch.stopBackgroundReconnect();
       connDebugLog(
         'BoardSession.connectBle OK',
@@ -1352,6 +1498,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       );
       _clearBleHandoffCooldown();
       _stopBleHandoffTimer();
+      _stopBleWatchdogTimer();
       _orch.transition(TransportPlane.disconnected, reason: 'ble connect failed');
       state = state.copyWith(
         busy: false,
@@ -1422,6 +1569,8 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     _clearBleHandoffCooldown();
     _stopMockClock();
     _stopBleHandoffTimer();
+    _stopBleWatchdogTimer();
+    _lastBleLivenessOkAt = null;
     _orch.transition(TransportPlane.disconnected, reason: 'disconnect');
     _stopWifiTransport();
     unawaited(_ble.disconnect());
@@ -1438,6 +1587,8 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     _clearBleHandoffCooldown();
     _stopMockClock();
     _stopBleHandoffTimer();
+    _stopBleWatchdogTimer();
+    _lastBleLivenessOkAt = null;
     _orch.transition(TransportPlane.disconnected, reason: 'disconnect');
     _stopWifiTransport();
     await _ble.disconnect();
@@ -1807,7 +1958,10 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       return;
     }
     if (state.transport == BoardTransport.ble && state.bleGattConnected) {
-      if (defaultTargetPlatform == TargetPlatform.iOS) return;
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
+        await _verifyBleLivenessOrReconnect(reason: 'refreshNow iOS');
+        return;
+      }
       try {
         final s = await _ble.readSnapshot();
         _applySnapshot(s, '', lane: SnapshotLane.ble, force: true);
@@ -1816,6 +1970,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
         }
       } catch (e) {
         state = state.copyWith(lastError: e);
+        await _verifyBleLivenessOrReconnect(reason: 'refreshNow failed');
       }
     }
   }

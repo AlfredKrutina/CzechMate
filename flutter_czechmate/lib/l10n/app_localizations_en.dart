@@ -4916,6 +4916,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The board did not save the new-game setting.';
 
   @override
+  String gameHintBoardLedFailed(String from, String to) {
+    return 'Best move $from→$to (board LEDs could not be updated)';
+  }
+
+  @override
+  String get gameHintWifiNoInternetUseBle =>
+      'Hint requires internet. On the board\'s Wi‑Fi without internet, switch to Bluetooth (BLE) with mobile data.';
+
+  @override
   String get navLearn => 'Learn';
 
   @override

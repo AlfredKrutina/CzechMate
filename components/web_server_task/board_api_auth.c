@@ -355,6 +355,28 @@ esp_err_t board_pair_issue_for_peer(uint8_t addr_type, const uint8_t addr[6],
   return e;
 }
 
+void board_pair_clear_ble(void) {
+  if (!s_pair_ready) {
+    return;
+  }
+  if (!pair_lock()) {
+    ESP_LOGW(TAG, "board_pair_clear_ble: pair_lock timeout");
+    return;
+  }
+  bool changed = false;
+  for (int i = 0; i < BOARD_PAIR_SLOT_COUNT; i++) {
+    if (s_pair_book.slots[i].kind == BOARD_PAIR_KIND_BLE) {
+      memset(&s_pair_book.slots[i], 0, sizeof(s_pair_book.slots[i]));
+      changed = true;
+    }
+  }
+  s_pair_book.ble_up = false;
+  if (changed) {
+    persist_book_locked();
+  }
+  pair_unlock();
+}
+
 esp_err_t board_pair_issue_wifi(char *out_hex, size_t cap) {
   if (!s_pair_ready || !pair_lock()) {
     return ESP_ERR_INVALID_STATE;

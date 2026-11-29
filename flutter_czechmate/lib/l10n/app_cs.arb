@@ -2522,6 +2522,18 @@
   "settingsBoardNewGameHint": "Tlačítko na dřevěné desce spustí partii podle tohoto nastavení.",
   "settingsBoardNewGameNeedLink": "Nejdřív připoj desku.",
   "settingsBoardNewGameFailed": "Deska nastavení nové hry neuložila.",
+  "gameHintBoardLedFailed": "Nejlepší tah {from}→{to} (LED na desce se nepodařilo aktualizovat)",
+  "@gameHintBoardLedFailed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHintWifiNoInternetUseBle": "Nápověda vyžaduje internet. Na Wi‑Fi desky bez internetu přepni na Bluetooth (BLE) a mobilní data.",
   "navLearn": "Učení",
   "gameTopNoBoard": "Bez desky",
   "gameTopConnecting": "Připojuji…",

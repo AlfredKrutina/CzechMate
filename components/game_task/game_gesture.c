@@ -721,7 +721,7 @@ static void handle_event(gesture_event_t ev) {
     }
     return;
   }
-  if (led_gesture_anim_busy() && ev != GESTURE_NONE) {
+  if (led_gesture_anim_busy() && ev != GESTURE_NONE && ev != GESTURE_PAIR) {
     ESP_LOGI(TAG, "[STAGING] gesture dropped, animation busy");
     return;
   }
@@ -940,16 +940,20 @@ void game_gesture_poll(void) {
     gesture_event_t ev;
     if (xQueuePeek(q, &ev, 0) == pdTRUE) {
       bool take = !led_gesture_anim_busy() ||
+                  ev == GESTURE_PAIR ||
                   (ev == GESTURE_SNAKE_START && led_gesture_snake_active());
       if (take && xQueueReceive(q, &ev, 0) == pdTRUE) {
         handle_event(ev);
       }
     }
   }
-  if (!game_demo_show_active()) {
+  {
     bool want_pulse = ble_task_pairing_pulse_wanted();
     if (want_pulse != s_pair_pulse_on) {
       if (want_pulse) {
+        if (game_demo_show_active()) {
+          game_demo_show_set(false);
+        }
         (void)led_gesture_start_pair_pulse();
         ESP_LOGI(TAG, "[STAGING] pairing pulse on");
       } else {

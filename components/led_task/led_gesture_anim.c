@@ -916,14 +916,15 @@ void led_gesture_anim_tick(void) {
   default:
     break;
   }
-  if (s_pair_outro && s_phase == PH_IDLE && !stop) {
+  if (s_pair_outro && !stop) {
     tick_pair_outro();
-  } else if (s_pair_hold && s_phase == PH_IDLE && !stop) {
+  } else if (s_pair_hold && !stop) {
     tick_pair_hold();
   }
   hold_preview();
   paint_gesture_button();
-  if (s_phase != PH_IDLE || s_hold_lit || s_btn_owned) {
+  if (s_phase != PH_IDLE || s_hold_lit || s_btn_owned || s_pair_hold ||
+      s_pair_outro) {
     led_force_immediate_update();
   }
 }
@@ -1004,16 +1005,21 @@ bool led_gesture_start_pair_pulse(void) {
   s_pair_step = 0;
   s_pair_acc = 0;
   s_pair_outro_step = 0;
-  if (s_phase != PH_IDLE) {
-    s_pair_captured = false;
-  }
   taskEXIT_CRITICAL(&s_mux);
   return true;
 }
 
+bool led_gesture_pair_active(void) {
+  bool active;
+  taskENTER_CRITICAL(&s_mux);
+  active = s_pair_hold || s_pair_outro;
+  taskEXIT_CRITICAL(&s_mux);
+  return active;
+}
+
 void led_gesture_stop_pair_pulse(bool success) {
   taskENTER_CRITICAL(&s_mux);
-  bool can_outro = s_pair_captured && s_have_old && s_phase == PH_IDLE;
+  bool can_outro = s_pair_captured && s_have_old;
   s_pair_hold = false;
   s_pair_yield = false;
   s_pair_stop = false;

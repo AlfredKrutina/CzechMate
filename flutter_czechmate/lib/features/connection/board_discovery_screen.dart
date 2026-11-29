@@ -351,8 +351,16 @@ class _BoardDiscoveryScreenState extends ConsumerState<BoardDiscoveryScreen> {
       r.advertisementData.manufacturerData,
     );
     final known = prefs.lastBleRemoteId == r.device.remoteId.str;
-    final join = decideBoardJoin(knownDevice: known, air: air);
-    connDebugLog('pairing join', 'air=$air known=$known join=$join');
+    final hasToken = (prefs.boardCommandToken?.trim().isNotEmpty ?? false);
+    final join = decideBoardJoin(
+      knownDevice: known,
+      air: air,
+      hasCommandToken: hasToken,
+    );
+    connDebugLog(
+      'pairing join',
+      'air=$air known=$known hasToken=$hasToken join=$join',
+    );
     final l10nEarly = AppLocalizations.of(context)!;
     if (join == BoardJoin.occupied) {
       showAppSnackBar(context, l10nEarly.discoveryBoardOccupied, errorStyle: true);
@@ -378,8 +386,9 @@ class _BoardDiscoveryScreenState extends ConsumerState<BoardDiscoveryScreen> {
     await notifier.connectBle(
       d,
       label: name,
-      requestPairToken:
-          join == BoardJoin.pairNew || join == BoardJoin.tryConnect,
+      requestPairToken: join == BoardJoin.pairNew ||
+          join == BoardJoin.tryConnect ||
+          air == BoardAirStatus.pairing,
     );
     if (!mounted) return;
     final connected = ref.read(boardSessionNotifierProvider);

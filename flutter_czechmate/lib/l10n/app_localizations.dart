@@ -8698,6 +8698,18 @@ abstract class AppLocalizations {
   /// **'The board did not save the new-game setting.'**
   String get settingsBoardNewGameFailed;
 
+  /// No description provided for @gameHintBoardLedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Best move {from}→{to} (board LEDs could not be updated)'**
+  String gameHintBoardLedFailed(String from, String to);
+
+  /// No description provided for @gameHintWifiNoInternetUseBle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint requires internet. On the board\'s Wi‑Fi without internet, switch to Bluetooth (BLE) with mobile data.'**
+  String get gameHintWifiNoInternetUseBle;
+
   /// No description provided for @navLearn.
   ///
   /// In en, this message translates to:

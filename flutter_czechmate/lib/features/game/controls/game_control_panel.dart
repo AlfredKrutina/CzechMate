@@ -39,6 +39,16 @@ class _GameControlPanelState extends ConsumerState<GameControlPanel> {
   bool _hintBusy = false;
   bool _demoClockPaused = false;
 
+  bool _isNetworkHintError(Object e) {
+    final s = e.toString();
+    return s.contains('SocketException') ||
+        s.contains('Failed host lookup') ||
+        s.contains('Network is unreachable') ||
+        s.contains('ClientException') ||
+        s.contains('TimeoutException') ||
+        s.contains('timed out');
+  }
+
   Future<void> _requestHint(
     BuildContext context,
     BoardSessionState session,
@@ -52,26 +62,46 @@ class _GameControlPanelState extends ConsumerState<GameControlPanel> {
       final prefs = ref.read(prefsRepositoryProvider);
       final depth = prefs.hintDepth.clamp(1, 18);
       final fen = fenFromSnapshot(snap);
-      final best = await ref
-          .read(stockfishApiClientProvider)
-          .fetchBestMove(fen, depth: depth);
+      final dynamic best;
+      try {
+        best = await ref
+            .read(stockfishApiClientProvider)
+            .fetchBestMove(fen, depth: depth);
+      } catch (e) {
+        if (!context.mounted) return;
+        final onBoardAp = session.wifiBaseUrl?.contains('192.168.4.') ?? false;
+        showAppSnackBar(
+          context,
+          onBoardAp && _isNetworkHintError(e)
+              ? l10n.gameHintWifiNoInternetUseBle
+              : l10n.gameHintFailed(userFacingErrorSummary(l10n, e)),
+          errorStyle: true,
+        );
+        return;
+      }
       uiN.showHintOverlay(best.from, best.to);
 
+      var ledOk = true;
       if (session.transport == BoardTransport.wifi ||
           session.transport == BoardTransport.ble) {
-        await ref
-            .read(boardSessionNotifierProvider.notifier)
-            .postHintMove(from: best.from, to: best.to);
+        try {
+          await ref
+              .read(boardSessionNotifierProvider.notifier)
+              .postHintMove(from: best.from, to: best.to);
+        } catch (_) {
+          ledOk = false;
+        }
       }
       if (!context.mounted) return;
-      showAppSnackBar(context, l10n.gameBestMoveSnack(best.from, best.to));
-    } catch (e) {
-      if (!context.mounted) return;
-      showAppSnackBar(
-        context,
-        l10n.gameHintFailed(userFacingErrorSummary(l10n, e)),
-        errorStyle: true,
-      );
+      if (ledOk) {
+        showAppSnackBar(context, l10n.gameBestMoveSnack(best.from, best.to));
+      } else {
+        showAppSnackBar(
+          context,
+          l10n.gameHintBoardLedFailed(best.from, best.to),
+          errorStyle: true,
+        );
+      }
     } finally {
       if (mounted) setState(() => _hintBusy = false);
     }

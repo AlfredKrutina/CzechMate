@@ -2522,6 +2522,18 @@
   "settingsBoardNewGameHint": "The button on the wooden board starts a game with this setting.",
   "settingsBoardNewGameNeedLink": "Connect the board before changing this.",
   "settingsBoardNewGameFailed": "The board did not save the new-game setting.",
+  "gameHintBoardLedFailed": "Best move {from}→{to} (board LEDs could not be updated)",
+  "@gameHintBoardLedFailed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHintWifiNoInternetUseBle": "Hint requires internet. On the board's Wi‑Fi without internet, switch to Bluetooth (BLE) with mobile data.",
   "navLearn": "Learn",
   "gameTopNoBoard": "No board",
   "gameTopConnecting": "Connecting…",

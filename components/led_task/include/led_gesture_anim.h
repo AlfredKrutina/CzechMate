@@ -101,6 +101,11 @@ bool led_gesture_start_pair_pulse(void);
 void led_gesture_stop_pair_pulse(bool success);
 
 /**
+ * @brief True while pairing pulse or pairing outro is active.
+ */
+bool led_gesture_pair_active(void);
+
+/**
  * @brief Button went up.
  *
  * Cancels a forward snake or a shutdown by playing it backwards from the

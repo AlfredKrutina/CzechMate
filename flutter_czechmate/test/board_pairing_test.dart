@@ -44,6 +44,14 @@ void main() {
       BoardJoin.reconnectKnown,
     );
     expect(
+      decideBoardJoin(
+        knownDevice: true,
+        air: BoardAirStatus.pairing,
+        hasCommandToken: false,
+      ),
+      BoardJoin.pairNew,
+    );
+    expect(
       decideBoardJoin(knownDevice: true, air: BoardAirStatus.busy),
       BoardJoin.occupied,
     );

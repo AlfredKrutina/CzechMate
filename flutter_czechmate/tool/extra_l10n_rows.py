@@ -16,6 +16,7 @@ EXTRA_PLACEHOLDER_META: dict = {
     "lampBrightnessLabel": {"placeholders": {"n": {"type": "String"}}},
     "settingsBoardAppearanceSubtitle": {"placeholders": {"layout": {"type": "String"}, "zoom": {"type": "String"}, "style": {"type": "String"}}},
     "settingsConnectionSubtitle": {"placeholders": {"tier": {"type": "String"}, "transport": {"type": "String"}}},
+    "gameHintBoardLedFailed": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
 }
 
 EXTRA_ROWS: list[tuple[str, str, str]] = [
@@ -1768,6 +1769,16 @@ EXTRA_ROWS.extend([
         "settingsBoardNewGameFailed",
         "The board did not save the new-game setting.",
         "Deska nastavení nové hry neuložila.",
+    ),
+    (
+        "gameHintBoardLedFailed",
+        "Best move {from}→{to} (board LEDs could not be updated)",
+        "Nejlepší tah {from}→{to} (LED na desce se nepodařilo aktualizovat)",
+    ),
+    (
+        "gameHintWifiNoInternetUseBle",
+        "Hint requires internet. On the board's Wi‑Fi without internet, switch to Bluetooth (BLE) with mobile data.",
+        "Nápověda vyžaduje internet. Na Wi‑Fi desky bez internetu přepni na Bluetooth (BLE) a mobilní data.",
     ),
 ])
 

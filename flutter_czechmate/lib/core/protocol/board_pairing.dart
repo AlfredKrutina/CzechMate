@@ -60,16 +60,22 @@ BoardAirStatus boardAirStatusFromManufacturer(Map<int, List<int>> data) {
 /// Chooses the discovery action for one advertisement.
 ///
 /// Busy always returns [BoardJoin.occupied], including a known device.
+/// When [air] is [BoardAirStatus.pairing] and either the device is unknown or
+/// [hasCommandToken] is false, returns [BoardJoin.pairNew] so the app runs
+/// the `pair_token` handshake instead of failing a known-device reconnect.
 /// Otherwise a [knownDevice] returns [BoardJoin.reconnectKnown] even when
 /// [air] is [BoardAirStatus.unknown]. An unknown idle board returns
-/// [BoardJoin.notInPairingMode], an unknown pairing board returns
-/// [BoardJoin.pairNew], and an unknown unreadable advert returns
+/// [BoardJoin.notInPairingMode], and an unknown unreadable advert returns
 /// [BoardJoin.tryConnect].
 BoardJoin decideBoardJoin({
   required bool knownDevice,
   required BoardAirStatus air,
+  bool hasCommandToken = true,
 }) {
   if (air == BoardAirStatus.busy) return BoardJoin.occupied;
+  if (air == BoardAirStatus.pairing && (!knownDevice || !hasCommandToken)) {
+    return BoardJoin.pairNew;
+  }
   if (knownDevice) return BoardJoin.reconnectKnown;
   if (air == BoardAirStatus.pairing) return BoardJoin.pairNew;
   if (air == BoardAirStatus.idle) return BoardJoin.notInPairingMode;

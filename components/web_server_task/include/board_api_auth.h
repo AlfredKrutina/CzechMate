@@ -63,6 +63,7 @@ esp_err_t board_api_auth_rotate_token(void);
  */
 esp_err_t board_pair_issue_for_peer(uint8_t addr_type, const uint8_t addr[6],
                                     char *out_hex, size_t cap);
+void board_pair_clear_ble(void);
 esp_err_t board_pair_issue_wifi(char *out_hex, size_t cap);
 bool board_pair_copy_token_hex(uint8_t addr_type, const uint8_t addr[6],
                                char *out_hex, size_t cap);

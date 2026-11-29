@@ -4914,6 +4914,15 @@ class AppLocalizationsCs extends AppLocalizations {
       'Deska nastavení nové hry neuložila.';
 
   @override
+  String gameHintBoardLedFailed(String from, String to) {
+    return 'Nejlepší tah $from→$to (LED na desce se nepodařilo aktualizovat)';
+  }
+
+  @override
+  String get gameHintWifiNoInternetUseBle =>
+      'Nápověda vyžaduje internet. Na Wi‑Fi desky bez internetu přepni na Bluetooth (BLE) a mobilní data.';
+
+  @override
   String get navLearn => 'Učení';
 
   @override

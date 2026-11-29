@@ -2287,6 +2287,8 @@ void led_task_start(void *pvParameters) {
 
     /* Game animations paint and refresh their own frames. Drawing the board
      * again here mixes the two pictures onto the strip. */
+    static bool s_was_pair_active = false;
+    bool pair_active = led_gesture_pair_active();
     if (s_board_show == 0) {
       led_update_animation();
       led_update_endgame_wave();
@@ -2296,7 +2298,13 @@ void led_task_start(void *pvParameters) {
       }
       led_process_duration_expirations();
       led_gesture_anim_tick();
+    } else if (pair_active) {
+      led_gesture_anim_tick();
     }
+    if (s_was_pair_active && !led_gesture_pair_active() && s_board_show != 0) {
+      led_force_immediate_update();
+    }
+    s_was_pair_active = led_gesture_pair_active();
 
     led_process_button_blink_timers();
     if (s_forced_blackout) {

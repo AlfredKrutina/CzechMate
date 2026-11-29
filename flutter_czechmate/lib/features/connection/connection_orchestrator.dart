@@ -198,18 +198,38 @@ class ConnectionOrchestrator {
 
   /// Cold start in either order: app first, or board already powered.
   /// [attempt] returns true when a live plane is up. Backoff caps at 15s.
-  void startBackgroundReconnect(Future<bool> Function() attempt) {
+  /// When [isBleStale] is provided and returns true, recovery also runs while
+  /// [phase] is [TransportPlane.bleRealtime].
+  void startBackgroundReconnect(
+    Future<bool> Function() attempt, {
+    bool Function()? isBleStale,
+  }) {
     if (_reconnectLoop != null) return;
     _reconnectStop = false;
-    _reconnectLoop = _runReconnect(attempt);
+    _reconnectLoop = _runReconnect(attempt, isBleStale: isBleStale);
   }
 
-  Future<void> _runReconnect(Future<bool> Function() attempt) async {
+  bool _canRunBackgroundReconnect(bool Function()? isBleStale) {
+    if (phase == TransportPlane.disconnected ||
+        phase == TransportPlane.bleConnecting) {
+      return true;
+    }
+    if (phase == TransportPlane.bleRealtime &&
+        isBleStale != null &&
+        isBleStale()) {
+      return true;
+    }
+    return false;
+  }
+
+  Future<void> _runReconnect(
+    Future<bool> Function() attempt, {
+    bool Function()? isBleStale,
+  }) async {
     var delayMs = 1000;
     try {
       while (!_reconnectStop) {
-        if (phase != TransportPlane.disconnected &&
-            phase != TransportPlane.bleConnecting) {
+        if (!_canRunBackgroundReconnect(isBleStale)) {
           return;
         }
         var ok = false;
@@ -219,8 +239,7 @@ class ConnectionOrchestrator {
           connDebugLog('auto reconnect', 'attempt failed: $e');
         }
         if (ok || _reconnectStop) return;
-        if (phase != TransportPlane.disconnected &&
-            phase != TransportPlane.bleConnecting) {
+        if (!_canRunBackgroundReconnect(isBleStale)) {
           return;
         }
         await Future<void>.delayed(Duration(milliseconds: delayMs));
