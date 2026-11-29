@@ -1581,7 +1581,6 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
         claimed = true;
         _lastBleLivenessOkAt = DateTime.now();
         _orch.transition(TransportPlane.bleRealtime, reason: 'session_claim ble');
-        state = state.copyWith(busy: false, bleGattConnected: true);
       } catch (e) {
         connDebugLog('session_claim', 'ble failed: $e');
         final pairingOrAuth = _isPairingOrTokenRejection(e) ||
@@ -1604,7 +1603,6 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
                 TransportPlane.bleRealtime,
                 reason: 'session_claim ble after pairing wait',
               );
-              state = state.copyWith(busy: false, bleGattConnected: true);
             } catch (retryErr) {
               connDebugLog('session_claim', 'ble retry failed: $retryErr');
               _clearStaleTokenIfRejected(retryErr);
@@ -1614,30 +1612,12 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
         }
         if (!claimed) {
           _clearStaleTokenIfRejected(e);
-          if (_isPairingOrTokenRejection(e) ||
-              defaultTargetPlatform == TargetPlatform.iOS) {
-            rethrow;
-          }
-          try {
-            final snap = await _ble.readSnapshot();
-            _lastBleLivenessOkAt = DateTime.now();
-            _orch.transition(
-              TransportPlane.bleRealtime,
-              reason: 'gatt read verified after claim error',
-            );
-            _applySnapshot(snap, '', lane: SnapshotLane.ble, force: true);
-            state = state.copyWith(
-              busy: false,
-              bleGattConnected: true,
-              lastError: e,
-            );
-          } catch (_) {
-            rethrow;
-          }
+          rethrow;
         }
       }
       _startBleWatchdog();
       _orch.stopBackgroundReconnect();
+      Object? snapshotNowError;
       if (state.snapshot == null && _ble.isConnected) {
         connDebugLog(
           'BoardSession.connectBle',
@@ -1656,9 +1636,24 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
             waited += step;
           }
         } catch (e) {
+          snapshotNowError = e;
           connDebugLog('snapshot_now after connect', '$e');
         }
       }
+      if (!mounted) return;
+      if (state.snapshot == null) {
+        if (snapshotNowError != null) {
+          Error.throwWithStackTrace(snapshotNowError, StackTrace.current);
+        }
+        if (!_ble.isConnected) {
+          throw const BleLinkException(BleLinkFailure.disconnected);
+        }
+        throw TimeoutException(
+          'Initial board snapshot did not arrive over BLE',
+          const Duration(milliseconds: 2500),
+        );
+      }
+      state = state.copyWith(busy: false, bleGattConnected: true);
       connDebugLog(
         'BoardSession.connectBle OK',
         'GATT attached → sync network metadata',
@@ -1679,7 +1674,11 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       _clearBleHandoffCooldown();
       _stopBleHandoffTimer();
       _stopBleWatchdogTimer();
+      try {
+        await _ble.disconnect();
+      } catch (_) {}
       _orch.transition(TransportPlane.disconnected, reason: 'ble connect failed');
+      if (!mounted) return;
       state = state.copyWith(
         busy: false,
         lastError: e,

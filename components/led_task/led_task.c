@@ -4263,8 +4263,14 @@ static bool led_visual_busy(void) {
   if ((int32_t)(s_fade_busy_until_ms - now) > 0) {
     return true;
   }
+  if (s_ring_on || s_tb_on || endgame_wave.active || led_gesture_anim_busy() ||
+      led_gesture_pair_active()) {
+    return true;
+  }
   for (i = 0; i < LED_BOARD_N; i++) {
-    if (s_tgt[i].br_fading) {
+    if (s_tgt[i].br_fading || s_tgt[i].pulse ||
+        (s_tgt[i].mode == LED_VIS_BREATHE &&
+         (s_tgt[i].tr != 0U || s_tgt[i].tg != 0U || s_tgt[i].tb != 0U))) {
       return true;
     }
   }
