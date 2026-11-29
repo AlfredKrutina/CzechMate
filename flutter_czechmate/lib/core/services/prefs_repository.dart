@@ -59,6 +59,7 @@ class PrefsRepository {
   /// `system` | `en` | `cs`
   static const keyUiLanguage = 'czechmate.uiLanguage';
   static const keyHaptics = 'czechmate.hapticsEnabled';
+  static const keyMoveConfirmHaptics = 'czechmate.moveConfirmHaptics';
   static const keySound = 'czechmate.soundEffectsEnabled';
   static const keyEndgameAutoOpen = 'czechmate.endgameReportAutoOpen';
   static const keyCoachLevel = 'czechmate.coach.userLevel';
@@ -579,6 +580,11 @@ class PrefsRepository {
 
   bool get hapticsEnabled => _p.getBool(keyHaptics) ?? true;
   Future<void> setHapticsEnabled(bool v) => _p.setBool(keyHaptics, v);
+
+  /// Light tap when the board confirms a move. On unless the user turns it off.
+  bool get moveConfirmHapticsEnabled => _p.getBool(keyMoveConfirmHaptics) ?? true;
+  Future<void> setMoveConfirmHapticsEnabled(bool v) =>
+      _p.setBool(keyMoveConfirmHaptics, v);
 
   bool get soundEffectsEnabled => _p.getBool(keySound) ?? true;
   Future<void> setSoundEffectsEnabled(bool v) => _p.setBool(keySound, v);

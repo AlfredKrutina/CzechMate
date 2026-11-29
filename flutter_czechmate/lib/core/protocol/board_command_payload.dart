@@ -28,10 +28,14 @@ class BoardCommandPayload {
   }
 
   /// `POST /api/move` body. Squares are lowercase. Promotion is `q`/`r`/`b`/`n`.
+  ///
+  /// [deferred] adds `"deferred": true` so the board counts the move only after
+  /// the player makes it on the physical board. Omitted when false.
   static Map<String, dynamic> httpMove({
     required String from,
     required String to,
     String? promotion,
+    bool deferred = false,
   }) {
     final map = <String, dynamic>{
       'from': square(from),
@@ -39,6 +43,7 @@ class BoardCommandPayload {
     };
     final letter = promotionLetter(promotion);
     if (letter != null) map['promotion'] = letter;
+    if (deferred) map['deferred'] = true;
     return map;
   }
 
@@ -47,8 +52,17 @@ class BoardCommandPayload {
     required String from,
     required String to,
     String? promotion,
+    bool deferred = false,
   }) {
-    return bleWrap('move', httpMove(from: from, to: to, promotion: promotion));
+    return bleWrap(
+      'move',
+      httpMove(
+        from: from,
+        to: to,
+        promotion: promotion,
+        deferred: deferred,
+      ),
+    );
   }
 
   /// `POST /api/game/virtual_action` with `action=promote`. Choice is one lowercase letter.
@@ -289,6 +303,26 @@ class BoardCommandPayload {
 
   static Map<String, dynamic> bleLedGuidanceLevel(int level) =>
       bleWrap('settings_led_guidance', ledGuidanceLevel(level));
+
+  /// HTTP `POST /api/settings/board_new_game` and BLE `board_new_game_config`.
+  /// [mode] 0 = no clock, 1 = last started game, 2 = fixed [timeControlType].
+  static Map<String, dynamic> boardNewGameConfig({
+    required int mode,
+    required int timeControlType,
+  }) =>
+      <String, dynamic>{
+        'mode': mode,
+        'time_control_type': timeControlType,
+      };
+
+  static Map<String, dynamic> bleBoardNewGameConfig({
+    required int mode,
+    required int timeControlType,
+  }) =>
+      bleWrap(
+        'board_new_game_config',
+        boardNewGameConfig(mode: mode, timeControlType: timeControlType),
+      );
 
   /// HTTP `POST /api/settings/guided_hints` matches the literal `"enabled":true`.
   static Map<String, dynamic> guidedCaptureHints(bool enabled) =>

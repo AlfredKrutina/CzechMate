@@ -29,8 +29,15 @@ import '../../../core/localization/context_l10n.dart';
 import '../../../core/widgets/glass_snackbar.dart';
 import '../../analysis/eval_line_chart.dart';
 import '../../analysis/move_eval_notifier.dart';
+import '../../analysis/move_eval_slot.dart';
 import '../../connection/board_session_notifier.dart';
+import '../../connection/board_session_state.dart';
+import '../../opening/opening_catalog_repository.dart';
+import '../../opening/opening_line_match.dart';
+import '../../opening/opening_trainer_screen.dart';
 import '../../share/share_from_snapshot.dart';
+import '../../share/share_opening.dart';
+import '../controls/same_time_rematch.dart';
 import '../widgets/launcher_copy.dart';
 import 'board_timeline.dart';
 import 'export_frame_capture.dart';
@@ -94,11 +101,63 @@ class _GameEndReportScreenState extends ConsumerState<GameEndReportScreen> {
   bool _gifBusy = false;
   GameExportOptions _exportOpts = GameExportOptions();
   late List<GameExportBlockId> _blockOrder;
+  String? _trainLineId;
 
   @override
   void initState() {
     super.initState();
     _blockOrder = ref.read(prefsRepositoryProvider).exportShareBlockOrder;
+    Future.microtask(_matchOpening);
+  }
+
+  Future<void> _matchOpening() async {
+    final snap = ref.read(boardSessionNotifierProvider).snapshot;
+    if (snap == null) return;
+    final sans = <String>[
+      for (final move in snap.history.moves)
+        if ((move.san ?? '').trim().isNotEmpty) move.san!.trim(),
+    ];
+    final detected = detectOpeningFromSans(sans);
+    if (detected == null) return;
+    final lines = await OpeningCatalogRepository().loadAll();
+    final line = catalogLineMatchingOpening(detected, lines);
+    if (!mounted || line == null) return;
+    setState(() => _trainLineId = line.id);
+  }
+
+  Future<void> _rematch() async {
+    try {
+      final started = await startSameTimeRematch(ref);
+      if (!mounted) return;
+      if (!started) {
+        showAppSnackBar(context, context.l10n.newGameConnectFirstSnack);
+        return;
+      }
+      Navigator.of(context).pop();
+    } catch (e) {
+      if (!mounted) return;
+      showAppSnackBar(
+        context,
+        context.l10n.newGameErrorSnack(userFacingErrorSummary(context.l10n, e)),
+        errorStyle: true,
+      );
+    }
+  }
+
+  void _trainOpening() {
+    final id = _trainLineId;
+    if (id == null) return;
+    final connected =
+        ref.read(boardSessionNotifierProvider).transport != BoardTransport.none;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => OpeningTrainerScreen(
+          lineId: id,
+          mode: 'learn',
+          opponentMode: connected ? 'physical' : 'virtual',
+        ),
+      ),
+    );
   }
 
   String _formatDuration(AppLocalizations l10n, int sec) {
@@ -755,6 +814,7 @@ class _GameEndReportScreenState extends ConsumerState<GameEndReportScreen> {
               accentColor: chartPalette.evalLine,
             ),
           ],
+          MoveAccuracyPanel(entries: moveEval.entries),
         ],
       );
     }
@@ -1176,6 +1236,25 @@ class _GameEndReportScreenState extends ConsumerState<GameEndReportScreen> {
                         color: cs.onSurfaceVariant,
                         fontWeight: FontWeight.w600),
                   ),
+                  const SizedBox(height: 10),
+                  SameTimeRematchButton(onPressed: () => _rematch()),
+                  if (_trainLineId != null) ...[
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      height: 40,
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        key: const Key('report-train-opening'),
+                        onPressed: _trainOpening,
+                        icon: const Icon(Icons.school_outlined),
+                        label: Text(
+                          l10n.reportTrainOpening,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 10),
                   SizedBox(height: 340, child: exportPreview),
                   const SizedBox(height: 14),

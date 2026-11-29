@@ -227,12 +227,14 @@ class BoardApiClient {
     required String from,
     required String to,
     String? promotion,
+    bool deferred = false,
   }) async {
     final stamped = BoardCommandPayload.stamp(
       BoardCommandPayload.httpMove(
         from: from,
         to: to,
         promotion: promotion,
+        deferred: deferred,
       ),
     );
     final id = (stamped['req'] as num?)?.toInt();
@@ -473,6 +475,28 @@ class BoardApiClient {
       headers: _headersJson(),
       body: jsonEncode(BoardCommandPayload.ledGuidanceLevel(level)),
     ).timeout(_timeout);
+    _validate(res.statusCode, res.bodyBytes, treat403WebLock: false);
+  }
+
+  /// Physical-button new game — `POST /api/settings/board_new_game`.
+  Future<void> postBoardNewGameConfig(
+    String baseUrl, {
+    required int mode,
+    required int timeControlType,
+  }) async {
+    final uri = _api(baseUrl, 'api/settings/board_new_game');
+    final res = await _client
+        .post(
+          uri,
+          headers: _headersJson(),
+          body: jsonEncode(
+            BoardCommandPayload.boardNewGameConfig(
+              mode: mode,
+              timeControlType: timeControlType,
+            ),
+          ),
+        )
+        .timeout(_timeout);
     _validate(res.statusCode, res.bodyBytes, treat403WebLock: false);
   }
 

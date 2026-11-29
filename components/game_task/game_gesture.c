@@ -427,6 +427,7 @@ static void commit_sweep_new_game(void) {
   }
   ESP_LOGI(TAG, "[STAGING] new game after sweep dwell");
   game_event_post_led_ctrl(GAME_EVT_CTRL_ARM_HANDOVER, 0, 0, 0, 0);
+  game_apply_board_gesture_new_game_time();
   game_start_new_game();
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
   if (current_game_state == GAME_STATE_WAITING_FOR_BOARD_SETUP) {
@@ -892,6 +893,7 @@ void game_gesture_poll(void) {
   if (s_new_game_after_boot && !game_led_boot_active()) {
     s_new_game_after_boot = false;
     ESP_LOGI(TAG, "[STAGING] deferred new game after boot");
+    game_apply_board_gesture_new_game_time();
     game_start_new_game();
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
     if (current_game_state == GAME_STATE_WAITING_FOR_BOARD_SETUP) {

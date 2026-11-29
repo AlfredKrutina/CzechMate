@@ -2482,6 +2482,46 @@
   "endReasonRepetition": "Opakování pozice",
   "endReasonFiftyMove": "Pravidlo 50 tahů",
   "endReasonInsufficient": "Nedostatek materiálu",
+  "moveQualityBest": "Výborný",
+  "moveQualityGood": "Dobrý",
+  "moveQualityInaccuracy": "Nepřesnost",
+  "moveQualityMistake": "Chyba",
+  "moveQualityBlunder": "Hrubka",
+  "settingsMoveHapticsTitle": "Haptika při tahu",
+  "gameRematch": "Odveta",
+  "gameRematchSameTime": "Nová hra stejně",
+  "reportTrainOpening": "Natrénovat toto zahájení",
+  "reportAccuracyTitle": "Přesnost",
+  "reportAccuracySummary": "{percent} % · ★ {best} · ?! {inaccuracies} · ? {mistakes} · ?? {blunders}",
+  "@reportAccuracySummary": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      },
+      "inaccuracies": {
+        "type": "int"
+      },
+      "mistakes": {
+        "type": "int"
+      },
+      "blunders": {
+        "type": "int"
+      }
+    }
+  },
+  "endgameNext": "Další koncovka →",
+  "openingPlayOnScreen": "Táhni na šachovnici",
+  "settingsBoardNewGameTitle": "Nová hra tlačítkem na desce",
+  "settingsBoardNewGameNoTime": "Bez času (výchozí)",
+  "settingsBoardNewGameLast": "Poslední zapnutá hra",
+  "settingsBoardNewGamePreset": "Konkrétní tempo",
+  "settingsBoardNewGameTempo": "Tempo",
+  "settingsBoardNewGameHint": "Tlačítko na dřevěné desce spustí partii podle tohoto nastavení.",
+  "settingsBoardNewGameNeedLink": "Nejdřív připoj desku.",
+  "settingsBoardNewGameFailed": "Deska nastavení nové hry neuložila.",
   "navLearn": "Učení",
   "gameTopNoBoard": "Bez desky",
   "gameTopConnecting": "Připojuji…",

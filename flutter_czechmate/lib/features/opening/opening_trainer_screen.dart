@@ -11,6 +11,7 @@ import '../../core/models/game_status_models.dart';
 import '../../core/utils/board_setup_fen_steps.dart';
 import '../../core/utils/user_facing_error_message.dart';
 import '../connection/board_session_notifier.dart';
+import '../connection/board_session_state.dart';
 import '../setup/board_setup_wizard_screen.dart';
 import 'opening_catalog_repository.dart';
 import 'opening_common_mistake.dart';
@@ -19,6 +20,7 @@ import 'opening_led_guide.dart';
 import 'opening_lesson_board.dart';
 import 'opening_progress_repository.dart';
 import 'opening_rationale.dart';
+import 'opening_virtual_line.dart';
 import 'opening_walkthrough.dart';
 
 /// Opening trainer screen is a full-screen route.
@@ -81,6 +83,7 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
   String? _sentStepKey;
   int _seenWrong = 0;
   Timer? _countdownTimer;
+  OpeningVirtualLine? _virtual;
 
   static const _timedLimitSec = 90;
 
@@ -190,7 +193,34 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
     }
   }
 
+  bool _screenPlay() {
+    if (widget.opponentMode == 'virtual') return true;
+    return ref.read(boardSessionNotifierProvider).transport == BoardTransport.none;
+  }
+
+  void _armVirtual(OpeningLine line) {
+    _virtual = OpeningVirtualLine(line);
+    _feedback = _virtual!.feedback;
+    _playerPly = 0;
+  }
+
+  void _onVirtualMove(String from, String to) {
+    final virtual = _virtual;
+    if (virtual == null || virtual.complete) return;
+    virtual.play(from, to);
+    final line = _line;
+    setState(() {
+      _feedback = virtual.feedback;
+      if (line != null) {
+        _playerPly = line.playerPlyIndices.where((index) => index < virtual.ply).length;
+      }
+    });
+    if (virtual.complete) unawaited(_saveProgressIfNeeded());
+  }
+
   Future<void> _startLesson(OpeningLine line) async {
+    final screenPlay = _screenPlay();
+    if (screenPlay) _armVirtual(line);
     setState(() {
       _busy = true;
       _error = null;
@@ -207,7 +237,7 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
           .snapshot
           ?.status
           .openingTraining;
-      if (opening?.setupPhase == true) {
+      if (opening?.setupPhase == true && !screenPlay) {
         if (mounted) {
           showGlassSnackBar(
             context,
@@ -220,7 +250,9 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
       }
       _startTimedCountdown();
       if (mounted) {
-        final msg = switch (widget.mode) {
+        final msg = screenPlay
+            ? context.l10n.openingPlayOnScreen
+            : switch (widget.mode) {
           'drill' => _isCs()
               ? 'Drill — táhni bez komentářů v textu'
               : 'Drill — play without move comments',
@@ -232,6 +264,7 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
         showGlassSnackBar(context, msg);
       }
     } catch (e) {
+      if (screenPlay) return;
       if (mounted) {
         setState(() => _error = userFacingErrorSummary(context.l10n, e));
       }
@@ -375,7 +408,15 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
     final session = ref.watch(boardSessionNotifierProvider);
     final opening = session.snapshot?.status.openingTraining;
     final matrix = session.snapshot?.status.matrixOccupied;
-    if (opening != null) {
+    final screenPlay = _screenPlay();
+    if (screenPlay && _virtual == null && _line != null) {
+      final pending = _line!;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _virtual != null) return;
+        setState(() => _armVirtual(pending));
+      });
+    }
+    if (opening != null && !screenPlay) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
         final prevFeedback = _feedback;
@@ -452,8 +493,13 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
       statusPly: opening?.plyIndex,
       opponentTurn: isOpponentTurn,
     );
-    final from = squares.from;
-    final to = squares.to;
+    var from = squares.from;
+    var to = squares.to;
+    final expected = screenPlay ? _virtual?.expectedUci : null;
+    if (expected != null && expected.length >= 4) {
+      from = expected.substring(0, 2);
+      to = expected.substring(2, 4);
+    }
     final instruction = OpeningFeedbackL10n.moveLabel(
       locale: locale,
       playerPlyIndex: _playerPly,
@@ -568,6 +614,10 @@ class _OpeningTrainerScreenState extends ConsumerState<OpeningTrainerScreen> {
                           hintFrom: from.isEmpty ? null : from,
                           hintTo: to.isEmpty ? null : to,
                           checkpointSquares: checkpointSquares,
+                          fenOverride: screenPlay ? _virtual?.chess.fen : null,
+                          onVirtualMove: screenPlay && _feedback != 'complete'
+                              ? _onVirtualMove
+                              : null,
                         ),
                         const SizedBox(height: 8),
                         Text(

@@ -629,6 +629,9 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
       g_kind = "tutorial";
       g_key = "guide.tutorial";
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+    } else if (game_hall_deferred_ai_notation(g_from, g_to)) {
+      g_kind = "pending_ai";
+      g_key = "guide.pending_ai";
     } else if (game_hall_restore_guide_is_active() ||
                game_hall_position_in_chaos_restore()) {
       g_kind = "restore";
@@ -649,6 +652,22 @@ esp_err_t game_get_status_json(char *buffer, size_t size) {
       GAME_STATUS_JSON_APPEND("],\"message_key\":\"%s\"}", g_key);
     }
   }
+
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+  {
+    char ai_from[4];
+    char ai_to[4];
+    if (game_hall_deferred_ai_notation(ai_from, ai_to)) {
+      GAME_STATUS_JSON_APPEND(
+          ",\"pending_ai_move\":{\"from\":\"%s\",\"to\":\"%s\"}", ai_from,
+          ai_to);
+    }
+  }
+#endif
+
+  GAME_STATUS_JSON_APPEND(
+      ",\"board_new_game_mode\":%u,\"board_new_game_tc\":%u",
+      (unsigned)game_board_ng_mode(), (unsigned)game_board_ng_tc());
 
   GAME_STATUS_JSON_APPEND("}");
 

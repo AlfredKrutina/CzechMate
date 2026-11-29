@@ -437,6 +437,8 @@ typedef struct {
 
 static led_tgt_t s_tgt[LED_BOARD_N];
 static uint16_t s_frame_fade;
+/* Fast cadence until the longest armed crossfade has finished. */
+static uint32_t s_fade_busy_until_ms;
 static bool s_hold_direct;
 static volatile uint8_t s_picture_open;
 /* Direct pixel writes (boot bloom, wave) bypass out_*. The next target frame
@@ -2315,7 +2317,7 @@ void led_task_start(void *pvParameters) {
 
     loop_count++;
 
-    /* 33 ms cadence, or sooner when a picture closes (lift snap). */
+    /* 33 ms idle. 16 ms for the whole crossfade, including a 700 ms guide fade. */
     {
       uint32_t woke = 0;
       TickType_t now_tick = xTaskGetTickCount();
@@ -3066,6 +3068,20 @@ static void led_tgt_unlock(void) {
   }
 }
 
+/** Hold the 16 ms loop until this crossfade has reached the strip. */
+static void led_note_fade_busy(uint16_t fade_ms) {
+  uint32_t now;
+  uint32_t until;
+  if (fade_ms == 0U) {
+    return;
+  }
+  now = (uint32_t)(esp_timer_get_time() / 1000);
+  until = now + fade_ms;
+  if ((int32_t)(until - s_fade_busy_until_ms) > 0) {
+    s_fade_busy_until_ms = until;
+  }
+}
+
 /** @brief Led target kick. */
 static void led_target_kick(void) {
   if (led_task_handle != NULL &&
@@ -3178,6 +3194,7 @@ void led_move_trail_start(uint8_t from_row, uint8_t from_col, uint8_t to_row,
     t->br_delay = delay;
     t->br_fade_ms = MOVE_COLLAPSE_FADE_MS;
     t->t0 = now;
+    led_note_fade_busy((uint16_t)(delay + MOVE_COLLAPSE_FADE_MS));
   }
   led_tgt_unlock();
   led_target_kick();
@@ -3222,6 +3239,7 @@ static void led_tgt_store(led_tgt_t *t, uint8_t r, uint8_t g, uint8_t b,
     t->t0 = (uint16_t)(esp_timer_get_time() / 1000);
     t->br_fading = 1U;
     t->br_delay = 0U;
+    led_note_fade_busy(fade_ms);
   } else if (mode == LED_VIS_FADE) {
     t->sr = t->out_r;
     t->sg = t->out_g;
@@ -3229,6 +3247,7 @@ static void led_tgt_store(led_tgt_t *t, uint8_t r, uint8_t g, uint8_t b,
     t->t0 = (uint16_t)(esp_timer_get_time() / 1000);
     t->br_fading = 0U;
     t->br_delay = 0U;
+    led_note_fade_busy(LED_FADE_MS);
   } else {
     t->br_fading = 0U;
     t->br_delay = 0U;
@@ -4220,7 +4239,11 @@ static void led_render_one(const led_tgt_t *t, uint16_t now16, uint8_t gain,
 
 /** @brief Led visual busy. */
 static bool led_visual_busy(void) {
+  uint32_t now = (uint32_t)(esp_timer_get_time() / 1000);
   uint8_t i;
+  if ((int32_t)(s_fade_busy_until_ms - now) > 0) {
+    return true;
+  }
   for (i = 0; i < LED_BOARD_N; i++) {
     if (s_tgt[i].br_fading) {
       return true;

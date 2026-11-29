@@ -381,6 +381,16 @@ bool game_is_castling_expected(void) {
   return false;
 }
 
+static bool s_king_on_castle_square;
+
+void game_castling_note_king_placed(bool placed) {
+  s_king_on_castle_square = placed;
+}
+
+bool game_castling_is_in_progress(void) {
+  return castling_state.in_progress || s_king_on_castle_square;
+}
+
 /**
  * @brief Complete castle animation when rook is moved
  * @param from_row Rook source row

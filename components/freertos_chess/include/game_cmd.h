@@ -9,6 +9,7 @@
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
+#include <stdbool.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -46,6 +47,7 @@ typedef struct {
   char from[8];
   char to[8];
   char promotion; /* 0 or q, r, b, n */
+  bool deferred;  /* true: count the move only after the Hall board shows it */
 } game_cmd_move_fields_t;
 
 typedef struct {
@@ -129,6 +131,9 @@ typedef struct {
   QueueHandle_t response_queue;
   uint32_t event_ms;
   uint8_t is_demo;
+  uint8_t from_app; /* 1: HTTP/BLE new game remembers its time control */
+  uint8_t has_time_control; /* 1: time_control_type was in the new_game JSON */
+  uint8_t time_control_type;
   union {
     game_cmd_move_fields_t move;
     game_cmd_lift_fields_t lift;

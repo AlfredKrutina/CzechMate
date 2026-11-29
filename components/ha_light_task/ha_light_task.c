@@ -78,8 +78,16 @@ static const char *TAG = "HA_LIGHT_TASK";
 #define HA_MQTT_BIGGEST_BLOCK_BYTES ((size_t)HA_MQTT_TASK_STACK_BYTES)
 /** Heap must stay above the start gate this long before a start. */
 #define HA_MQTT_CALM_MS 8000u
-/** Release the client as soon as WiFi/lwIP lose their floor. */
-#define HA_MQTT_STOP_HEAP_BYTES CHESS_WIFI_HEAP_FLOOR_BYTES
+/** Free bytes that must remain after MQTT starts. 13 KiB, not the 20 KiB
+ * WiFi floor: a live boot has ~32 KiB free and the client needs 15232 B. */
+#define HA_MQTT_MIN_FREE_FLOOR_BYTES 13312
+/** Drop the client once free heap or the largest block falls this low. */
+#define HA_MQTT_STOP_FREE_BYTES 12288
+#define HA_MQTT_STOP_LARGEST_BYTES 4096
+#define HA_MQTT_STOP_HEAP_BYTES HA_MQTT_STOP_FREE_BYTES
+/** Re-evaluate a held start this often, including after the first hold log. */
+#define HA_MQTT_HOLD_RETRY_MS 10000u
+#define HA_MQTT_SKIP_LOG_MS 10000u
 /* One reused payload. The client copies it before publish returns. */
 #define HA_MQTT_PAYLOAD_MAX 768
 _Static_assert(HA_MQTT_OUT_BYTES == HA_MQTT_PAYLOAD_MAX,
@@ -196,6 +204,89 @@ static QueueHandle_t ha_light_cmd_queue = NULL;
 // Mutex for ha_light_state. HTTP handlers read it; the HA task
 // pise)
 static SemaphoreHandle_t ha_light_state_mutex = NULL;
+/** Covers vsnprintf into s_mqtt_payload and the publish that reads it. */
+static SemaphoreHandle_t s_mqtt_pub_mutex = NULL;
+
+#define HA_CMD_QUEUE_LEN 16
+#define HA_CMD_PRIO_LEN 4
+/** Lift/activity reports must leave this many main-queue slots for HA. */
+#define HA_CMD_ACTIVITY_KEEP 4
+
+static QueueHandle_t s_ha_prio_queue = NULL;
+static ha_light_command_t s_ov_lamp;
+static ha_light_command_t s_ov_fact;
+static bool s_ov_lamp_valid;
+static bool s_ov_fact_valid;
+static portMUX_TYPE s_ov_mux = portMUX_INITIALIZER_UNLOCKED;
+
+static bool ha_cmd_protected(uint8_t type) {
+  return type == HA_CMD_WEB_LAMP || type == HA_CMD_MQTT_STATE ||
+         type == HA_CMD_SET_MODE || type == HA_CMD_GAME_FACT;
+}
+
+static bool ha_overflow_pending(void) {
+  bool pending;
+  taskENTER_CRITICAL(&s_ov_mux);
+  pending = s_ov_fact_valid || s_ov_lamp_valid;
+  taskEXIT_CRITICAL(&s_ov_mux);
+  return pending;
+}
+
+static void ha_overflow_store(const ha_light_command_t *cmd) {
+  taskENTER_CRITICAL(&s_ov_mux);
+  if (cmd->type == HA_CMD_GAME_FACT) {
+    s_ov_fact = *cmd;
+    s_ov_fact_valid = true;
+  } else {
+    s_ov_lamp = *cmd;
+    s_ov_lamp_valid = true;
+  }
+  taskEXIT_CRITICAL(&s_ov_mux);
+}
+
+static bool ha_overflow_take(ha_light_command_t *out) {
+  bool got = false;
+  taskENTER_CRITICAL(&s_ov_mux);
+  if (s_ov_fact_valid) {
+    *out = s_ov_fact;
+    s_ov_fact_valid = false;
+    got = true;
+  } else if (s_ov_lamp_valid) {
+    *out = s_ov_lamp;
+    s_ov_lamp_valid = false;
+    got = true;
+  }
+  taskEXIT_CRITICAL(&s_ov_mux);
+  return got;
+}
+
+/** Activity yields the last slots. HA commands that miss both queues stay
+ * in a latest-wins slot and are applied only by ha_light_task. */
+static bool ha_cmd_enqueue(const ha_light_command_t *cmd) {
+  if (cmd == NULL) {
+    return false;
+  }
+  if (cmd->type == HA_CMD_ACTIVITY) {
+    if (ha_light_cmd_queue == NULL ||
+        uxQueueSpacesAvailable(ha_light_cmd_queue) <= HA_CMD_ACTIVITY_KEEP) {
+      return false;
+    }
+    return xQueueSend(ha_light_cmd_queue, cmd, 0) == pdTRUE;
+  }
+  if (ha_light_cmd_queue != NULL &&
+      xQueueSend(ha_light_cmd_queue, cmd, 0) == pdTRUE) {
+    return true;
+  }
+  if (ha_cmd_protected(cmd->type) && s_ha_prio_queue != NULL &&
+      xQueueSend(s_ha_prio_queue, cmd, 0) == pdTRUE) {
+    return true;
+  }
+  if (ha_cmd_protected(cmd->type)) {
+    ha_overflow_store(cmd);
+    return true;
+  }
+  return false;
+}
 
 // Forward declarations
 static void ha_light_check_activity_timeout(void);
@@ -310,9 +401,7 @@ void ha_light_report_activity(const char *activity_type) {
   cmd.type = HA_CMD_ACTIVITY;
   cmd.u.data = (void *)activity_type;
 
-  if (ha_light_cmd_queue != NULL) {
-    xQueueSend(ha_light_cmd_queue, &cmd, 0);
-  }
+  (void)ha_cmd_enqueue(&cmd);
 }
 
 /**
@@ -600,26 +689,51 @@ esp_err_t mqtt_save_config_to_nvs(const char *host, uint16_t port,
 // MQTT FUNCTIONS
 // ============================================================================
 
-static bool ha_mqtt_set(const char *fmt, ...) {
-  va_list ap;
-  va_start(ap, fmt);
-  int n = vsnprintf(s_mqtt_payload, sizeof(s_mqtt_payload), fmt, ap);
-  va_end(ap);
-  if (n < 0 || n >= (int)sizeof(s_mqtt_payload)) {
-    ESP_LOGW(TAG, "MQTT payload truncated");
-    s_mqtt_payload[0] = '\0';
-    return false;
-  }
-  return true;
-}
-
-/* QoS 0: the outbox does not keep a copy until PUBACK. */
+/* QoS 0: the outbox does not keep a copy until PUBACK. Caller holds
+ * s_mqtt_pub_mutex so the payload cannot change before publish copies it. */
 static bool ha_mqtt_send(const char *topic, int retain) {
   if (!mqtt_connected || mqtt_client == NULL || s_mqtt_payload[0] == '\0') {
     return false;
   }
   return esp_mqtt_client_publish(mqtt_client, topic, s_mqtt_payload, 0, 0,
                                  retain) >= 0;
+}
+
+static void ha_mqtt_log_skip(const char *what) {
+  static uint32_t last_ms;
+  uint32_t now = (uint32_t)(esp_timer_get_time() / 1000);
+  if (last_ms != 0 && (now - last_ms) < HA_MQTT_SKIP_LOG_MS) {
+    return;
+  }
+  last_ms = now;
+  ESP_LOGW(TAG, "%s skipped: free heap %u B < %u B", what,
+           (unsigned)esp_get_free_heap_size(),
+           (unsigned)HA_MQTT_STOP_HEAP_BYTES);
+}
+
+/** Format and publish under one lock. Only ha_light_task calls this. */
+static bool ha_mqtt_publish(const char *topic, int retain, const char *fmt,
+                            ...) {
+  if (s_mqtt_pub_mutex != NULL &&
+      xSemaphoreTake(s_mqtt_pub_mutex, pdMS_TO_TICKS(100)) != pdTRUE) {
+    ESP_LOGW(TAG, "MQTT payload busy");
+    return false;
+  }
+  va_list ap;
+  va_start(ap, fmt);
+  int n = vsnprintf(s_mqtt_payload, sizeof(s_mqtt_payload), fmt, ap);
+  va_end(ap);
+  bool ok = false;
+  if (n < 0 || n >= (int)sizeof(s_mqtt_payload)) {
+    ESP_LOGW(TAG, "MQTT payload truncated");
+    s_mqtt_payload[0] = '\0';
+  } else {
+    ok = ha_mqtt_send(topic, retain);
+  }
+  if (s_mqtt_pub_mutex != NULL) {
+    xSemaphoreGive(s_mqtt_pub_mutex);
+  }
+  return ok;
 }
 
 /**
@@ -630,7 +744,7 @@ static bool ha_light_publish_discovery(void) {
     return false;
   }
   if (esp_get_free_heap_size() < HA_MQTT_STOP_HEAP_BYTES) {
-    ESP_LOGD(TAG, "[STAGING] ha_light_publish_discovery: skip (low heap)");
+    ha_mqtt_log_skip("discovery");
     return false;
   }
 
@@ -651,24 +765,22 @@ static bool ha_light_publish_discovery(void) {
            HA_DISCOVERY_PREFIX, HA_COMPONENT_LIGHT, unique_id);
 
   ESP_LOGI(TAG, "Publishing HA Discovery to %s", discovery_topic);
-  if (!ha_mqtt_set(
-          "{\"name\":\"CzechMate\",\"unique_id\":\"%s\","
-          "\"command_topic\":\"" HA_TOPIC_LIGHT_COMMAND "\","
-          "\"state_topic\":\"" HA_TOPIC_LIGHT_STATE "\","
-          "\"availability_topic\":\"" HA_TOPIC_LIGHT_AVAILABILITY "\","
-          "\"payload_available\":\"" HA_MQTT_PAYLOAD_ONLINE "\","
-          "\"payload_not_available\":\"" HA_MQTT_PAYLOAD_OFFLINE "\","
-          "\"schema\":\"json\","
-          "\"json_attributes_topic\":\"" HA_TOPIC_LIGHT_STATE "\","
-          "\"brightness\":true,\"supported_color_modes\":[\"rgb\"],"
-          "\"device\":{\"identifiers\":\"%s\",\"name\":\"ESP32 Chess System\","
-          "\"manufacturer\":\"" HA_DEVICE_MANUFACTURER "\","
-          "\"model\":\"" HA_DEVICE_MODEL "\","
-          "\"sw_version\":\"" HA_DEVICE_SW_VERSION "\"}}",
-          unique_id, unique_id)) {
-    return false;
-  }
-  return ha_mqtt_send(discovery_topic, 1);
+  return ha_mqtt_publish(
+      discovery_topic, 1,
+      "{\"name\":\"CzechMate\",\"unique_id\":\"%s\","
+      "\"command_topic\":\"" HA_TOPIC_LIGHT_COMMAND "\","
+      "\"state_topic\":\"" HA_TOPIC_LIGHT_STATE "\","
+      "\"availability_topic\":\"" HA_TOPIC_LIGHT_AVAILABILITY "\","
+      "\"payload_available\":\"" HA_MQTT_PAYLOAD_ONLINE "\","
+      "\"payload_not_available\":\"" HA_MQTT_PAYLOAD_OFFLINE "\","
+      "\"schema\":\"json\","
+      "\"json_attributes_topic\":\"" HA_TOPIC_LIGHT_STATE "\","
+      "\"brightness\":true,\"supported_color_modes\":[\"rgb\"],"
+      "\"device\":{\"identifiers\":\"%s\",\"name\":\"ESP32 Chess System\","
+      "\"manufacturer\":\"" HA_DEVICE_MANUFACTURER "\","
+      "\"model\":\"" HA_DEVICE_MODEL "\","
+      "\"sw_version\":\"" HA_DEVICE_SW_VERSION "\"}}",
+      unique_id, unique_id);
 }
 
 /**
@@ -709,9 +821,12 @@ static void ha_light_mqtt_event_handler(void *handler_args,
     char topic[128] = {0};
     char data[512] = {0};
 
-    if (event->topic != NULL && event->data != NULL &&
-        event->topic_len > 0 && event->topic_len < (int)sizeof(topic) &&
-        event->data_len > 0 && event->data_len < (int)sizeof(data)) {
+    if (event->data_len >= (int)sizeof(data)) {
+      ESP_LOGW(TAG, "MQTT data dropped: len %d >= %u", event->data_len,
+               (unsigned)sizeof(data));
+    } else if (event->topic != NULL && event->data != NULL &&
+               event->topic_len > 0 && event->topic_len < (int)sizeof(topic) &&
+               event->data_len > 0) {
       memcpy(topic, event->topic, event->topic_len);
       memcpy(data, event->data, event->data_len);
       ha_light_handle_mqtt_command(topic, data, event->data_len);
@@ -798,10 +913,6 @@ static void ha_light_handle_mqtt_command(const char *topic, const char *data,
 
   cJSON_Delete(json);
 
-  if (ha_light_cmd_queue == NULL) {
-    return;
-  }
-
   ha_light_command_t cmd = {0};
   cmd.type = HA_CMD_MQTT_STATE;
   cmd.u.web_lamp.state = new_state ? 1 : 0;
@@ -810,9 +921,7 @@ static void ha_light_handle_mqtt_command(const char *topic, const char *data,
   cmd.u.web_lamp.b = new_b;
   cmd.u.web_lamp.brightness = new_brightness;
   cmd.u.web_lamp.set_brightness = 1;
-  if (xQueueSend(ha_light_cmd_queue, &cmd, 0) != pdTRUE) {
-    ESP_LOGW(TAG, "MQTT state queue full");
-  }
+  (void)ha_cmd_enqueue(&cmd);
 }
 
 /**
@@ -823,8 +932,7 @@ static bool ha_light_publish_state(void) {
     return false;
   }
   if (esp_get_free_heap_size() < HA_MQTT_STOP_HEAP_BYTES) {
-    ESP_LOGD(TAG, "[STAGING] ha_light_publish_state: skip (heap < %d B)",
-             HA_MQTT_STOP_HEAP_BYTES);
+    ha_mqtt_log_skip("state");
     return false;
   }
 
@@ -855,17 +963,14 @@ static bool ha_light_publish_state(void) {
       time_until_timeout = HA_ACTIVITY_TIMEOUT_AUTO_MS - elapsed;
     }
   }
-  if (!ha_mqtt_set(
-          "{\"state\":\"%s\",\"brightness\":%u,\"color_mode\":\"rgb\","
-          "\"color\":{\"r\":%u,\"g\":%u,\"b\":%u},\"mode\":\"%s\","
-          "\"activity_timeout_ms\":%lu}",
-          lamp_showing ? "ON" : "OFF", (unsigned)br, (unsigned)rr,
-          (unsigned)rg, (unsigned)rb,
-          (current_mode == HA_MODE_GAME) ? "game" : "ha",
-          (unsigned long)time_until_timeout)) {
-    return false;
-  }
-  return ha_mqtt_send(HA_TOPIC_LIGHT_STATE, 0);
+  return ha_mqtt_publish(
+      HA_TOPIC_LIGHT_STATE, 0,
+      "{\"state\":\"%s\",\"brightness\":%u,\"color_mode\":\"rgb\","
+      "\"color\":{\"r\":%u,\"g\":%u,\"b\":%u},\"mode\":\"%s\","
+      "\"activity_timeout_ms\":%lu}",
+      lamp_showing ? "ON" : "OFF", (unsigned)br, (unsigned)rr, (unsigned)rg,
+      (unsigned)rb, (current_mode == HA_MODE_GAME) ? "game" : "ha",
+      (unsigned long)time_until_timeout);
 }
 
 static const char *s_game_state = "idle";
@@ -961,6 +1066,7 @@ static void ha_game_publish_event(const char *event) {
     return;
   }
   if (esp_get_free_heap_size() < HA_MQTT_STOP_HEAP_BYTES) {
+    ha_mqtt_log_skip("game event");
     return;
   }
   esp_mqtt_client_publish(mqtt_client, HA_TOPIC_GAME_EVENT, event, 0, 0, 0);
@@ -972,15 +1078,14 @@ static bool ha_game_publish_state(void) {
     return false;
   }
   if (esp_get_free_heap_size() < HA_MQTT_STOP_HEAP_BYTES) {
+    ha_mqtt_log_skip("game state");
     return false;
   }
-  if (!ha_mqtt_set("{\"state\":\"%s\",\"reason\":\"%s\",\"result\":\"%s\","
-                   "\"mode\":\"%s\"}",
-                   s_game_state, s_game_reason, s_game_result,
-                   (current_mode == HA_MODE_GAME) ? "game" : "ha")) {
-    return false;
-  }
-  return ha_mqtt_send(HA_TOPIC_GAME_STATE, 1);
+  return ha_mqtt_publish(HA_TOPIC_GAME_STATE, 1,
+                         "{\"state\":\"%s\",\"reason\":\"%s\",\"result\":\"%s\","
+                         "\"mode\":\"%s\"}",
+                         s_game_state, s_game_reason, s_game_result,
+                         (current_mode == HA_MODE_GAME) ? "game" : "ha");
 }
 
 /** @brief Ha game apply. */
@@ -1003,16 +1108,12 @@ static void ha_game_apply(uint8_t fact, uint8_t reason) {
 }
 
 void ha_game_report(uint8_t fact, uint8_t reason) {
-  if (!task_running || ha_light_cmd_queue == NULL) {
-    ha_game_apply(fact, reason);
-    return;
-  }
   ha_light_command_t cmd = {0};
   cmd.type = HA_CMD_GAME_FACT;
   cmd.u.web_lamp.state = fact;
   cmd.u.web_lamp.r = reason;
-  if (xQueueSend(ha_light_cmd_queue, &cmd, 0) != pdTRUE) {
-    ha_game_apply(fact, reason);
+  /* Never format s_mqtt_payload here. game_task and the MQTT task only enqueue. */
+  if (!ha_cmd_enqueue(&cmd)) {
     ESP_LOGW(TAG, "game fact queue full");
   }
 }
@@ -1039,23 +1140,21 @@ static bool ha_game_publish_sensor(void) {
   ha_game_ids(light_id, sizeof(light_id), game_id, sizeof(game_id));
   snprintf(topic, sizeof(topic), "%s/sensor/%s/config", HA_DISCOVERY_PREFIX,
            game_id);
-  if (!ha_mqtt_set(
-          "{\"name\":\"Game\",\"unique_id\":\"%s\","
-          "\"state_topic\":\"" HA_TOPIC_GAME_STATE "\","
-          "\"value_template\":\"{{ value_json.state }}\","
-          "\"json_attributes_topic\":\"" HA_TOPIC_GAME_STATE "\","
-          "\"availability_topic\":\"" HA_TOPIC_LIGHT_AVAILABILITY "\","
-          "\"payload_available\":\"" HA_MQTT_PAYLOAD_ONLINE "\","
-          "\"payload_not_available\":\"" HA_MQTT_PAYLOAD_OFFLINE "\","
-          "\"icon\":\"mdi:chess-king\","
-          "\"device\":{\"identifiers\":\"%s\",\"name\":\"ESP32 Chess System\","
-          "\"manufacturer\":\"" HA_DEVICE_MANUFACTURER "\","
-          "\"model\":\"" HA_DEVICE_MODEL "\","
-          "\"sw_version\":\"" HA_DEVICE_SW_VERSION "\"}}",
-          game_id, light_id)) {
-    return false;
-  }
-  return ha_mqtt_send(topic, 1);
+  return ha_mqtt_publish(
+      topic, 1,
+      "{\"name\":\"Game\",\"unique_id\":\"%s\","
+      "\"state_topic\":\"" HA_TOPIC_GAME_STATE "\","
+      "\"value_template\":\"{{ value_json.state }}\","
+      "\"json_attributes_topic\":\"" HA_TOPIC_GAME_STATE "\","
+      "\"availability_topic\":\"" HA_TOPIC_LIGHT_AVAILABILITY "\","
+      "\"payload_available\":\"" HA_MQTT_PAYLOAD_ONLINE "\","
+      "\"payload_not_available\":\"" HA_MQTT_PAYLOAD_OFFLINE "\","
+      "\"icon\":\"mdi:chess-king\","
+      "\"device\":{\"identifiers\":\"%s\",\"name\":\"ESP32 Chess System\","
+      "\"manufacturer\":\"" HA_DEVICE_MANUFACTURER "\","
+      "\"model\":\"" HA_DEVICE_MODEL "\","
+      "\"sw_version\":\"" HA_DEVICE_SW_VERSION "\"}}",
+      game_id, light_id);
 }
 
 /** @brief Ha game publish trigger. */
@@ -1069,18 +1168,16 @@ static bool ha_game_publish_trigger(unsigned index) {
   ha_game_ids(light_id, sizeof(light_id), game_id, sizeof(game_id));
   snprintf(topic, sizeof(topic), "%s/device_automation/%s_%s/config",
            HA_DISCOVERY_PREFIX, game_id, s_game_events[index]);
-  if (!ha_mqtt_set("{\"automation_type\":\"trigger\","
-                   "\"topic\":\"" HA_TOPIC_GAME_EVENT "\","
-                   "\"type\":\"%s\",\"subtype\":\"chess\",\"payload\":\"%s\","
-                   "\"device\":{\"identifiers\":\"%s\","
-                   "\"name\":\"ESP32 Chess System\","
-                   "\"manufacturer\":\"" HA_DEVICE_MANUFACTURER "\","
-                   "\"model\":\"" HA_DEVICE_MODEL "\","
-                   "\"sw_version\":\"" HA_DEVICE_SW_VERSION "\"}}",
-                   s_game_events[index], s_game_events[index], light_id)) {
-    return false;
-  }
-  return ha_mqtt_send(topic, 1);
+  return ha_mqtt_publish(topic, 1,
+                         "{\"automation_type\":\"trigger\","
+                         "\"topic\":\"" HA_TOPIC_GAME_EVENT "\","
+                         "\"type\":\"%s\",\"subtype\":\"chess\",\"payload\":\"%s\","
+                         "\"device\":{\"identifiers\":\"%s\","
+                         "\"name\":\"ESP32 Chess System\","
+                         "\"manufacturer\":\"" HA_DEVICE_MANUFACTURER "\","
+                         "\"model\":\"" HA_DEVICE_MODEL "\","
+                         "\"sw_version\":\"" HA_DEVICE_SW_VERSION "\"}}",
+                         s_game_events[index], s_game_events[index], light_id);
 }
 
 /** One retained config per call. Steps follow s_game_events, so a new
@@ -1090,8 +1187,8 @@ static void ha_discovery_pump(void) {
   if (step < 0 || !mqtt_connected || mqtt_client == NULL) {
     return;
   }
-  /* Skip publishes once free heap is under the WiFi floor. */
   if (esp_get_free_heap_size() < HA_MQTT_STOP_HEAP_BYTES) {
+    ha_mqtt_log_skip("discovery");
     return;
   }
   static int64_t s_disc_next_us;
@@ -1168,6 +1265,7 @@ static void mqtt_ensure_config_loaded(void) {
 
 static bool s_mqtt_hold_logged;
 static uint32_t s_mqtt_gate_since_ms;
+static uint32_t s_mqtt_hold_retry_ms;
 
 /** @brief Ha mqtt read mem. */
 static void ha_mqtt_read_mem(size_t *free_b, size_t *largest) {
@@ -1178,7 +1276,8 @@ static void ha_mqtt_read_mem(size_t *free_b, size_t *largest) {
 
 /** @brief Ha mqtt start ok. */
 static bool ha_mqtt_start_ok(size_t free_b, size_t largest) {
-  return free_b >= (HA_MQTT_NEED_BYTES + (size_t)CHESS_WIFI_HEAP_FLOOR_BYTES) &&
+  return free_b >=
+             (HA_MQTT_NEED_BYTES + (size_t)HA_MQTT_MIN_FREE_FLOOR_BYTES) &&
          largest >= (HA_MQTT_BIGGEST_BLOCK_BYTES +
                      (size_t)CHESS_WIFI_LARGEST_FLOOR_BYTES);
 }
@@ -1196,8 +1295,9 @@ static void ha_mqtt_log_hold(size_t free_b, size_t largest) {
            (unsigned)free_b, (unsigned)largest, (unsigned)HA_MQTT_NEED_BYTES,
            HA_MQTT_TASK_STACK_BYTES, HA_MQTT_IN_BYTES, HA_MQTT_OUT_BYTES,
            HA_MQTT_TCP_SND_BYTES, HA_MQTT_CLIENT_OVERHEAD_BYTES,
-           CHESS_WIFI_HEAP_FLOOR_BYTES,
-           (unsigned)(HA_MQTT_NEED_BYTES + (size_t)CHESS_WIFI_HEAP_FLOOR_BYTES),
+           HA_MQTT_MIN_FREE_FLOOR_BYTES,
+           (unsigned)(HA_MQTT_NEED_BYTES +
+                      (size_t)HA_MQTT_MIN_FREE_FLOOR_BYTES),
            (unsigned)(HA_MQTT_BIGGEST_BLOCK_BYTES +
                       (size_t)CHESS_WIFI_LARGEST_FLOOR_BYTES));
 }
@@ -1205,10 +1305,11 @@ static void ha_mqtt_log_hold(size_t free_b, size_t largest) {
 /** @brief Ha mqtt release client. */
 static void ha_mqtt_release_client(size_t free_b, size_t largest) {
   ESP_LOGW(TAG,
-           "MQTT stop: free %u B largest %u B crossed WiFi floor "
-           "(free < %d or largest < %d)",
-           (unsigned)free_b, (unsigned)largest, CHESS_WIFI_HEAP_FLOOR_BYTES,
-           CHESS_WIFI_LARGEST_FLOOR_BYTES);
+           "MQTT stop: free %u B largest %u B "
+           "(free < %u or largest < %u)",
+           (unsigned)free_b, (unsigned)largest,
+           (unsigned)HA_MQTT_STOP_FREE_BYTES,
+           (unsigned)HA_MQTT_STOP_LARGEST_BYTES);
   esp_mqtt_client_stop(mqtt_client);
   esp_mqtt_client_destroy(mqtt_client);
   mqtt_client = NULL;
@@ -1216,6 +1317,7 @@ static void ha_mqtt_release_client(size_t free_b, size_t largest) {
   s_mqtt_down = false;
   s_mqtt_gate_since_ms = 0;
   s_mqtt_hold_logged = false;
+  s_mqtt_hold_retry_ms = 0;
 }
 
 /** @brief Ha mqtt stop if low. */
@@ -1226,8 +1328,8 @@ static void ha_mqtt_stop_if_low(void) {
   size_t free_b = 0;
   size_t largest = 0;
   ha_mqtt_read_mem(&free_b, &largest);
-  if (free_b < (size_t)CHESS_WIFI_HEAP_FLOOR_BYTES ||
-      largest < (size_t)CHESS_WIFI_LARGEST_FLOOR_BYTES) {
+  if (free_b < (size_t)HA_MQTT_STOP_FREE_BYTES ||
+      largest < (size_t)HA_MQTT_STOP_LARGEST_BYTES) {
     ha_mqtt_release_client(free_b, largest);
   }
 }
@@ -1311,12 +1413,14 @@ static esp_err_t ha_light_init_mqtt(void) {
   ESP_LOGI(TAG, "MQTT client initialized and started");
   s_mqtt_hold_logged = false;
   s_mqtt_gate_since_ms = 0;
+  s_mqtt_hold_retry_ms = 0;
   return ESP_OK;
 }
 
-/** @brief Ha mqtt consider start. */
-static void ha_mqtt_consider_start(uint32_t now_ms) {
-  if (mqtt_client != NULL) {
+/** Try to start MQTT. After the first hold, keep checking; log again every
+ * 10 s. A recovered heap starts on the next calm window, not after the retry. */
+static void ha_mqtt_ensure_started(uint32_t now_ms) {
+  if (!sta_connected || mqtt_client != NULL) {
     return;
   }
   size_t free_b = 0;
@@ -1324,9 +1428,15 @@ static void ha_mqtt_consider_start(uint32_t now_ms) {
   ha_mqtt_read_mem(&free_b, &largest);
   if (!ha_mqtt_start_ok(free_b, largest)) {
     s_mqtt_gate_since_ms = 0;
-    ha_mqtt_log_hold(free_b, largest);
+    if (!s_mqtt_hold_logged || s_mqtt_hold_retry_ms == 0 ||
+        (now_ms - s_mqtt_hold_retry_ms) >= HA_MQTT_HOLD_RETRY_MS) {
+      s_mqtt_hold_logged = false;
+      ha_mqtt_log_hold(free_b, largest);
+      s_mqtt_hold_retry_ms = now_ms;
+    }
     return;
   }
+  s_mqtt_hold_retry_ms = 0;
   if (s_mqtt_gate_since_ms == 0) {
     s_mqtt_gate_since_ms = now_ms;
     return;
@@ -1336,6 +1446,7 @@ static void ha_mqtt_consider_start(uint32_t now_ms) {
   }
   if (ha_light_init_mqtt() != ESP_OK) {
     s_mqtt_gate_since_ms = 0;
+    s_mqtt_hold_retry_ms = now_ms;
   }
 }
 
@@ -1471,24 +1582,18 @@ static void lamp_nvs_save_mode(void) {
 ha_mode_t ha_light_get_mode(void) { return current_mode; }
 
 bool ha_light_request_mode(ha_mode_t mode) {
-  if (ha_light_cmd_queue == NULL) {
-    return false;
-  }
   ha_light_command_t cmd = {0};
   cmd.type = HA_CMD_SET_MODE;
   cmd.u.web_lamp.state = (uint8_t)mode;
-  return xQueueSend(ha_light_cmd_queue, &cmd, 0) == pdTRUE;
+  return ha_cmd_enqueue(&cmd);
 }
 
 bool ha_light_request_lamp_off(void) {
-  if (ha_light_cmd_queue == NULL) {
-    return false;
-  }
   ha_light_command_t cmd = {0};
   cmd.type = HA_CMD_SET_MODE;
   cmd.u.web_lamp.state = (uint8_t)HA_MODE_HA;
   cmd.u.web_lamp.set_brightness = 1; /* keep HA_MODE_HA with lamp state OFF */
-  return xQueueSend(ha_light_cmd_queue, &cmd, 0) == pdTRUE;
+  return ha_cmd_enqueue(&cmd);
 }
 
 void ha_light_persist_mode(void) { lamp_nvs_save_mode(); }
@@ -1570,11 +1675,7 @@ bool ha_light_request_web_lamp(bool state, uint8_t r, uint8_t g, uint8_t b) {
   cmd.u.web_lamp.r = r;
   cmd.u.web_lamp.g = g;
   cmd.u.web_lamp.b = b;
-
-  if (ha_light_cmd_queue == NULL) {
-    return false;
-  }
-  return xQueueSend(ha_light_cmd_queue, &cmd, 0) == pdTRUE;
+  return ha_cmd_enqueue(&cmd);
 }
 
 /**
@@ -1675,10 +1776,18 @@ void ha_light_task_start(void *pvParameters) {
   if (ha_light_state_mutex == NULL) {
     ESP_LOGE(TAG, "Failed to create ha_light_state mutex");
   }
+  s_mqtt_pub_mutex = xSemaphoreCreateMutex();
+  if (s_mqtt_pub_mutex == NULL) {
+    ESP_LOGE(TAG, "Failed to create MQTT payload mutex");
+  }
 
-  ha_light_cmd_queue = xQueueCreate(10, sizeof(ha_light_command_t));
+  ha_light_cmd_queue = xQueueCreate(HA_CMD_QUEUE_LEN, sizeof(ha_light_command_t));
   if (ha_light_cmd_queue == NULL) {
     ESP_LOGE(TAG, "Failed to create HA command queue");
+  }
+  s_ha_prio_queue = xQueueCreate(HA_CMD_PRIO_LEN, sizeof(ha_light_command_t));
+  if (s_ha_prio_queue == NULL) {
+    ESP_LOGE(TAG, "Failed to create HA priority queue");
   }
 
   lamp_nvs_load();
@@ -1715,8 +1824,21 @@ void ha_light_task_start(void *pvParameters) {
 
     // Process queue with timeout (100ms) - replaces vTaskDelay
     ha_light_command_t cmd;
-    if (ha_light_cmd_queue &&
-        xQueueReceive(ha_light_cmd_queue, &cmd, pdMS_TO_TICKS(100)) == pdTRUE) {
+    bool more_pending =
+        (s_ha_prio_queue != NULL && uxQueueMessagesWaiting(s_ha_prio_queue) > 0) ||
+        ha_overflow_pending();
+    bool have_cmd = false;
+    if (ha_light_cmd_queue != NULL &&
+        xQueueReceive(ha_light_cmd_queue, &cmd,
+                      more_pending ? 0 : pdMS_TO_TICKS(100)) == pdTRUE) {
+      have_cmd = true;
+    } else if (s_ha_prio_queue != NULL &&
+               xQueueReceive(s_ha_prio_queue, &cmd, 0) == pdTRUE) {
+      have_cmd = true;
+    } else if (ha_overflow_take(&cmd)) {
+      have_cmd = true;
+    }
+    if (have_cmd) {
       if (cmd.type == HA_CMD_WEB_LAMP) {
         bool was_on = ha_light_state.state;
         bool now_on_cmd = (cmd.u.web_lamp.state != 0);
@@ -1894,11 +2016,11 @@ void ha_light_task_start(void *pvParameters) {
         if (now - last_mqtt_activity > 500) { // 500ms limit
           last_mqtt_activity = now;
 
-          if (mqtt_connected && mqtt_client != NULL &&
-              ha_mqtt_set("{\"event\":\"%s\",\"timestamp_ms\":%lu}",
-                          activity_name ? activity_name : "unknown",
-                          (unsigned long)now)) {
-            ha_mqtt_send(HA_TOPIC_GAME_ACTIVITY, 0);
+          if (mqtt_connected && mqtt_client != NULL) {
+            (void)ha_mqtt_publish(HA_TOPIC_GAME_ACTIVITY, 0,
+                                  "{\"event\":\"%s\",\"timestamp_ms\":%lu}",
+                                  activity_name ? activity_name : "unknown",
+                                  (unsigned long)now);
           }
         }
       }
@@ -1911,9 +2033,7 @@ void ha_light_task_start(void *pvParameters) {
     uint32_t current_time_ms = esp_timer_get_time() / 1000;
     /* Stop within one loop (~100 ms). Start only after the gate holds. */
     ha_mqtt_stop_if_low();
-    if (sta_connected && mqtt_client == NULL) {
-      ha_mqtt_consider_start(current_time_ms);
-    }
+    ha_mqtt_ensure_started(current_time_ms);
     if (current_time_ms - last_wifi_check >= 5000) {
       static uint32_t last_heap_log_ms;
       if (current_time_ms - last_heap_log_ms >= 10000) {

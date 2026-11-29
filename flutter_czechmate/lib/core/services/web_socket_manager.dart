@@ -296,6 +296,8 @@ class SnapshotWebSocketClient {
 
   /// Sends one stamped JSON command and waits until `cmd_ack.id` equals `req`.
   ///
+  /// The body is forwarded as-is. A move may include `"deferred": true` so the
+  /// board counts it only after the player makes the move physically.
   /// `ok: true` means the board queued the command, not that the move is legal.
   /// Throws [StateError] when the socket is down or the stamped body has no
   /// non-zero `req`. Throws [BoardCommandRejected] when `ok` is not true.

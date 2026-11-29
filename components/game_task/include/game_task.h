@@ -227,6 +227,20 @@ void game_reset_game(void);
  */
 void game_start_new_game(void);
 
+/** NVS board_ng_mode: 0 none, 1 last app game, 2 board_ng_tc_type. */
+uint8_t game_board_ng_mode(void);
+/** NVS board_ng_tc_type (time_control_type). */
+uint8_t game_board_ng_tc(void);
+/** Persist mode 0..2 and a preset time_control_type (not custom). */
+esp_err_t game_board_ng_save(int mode, int tc_type);
+/** Button/gesture new game: apply the NVS tempo before game_start_new_game(). */
+void game_apply_board_gesture_new_game_time(void);
+/**
+ * App/web new game. Optional preset replaces the clock first.
+ * The resulting type is the mode-1 "last game" tempo (RAM only).
+ */
+void game_prepare_app_new_game_time(bool from_app, bool has_tc, uint8_t tc);
+
 /**
  * @brief New game from FEN. Keeps castling, en passant and the halfmove clock.
  *        Returns false when the FEN is rejected and leaves the current game.
@@ -1093,6 +1107,12 @@ bool game_is_castle_animation_active(void);
  * @return true if the king is up and about to rosa
  */
 bool game_is_castling_expected(void);
+
+/** King is on g1/c1/g8/c8, or a castle move is waiting for its rook. */
+bool game_castling_is_in_progress(void);
+
+/** Hall saw the king land on a castle square before the rook finished. */
+void game_castling_note_king_placed(bool placed);
 
 /**
  * @brief Complete the dewdrop animation when moving

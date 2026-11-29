@@ -219,6 +219,22 @@ void main() {
       expect(bytes.stateVersion, 3);
     });
   });
+
+  test('parses board_new_game_mode and board_new_game_tc', () {
+    final status = gameStatus({
+      'board_new_game_mode': 2,
+      'board_new_game_tc': 8,
+    });
+    expect(status.boardNewGameMode, 2);
+    expect(status.boardNewGameTc, 8);
+    final echoed = status.withBoardNewGameConfig(mode: 0, timeControlType: 1);
+    expect(echoed.boardNewGameMode, 0);
+    expect(echoed.boardNewGameTc, 1);
+    expect(echoed.moveCount, status.moveCount);
+    final absent = gameStatus(const {});
+    expect(absent.boardNewGameMode, isNull);
+    expect(absent.boardNewGameTc, isNull);
+  });
 }
 
 Map<String, dynamic> gameFields([Map<String, dynamic> extra = const {}]) {

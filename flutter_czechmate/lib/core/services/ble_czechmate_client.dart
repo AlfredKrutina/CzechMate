@@ -867,11 +867,17 @@ class BleCzechmateClient {
     );
   }
 
-  Future<void> postMove(String from, String to, {String? promotion}) async {
+  Future<void> postMove(
+    String from,
+    String to, {
+    String? promotion,
+    bool deferred = false,
+  }) async {
     await _writeCmd(BoardCommandPayload.bleMove(
       from: from,
       to: to,
       promotion: promotion,
+      deferred: deferred,
     ));
   }
 

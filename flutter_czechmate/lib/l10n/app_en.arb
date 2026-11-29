@@ -2482,6 +2482,46 @@
   "endReasonRepetition": "Repetition",
   "endReasonFiftyMove": "Fifty-move rule",
   "endReasonInsufficient": "Insufficient material",
+  "moveQualityBest": "Excellent",
+  "moveQualityGood": "Good",
+  "moveQualityInaccuracy": "Inaccuracy",
+  "moveQualityMistake": "Mistake",
+  "moveQualityBlunder": "Blunder",
+  "settingsMoveHapticsTitle": "Haptics on each move",
+  "gameRematch": "Rematch",
+  "gameRematchSameTime": "New game, same time",
+  "reportTrainOpening": "Train this opening",
+  "reportAccuracyTitle": "Accuracy",
+  "reportAccuracySummary": "{percent}% · ★ {best} · ?! {inaccuracies} · ? {mistakes} · ?? {blunders}",
+  "@reportAccuracySummary": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "best": {
+        "type": "int"
+      },
+      "inaccuracies": {
+        "type": "int"
+      },
+      "mistakes": {
+        "type": "int"
+      },
+      "blunders": {
+        "type": "int"
+      }
+    }
+  },
+  "endgameNext": "Next endgame →",
+  "openingPlayOnScreen": "Play the move on the board",
+  "settingsBoardNewGameTitle": "New game from the board button",
+  "settingsBoardNewGameNoTime": "No clock (default)",
+  "settingsBoardNewGameLast": "Last started game",
+  "settingsBoardNewGamePreset": "Specific time control",
+  "settingsBoardNewGameTempo": "Time control",
+  "settingsBoardNewGameHint": "The button on the wooden board starts a game with this setting.",
+  "settingsBoardNewGameNeedLink": "Connect the board before changing this.",
+  "settingsBoardNewGameFailed": "The board did not save the new-game setting.",
   "navLearn": "Learn",
   "gameTopNoBoard": "No board",
   "gameTopConnecting": "Connecting…",

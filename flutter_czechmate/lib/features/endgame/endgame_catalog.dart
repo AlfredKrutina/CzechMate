@@ -405,6 +405,17 @@ abstract final class EndgameCatalog {
     ),
   ];
 
+  /// Every lesson, in catalog order.
+  static List<EndgamePosition> get all => positions;
+
+  /// The lesson after [id], wrapping to the first. Null when [id] is unknown
+  /// or the catalog has a single lesson.
+  static String? nextId(String id) {
+    final index = positions.indexWhere((position) => position.id == id);
+    if (index < 0 || positions.length < 2) return null;
+    return positions[(index + 1) % positions.length].id;
+  }
+
   /// Bies ID.
   ///
   /// Takes [id]. Returns `EndgamePosition?`. Returns immediately when `position.id

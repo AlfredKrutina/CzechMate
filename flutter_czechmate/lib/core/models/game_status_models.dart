@@ -399,6 +399,8 @@ class GameStatus {
     this.openingTraining,
     this.guidedCaptureHintsEnabled,
     this.ledGuidanceLevel,
+    this.boardNewGameMode,
+    this.boardNewGameTc,
     this.matrixGuardActive,
     this.matrixGuardConflicts,
     this.matrixGuardLiftedLow,
@@ -445,6 +447,12 @@ class GameStatus {
   final OpeningTrainingStatusJson? openingTraining;
   final bool? guidedCaptureHintsEnabled;
   final int? ledGuidanceLevel;
+
+  /// `board_new_game_mode`: 0 no clock, 1 last started game, 2 fixed tempo.
+  final int? boardNewGameMode;
+
+  /// `board_new_game_tc` firmware time-control type used when mode is 2.
+  final int? boardNewGameTc;
   final bool? matrixGuardActive;
   final int? matrixGuardConflicts;
   final int? matrixGuardLiftedLow;
@@ -558,6 +566,8 @@ class GameStatus {
           : null,
       guidedCaptureHintsEnabled: json['guided_capture_hints_enabled'] as bool?,
       ledGuidanceLevel: (json['led_guidance_level'] as num?)?.toInt(),
+      boardNewGameMode: (json['board_new_game_mode'] as num?)?.toInt(),
+      boardNewGameTc: (json['board_new_game_tc'] as num?)?.toInt(),
       matrixGuardActive: json['matrix_guard_active'] as bool?,
       matrixGuardConflicts: (json['matrix_guard_conflicts'] as num?)?.toInt(),
       matrixGuardLiftedLow: (json['matrix_guard_lifted_low'] as num?)?.toInt(),
@@ -624,6 +634,8 @@ class GameStatus {
       openingTraining: openingTraining,
       guidedCaptureHintsEnabled: guidedCaptureHintsEnabled,
       ledGuidanceLevel: ledGuidanceLevel,
+      boardNewGameMode: boardNewGameMode,
+      boardNewGameTc: boardNewGameTc,
       matrixGuardActive: matrixGuardActive,
       matrixGuardConflicts: matrixGuardConflicts,
       matrixGuardLiftedLow: matrixGuardLiftedLow,
@@ -670,11 +682,26 @@ class GameStatus {
     return _copy(ledGuidanceLevel: level, replaceGuidance: true);
   }
 
+  /// Local echo after the physical-button new-game setting is accepted.
+  GameStatus withBoardNewGameConfig({
+    required int mode,
+    required int timeControlType,
+  }) {
+    return _copy(
+      boardNewGameMode: mode,
+      boardNewGameTc: timeControlType,
+      replaceBoardNewGame: true,
+    );
+  }
+
   GameStatus _copy({
     PieceLifted? pieceLifted,
     bool replacePiece = false,
     int? ledGuidanceLevel,
     bool replaceGuidance = false,
+    int? boardNewGameMode,
+    int? boardNewGameTc,
+    bool replaceBoardNewGame = false,
   }) {
     return GameStatus(
       gameState: gameState,
@@ -699,6 +726,10 @@ class GameStatus {
       guidedCaptureHintsEnabled: guidedCaptureHintsEnabled,
       ledGuidanceLevel:
           replaceGuidance ? ledGuidanceLevel : this.ledGuidanceLevel,
+      boardNewGameMode:
+          replaceBoardNewGame ? boardNewGameMode : this.boardNewGameMode,
+      boardNewGameTc:
+          replaceBoardNewGame ? boardNewGameTc : this.boardNewGameTc,
       matrixGuardActive: matrixGuardActive,
       matrixGuardConflicts: matrixGuardConflicts,
       matrixGuardLiftedLow: matrixGuardLiftedLow,
@@ -803,6 +834,8 @@ class GameStatus {
       openingTraining: openingTraining,
       guidedCaptureHintsEnabled: guidedCaptureHintsEnabled,
       ledGuidanceLevel: ledGuidanceLevel,
+      boardNewGameMode: boardNewGameMode,
+      boardNewGameTc: boardNewGameTc,
       matrixGuardActive: matrixGuardActive,
       matrixGuardConflicts: matrixGuardConflicts,
       matrixGuardLiftedLow: matrixGuardLiftedLow,

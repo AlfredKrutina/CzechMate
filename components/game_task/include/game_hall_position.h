@@ -84,10 +84,66 @@ bool game_hall_position_in_chaos_restore(void);
 /** User clock command owns the pause. Do not resume it when a takeback hold ends. */
 void game_hall_note_user_clock_control(void);
 
+/**
+ * GCMD_MOVE is about to commit logically. Keep the pre-move Hall snapshot
+ * until the pieces actually move.
+ */
+void game_hall_remote_defer_snapshot(bool defer);
+
+/** True while that remote commit must not refresh the Hall snapshot. */
+bool game_hall_remote_snapshot_deferred(void);
+
+/**
+ * After a remote move. Guidance stays up while Hall occupancy differs.
+ * @return true when the from/to guide owns the board.
+ */
+bool game_hall_remote_move_finish(uint8_t from_row, uint8_t from_col,
+                                  uint8_t to_row, uint8_t to_col, bool capture);
+
+/** True until Hall matches the post-move position, or a snapshot clears it. */
+bool game_hall_remote_move_waiting(void);
+
+/**
+ * Hold a legal AI move until Hall shows it. Does not call game_execute_move.
+ * @return false when @p move is NULL.
+ */
+bool game_hall_defer_ai_move(const chess_move_t *move, char promotion);
+
+/** Drop a deferred AI move (new game, FEN, reset, undo, snapshot). */
+void game_hall_clear_deferred_ai(void);
+
+/** @return true while a deferred AI move is waiting, and write from/to. */
+bool game_hall_deferred_ai_notation(char from[4], char to[4]);
+
 #endif /* CONFIG_CHESS_MATRIX_INPUT_I2C_HALL */
 
 #ifndef CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
 static inline void game_hall_note_user_clock_control(void) {}
+static inline void game_hall_remote_defer_snapshot(bool defer) { (void)defer; }
+static inline bool game_hall_remote_snapshot_deferred(void) { return false; }
+static inline bool game_hall_remote_move_finish(uint8_t from_row, uint8_t from_col,
+                                                uint8_t to_row, uint8_t to_col,
+                                                bool capture) {
+  (void)from_row;
+  (void)from_col;
+  (void)to_row;
+  (void)to_col;
+  (void)capture;
+  return false;
+}
+static inline bool game_hall_remote_move_waiting(void) { return false; }
+static inline bool game_hall_defer_ai_move(const chess_move_t *move,
+                                           char promotion) {
+  (void)move;
+  (void)promotion;
+  return false;
+}
+static inline void game_hall_clear_deferred_ai(void) {}
+static inline bool game_hall_deferred_ai_notation(char from[4], char to[4]) {
+  (void)from;
+  (void)to;
+  return false;
+}
 #endif
 
 #endif /* GAME_HALL_POSITION_H */

@@ -50,6 +50,7 @@ class MockBoardCommandPort implements BoardCommandPort {
     required String from,
     required String to,
     String? promotion,
+    bool deferred = false,
   }) async {
     final snap = readSnapshot();
     if (snap == null) {

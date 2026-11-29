@@ -38,6 +38,27 @@ extern QueueHandle_t game_command_queue;
 
 static const char *TAG = "WEB_GAME";
 
+/** HTTP/BLE new game: remember the tempo, and apply a preset sent in the JSON. */
+static void new_game_cmd_from_app(game_cmd_t *cmd, cJSON *root) {
+  cJSON *tc;
+  int value;
+
+  cmd->from_app = 1;
+  if (root == NULL) {
+    return;
+  }
+  tc = cJSON_GetObjectItemCaseSensitive(root, "time_control_type");
+  if (!cJSON_IsNumber(tc)) {
+    return;
+  }
+  value = (int)cJSON_GetNumberValue(tc);
+  if (value < 0 || value >= 14) {
+    return;
+  }
+  cmd->has_time_control = 1;
+  cmd->time_control_type = (uint8_t)value;
+}
+
 static StaticQueue_t s_web_move_rsp_q_struct;
 static uint8_t s_web_move_rsp_q_storage[sizeof(game_response_t)];
 static QueueHandle_t s_web_move_rsp_queue;
@@ -707,12 +728,25 @@ esp_err_t web_post_game_move_handler(httpd_req_t *req) {
              from, to);
   }
 
+  bool deferred = false;
+  const char *deferred_start = strstr(content, "\"deferred\"");
+  if (deferred_start != NULL) {
+    deferred_start = strchr(deferred_start, ':');
+    if (deferred_start != NULL) {
+      deferred_start++;
+      while (*deferred_start == ' ') {
+        deferred_start++;
+      }
+      deferred = strncmp(deferred_start, "true", 4) == 0;
+    }
+  }
+
   bool accepted_async = false;
   char move_err[96];
   move_err[0] = '\0';
   esp_err_t qerr =
-      web_game_enqueue_move(from, to, promotion, move_err, sizeof(move_err),
-                            &accepted_async);
+      web_game_enqueue_move(from, to, promotion, deferred, move_err,
+                            sizeof(move_err), &accepted_async);
   if (qerr == ESP_ERR_INVALID_STATE) {
     httpd_resp_set_status(req, "500 Internal Server Error");
     httpd_resp_send(req, "Game queue not available", -1);
@@ -748,8 +782,8 @@ esp_err_t web_post_game_move_handler(httpd_req_t *req) {
 }
 
 esp_err_t web_game_enqueue_move(const char *from, const char *to,
-                                const char *promotion, char *err, size_t err_cap,
-                                bool *accepted_async) {
+                                const char *promotion, bool deferred, char *err,
+                                size_t err_cap, bool *accepted_async) {
   if (accepted_async != NULL) {
     *accepted_async = false;
   }
@@ -763,6 +797,7 @@ esp_err_t web_game_enqueue_move(const char *from, const char *to,
   cmd.kind = GCMD_MOVE;
   strncpy(cmd.u.move.from, from, sizeof(cmd.u.move.from) - 1);
   strncpy(cmd.u.move.to, to, sizeof(cmd.u.move.to) - 1);
+  cmd.u.move.deferred = deferred;
   if (promotion != NULL && promotion[0] != '\0') {
     switch (promotion[0]) {
     case 'r':
@@ -1013,6 +1048,7 @@ esp_err_t web_post_game_new_handler(httpd_req_t *req) {
 
   game_cmd_t cmd = {0};
   cmd.kind = GCMD_NEW_GAME;
+  cmd.from_app = 1;
 
   char body[256] = {0};
   int r = httpd_req_recv(req, body, (int)sizeof(body) - 1);
@@ -1026,14 +1062,13 @@ esp_err_t web_post_game_new_handler(httpd_req_t *req) {
     cJSON *root = cJSON_Parse(body);
     if (root != NULL) {
       cJSON *fj = cJSON_GetObjectItemCaseSensitive(root, "fen");
+      new_game_cmd_from_app(&cmd, root);
       if (cJSON_IsString(fj) && fj->valuestring != NULL &&
           fj->valuestring[0] != '\0') {
         cmd.kind = GCMD_NEW_GAME_FEN;
         strncpy(cmd.u.fen.fen, fj->valuestring, sizeof(cmd.u.fen.fen) - 1);
-        cJSON_Delete(root);
-      } else {
-        cJSON_Delete(root);
       }
+      cJSON_Delete(root);
     }
   }
 
@@ -1679,6 +1714,7 @@ esp_err_t web_server_ble_game_command_dispatch(const char *cmd, char *buf) {
     cJSON *from_obj = cJSON_GetObjectItemCaseSensitive(root, "from");
     cJSON *to_obj = cJSON_GetObjectItemCaseSensitive(root, "to");
     cJSON *promo_obj = cJSON_GetObjectItemCaseSensitive(root, "promotion");
+    cJSON *deferred_obj = cJSON_GetObjectItemCaseSensitive(root, "deferred");
 
     if (cJSON_IsString(from_obj) && cJSON_IsString(to_obj)) {
       strncpy(from, from_obj->valuestring, sizeof(from) - 1);
@@ -1701,6 +1737,7 @@ esp_err_t web_server_ble_game_command_dispatch(const char *cmd, char *buf) {
         move_cmd.kind = GCMD_MOVE;
         strncpy(move_cmd.u.move.from, from, sizeof(move_cmd.u.move.from) - 1);
         strncpy(move_cmd.u.move.to, to, sizeof(move_cmd.u.move.to) - 1);
+        move_cmd.u.move.deferred = cJSON_IsTrue(deferred_obj);
         if (strlen(promotion) > 0) {
           switch (promotion[0]) {
           case 'r':
@@ -1748,12 +1785,15 @@ esp_err_t web_server_ble_game_command_dispatch(const char *cmd, char *buf) {
     cJSON *root = cJSON_Parse(buf);
     if (root != NULL) {
       cJSON *fj = cJSON_GetObjectItemCaseSensitive(root, "fen");
+      new_game_cmd_from_app(&new_cmd, root);
       if (cJSON_IsString(fj) && fj->valuestring != NULL &&
           fj->valuestring[0] != '\0') {
         new_cmd.kind = GCMD_NEW_GAME_FEN;
         strncpy(new_cmd.u.fen.fen, fj->valuestring, sizeof(new_cmd.u.fen.fen) - 1);
       }
       cJSON_Delete(root);
+    } else {
+      new_cmd.from_app = 1;
     }
     if (new_cmd.kind == GCMD_NEW_GAME_FEN) {
       game_fen_position_t parsed;
@@ -2168,6 +2208,7 @@ esp_err_t web_server_ble_game_command_dispatch(const char *cmd, char *buf) {
     cJSON *fj = cJSON_GetObjectItemCaseSensitive(root, "fen");
     game_cmd_t new_cmd = {0};
     new_cmd.kind = GCMD_NEW_GAME_FEN;
+    new_game_cmd_from_app(&new_cmd, root);
     if (!cJSON_IsString(fj) || fj->valuestring == NULL ||
         fj->valuestring[0] == '\0') {
       cJSON_Delete(root);

@@ -382,7 +382,9 @@ bool game_execute_move(const chess_move_t *move) {
           current_game_state = GAME_STATE_FINISHED;
           game_active = false;
         }
-        game_hall_snapshot_last_valid();
+        if (!game_hall_remote_snapshot_deferred()) {
+          game_hall_snapshot_last_valid();
+        }
         game_snapshot_persist_after_valid_move();
         game_board_transition_reset();
         return success;
@@ -754,6 +756,10 @@ void game_ep_capture_service(void) {
   if (!s_ep_wait) {
     return;
   }
+  /* Remote guidance owns the picture until the whole move is on the board. */
+  if (game_hall_remote_move_waiting()) {
+    return;
+  }
   uint8_t phys[64] = {0};
   squares_get_state(phys);
   uint8_t sq = (uint8_t)(s_ep_row * 8 + s_ep_col);
@@ -892,7 +898,8 @@ bool game_execute_move_enhanced(chess_move_extended_t *move) {
   // game_execute_move() after move execution
 
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
-  if (move->move_type != MOVE_TYPE_PROMOTION) {
+  if (move->move_type != MOVE_TYPE_PROMOTION &&
+      !game_hall_remote_snapshot_deferred()) {
     piece_t landed = game_get_piece(move->to_row, move->to_col);
     hall_piece_type_t ht = HALL_PIECE_TYPE_NONE;
     hall_piece_color_t hc = HALL_PIECE_COLOR_NONE;
@@ -902,7 +909,8 @@ bool game_execute_move_enhanced(chess_move_extended_t *move) {
     }
   }
   /* Pawn still on the last rank is not a committed position. */
-  if (!(*game_state_promotion_state()).pending) {
+  if (!(*game_state_promotion_state()).pending &&
+      !game_hall_remote_snapshot_deferred()) {
     game_hall_snapshot_last_valid();
   }
 #endif

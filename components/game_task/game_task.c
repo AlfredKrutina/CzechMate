@@ -1044,7 +1044,8 @@ void game_event_publish_lift_hints(uint8_t lift_sq) {
       ep->b = 0;
     }
   }
-  game_event_post_pixels(s_lift_hint_pixels, n, NULL, 0, 0, false, lift_sq);
+  game_event_post_pixels(s_lift_hint_pixels, n, NULL, 0, GAME_EVT_HINT_FADE_MS,
+                         false, lift_sq);
   game_led_wake_commit_pending();
 }
 
@@ -2079,20 +2080,17 @@ void game_task_start(void *pvParameters) {
         unified_animation_stop_all();
         game_event_post_led_ctrl(GAME_EVT_CTRL_STOP_ENDGAME, 0, 0, 0, 0);
         stop_endgame_animation();
-        
-        // Clear the LED
-        game_led_clear_board();
-        
+
         // Update the promotion LED indication
         game_check_promotion_needed();
-        
+
         // Hall starts the clock when the opening guide hands over.
 #if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
         game_hall_opening_clock_on_play();
 #endif
-        
-        // Highlight moving figures
-        game_policy_highlight_movable_if_enabled();
+
+        /* Crossfade from the setup picture. Movable highlights stay in this frame. */
+        game_policy_refresh_idle_board_leds();
         
         // Notify web
         game_bump_revision_and_notify();

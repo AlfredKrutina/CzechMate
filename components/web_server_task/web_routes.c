@@ -144,6 +144,13 @@ esp_err_t web_routes_register(httpd_handle_t handle) {
       .user_ctx = NULL};
   httpd_register_uri_handler(handle, &settings_led_guidance_uri);
 
+  httpd_uri_t settings_board_new_game_uri = {
+      .uri = "/api/settings/board_new_game",
+      .method = HTTP_POST,
+      .handler = web_post_settings_board_new_game_handler,
+      .user_ctx = NULL};
+  httpd_register_uri_handler(handle, &settings_board_new_game_uri);
+
   // Handlers for Start Position Check settings
   httpd_uri_t settings_start_pos_check_get_uri = {
       .uri = "/api/settings/start_pos_check",

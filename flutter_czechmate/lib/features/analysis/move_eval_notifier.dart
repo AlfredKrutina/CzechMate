@@ -10,6 +10,7 @@ import '../../core/utils/fen_from_board.dart';
 import '../../core/utils/user_facing_error_message.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
+import 'move_quality.dart';
 
 /// State value for the move eval state.
 ///
@@ -25,6 +26,8 @@ class MoveEvalState {
     this.lastMessage,
     this.lastGrade,
     this.lastBusy = false,
+    this.lastEvalWhitePawns,
+    this.lastQuality,
   });
 
   /// The entries.
@@ -45,6 +48,12 @@ class MoveEvalState {
   /// Final field. The value is fixed after initialization. Type `bool`.
   final bool lastBusy;
 
+  /// Last position eval from White's side. Kept while the next probe runs.
+  final double? lastEvalWhitePawns;
+
+  /// Quality of the last finished ply. Null while waiting for the first score.
+  final MoveQuality? lastQuality;
+
   /// Returns a copy with the given fields replaced.
   ///
   /// Takes [entries], [lastMessage], [lastGrade], [lastBusy], [clearLast]. Returns
@@ -54,6 +63,9 @@ class MoveEvalState {
     String? lastMessage,
     MoveGrade? lastGrade,
     bool? lastBusy,
+    double? lastEvalWhitePawns,
+    MoveQuality? lastQuality,
+    bool setReading = false,
     bool clearLast = false,
   }) {
     return MoveEvalState(
@@ -61,6 +73,12 @@ class MoveEvalState {
       lastMessage: clearLast ? null : (lastMessage ?? this.lastMessage),
       lastGrade: clearLast ? null : (lastGrade ?? this.lastGrade),
       lastBusy: lastBusy ?? this.lastBusy,
+      lastEvalWhitePawns: clearLast
+          ? null
+          : (setReading ? lastEvalWhitePawns : (lastEvalWhitePawns ?? this.lastEvalWhitePawns)),
+      lastQuality: clearLast
+          ? null
+          : (setReading ? lastQuality : (lastQuality ?? this.lastQuality)),
     );
   }
 }
@@ -108,13 +126,12 @@ class MoveEvalNotifier extends StateNotifier<MoveEvalState> {
 
   void _onSession(BoardSessionState? prev, BoardSessionState next) {
     final cur = next.snapshot;
-    final prevSnap = _prevSnap;
-    _prevSnap = cur;
-
     if (cur == null) {
-      state = state.copyWith(entries: const [], clearLast: true);
+      if (state.lastBusy) state = state.copyWith(lastBusy: false);
       return;
     }
+    final prevSnap = _prevSnap;
+    _prevSnap = cur;
 
     final emptied = cur.history.moves.isEmpty && (prevSnap?.history.moves.isNotEmpty ?? false);
     final shorter = prevSnap != null && cur.history.moves.length < prevSnap.history.moves.length;
@@ -228,6 +245,11 @@ class MoveEvalNotifier extends StateNotifier<MoveEvalState> {
     while (list.length > 400) {
       list.removeAt(0);
     }
-    state = state.copyWith(entries: list);
+    state = state.copyWith(
+      entries: list,
+      lastEvalWhitePawns: evalWhitePawns,
+      lastQuality: MoveQualityScale.fromGrade(grade),
+      setReading: true,
+    );
   }
 }

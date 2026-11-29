@@ -7,6 +7,13 @@ import 'package:czechmate/features/endgame/endgame_trainer_session.dart';
 void main() {
   test('catalog covers mates, pawns, rooks and minor pieces', () {
     expect(EndgameCatalog.positions, hasLength(19));
+    expect(EndgameCatalog.all, EndgameCatalog.positions);
+    expect(EndgameCatalog.nextId('mate_queen'), 'mate_rook');
+    expect(
+      EndgameCatalog.nextId(EndgameCatalog.positions.last.id),
+      EndgameCatalog.positions.first.id,
+    );
+    expect(EndgameCatalog.nextId('missing'), isNull);
     expect(EndgameCatalog.byTheme(EndgameTheme.basicMate).map((e) => e.id), [
       'mate_queen',
       'mate_rook',

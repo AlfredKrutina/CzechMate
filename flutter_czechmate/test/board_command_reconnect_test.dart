@@ -58,10 +58,62 @@ void main() {
     expect(body['from'], 'e7');
     expect(body['to'], 'e8');
     expect(body['promotion'], 'q');
+    expect(body.containsKey('deferred'), isFalse);
     expect(
       BoardCommandPayload.bleMove(from: 'E7', to: 'E8', promotion: 'Q')['promotion'],
       body['promotion'],
     );
+  });
+
+  test('deferred move is sent on HTTP and BLE and omitted by default', () async {
+    final plain = BoardCommandPayload.httpMove(from: 'e2', to: 'e4');
+    expect(plain.containsKey('deferred'), isFalse);
+    expect(
+      BoardCommandPayload.bleMove(from: 'e2', to: 'e4').containsKey('deferred'),
+      isFalse,
+    );
+
+    final httpBody = BoardCommandPayload.httpMove(
+      from: 'E2',
+      to: 'E4',
+      promotion: 'Q',
+      deferred: true,
+    );
+    final ble = BoardCommandPayload.bleMove(
+      from: 'e2',
+      to: 'e4',
+      promotion: 'q',
+      deferred: true,
+    );
+    expect(httpBody['deferred'], isTrue);
+    expect(httpBody['from'], 'e2');
+    expect(httpBody['to'], 'e4');
+    expect(httpBody['promotion'], 'q');
+    expect(ble['cmd'], 'move');
+    expect(ble['deferred'], isTrue);
+    expect(ble['from'], httpBody['from']);
+    expect(ble['to'], httpBody['to']);
+    expect(ble['promotion'], httpBody['promotion']);
+
+    http.Request? seen;
+    final api = BoardApiClient(
+      httpClient: MockClient((request) async {
+        seen = request;
+        return http.Response('{"success":true}', 200);
+      }),
+    );
+    await api.postGameMove(
+      'http://192.168.4.1',
+      from: 'e2',
+      to: 'e4',
+      deferred: true,
+    );
+    final body = jsonDecode(seen!.body) as Map<String, dynamic>;
+    expect(seen!.url.path, '/api/move');
+    expect(body['from'], 'e2');
+    expect(body['to'], 'e4');
+    expect(body['deferred'], isTrue);
+    expect(body.containsKey('promotion'), isFalse);
   });
 
   test('timer custom pair and lamp timeout use firmware keys', () {
@@ -94,6 +146,14 @@ void main() {
     expect(
       BoardCommandPayload.bleGuidedCaptureHints(false)['cmd'],
       'settings_guided_hints',
+    );
+    expect(
+      BoardCommandPayload.bleBoardNewGameConfig(mode: 2, timeControlType: 8),
+      {
+        'cmd': 'board_new_game_config',
+        'mode': 2,
+        'time_control_type': 8,
+      },
     );
   });
 

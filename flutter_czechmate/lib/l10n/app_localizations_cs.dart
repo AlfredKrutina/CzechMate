@@ -4846,6 +4846,74 @@ class AppLocalizationsCs extends AppLocalizations {
   String get endReasonInsufficient => 'Nedostatek materiálu';
 
   @override
+  String get moveQualityBest => 'Výborný';
+
+  @override
+  String get moveQualityGood => 'Dobrý';
+
+  @override
+  String get moveQualityInaccuracy => 'Nepřesnost';
+
+  @override
+  String get moveQualityMistake => 'Chyba';
+
+  @override
+  String get moveQualityBlunder => 'Hrubka';
+
+  @override
+  String get settingsMoveHapticsTitle => 'Haptika při tahu';
+
+  @override
+  String get gameRematch => 'Odveta';
+
+  @override
+  String get gameRematchSameTime => 'Nová hra stejně';
+
+  @override
+  String get reportTrainOpening => 'Natrénovat toto zahájení';
+
+  @override
+  String get reportAccuracyTitle => 'Přesnost';
+
+  @override
+  String reportAccuracySummary(
+      int percent, int best, int inaccuracies, int mistakes, int blunders) {
+    return '$percent % · ★ $best · ?! $inaccuracies · ? $mistakes · ?? $blunders';
+  }
+
+  @override
+  String get endgameNext => 'Další koncovka →';
+
+  @override
+  String get openingPlayOnScreen => 'Táhni na šachovnici';
+
+  @override
+  String get settingsBoardNewGameTitle => 'Nová hra tlačítkem na desce';
+
+  @override
+  String get settingsBoardNewGameNoTime => 'Bez času (výchozí)';
+
+  @override
+  String get settingsBoardNewGameLast => 'Poslední zapnutá hra';
+
+  @override
+  String get settingsBoardNewGamePreset => 'Konkrétní tempo';
+
+  @override
+  String get settingsBoardNewGameTempo => 'Tempo';
+
+  @override
+  String get settingsBoardNewGameHint =>
+      'Tlačítko na dřevěné desce spustí partii podle tohoto nastavení.';
+
+  @override
+  String get settingsBoardNewGameNeedLink => 'Nejdřív připoj desku.';
+
+  @override
+  String get settingsBoardNewGameFailed =>
+      'Deska nastavení nové hry neuložila.';
+
+  @override
   String get navLearn => 'Učení';
 
   @override

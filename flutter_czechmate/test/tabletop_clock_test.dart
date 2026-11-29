@@ -426,4 +426,29 @@ void main() {
     expect(find.text('0:09.7'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('eval slot stays the same size when the reading changes', (tester) async {
+    Future<Size> box(String? label) async {
+      await tester.pumpWidget(_host(TabletopClockScreen(
+        offline: true,
+        initiallyRunning: false,
+        evalLabelOverride: label,
+      )));
+      return tester.getSize(find.byKey(const Key('tabletop-eval-slot')));
+    }
+
+    final empty = await box(null);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('tabletop-eval-slot')),
+        matching: find.text('—'),
+      ),
+      findsOneWidget,
+    );
+    final filled = await box('+0.8 · ★ Výborný');
+    expect(filled, empty);
+    expect(filled.height, 28);
+    expect(find.text('+0.8 · ★ Výborný'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
 }

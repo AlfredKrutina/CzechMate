@@ -21,7 +21,7 @@
 #define GUIDE_BREATHE_JITTER_MS 480U
 #define GUIDE_WHITE_FLOOR 217U /* ~85% */
 #define GUIDE_BLACK_FLOOR 89U  /* ~35% */
-#define GUIDE_FADE_MS 360U
+#define GUIDE_FADE_MS 700U
 
 typedef struct {
   uint8_t r;

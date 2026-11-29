@@ -20,6 +20,8 @@ import '../../core/widgets/network_status_banners.dart';
 import '../../core/widgets/pressable_scale.dart';
 import '../../l10n/app_localizations.dart';
 import '../analysis/move_eval_notifier.dart';
+import '../analysis/move_eval_slot.dart';
+import '../analysis/move_quality.dart';
 import '../board_ui/board_ui_mapper.dart';
 import '../board_ui/board_ui_state.dart';
 import '../clock/tabletop_clock_screen.dart';
@@ -30,6 +32,7 @@ import '../connection/board_session_state.dart';
 import '../share/share_from_snapshot.dart';
 import 'board/board_view.dart';
 import 'controls/player_clock.dart';
+import 'controls/same_time_rematch.dart';
 import 'controls/resign_action.dart';
 import 'widgets/focus_game_dock.dart';
 import 'widgets/game_launcher.dart';
@@ -290,6 +293,24 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     );
   }
 
+  Future<void> _rematch() async {
+    try {
+      final started = await startSameTimeRematch(ref);
+      if (!mounted) return;
+      if (!started) {
+        _showErrorToast(context.l10n.newGameConnectFirstSnack);
+        return;
+      }
+      _engineSeenKey = null;
+      showAppSnackBar(context, context.l10n.newGameStartedSnack);
+    } catch (e) {
+      if (!mounted) return;
+      _showErrorToast(
+        context.l10n.newGameErrorSnack(userFacingErrorSummary(context.l10n, e)),
+      );
+    }
+  }
+
   Future<void> _offerDraw() async {
     final copy = LauncherCopy.of(context);
     final agreed = await showDialog<bool>(
@@ -326,7 +347,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final whiteToMove =
         !snap.status.currentPlayer.toLowerCase().startsWith('b');
     if (whiteToMove != !config.playAsWhite) return;
-    final key = '${snap.history.moves.length}|${snap.status.currentPlayer}';
+    final key =
+        '${snap.history.moves.length}|${snap.status.currentPlayer}|${snap.status.isGameFinished}';
     if (_engineSeenKey == key) return;
     _engineBusy = true;
     _engineSeenKey = key;
@@ -338,9 +360,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             depth: depth,
           );
       if (!mounted) return;
+      final physical = session.transport != BoardTransport.mock;
       await ref.read(boardSessionNotifierProvider.notifier).postRemoteMove(
             best.from,
             best.to,
+            deferred: physical,
           );
     } catch (e) {
       _engineSeenKey = null;
@@ -372,18 +396,20 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       }
     });
 
-    ref.listen(moveEvalNotifierProvider, (prev, next) {
-      if (!ref.read(prefsRepositoryProvider).moveEvaluationEnabled) return;
-      if (next.lastBusy) return;
-      final msg = next.lastMessage;
-      if (msg == null || msg.isEmpty) return;
-      final completedRun = prev?.lastBusy == true && next.lastBusy == false;
-      final newText = prev?.lastMessage != next.lastMessage;
-      if (!completedRun && !newText) return;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!context.mounted) return;
-        showAppSnackBar(context, msg, duration: const Duration(seconds: 6));
-      });
+    ref.listen(boardSessionNotifierProvider, (prev, next) {
+      final before = prev?.snapshot?.history.moves.length;
+      final afterSnap = next.snapshot;
+      if (before == null || afterSnap == null) return;
+      final after = afterSnap.history.moves.length;
+      if (after != before + 1) return;
+      final prefs = ref.read(prefsRepositoryProvider);
+      if (!prefs.hapticsEnabled || !prefs.moveConfirmHapticsEnabled) return;
+      final sharp = _moveIsSharp(prev?.snapshot, afterSnap);
+      if (sharp) {
+        AppHaptics.medium();
+      } else {
+        AppHaptics.selection();
+      }
     });
 
     ref.listen(
@@ -525,8 +551,24 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         ),
                       ),
                     if (hasBoard && finished && session.snapshot != null)
-                      _ShareResultBar(
-                        onPressed: () => _openShare(session.snapshot!),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: SameTimeRematchButton(
+                                expand: false,
+                                onPressed: () => unawaited(_rematch()),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: _ShareResultBar(
+                                onPressed: () => _openShare(session.snapshot!),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     if (hasBoard)
                       FocusGameDock(
@@ -581,6 +623,19 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   }
 }
 
+
+bool _moveIsSharp(GameSnapshot? previous, GameSnapshot current) {
+  final san = current.history.moves.isEmpty
+      ? ''
+      : (current.history.moves.last.san ?? '');
+  if (san.contains('x') || san.contains('+') || san.contains('#')) return true;
+  if (current.status.inCheck) return true;
+  final before = (previous?.captured.whiteCaptured.length ?? 0) +
+      (previous?.captured.blackCaptured.length ?? 0);
+  final after = current.captured.whiteCaptured.length +
+      current.captured.blackCaptured.length;
+  return after > before;
+}
 
 bool _snapshotHasPosition(GameSnapshot snap) {
   final boardOk =
@@ -700,18 +755,16 @@ class _ShareResultBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-      child: SizedBox(
-        width: double.infinity,
-        child: FilledButton.tonalIcon(
-          onPressed: onPressed,
-          icon: const Icon(Icons.ios_share_rounded),
-          label: Text(
-            LauncherCopy.of(context).shareResult,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+    return SizedBox(
+      height: 40,
+      width: double.infinity,
+      child: FilledButton.tonalIcon(
+        onPressed: onPressed,
+        icon: const Icon(Icons.ios_share_rounded),
+        label: Text(
+          LauncherCopy.of(context).shareResult,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
     );
@@ -905,6 +958,11 @@ class _TableLayout extends ConsumerWidget {
     }
 
     final notice = _playNotice(context, snap);
+    final eval = ref.watch(moveEvalNotifierProvider);
+    final evalLabel = moveEvalSlotLabel(eval, context.l10n);
+    final evalColor = eval.lastQuality == null
+        ? null
+        : MoveQualityScale.color(eval.lastQuality!);
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -937,11 +995,40 @@ class _TableLayout extends ConsumerWidget {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, inner) {
+                    const readout = 28.0;
+                    const barAndGap = 14.0;
                     final side = math.max(
                       0.0,
-                      math.min(inner.maxWidth, inner.maxHeight),
+                      math.min(
+                        inner.maxWidth - barAndGap,
+                        inner.maxHeight - readout,
+                      ),
                     );
-                    return Center(child: board(side));
+                    return Column(
+                      children: [
+                        StableEvalReadout(
+                          key: const Key('game-eval-slot'),
+                          label: evalLabel,
+                          color: evalColor,
+                        ),
+                        Expanded(
+                          child: Center(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                StableEvalBar(
+                                  whitePawns: eval.lastEvalWhitePawns,
+                                  whiteAtBottom: bottomIsWhite,
+                                  height: side,
+                                ),
+                                const SizedBox(width: 6),
+                                board(side),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
                   },
                 ),
               ),

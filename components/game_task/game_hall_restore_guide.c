@@ -197,17 +197,7 @@ static uint8_t s_pending_digest[64];
 static uint32_t s_pending_since_ms;
 static bool s_pending_valid;
 #define OPENING_IDLE_TIMEOUT_MS 120000U
-#define GUIDE_STABLE_MS 150U
-
-/** @brief Helper `occupancy_same`. @note Called from `game_task`. */
-static bool occupancy_same(const uint8_t a[64], const uint8_t b[64]) {
-  for (int i = 0; i < 64; i++) {
-    if ((a[i] ^ b[i]) & 1U) {
-      return false;
-    }
-  }
-  return true;
-}
+#define GUIDE_STABLE_MS 350U
 
 /** @brief Helper `remember_digest`. @note Called from `game_task`. */
 static void remember_digest(const uint8_t digest[64]) {
@@ -973,13 +963,14 @@ void game_hall_restore_guide_release(void) {
 
 /** @brief Helper `guide_digest_settled`. @note Called from `game_task`. */
 static bool guide_digest_settled(const uint8_t digest[64], uint32_t now_ms) {
-  if (!s_pending_valid || !occupancy_same(digest, s_pending_digest)) {
+  /* Full identity, not only occupancy. A noisy Hall type must not re-push
+   * the guide and restart its breathe. */
+  if (!s_pending_valid || memcmp(digest, s_pending_digest, 64) != 0) {
     memcpy(s_pending_digest, digest, 64);
     s_pending_valid = true;
     s_pending_since_ms = now_ms;
     return false;
   }
-  memcpy(s_pending_digest, digest, 64);
   return (uint32_t)(now_ms - s_pending_since_ms) >= GUIDE_STABLE_MS;
 }
 
@@ -1036,7 +1027,7 @@ static void handover_opening_aligned(const uint8_t digest[64]) {
   opening_clock_on_play();
   remember_digest(digest);
   game_hall_position_arm_idle_handover();
-  game_board_flash(0, 255, 0, game_policy_refresh_idle_board_leds);
+  game_policy_refresh_idle_board_leds();
 }
 
 void game_hall_restore_guide_sync(void) {
@@ -1085,20 +1076,19 @@ void game_hall_restore_guide_sync(void) {
 
   squares_get_state(occ);
   digest_sensors(occ, digest);
-  /* Rank occupancy is enough. Identity and the 150 ms settle stay stale
-   * until a piece moves, so a board that is already set up never handed over. */
-  if (start_ranks_occupied(occ)) {
-    handover_opening_aligned(digest);
-    goto out;
-  }
-  /* New Game clears the digest, so the first sync always fails the 150 ms
-   * settle. Pieces already on their homes must light movable LEDs now. */
+  /* New Game clears the digest, so the first sync always fails the settle.
+   * Pieces already on their homes must light movable LEDs now. */
   if (!s_guide_led_active &&
       compose_restore_plan(occ, plan, &aligned) && aligned) {
     handover_opening_aligned(digest);
     goto out;
   }
   if (!guide_digest_settled(digest, (uint32_t)(esp_timer_get_time() / 1000))) {
+    goto out;
+  }
+  /* Rank occupancy is enough only after the digest has sat still. */
+  if (start_ranks_occupied(occ)) {
+    handover_opening_aligned(digest);
     goto out;
   }
   if (s_opening_deadline_ms != 0) {

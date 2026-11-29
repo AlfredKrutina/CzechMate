@@ -3174,6 +3174,17 @@ void game_process_chess_move(const game_cmd_t *cmd) {
   move_error_t error = game_is_valid_move(&move);
   ESP_LOGI(TAG, "?? MOVE VALIDATION: error = %d", error);
 
+  if (error == MOVE_ERROR_NONE && cmd->kind == GCMD_MOVE && cmd->u.move.deferred) {
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+    if (game_hall_defer_ai_move(&move, cmd->u.move.promotion)) {
+      ESP_LOGI(TAG, "Deferred move held until the Hall board shows it");
+      game_cmd_reply("Waiting for the piece on the board", false,
+                     (QueueHandle_t)cmd->response_queue);
+      return;
+    }
+#endif
+  }
+
   if (error == MOVE_ERROR_NONE) {
     ESP_LOGI(TAG, "? Move is valid, starting UART move animation...");
 
@@ -3247,6 +3258,7 @@ void game_process_chess_move(const game_cmd_t *cmd) {
       (*game_state_s_uart_move_immediate_promotion_piece()) = promo_choice;
     }
 
+    game_hall_remote_defer_snapshot(true);
     if (game_execute_move(&move)) {
       ESP_LOGI(TAG, "? UART move executed successfully: %s -> %s",
                game_cmd_from(cmd), game_cmd_to(cmd));
@@ -3267,7 +3279,9 @@ void game_process_chess_move(const game_cmd_t *cmd) {
           (move.piece == PIECE_WHITE_KING || move.piece == PIECE_BLACK_KING) &&
           abs((int)move.to_col - (int)move.from_col) == 2;
 
-      if (is_castling) {
+      if (is_castling && castling_state.in_progress) {
+        /* Hall already finished the rook. This branch is the second step. */
+        game_hall_remote_defer_snapshot(false);
         // Castling move - don't change player, don't show player change
         // animation
         ESP_LOGI(
@@ -3338,6 +3352,11 @@ void game_process_chess_move(const game_cmd_t *cmd) {
         // PLAYER ALREADY CHANGED IN game_execute_move() - use current one
         // player
 
+        /* Hall still on the previous occupancy: keep from/to, skip idle yellow. */
+        bool hold_remote = game_hall_remote_move_finish(
+            move.from_row, move.from_col, move.to_row, move.to_col,
+            move.captured_piece != PIECE_EMPTY);
+
         // CRITICAL: Endgame check BEFORE player change animations!
         // If endgame, player change will NOT start
         game_state_t end_game_result = game_check_end_game_conditions();
@@ -3364,8 +3383,10 @@ void game_process_chess_move(const game_cmd_t *cmd) {
                    king_pos);
 
           // Start the endgame animation (wave from king winner)
-          game_led_flush();
-  game_event_post_game_end(king_pos, 0);
+          if (!hold_remote) {
+            game_led_flush();
+            game_event_post_game_end(king_pos, 0);
+          }
 
           ESP_LOGI(TAG, "? Endgame animation started - player change "
                         "animation SKIPPED");
@@ -3394,8 +3415,10 @@ void game_process_chess_move(const game_cmd_t *cmd) {
                 uint8_t king_led_index =
                     chess_pos_to_led_index(king_row, king_col);
                 // Start the check animation - pink lighting on the king
-                game_led_flush();
-  game_event_post_check(king_led_index);
+                if (!hold_remote) {
+                  game_led_flush();
+                  game_event_post_check(king_led_index);
+                }
                 ESP_LOGI(TAG, "?? CHECK! %s is in check",
                          current_player == PLAYER_WHITE ? "White" : "Black");
               }
@@ -3412,15 +3435,18 @@ void game_process_chess_move(const game_cmd_t *cmd) {
         }
 
         // Show moving figures for the new player, then the from�to trail.
-        game_policy_refresh_idle_board_leds();
-        game_led_flush();
-        game_event_post_board_anim(
-            GAME_EVT_ANIM_MOVE_PATH,
-            chess_pos_to_led_index(move.from_row, move.from_col),
-            chess_pos_to_led_index(move.to_row, move.to_col));
+        if (!hold_remote) {
+          game_policy_refresh_idle_board_leds();
+          game_led_flush();
+          game_event_post_board_anim(
+              GAME_EVT_ANIM_MOVE_PATH,
+              chess_pos_to_led_index(move.from_row, move.from_col),
+              chess_pos_to_led_index(move.to_row, move.to_col));
+        }
       }
     } else {
       ESP_LOGE(TAG, "? Failed to execute UART move");
+      game_hall_remote_defer_snapshot(false);
       game_cmd_reply("Failed to execute move", true,
                                  (QueueHandle_t)cmd->response_queue);
     }

@@ -10,12 +10,15 @@ abstract class BoardCommandPort {
   /// Plays a move from [from] to [to].
   ///
   /// [promotion] is a piece letter when the move promotes, otherwise null.
-  /// Completes when the transport accepts the command, not when the board
-  /// has finished animating. Throws the transport's error on rejection.
+  /// [deferred] asks the physical board to count the move only after the
+  /// player makes it. Completes when the transport accepts the command, not
+  /// when the board has finished animating. Throws the transport's error on
+  /// rejection.
   Future<void> postMove({
     required String from,
     required String to,
     String? promotion,
+    bool deferred = false,
   });
 
   /// Starts a game. Null [fen] asks the board for the standard position.
@@ -121,12 +124,14 @@ class HttpBoardCommandPort implements BoardCommandPort {
     required String from,
     required String to,
     String? promotion,
+    bool deferred = false,
   }) {
     return _api.postGameMove(
       baseUrl,
       from: from,
       to: to,
       promotion: promotion,
+      deferred: deferred,
     );
   }
 
@@ -256,8 +261,9 @@ class BleBoardCommandPort implements BoardCommandPort {
     required String from,
     required String to,
     String? promotion,
+    bool deferred = false,
   }) {
-    return _ble.postMove(from, to, promotion: promotion);
+    return _ble.postMove(from, to, promotion: promotion, deferred: deferred);
   }
 
   @override
@@ -379,11 +385,13 @@ class WsBoardCommandPort implements BoardCommandPort {
     required String from,
     required String to,
     String? promotion,
+    bool deferred = false,
   }) {
     return _send(BoardCommandPayload.bleMove(
       from: from,
       to: to,
       promotion: promotion,
+      deferred: deferred,
     ));
   }
 

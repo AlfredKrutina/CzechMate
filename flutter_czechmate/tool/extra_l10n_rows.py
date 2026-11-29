@@ -1685,6 +1685,19 @@ EXTRA_ROWS.extend([
     ("endReasonRepetition", "Repetition", "Opakování pozice"),
     ("endReasonFiftyMove", "Fifty-move rule", "Pravidlo 50 tahů"),
     ("endReasonInsufficient", "Insufficient material", "Nedostatek materiálu"),
+    ("moveQualityBest", "Excellent", "Výborný"),
+    ("moveQualityGood", "Good", "Dobrý"),
+    ("moveQualityInaccuracy", "Inaccuracy", "Nepřesnost"),
+    ("moveQualityMistake", "Mistake", "Chyba"),
+    ("moveQualityBlunder", "Blunder", "Hrubka"),
+    ("settingsMoveHapticsTitle", "Haptics on each move", "Haptika při tahu"),
+    ("gameRematch", "Rematch", "Odveta"),
+    ("gameRematchSameTime", "New game, same time", "Nová hra stejně"),
+    ("reportTrainOpening", "Train this opening", "Natrénovat toto zahájení"),
+    ("reportAccuracyTitle", "Accuracy", "Přesnost"),
+    ("reportAccuracySummary", "{percent}% · ★ {best} · ?! {inaccuracies} · ? {mistakes} · ?? {blunders}", "{percent} % · ★ {best} · ?! {inaccuracies} · ? {mistakes} · ?? {blunders}"),
+    ("endgameNext", "Next endgame →", "Další koncovka →"),
+    ("openingPlayOnScreen", "Play the move on the board", "Táhni na šachovnici"),
 ])
 EXTRA_PLACEHOLDER_META["devWifiRssiLine"] = {"placeholders": {"rssi": {"type": "int"}}}
 EXTRA_PLACEHOLDER_META["devCpuFreqLine"] = {"placeholders": {"mhz": {"type": "int"}}}
@@ -1725,6 +1738,39 @@ EXTRA_PLACEHOLDER_META["shareStudioGifWorking"] = {
     "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}
 }
 EXTRA_PLACEHOLDER_META["shareStudioMoveCount"] = {"placeholders": {"n": {"type": "int"}}}
+EXTRA_PLACEHOLDER_META["reportAccuracySummary"] = {
+    "placeholders": {
+        "percent": {"type": "int"},
+        "best": {"type": "int"},
+        "inaccuracies": {"type": "int"},
+        "mistakes": {"type": "int"},
+        "blunders": {"type": "int"},
+    }
+}
+# —— Physical button: what "new game" on the board starts ——
+EXTRA_ROWS.extend([
+    ("settingsBoardNewGameTitle", "New game from the board button", "Nová hra tlačítkem na desce"),
+    ("settingsBoardNewGameNoTime", "No clock (default)", "Bez času (výchozí)"),
+    ("settingsBoardNewGameLast", "Last started game", "Poslední zapnutá hra"),
+    ("settingsBoardNewGamePreset", "Specific time control", "Konkrétní tempo"),
+    ("settingsBoardNewGameTempo", "Time control", "Tempo"),
+    (
+        "settingsBoardNewGameHint",
+        "The button on the wooden board starts a game with this setting.",
+        "Tlačítko na dřevěné desce spustí partii podle tohoto nastavení.",
+    ),
+    (
+        "settingsBoardNewGameNeedLink",
+        "Connect the board before changing this.",
+        "Nejdřív připoj desku.",
+    ),
+    (
+        "settingsBoardNewGameFailed",
+        "The board did not save the new-game setting.",
+        "Deska nastavení nové hry neuložila.",
+    ),
+])
+
 EXTRA_PLACEHOLDER_META["powerLimitBanner"] = {
     "placeholders": {
         "count": {"type": "String"},

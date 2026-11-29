@@ -17,6 +17,7 @@
 #include "game_snapshot.h"
 #include "freertos_chess.h"
 #include "game_led_direct.h"
+#include "game_hall_position.h"
 
 #include "../button_task/include/button_task.h"
 #include "../button_task/include/button_gesture.h"
@@ -233,7 +234,11 @@ void game_process_commands(void) {
       switch (cmd.kind) {
       case GCMD_NEW_GAME:
         ESP_LOGI(TAG, "Processing NEW GAME");
+        game_hall_clear_deferred_ai();
         accept_control_over_error_lock();
+        game_prepare_app_new_game_time(cmd.from_app != 0,
+                                       cmd.has_time_control != 0,
+                                       cmd.time_control_type);
         game_start_new_game();
         if (current_game_state == GAME_STATE_WAITING_FOR_BOARD_SETUP) {
           game_cmd_reply("Waiting for pieces on start squares",
@@ -246,7 +251,18 @@ void game_process_commands(void) {
 
       case GCMD_NEW_GAME_FEN:
         ESP_LOGI(TAG, "Processing NEW_GAME_FEN");
+        game_hall_clear_deferred_ai();
         accept_control_over_error_lock();
+        if (cmd.u.fen.fen[0] != '\0') {
+          game_fen_position_t parsed;
+          if (!game_parse_fen(cmd.u.fen.fen, &parsed)) {
+            game_cmd_reply("FEN rejected", true, cmd.response_queue);
+            break;
+          }
+        }
+        game_prepare_app_new_game_time(cmd.from_app != 0,
+                                       cmd.has_time_control != 0,
+                                       cmd.time_control_type);
         if (!game_start_new_game_from_fen(cmd.u.fen.fen)) {
           game_cmd_reply("FEN rejected", true, cmd.response_queue);
         } else if (current_player == PLAYER_BLACK) {
@@ -260,6 +276,7 @@ void game_process_commands(void) {
 
       case GCMD_UNDO:
         ESP_LOGI(TAG, "Processing UNDO");
+        game_hall_clear_deferred_ai();
         accept_control_over_error_lock();
         if (game_undo_rewind_last_move()) {
           game_cmd_reply("Last move undone", false,
@@ -270,8 +287,8 @@ void game_process_commands(void) {
         break;
 
       case GCMD_MOVE:
-        ESP_LOGI(TAG, "Processing MOVE: %s -> %s", game_cmd_from(&cmd),
-                 game_cmd_to(&cmd));
+        ESP_LOGI(TAG, "Processing MOVE: %s -> %s%s", game_cmd_from(&cmd),
+                 game_cmd_to(&cmd), cmd.u.move.deferred ? " (deferred)" : "");
         game_process_chess_move(&cmd);
         break;
 
@@ -438,6 +455,7 @@ void game_process_commands(void) {
         ESP_LOGI(TAG, "Button pressed: ID=%d", button_event.button_id);
         if (button_event.button_id == 8) {
           ESP_LOGI(TAG, "Reset button pressed - resetting game");
+          game_hall_clear_deferred_ai();
           game_reset_game();
           game_check_promotion_needed();
           continue;

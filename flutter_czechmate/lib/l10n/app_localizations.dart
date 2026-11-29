@@ -8571,6 +8571,133 @@ abstract class AppLocalizations {
   /// **'Insufficient material'**
   String get endReasonInsufficient;
 
+  /// No description provided for @moveQualityBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get moveQualityBest;
+
+  /// No description provided for @moveQualityGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get moveQualityGood;
+
+  /// No description provided for @moveQualityInaccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Inaccuracy'**
+  String get moveQualityInaccuracy;
+
+  /// No description provided for @moveQualityMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistake'**
+  String get moveQualityMistake;
+
+  /// No description provided for @moveQualityBlunder.
+  ///
+  /// In en, this message translates to:
+  /// **'Blunder'**
+  String get moveQualityBlunder;
+
+  /// No description provided for @settingsMoveHapticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics on each move'**
+  String get settingsMoveHapticsTitle;
+
+  /// No description provided for @gameRematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Rematch'**
+  String get gameRematch;
+
+  /// No description provided for @gameRematchSameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'New game, same time'**
+  String get gameRematchSameTime;
+
+  /// No description provided for @reportTrainOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Train this opening'**
+  String get reportTrainOpening;
+
+  /// No description provided for @reportAccuracyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get reportAccuracyTitle;
+
+  /// No description provided for @reportAccuracySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% · ★ {best} · ?! {inaccuracies} · ? {mistakes} · ?? {blunders}'**
+  String reportAccuracySummary(
+      int percent, int best, int inaccuracies, int mistakes, int blunders);
+
+  /// No description provided for @endgameNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next endgame →'**
+  String get endgameNext;
+
+  /// No description provided for @openingPlayOnScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the move on the board'**
+  String get openingPlayOnScreen;
+
+  /// No description provided for @settingsBoardNewGameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New game from the board button'**
+  String get settingsBoardNewGameTitle;
+
+  /// No description provided for @settingsBoardNewGameNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'No clock (default)'**
+  String get settingsBoardNewGameNoTime;
+
+  /// No description provided for @settingsBoardNewGameLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last started game'**
+  String get settingsBoardNewGameLast;
+
+  /// No description provided for @settingsBoardNewGamePreset.
+  ///
+  /// In en, this message translates to:
+  /// **'Specific time control'**
+  String get settingsBoardNewGamePreset;
+
+  /// No description provided for @settingsBoardNewGameTempo.
+  ///
+  /// In en, this message translates to:
+  /// **'Time control'**
+  String get settingsBoardNewGameTempo;
+
+  /// No description provided for @settingsBoardNewGameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The button on the wooden board starts a game with this setting.'**
+  String get settingsBoardNewGameHint;
+
+  /// No description provided for @settingsBoardNewGameNeedLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the board before changing this.'**
+  String get settingsBoardNewGameNeedLink;
+
+  /// No description provided for @settingsBoardNewGameFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The board did not save the new-game setting.'**
+  String get settingsBoardNewGameFailed;
+
   /// No description provided for @navLearn.
   ///
   /// In en, this message translates to:

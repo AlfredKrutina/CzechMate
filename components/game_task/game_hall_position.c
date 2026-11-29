@@ -19,6 +19,7 @@
 #include "game_squares_guard.h"
 #include "game_physical_undo.h"
 #include "game_task.h"
+#include "ha_light_task.h"
 #include "game_led_direct.h"
 #include "game_events.h"
 #include "game_board_core.h"
@@ -75,6 +76,34 @@ static bool s_takeback_off_said;
 static bool s_chaos_restore;
 static bool s_idle_handover;
 static bool s_idle_repaint_pending;
+/** GCMD_MOVE committed on the logical board, not yet on the sensors. */
+static bool s_remote_defer;
+static bool s_remote_wait;
+static bool s_remote_capture;
+static bool s_remote_castle;
+static bool s_remote_painted;
+static bool s_remote_hide_from;
+static bool s_remote_hide_rook;
+static uint8_t s_remote_from;
+static uint8_t s_remote_to;
+static uint8_t s_remote_rook_from;
+static uint8_t s_remote_rook_to;
+/** Legal AI move held until the Hall board shows it. */
+static bool s_ai_defer;
+static bool s_ai_capture;
+static bool s_ai_castle;
+static bool s_ai_ep;
+static bool s_ai_painted;
+static bool s_ai_hide_from;
+static bool s_ai_hide_rook;
+static bool s_ai_saw_cap_lift;
+static char s_ai_promo;
+static uint8_t s_ai_from;
+static uint8_t s_ai_to;
+static uint8_t s_ai_rook_from;
+static uint8_t s_ai_rook_to;
+static uint8_t s_ai_ep_sq;
+static chess_move_t s_ai_move;
 static uint8_t s_end_occ[64];
 static bool s_end_occ_valid;
 static uint32_t s_end_since_ms;
@@ -107,6 +136,9 @@ typedef struct {
 static hint_t s_hint[HINT_CAP];
 static int s_hint_n;
 static uint32_t s_hint_seq;
+
+static bool ai_service(void);
+static void ai_clear(void);
 
 typedef struct {
   uint8_t sq;
@@ -352,9 +384,8 @@ static bool try_castle(const uint8_t occ[64], chess_move_t *out) {
           s_last_valid[r_to / 8][r_to % 8] != PIECE_EMPTY) {
         continue;
       }
-      if (!landing_accepts(king[side], k_to) || !landing_accepts(rook[side], r_to)) {
-        continue;
-      }
+      /* Occupancy is the castle. A settling Hall id must not reject it:
+       * s_last_valid is still the pre-castle board (miss 2, add 2). */
       chess_move_t move = {.from_row = row,
                            .from_col = 4,
                            .to_row = row,
@@ -383,6 +414,7 @@ static bool try_castle(const uint8_t occ[64], chess_move_t *out) {
       if (extras != 0) {
         continue;
       }
+      game_castling_note_king_placed(true);
       *out = move;
       return true;
     }
@@ -566,7 +598,7 @@ static bool try_castle_partial(const uint8_t occ[64]) {
       king_dest = occ[kt] != 0;
       rook_home = occ[rh] != 0;
       rook_dest = occ[rt] != 0;
-      if ((king_home && king_dest) || (rook_home && rook_dest)) {
+      if (king_home && king_dest) {
         continue;
       }
       if (king_home && rook_home) {
@@ -576,8 +608,10 @@ static bool try_castle_partial(const uint8_t occ[64]) {
       if (king_home) {
         continue;
       }
-      /* Both pieces seated: try_castle commits once. */
-      if (king_dest && rook_dest) {
+      /* Rook still on home with a ghost on its target, or the rook in the
+       * hand (miss e1+h1, add g1) before the 150 ms hold: stay on the guide.
+       * try_castle commits only once the rook has left home and landed. */
+      if (!rook_home && king_dest && rook_dest) {
         continue;
       }
       used[0] = kh;
@@ -611,6 +645,9 @@ static bool try_castle_partial(const uint8_t occ[64]) {
       s_castle_kt = kt;
       s_castle_rh = rh;
       s_castle_rt = rt;
+      if (king_dest) {
+        game_castling_note_king_placed(true);
+      }
       return true;
     }
   }
@@ -1031,6 +1068,101 @@ static bool commit_rook_as_castle(void) {
   return false;
 }
 
+/** Rook h1→f1 / a1→d1 while the king is already on its castle square. */
+static bool try_castle_rook_slide(const hall_diff_t *diff, chess_move_t *out) {
+  int miss = -1;
+  int add = -1;
+  int miss_n = 0;
+  int add_n = 0;
+  int i;
+  uint8_t from;
+  uint8_t to;
+  uint8_t row;
+  uint8_t kto;
+  bool kingside;
+  piece_t rook;
+  piece_t king;
+  if (!game_castling_is_in_progress()) {
+    return false;
+  }
+  for (i = 0; i < 2; i++) {
+    if (diff[i].occ == 0 && diff[i].expect != PIECE_EMPTY) {
+      miss_n++;
+      miss = i;
+    } else if (diff[i].occ != 0 && diff[i].expect == PIECE_EMPTY) {
+      add_n++;
+      add = i;
+    }
+  }
+  if (miss_n != 1 || add_n != 1) {
+    return false;
+  }
+  from = diff[miss].sq;
+  to = diff[add].sq;
+  if (from / 8 != to / 8) {
+    return false;
+  }
+  kingside = (from % 8 == 7 && to % 8 == 5);
+  if (!kingside && !(from % 8 == 0 && to % 8 == 3)) {
+    return false;
+  }
+  rook = diff[miss].expect;
+  if (rook != PIECE_WHITE_ROOK && rook != PIECE_BLACK_ROOK) {
+    return false;
+  }
+  if (!hall_side_owns(rook)) {
+    return false;
+  }
+  row = (uint8_t)(from / 8);
+  kto = kingside ? 6 : 2;
+  king = (rook == PIECE_WHITE_ROOK) ? PIECE_WHITE_KING : PIECE_BLACK_KING;
+  /* Logical board still has the king at home: the sensors only show the
+   * rook, so this is not the king-then-rook finish. */
+  if (s_last_valid[row][kto] != king) {
+    return false;
+  }
+  memset(out, 0, sizeof(*out));
+  out->from_row = row;
+  out->from_col = (uint8_t)(from % 8);
+  out->to_row = row;
+  out->to_col = (uint8_t)(to % 8);
+  out->piece = rook;
+  castling_state.in_progress = true;
+  castling_state.player =
+      (rook == PIECE_WHITE_ROOK) ? PLAYER_WHITE : PLAYER_BLACK;
+  castling_state.is_kingside = kingside;
+  castling_state.rook_from_row = row;
+  castling_state.rook_from_col = out->from_col;
+  castling_state.rook_to_row = row;
+  castling_state.rook_to_col = out->to_col;
+  return true;
+}
+
+/** Castle commit. Pre-castle s_last_valid makes a finished castle miss 2 / add 2.
+ *  A seated king plus the rook slide is miss 1 / add 1. */
+static bool try_commit(const hall_diff_t *diff, int n, const uint8_t occ[64],
+                       chess_move_t *out) {
+  int miss_n = 0;
+  int add_n = 0;
+  int i;
+  int seen = n < HALL_POS_DIFF_CAP ? n : HALL_POS_DIFF_CAP;
+  for (i = 0; i < seen; i++) {
+    if (diff[i].occ == 0 && diff[i].expect != PIECE_EMPTY) {
+      miss_n++;
+    } else if (diff[i].occ != 0 && diff[i].expect == PIECE_EMPTY) {
+      add_n++;
+    }
+  }
+  if (n == 4 && miss_n == 2 && add_n == 2 && try_castle(occ, out)) {
+    return true;
+  }
+  if (n == 2 && miss_n == 1 && add_n == 1 &&
+      game_castling_is_in_progress() && try_castle_rook_slide(diff, out)) {
+    return true;
+  }
+  return false;
+}
+
 /** @brief Helper `classify`. @note Called from `game_task`. */
 static game_hall_pos_class_t classify(const uint8_t occ[64], chess_move_t *legal) {
   /* A legal-looking shape while pieces are scrambled must not commit. */
@@ -1054,6 +1186,7 @@ static game_hall_pos_class_t classify(const uint8_t occ[64], chess_move_t *legal
   if (occ_now && id_now) {
     s_eq_contra_ms = 0;
     clear_rook_convert();
+    game_castling_note_king_placed(false);
     return GAME_HALL_POS_EQUAL;
   }
   if (occ_now) {
@@ -1106,7 +1239,7 @@ static game_hall_pos_class_t classify(const uint8_t occ[64], chess_move_t *legal
     s_lift_sq = diff[0].sq;
     return GAME_HALL_POS_MOVE_PARTIAL;
   }
-  if (n == 4 && try_castle(occ, legal)) {
+  if ((n == 2 || n == 4) && try_commit(diff, n, occ, legal)) {
     return GAME_HALL_POS_ONE_LEGAL;
   }
   if (n == 3 && try_en_passant(diff, n, occ, legal)) {
@@ -1275,11 +1408,11 @@ static void arm_restore_error_lock(const uint8_t occ[64]) {
 }
 
 /** @brief Clear partial and lift state. @note Called from `game_task`. */
-/** Snap lift destinations off. Idle/last-move paint is a later event. */
+/** Fade lift destinations off. The next idle or guide frame blends from the strip. */
 static void extinguish_lift_leds(void) {
   s_lift_shown = false;
   game_event_post_led_ctrl(GAME_EVT_CTRL_TRAIL_CANCEL, 0, 0, 0, 0);
-  game_led_frame_begin(0, false);
+  game_led_frame_begin(GAME_EVT_HINT_FADE_MS, false);
   game_led_frame_end();
 }
 
@@ -1344,8 +1477,8 @@ static void show_own_lift(uint8_t sq) {
   painted = sq;
   s_lift_shown = true;
   s_lift_sq = sq;
-  /* Hold the previous frame across move generation, then snap the full overlay. */
-  game_hall_restore_guide_stop_leds();
+  /* Drop the guide plan without a CLEAR, so lift hints crossfade from the strip. */
+  game_hall_restore_guide_release();
   {
     uint8_t row = (uint8_t)(sq / 8);
     uint8_t col = (uint8_t)(sq % 8);
@@ -1416,8 +1549,8 @@ static void show_ep_partial(const uint8_t occ[64]) {
   /* Full frame: only the pawn that must leave the board.
    * Drop a move trail that the wrong-move guide or a normal move painted. */
   game_event_post_led_ctrl(GAME_EVT_CTRL_TRAIL_CANCEL, 0, 0, 0, 0);
-  game_led_frame_begin(0, false);
-  game_hall_restore_guide_stop_leds();
+  game_led_frame_begin(GAME_EVT_HINT_FADE_MS, false);
+  game_hall_restore_guide_release();
   {
     game_led_guide_sq_t g = {s_ep_victim, GAME_LED_GUIDE_ERROR, 255, 80, 0, 0,
                              0};
@@ -1442,8 +1575,8 @@ static void show_capture_partial(void) {
   }
   painted_victim = s_cap_victim;
   s_lift_shown = true;
-  game_led_frame_begin(0, false);
-  game_hall_restore_guide_stop_leds();
+  game_led_frame_begin(GAME_EVT_HINT_FADE_MS, false);
+  game_hall_restore_guide_release();
   {
     game_led_guide_sq_t g[65];
     uint8_t n = 0;
@@ -1479,11 +1612,6 @@ static void note_class(game_hall_pos_class_t kind) {
   if (kind == GAME_HALL_POS_EP_PARTIAL || kind == GAME_HALL_POS_PREVIOUS) {
     game_hall_restore_guide_stop_leds();
   }
-  if (prev == GAME_HALL_POS_EP_PARTIAL &&
-      (kind == GAME_HALL_POS_ONE_LEGAL || kind == GAME_HALL_POS_RESTORE)) {
-    game_led_frame_begin(0, false);
-    game_led_frame_end();
-  }
   if (prev == GAME_HALL_POS_RESTORE && kind != GAME_HALL_POS_RESTORE) {
     clear_restore_error_lock();
     game_timer_resume_after_error_recovery();
@@ -1505,7 +1633,7 @@ static void note_class(game_hall_pos_class_t kind) {
     }
     game_timer_pause_for_error_recovery();
   }
-  if (kind == GAME_HALL_POS_PREVIOUS) {
+  if (kind == GAME_HALL_POS_PREVIOUS && !s_remote_wait) {
     game_cmd_reply(
         "Previous position � takeback if it stays still.", false, NULL);
   } else if (kind == GAME_HALL_POS_RESTORE && !s_attention) {
@@ -1536,6 +1664,8 @@ void game_hall_position_enter_chaos_restore(void) {
 }
 
 /** @brief Paint for class. @note Called from `game_task`. */
+static void remote_show(const uint8_t *occ);
+
 static void paint_for_class(const uint8_t occ[64]) {
   if (s_class == GAME_HALL_POS_MOVE_PARTIAL && s_lift_sq < 64) {
     release_timer();
@@ -1558,6 +1688,10 @@ static void paint_for_class(const uint8_t occ[64]) {
     return;
   }
   if (s_class == GAME_HALL_POS_PREVIOUS) {
+    if (s_remote_wait) {
+      remote_show(occ);
+      return;
+    }
     hold_timer();
     if (!s_cyan_shown && s_cyan_n > 0) {
       game_hall_led_show_takeback(s_cyan_sq, s_cyan_n);
@@ -1610,7 +1744,7 @@ static void service_own_king_hold(const uint8_t occ[64]) {
 /** @brief Service unchanged. @note Called from `game_task`. */
 static void service_unchanged(uint32_t now_ms) {
   uint32_t held = (uint32_t)(now_ms - s_class_since_ms);
-  if (!s_chaos_restore && s_class == GAME_HALL_POS_PREVIOUS &&
+  if (!s_chaos_restore && !s_remote_wait && s_class == GAME_HALL_POS_PREVIOUS &&
       held >= HALL_POS_TAKEBACK_MS) {
     uint8_t flash_n = s_cyan_n;
     uint8_t flash_sq[8];
@@ -1650,8 +1784,13 @@ static void service_unchanged(uint32_t now_ms) {
     }
     return;
   }
-  if (!s_chaos_restore && s_class == GAME_HALL_POS_ONE_LEGAL && s_pending_valid &&
-      held >= HALL_POS_STABLE_MS) {
+  if (!s_chaos_restore && !s_remote_wait && s_class == GAME_HALL_POS_ONE_LEGAL &&
+      s_pending_valid &&
+      (move_is_castle(&s_pending_move) ||
+       (game_castling_is_in_progress() &&
+        (s_pending_move.piece == PIECE_WHITE_ROOK ||
+         s_pending_move.piece == PIECE_BLACK_ROOK)) ||
+       held >= HALL_POS_STABLE_MS)) {
     s_in_service = true;
     chess_move_t move = s_pending_move;
     bool convert = s_conv_commit;
@@ -1663,6 +1802,10 @@ static void service_unchanged(uint32_t now_ms) {
     if (convert ? !commit_rook_as_castle() : !commit_legal(&move)) {
       s_conv_armed = false;
       s_conv_commit = false;
+      if (move.piece == PIECE_WHITE_ROOK || move.piece == PIECE_BLACK_ROOK) {
+        castling_state.in_progress = false;
+      }
+      game_castling_note_king_placed(false);
       note_class(GAME_HALL_POS_RESTORE);
     } else {
       s_class = GAME_HALL_POS_EQUAL;
@@ -1724,8 +1867,485 @@ static void arm_legal(const chess_move_t *legal) {
   s_pending_valid = true;
 }
 
+static uint8_t remote_sq(uint8_t row, uint8_t col) {
+  return (uint8_t)(row * 8u + col);
+}
+
+/** Squares a remote move is allowed to change before it counts as chaos. */
+static bool remote_diff_only(const uint8_t occ[64]) {
+  uint8_t allowed[5];
+  uint8_t nallow = 0;
+  uint8_t vr;
+  uint8_t vc;
+  uint8_t sq;
+  allowed[nallow++] = s_remote_from;
+  allowed[nallow++] = s_remote_to;
+  if (s_remote_castle) {
+    allowed[nallow++] = s_remote_rook_from;
+    allowed[nallow++] = s_remote_rook_to;
+  }
+  if (game_ep_capture_victim_square(&vr, &vc)) {
+    allowed[nallow++] = remote_sq(vr, vc);
+  }
+  for (sq = 0; sq < 64; sq++) {
+    uint8_t i;
+    bool ok;
+    if (occ_ok(s_last_valid[sq / 8][sq % 8], occ[sq])) {
+      continue;
+    }
+    ok = false;
+    for (i = 0; i < nallow; i++) {
+      if (allowed[i] == sq) {
+        ok = true;
+        break;
+      }
+    }
+    if (!ok) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** Occupancy matches the logical board. Piece type may still be settling. */
+static bool remote_done(const uint8_t occ[64]) {
+  piece_t expected[8][8];
+  int row;
+  int col;
+  for (row = 0; row < 8; row++) {
+    for (col = 0; col < 8; col++) {
+      expected[row][col] = game_get_piece(row, col);
+    }
+  }
+  return occupancy_equal(expected, occ);
+}
+
+/** Stable from/to guide. Source hides once that square is empty. */
+static void remote_show(const uint8_t *occ) {
+  bool hide_from = occ != NULL && s_remote_from < 64 && occ[s_remote_from] == 0;
+  bool hide_rook = occ != NULL && s_remote_castle && s_remote_rook_from < 64 &&
+                   occ[s_remote_rook_from] == 0;
+  game_led_guide_sq_t g[5];
+  uint8_t n = 0;
+  uint8_t vr;
+  uint8_t vc;
+  if (s_remote_painted && hide_from == s_remote_hide_from &&
+      hide_rook == s_remote_hide_rook) {
+    return;
+  }
+  s_remote_painted = true;
+  s_remote_hide_from = hide_from;
+  s_remote_hide_rook = hide_rook;
+  if (!hide_from && s_remote_from < 64) {
+    g[n++] = (game_led_guide_sq_t){s_remote_from, GAME_LED_GUIDE_SOURCE, 255, 255,
+                                   0, 0, 0};
+  }
+  if (s_remote_to < 64) {
+    if (s_remote_capture) {
+      g[n++] = (game_led_guide_sq_t){s_remote_to, GAME_LED_GUIDE_TARGET, 255, 165,
+                                     0, 0, 0};
+    } else {
+      g[n++] = (game_led_guide_sq_t){s_remote_to, GAME_LED_GUIDE_TARGET, 0, 255, 0,
+                                     0, 0};
+    }
+  }
+  if (s_remote_castle && !hide_rook && s_remote_rook_from < 64) {
+    g[n++] = (game_led_guide_sq_t){s_remote_rook_from, GAME_LED_GUIDE_SOURCE, 80,
+                                   80, 255, 0, 0};
+  }
+  if (s_remote_castle && s_remote_rook_to < 64) {
+    g[n++] = (game_led_guide_sq_t){s_remote_rook_to, GAME_LED_GUIDE_TARGET, 0, 255,
+                                   255, 0, 0};
+  }
+  if (game_ep_capture_victim_square(&vr, &vc)) {
+    uint8_t victim = remote_sq(vr, vc);
+    if (n < 5 && victim != s_remote_to) {
+      g[n++] = (game_led_guide_sq_t){victim, GAME_LED_GUIDE_ERROR, 255, 165, 0, 0,
+                                     0};
+    }
+  }
+  if (n == 0) {
+    return;
+  }
+  game_led_frame_begin(0, false);
+  game_led_guide_squares("remote", "guide.remote_move", g, n);
+  game_led_frame_end();
+}
+
+static void remote_complete(void) {
+  bool finished = current_game_state == GAME_STATE_FINISHED;
+  s_remote_wait = false;
+  s_remote_painted = false;
+  release_timer();
+  clear_restore_error_lock();
+  game_timer_resume_after_error_recovery();
+  ESP_LOGI(TAG, "Remote move is on the Hall board");
+  game_hall_snapshot_last_valid();
+  if (finished) {
+    uint8_t king_pos = 28;
+    player_t winner =
+        (current_player == PLAYER_WHITE) ? PLAYER_BLACK : PLAYER_WHITE;
+    int i;
+    for (i = 0; i < 64; i++) {
+      piece_t piece = game_get_piece(i / 8, i % 8);
+      if ((winner == PLAYER_WHITE && piece == PIECE_WHITE_KING) ||
+          (winner == PLAYER_BLACK && piece == PIECE_BLACK_KING)) {
+        king_pos = (uint8_t)i;
+        break;
+      }
+    }
+    game_led_flush();
+    game_event_post_game_end(king_pos, 0);
+    return;
+  }
+  game_hall_position_arm_idle_handover();
+  game_policy_refresh_idle_board_leds();
+}
+
+/** @brief Keep remote guidance, or finish once Hall matches the logical board. */
+static bool remote_service(void) {
+  uint8_t occ[64];
+  if (!s_remote_wait) {
+    return false;
+  }
+  if (!hall_i2c_squares_readings_usable()) {
+    return true;
+  }
+  squares_get_state(occ);
+  if (remote_done(occ)) {
+    remote_complete();
+    return true;
+  }
+  if (remote_diff_only(occ)) {
+    remote_show(occ);
+    return true;
+  }
+  return false;
+}
+
+void game_hall_remote_defer_snapshot(bool defer) { s_remote_defer = defer; }
+
+bool game_hall_remote_snapshot_deferred(void) { return s_remote_defer; }
+
+bool game_hall_remote_move_waiting(void) { return s_remote_wait; }
+
+bool game_hall_remote_move_finish(uint8_t from_row, uint8_t from_col,
+                                  uint8_t to_row, uint8_t to_col, bool capture) {
+  uint8_t occ[64];
+  piece_t landed;
+  int cold;
+  s_remote_defer = false;
+  if ((*game_state_promotion_state()).pending) {
+    return false;
+  }
+  s_remote_from = remote_sq(from_row, from_col);
+  s_remote_to = remote_sq(to_row, to_col);
+  s_remote_capture = capture;
+  s_remote_castle = false;
+  s_remote_rook_from = 255;
+  s_remote_rook_to = 255;
+  landed = game_get_piece(to_row, to_col);
+  cold = (int)to_col - (int)from_col;
+  if (cold < 0) {
+    cold = -cold;
+  }
+  if ((landed == PIECE_WHITE_KING || landed == PIECE_BLACK_KING) &&
+      from_row == to_row && cold == 2) {
+    bool kingside = to_col > from_col;
+    s_remote_castle = true;
+    s_remote_rook_from = remote_sq(from_row, kingside ? 7 : 0);
+    s_remote_rook_to = remote_sq(from_row, kingside ? 5 : 3);
+  }
+  if (!hall_i2c_squares_readings_usable()) {
+    s_remote_wait = true;
+    s_remote_painted = false;
+    remote_show(NULL);
+    ESP_LOGI(TAG, "Remote move waiting for Hall");
+    return true;
+  }
+  squares_get_state(occ);
+  if (remote_done(occ)) {
+    s_remote_wait = false;
+    game_hall_snapshot_last_valid();
+    return false;
+  }
+  s_remote_wait = true;
+  s_remote_painted = false;
+  remote_show(occ);
+  ESP_LOGI(TAG, "Remote move waiting for Hall");
+  return true;
+}
+
+static void ai_clear(void) {
+  s_ai_defer = false;
+  s_ai_capture = false;
+  s_ai_castle = false;
+  s_ai_ep = false;
+  s_ai_painted = false;
+  s_ai_hide_from = false;
+  s_ai_hide_rook = false;
+  s_ai_saw_cap_lift = false;
+  s_ai_promo = 0;
+  s_ai_from = 255;
+  s_ai_to = 255;
+  s_ai_rook_from = 255;
+  s_ai_rook_to = 255;
+  s_ai_ep_sq = 255;
+  memset(&s_ai_move, 0, sizeof(s_ai_move));
+}
+
+static piece_t ai_landing_piece(void) {
+  piece_t mover = s_ai_move.piece;
+  bool white = (mover == PIECE_WHITE_PAWN);
+  bool promo_rank = (mover == PIECE_WHITE_PAWN && s_ai_move.to_row == 7) ||
+                    (mover == PIECE_BLACK_PAWN && s_ai_move.to_row == 0);
+  if (!promo_rank || s_ai_promo == 0) {
+    return mover;
+  }
+  switch (s_ai_promo) {
+  case 'r':
+  case 'R':
+    return white ? PIECE_WHITE_ROOK : PIECE_BLACK_ROOK;
+  case 'b':
+  case 'B':
+    return white ? PIECE_WHITE_BISHOP : PIECE_BLACK_BISHOP;
+  case 'n':
+  case 'N':
+    return white ? PIECE_WHITE_KNIGHT : PIECE_BLACK_KNIGHT;
+  default:
+    return white ? PIECE_WHITE_QUEEN : PIECE_BLACK_QUEEN;
+  }
+}
+
+static bool ai_rest_matches(const uint8_t occ[64]) {
+  uint8_t sq;
+  for (sq = 0; sq < 64; sq++) {
+    if (sq == s_ai_from || sq == s_ai_to) {
+      continue;
+    }
+    if (s_ai_castle && (sq == s_ai_rook_from || sq == s_ai_rook_to)) {
+      continue;
+    }
+    if (s_ai_ep && sq == s_ai_ep_sq) {
+      continue;
+    }
+    if (!occ_ok(s_last_valid[sq / 8][sq % 8], occ[sq])) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** Piece left `from` and sits on `to` (rook too, or the captured piece is gone). */
+static bool ai_done(const uint8_t occ[64]) {
+  if (s_ai_from >= 64 || s_ai_to >= 64) {
+    return false;
+  }
+  if (occ[s_ai_from] != 0 || occ[s_ai_to] == 0 || !ai_rest_matches(occ)) {
+    return false;
+  }
+  if (s_ai_castle) {
+    if (s_ai_rook_from >= 64 || s_ai_rook_to >= 64) {
+      return false;
+    }
+    return occ[s_ai_rook_from] == 0 && occ[s_ai_rook_to] != 0;
+  }
+  if (s_ai_ep) {
+    return s_ai_ep_sq < 64 && occ[s_ai_ep_sq] == 0;
+  }
+  if (s_ai_capture) {
+    if (s_ai_saw_cap_lift) {
+      return true;
+    }
+    return hall_i2c_squares_identity_settled(s_ai_to) &&
+           landing_accepts(ai_landing_piece(), s_ai_to);
+  }
+  return true;
+}
+
+static void ai_show(const uint8_t *occ) {
+  bool hide_from = occ != NULL && s_ai_from < 64 && occ[s_ai_from] == 0;
+  bool hide_rook = occ != NULL && s_ai_castle && s_ai_rook_from < 64 &&
+                   occ[s_ai_rook_from] == 0;
+  game_led_guide_sq_t g[5];
+  uint8_t n = 0;
+  if (s_ai_painted && hide_from == s_ai_hide_from && hide_rook == s_ai_hide_rook) {
+    return;
+  }
+  s_ai_painted = true;
+  s_ai_hide_from = hide_from;
+  s_ai_hide_rook = hide_rook;
+  if (!hide_from && s_ai_from < 64) {
+    g[n++] = (game_led_guide_sq_t){s_ai_from, GAME_LED_GUIDE_SOURCE, 255, 255, 0,
+                                   0, 0};
+  }
+  if (s_ai_to < 64) {
+    if (s_ai_capture) {
+      g[n++] = (game_led_guide_sq_t){s_ai_to, GAME_LED_GUIDE_TARGET, 255, 165, 0,
+                                     0, 0};
+    } else {
+      g[n++] = (game_led_guide_sq_t){s_ai_to, GAME_LED_GUIDE_TARGET, 0, 255, 0, 0,
+                                     0};
+    }
+  }
+  if (s_ai_castle && !hide_rook && s_ai_rook_from < 64) {
+    g[n++] = (game_led_guide_sq_t){s_ai_rook_from, GAME_LED_GUIDE_SOURCE, 80, 80,
+                                   255, 0, 0};
+  }
+  if (s_ai_castle && s_ai_rook_to < 64) {
+    g[n++] = (game_led_guide_sq_t){s_ai_rook_to, GAME_LED_GUIDE_TARGET, 0, 255,
+                                   255, 0, 0};
+  }
+  if (s_ai_ep && s_ai_ep_sq < 64 && n < 5 && s_ai_ep_sq != s_ai_to) {
+    g[n++] = (game_led_guide_sq_t){s_ai_ep_sq, GAME_LED_GUIDE_ERROR, 255, 165, 0,
+                                   0, 0};
+  }
+  if (n == 0) {
+    return;
+  }
+  game_led_frame_begin(0, false);
+  game_led_guide_squares("remote", "guide.pending_ai", g, n);
+  game_led_frame_end();
+}
+
+static void ai_commit(void) {
+  chess_move_t move = s_ai_move;
+  char promo = s_ai_promo;
+  bool castle = s_ai_castle;
+  promotion_choice_t choice = PROMOTION_QUEEN;
+  ai_clear();
+  if (current_game_state == GAME_STATE_FINISHED ||
+      (*game_state_promotion_state()).pending) {
+    return;
+  }
+  if (promo == 'r' || promo == 'R') {
+    choice = PROMOTION_ROOK;
+  } else if (promo == 'b' || promo == 'B') {
+    choice = PROMOTION_BISHOP;
+  } else if (promo == 'n' || promo == 'N') {
+    choice = PROMOTION_KNIGHT;
+  }
+  (*game_state_s_uart_move_immediate_promotion()) = (promo != 0);
+  (*game_state_s_uart_move_immediate_promotion_piece()) = choice;
+  ESP_LOGI(TAG, "Deferred AI move is on the Hall board");
+  if (!game_execute_move(&move)) {
+    ESP_LOGW(TAG, "Deferred AI move rejected at commit");
+    return;
+  }
+  /* Hall already shows the move, so squares_task will not emit another
+   * "move". Publish the same fact a finished physical move publishes. */
+  ha_game_report(HA_GAME_MOVE, HA_REASON_NONE);
+  if (current_game_state == GAME_STATE_FINISHED) {
+    if (!castle) {
+      uint8_t king_pos = 28;
+      player_t winner =
+          (current_player == PLAYER_WHITE) ? PLAYER_BLACK : PLAYER_WHITE;
+      int i;
+      for (i = 0; i < 64; i++) {
+        piece_t piece = game_get_piece(i / 8, i % 8);
+        if ((winner == PLAYER_WHITE && piece == PIECE_WHITE_KING) ||
+            (winner == PLAYER_BLACK && piece == PIECE_BLACK_KING)) {
+          king_pos = (uint8_t)i;
+          break;
+        }
+      }
+      game_led_flush();
+      game_event_post_game_end(king_pos, 0);
+    }
+    return;
+  }
+  game_hall_position_arm_idle_handover();
+  game_policy_refresh_idle_board_leds();
+}
+
+static bool ai_service(void) {
+  uint8_t occ[64];
+  if (!s_ai_defer) {
+    return false;
+  }
+  if (!hall_i2c_squares_readings_usable()) {
+    ai_show(NULL);
+    return true;
+  }
+  squares_get_state(occ);
+  if (s_ai_capture && s_ai_to < 64 && occ[s_ai_to] == 0) {
+    s_ai_saw_cap_lift = true;
+  }
+  if (ai_done(occ)) {
+    ai_commit();
+    return true;
+  }
+  ai_show(occ);
+  return true;
+}
+
+void game_hall_clear_deferred_ai(void) { ai_clear(); }
+
+bool game_hall_deferred_ai_notation(char from[4], char to[4]) {
+  if (!s_ai_defer || from == NULL || to == NULL || s_ai_from >= 64 ||
+      s_ai_to >= 64) {
+    return false;
+  }
+  from[0] = (char)('a' + (s_ai_from % 8));
+  from[1] = (char)('1' + (s_ai_from / 8));
+  from[2] = '\0';
+  to[0] = (char)('a' + (s_ai_to % 8));
+  to[1] = (char)('1' + (s_ai_to / 8));
+  to[2] = '\0';
+  return true;
+}
+
+bool game_hall_defer_ai_move(const chess_move_t *move, char promotion) {
+  uint8_t occ[64];
+  if (move == NULL) {
+    return false;
+  }
+  ai_clear();
+  s_ai_defer = true;
+  s_ai_move = *move;
+  s_ai_promo = promotion;
+  s_ai_from = remote_sq(move->from_row, move->from_col);
+  s_ai_to = remote_sq(move->to_row, move->to_col);
+  s_ai_capture = move->captured_piece != PIECE_EMPTY;
+  s_ai_ep = game_is_en_passant_possible(move);
+  if (s_ai_ep) {
+    s_ai_capture = true;
+    s_ai_ep_sq = remote_sq(en_passant_victim_row, en_passant_victim_col);
+  }
+  s_ai_castle = move_is_castle(move);
+  if (s_ai_castle) {
+    bool kingside = move->to_col > move->from_col;
+    s_ai_rook_from = remote_sq(move->from_row, kingside ? 7 : 0);
+    s_ai_rook_to = remote_sq(move->from_row, kingside ? 5 : 3);
+  }
+  s_remote_wait = false;
+  s_remote_defer = false;
+  ESP_LOGI(TAG, "Deferred AI move %c%d -> %c%d capture=%d castle=%d ep=%d",
+           (char)('a' + move->from_col), move->from_row + 1,
+           (char)('a' + move->to_col), move->to_row + 1, (int)s_ai_capture,
+           (int)s_ai_castle, (int)s_ai_ep);
+  if (hall_i2c_squares_readings_usable()) {
+    squares_get_state(occ);
+    if (ai_done(occ)) {
+      ai_commit();
+      return true;
+    }
+    ai_show(occ);
+  } else {
+    ai_show(NULL);
+  }
+  game_bump_revision_and_notify();
+  return true;
+}
+
 void game_hall_snapshot_last_valid(void) {
   const position_t *pos = game_logic_position();
+  /* new_game, undo, and a finished remote move all publish a real position. */
+  s_remote_defer = false;
+  s_remote_wait = false;
+  s_remote_painted = false;
+  ai_clear();
+  game_castling_note_king_placed(false);
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {
       s_last_valid[row][col] =
@@ -1800,6 +2420,9 @@ void game_hall_position_on_matrix_event(const game_cmd_t *cmd) {
   if (cmd == NULL) {
     return;
   }
+  if (s_remote_wait) {
+    s_remote_painted = false;
+  }
   if (cmd->kind == GCMD_BOARD_LIFT) {
     notation = game_cmd_from(cmd);
   } else if (cmd->kind == GCMD_BOARD_DROP) {
@@ -1851,6 +2474,9 @@ static void game_hall_consume_idle_repaint_pending(bool repainted_this_tick) {
 }
 
 bool game_hall_position_blocks_idle_leds(void) {
+  if (s_remote_wait || s_remote_defer || s_ai_defer) {
+    return true;
+  }
   if (s_idle_handover) {
     s_idle_handover = false;
     return false;
@@ -1904,6 +2530,17 @@ static void hall_position_service_body(void) {
   bool digest_changed;
 
   if (s_in_service) {
+    return;
+  }
+  if (ai_service()) {
+    return;
+  }
+  /* Logical move is in flight, or the pieces have not caught up.
+   * The pre-move occupancy must not become a takeback or a restore. */
+  if (s_remote_defer && !s_remote_wait) {
+    return;
+  }
+  if (remote_service()) {
     return;
   }
   /* First lift or place after the result: drop the wave and open a new game
@@ -2001,8 +2638,12 @@ static void hall_position_service_body(void) {
           game_hall_restore_guide_release();
         }
         clear_partial_and_lift_state();
-        game_hall_position_arm_idle_handover();
-        game_policy_refresh_idle_board_leds();
+        if (s_remote_wait) {
+          remote_show(occ);
+        } else {
+          game_hall_position_arm_idle_handover();
+          game_policy_refresh_idle_board_leds();
+        }
         repainted = true;
       }
       game_hall_consume_idle_repaint_pending(repainted);
@@ -2032,7 +2673,10 @@ static void hall_position_service_body(void) {
       }
       clear_partial_and_lift_state();
       bool repainted = false;
-      if (guide_was || prev_class != GAME_HALL_POS_EQUAL) {
+      if (s_remote_wait) {
+        remote_show(occ);
+        repainted = true;
+      } else if (guide_was || prev_class != GAME_HALL_POS_EQUAL) {
         game_hall_position_arm_idle_handover();
         game_policy_refresh_idle_board_leds();
         repainted = true;

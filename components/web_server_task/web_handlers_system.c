@@ -535,6 +535,55 @@ esp_err_t web_post_settings_led_guidance_handler(httpd_req_t *req) {
   return ESP_OK;
 }
 
+esp_err_t web_post_settings_board_new_game_handler(httpd_req_t *req) {
+  ESP_LOGI(TAG, "POST /api/settings/board_new_game");
+
+  if (web_is_locked()) {
+    httpd_resp_set_status(req, "403 Forbidden");
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_send(req, "{\"ok\":false,\"error\":\"locked\"}", -1);
+    return ESP_OK;
+  }
+
+  char content[160];
+  int received = httpd_req_recv(req, content, sizeof(content) - 1);
+  if (received <= 0) {
+    httpd_resp_set_status(req, "400 Bad Request");
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_send(req, "{\"ok\":false,\"error\":\"no data\"}", -1);
+    return ESP_OK;
+  }
+  content[received] = '\0';
+
+  cJSON *root = cJSON_Parse(content);
+  if (root == NULL) {
+    httpd_resp_set_status(req, "400 Bad Request");
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_send(req, "{\"ok\":false,\"error\":\"json\"}", -1);
+    return ESP_OK;
+  }
+  cJSON *mode_j = cJSON_GetObjectItemCaseSensitive(root, "mode");
+  cJSON *tc_j = cJSON_GetObjectItemCaseSensitive(root, "time_control_type");
+  int mode = cJSON_IsNumber(mode_j) ? (int)cJSON_GetNumberValue(mode_j) : -1;
+  int tc = cJSON_IsNumber(tc_j) ? (int)cJSON_GetNumberValue(tc_j) : -1;
+  cJSON_Delete(root);
+
+  if (game_board_ng_save(mode, tc) != ESP_OK) {
+    httpd_resp_set_status(req, "400 Bad Request");
+    httpd_resp_set_type(req, "application/json");
+    httpd_resp_send(req, "{\"ok\":false,\"error\":\"invalid\"}", -1);
+    return ESP_OK;
+  }
+  game_bump_revision_and_notify();
+
+  char resp[80];
+  snprintf(resp, sizeof(resp),
+           "{\"ok\":true,\"mode\":%d,\"time_control_type\":%d}", mode, tc);
+  httpd_resp_set_type(req, "application/json");
+  httpd_resp_send(req, resp, strlen(resp));
+  return ESP_OK;
+}
+
 /**
  * @brief Handler for GET /api/settings/start_pos_check
  *
@@ -1264,6 +1313,27 @@ esp_err_t web_server_ble_system_command_dispatch(const char *cmd, char *buf) {
     config_save_to_nvs(&syscfg);
     game_set_led_guidance_level((uint8_t)level);
     ESP_LOGI(TAG, "[BLE] settings_led_guidance level=%d", level);
+    return ESP_OK;
+  }
+
+  if (strcmp(cmd, "board_new_game_config") == 0) {
+    if (web_is_locked()) {
+      return ESP_ERR_INVALID_STATE;
+    }
+    cJSON *root = cJSON_Parse(buf);
+    if (root == NULL) {
+      return ESP_FAIL;
+    }
+    cJSON *mode_j = cJSON_GetObjectItemCaseSensitive(root, "mode");
+    cJSON *tc_j = cJSON_GetObjectItemCaseSensitive(root, "time_control_type");
+    int mode = cJSON_IsNumber(mode_j) ? (int)cJSON_GetNumberValue(mode_j) : -1;
+    int tc = cJSON_IsNumber(tc_j) ? (int)cJSON_GetNumberValue(tc_j) : -1;
+    cJSON_Delete(root);
+    if (game_board_ng_save(mode, tc) != ESP_OK) {
+      return ESP_ERR_INVALID_ARG;
+    }
+    game_bump_revision_and_notify();
+    ESP_LOGI(TAG, "[BLE] board_new_game_config mode=%d tc=%d", mode, tc);
     return ESP_OK;
   }
 

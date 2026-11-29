@@ -19,6 +19,7 @@
 
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "nvs.h"
 
 static const char *TAG = "GAME_TIMER";
 static bool s_paused_by_error_recovery;
@@ -322,4 +323,148 @@ bool game_is_timer_active(void) { return timer_is_active(); }
 
 time_control_type_t game_get_current_time_control_type(void) {
   return timer_get_current_type();
+}
+
+/* ESP-IDF NVS key max is 15 characters. "board_ng_tc_type" is 16. */
+#define BOARD_NG_NVS_NS "game_board"
+#define BOARD_NG_NVS_KEY_MODE "board_ng_mode"
+#define BOARD_NG_NVS_KEY_TC "board_ng_tc_typ"
+
+_Static_assert(sizeof(BOARD_NG_NVS_KEY_MODE) <= NVS_KEY_NAME_MAX_SIZE,
+               "board_ng_mode NVS key");
+_Static_assert(sizeof(BOARD_NG_NVS_KEY_TC) <= NVS_KEY_NAME_MAX_SIZE,
+               "board_ng_tc NVS key");
+
+static uint8_t s_board_ng_mode;
+static uint8_t s_board_ng_tc;
+static bool s_board_ng_loaded;
+static bool s_last_app_tc_valid;
+static uint8_t s_last_app_tc;
+static uint32_t s_last_app_custom_min;
+static uint32_t s_last_app_custom_inc;
+
+static void board_ng_load(void) {
+  nvs_handle_t handle;
+  uint8_t mode = 0;
+  uint8_t tc = 0;
+
+  if (s_board_ng_loaded) {
+    return;
+  }
+  s_board_ng_loaded = true;
+  s_board_ng_mode = 0;
+  s_board_ng_tc = 0;
+  if (nvs_open(BOARD_NG_NVS_NS, NVS_READONLY, &handle) != ESP_OK) {
+    return;
+  }
+  if (nvs_get_u8(handle, BOARD_NG_NVS_KEY_MODE, &mode) == ESP_OK && mode <= 2) {
+    s_board_ng_mode = mode;
+  }
+  if (nvs_get_u8(handle, BOARD_NG_NVS_KEY_TC, &tc) == ESP_OK &&
+      tc < TIME_CONTROL_CUSTOM) {
+    s_board_ng_tc = tc;
+  }
+  nvs_close(handle);
+}
+
+uint8_t game_board_ng_mode(void) {
+  board_ng_load();
+  return s_board_ng_mode;
+}
+
+uint8_t game_board_ng_tc(void) {
+  board_ng_load();
+  return s_board_ng_tc;
+}
+
+esp_err_t game_board_ng_save(int mode, int tc_type) {
+  nvs_handle_t handle;
+  esp_err_t err;
+
+  if (mode < 0 || mode > 2 || tc_type < 0 || tc_type >= TIME_CONTROL_CUSTOM) {
+    return ESP_ERR_INVALID_ARG;
+  }
+  board_ng_load();
+  err = nvs_open(BOARD_NG_NVS_NS, NVS_READWRITE, &handle);
+  if (err != ESP_OK) {
+    return err;
+  }
+  err = nvs_set_u8(handle, BOARD_NG_NVS_KEY_MODE, (uint8_t)mode);
+  if (err == ESP_OK) {
+    err = nvs_set_u8(handle, BOARD_NG_NVS_KEY_TC, (uint8_t)tc_type);
+  }
+  if (err == ESP_OK) {
+    err = nvs_commit(handle);
+  }
+  nvs_close(handle);
+  if (err != ESP_OK) {
+    return err;
+  }
+  s_board_ng_mode = (uint8_t)mode;
+  s_board_ng_tc = (uint8_t)tc_type;
+  return ESP_OK;
+}
+
+static esp_err_t board_ng_apply_type(uint8_t tc, bool use_custom) {
+  time_control_config_t config;
+
+  if (use_custom && tc == TIME_CONTROL_CUSTOM) {
+    return game_set_custom_time_control(s_last_app_custom_min,
+                                        s_last_app_custom_inc);
+  }
+  if (tc >= TIME_CONTROL_CUSTOM) {
+    tc = TIME_CONTROL_NONE;
+  }
+  if (timer_get_config_by_type((time_control_type_t)tc, &config) != ESP_OK) {
+    return ESP_ERR_INVALID_ARG;
+  }
+  return game_set_time_control(&config);
+}
+
+void game_apply_board_gesture_new_game_time(void) {
+  uint8_t tc = TIME_CONTROL_NONE;
+  bool custom = false;
+  esp_err_t err;
+
+  board_ng_load();
+  if (s_board_ng_mode == 1 && s_last_app_tc_valid) {
+    tc = s_last_app_tc;
+    custom = (tc == TIME_CONTROL_CUSTOM);
+  } else if (s_board_ng_mode == 2) {
+    tc = s_board_ng_tc;
+  }
+  err = board_ng_apply_type(tc, custom);
+  if (err != ESP_OK) {
+    ESP_LOGW(TAG, "board gesture time control failed: %s", esp_err_to_name(err));
+    return;
+  }
+  ESP_LOGI(TAG, "board gesture new game mode=%u tc=%u",
+           (unsigned)s_board_ng_mode, (unsigned)tc);
+}
+
+void game_prepare_app_new_game_time(bool from_app, bool has_tc, uint8_t tc) {
+  chess_timer_t st;
+
+  if (has_tc) {
+    (void)board_ng_apply_type(tc, false);
+  }
+  if (!from_app) {
+    return;
+  }
+  if (timer_get_state(&st) != ESP_OK) {
+    return;
+  }
+  if ((unsigned)st.config.type >= TIME_CONTROL_MAX) {
+    return;
+  }
+  s_last_app_tc = (uint8_t)st.config.type;
+  s_last_app_tc_valid = true;
+  if (st.config.type == TIME_CONTROL_CUSTOM) {
+    s_last_app_custom_min = st.config.initial_time_ms / 60000U;
+    if (s_last_app_custom_min == 0) {
+      s_last_app_custom_min = 1;
+    }
+    s_last_app_custom_inc = st.config.increment_ms / 1000U;
+  }
+  ESP_LOGI(TAG, "app new game tempo remembered: %u", (unsigned)s_last_app_tc);
 }

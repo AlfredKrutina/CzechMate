@@ -284,8 +284,8 @@ esp_err_t web_post_game_move_handler(httpd_req_t *req);
 
 /** Queue one move. @p err receives the game-task message on rejection. */
 esp_err_t web_game_enqueue_move(const char *from, const char *to,
-                                const char *promotion, char *err, size_t err_cap,
-                                bool *accepted_async);
+                                const char *promotion, bool deferred, char *err,
+                                size_t err_cap, bool *accepted_async);
 /** BLE game cmds; returns ESP_ERR_NOT_FOUND if cmd is not a game command. */
 esp_err_t web_server_ble_game_command_dispatch(const char *cmd, char *buf);
 esp_err_t web_server_ble_system_command_dispatch(const char *cmd, char *buf);
@@ -413,6 +413,12 @@ esp_err_t web_post_settings_guided_hints_handler(httpd_req_t *req);
  * and must not put an 8 KiB JSON buffer on the stack.
  */
 esp_err_t web_post_settings_led_guidance_handler(httpd_req_t *req);
+/**
+ * @brief httpd handler for POST /api/settings/board_new_game.
+ * @param[in] req Active request. The handler writes the response.
+ * @return ESP_OK after the response is queued.
+ */
+esp_err_t web_post_settings_board_new_game_handler(httpd_req_t *req);
 /**
  * @brief httpd handler for POST /api/settings/start/pos/check.
  * @param[in] req Active request. The handler writes the response.

@@ -1573,6 +1573,8 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       puzzle: snap.status.puzzle,
       guidedCaptureHintsEnabled: snap.status.guidedCaptureHintsEnabled,
       ledGuidanceLevel: snap.status.ledGuidanceLevel,
+      boardNewGameMode: snap.status.boardNewGameMode,
+      boardNewGameTc: snap.status.boardNewGameTc,
       matrixGuardActive: snap.status.matrixGuardActive,
       matrixGuardConflicts: snap.status.matrixGuardConflicts,
       matrixGuardLiftedLow: snap.status.matrixGuardLiftedLow,
@@ -1823,8 +1825,12 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   /// Takes [from], [to], [promotion]. Returns `Future<void>`. Asynchronous. The
   /// future completes when the work finishes, and uncaught errors propagate to the
   /// caller. Throws when the operation cannot finish.
-  Future<void> postRemoteMove(String from, String to,
-      {String? promotion}) async {
+  Future<void> postRemoteMove(
+    String from,
+    String to, {
+    String? promotion,
+    bool deferred = false,
+  }) async {
     final f = from.trim().toLowerCase();
     final t = to.trim().toLowerCase();
     if (f.isEmpty || t.isEmpty || f == t) {
@@ -1843,14 +1849,24 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
           '[staging] mock postRemoteMove $from→$to promotion=$promotion',
         );
       }
-      await port.postMove(from: f, to: t, promotion: promotion);
+      await port.postMove(
+        from: f,
+        to: t,
+        promotion: promotion,
+        deferred: deferred,
+      );
       return;
     }
     final port = await _awaitCommandPort();
     if (port == null) {
       throw StateError(_strings.errConnectBeforeMoves);
     }
-    await port.postMove(from: f, to: t, promotion: promotion);
+    await port.postMove(
+      from: f,
+      to: t,
+      promotion: promotion,
+      deferred: deferred,
+    );
     await _refreshAfterWifiCommand();
   }
 
@@ -2815,6 +2831,47 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     return _sendBoardCommand(
       const <String, dynamic>{'cmd': 'demo_start'},
       _boardHttp.postDemoStart,
+    );
+  }
+
+  /// What the physical board button starts: mode 0/1/2 and a tempo type.
+  ///
+  /// Wi-Fi posts `/api/settings/board_new_game` even when the command socket
+  /// is up. BLE writes `board_new_game_config`. On success the live snapshot
+  /// echoes both fields.
+  Future<void> setBoardNewGameConfig({
+    required int mode,
+    required int timeControlType,
+  }) async {
+    if (state.transport == BoardTransport.ble) {
+      await _ble.postJson(
+        BoardCommandPayload.bleBoardNewGameConfig(
+          mode: mode,
+          timeControlType: timeControlType,
+        ),
+      );
+    } else if (state.transport != BoardTransport.mock) {
+      final base = _boardHttpBase();
+      if (base == null) throw StateError(_strings.errNoActiveSession);
+      await _boardHttp.postBoardNewGameConfig(
+        base,
+        mode: mode,
+        timeControlType: timeControlType,
+      );
+    }
+    final snap = state.snapshot;
+    if (snap == null) return;
+    if (snap.status.boardNewGameMode == mode &&
+        snap.status.boardNewGameTc == timeControlType) {
+      return;
+    }
+    state = state.copyWith(
+      snapshot: snap.replacingStatus(
+        snap.status.withBoardNewGameConfig(
+          mode: mode,
+          timeControlType: timeControlType,
+        ),
+      ),
     );
   }
 

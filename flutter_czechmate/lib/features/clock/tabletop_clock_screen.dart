@@ -11,6 +11,9 @@ import '../../core/localization/context_l10n.dart';
 import '../../core/models/board_timer_state.dart';
 import '../../core/models/game_status_models.dart';
 import '../../core/theme/app_theme.dart';
+import '../analysis/move_eval_notifier.dart';
+import '../analysis/move_eval_slot.dart';
+import '../analysis/move_quality.dart';
 import '../connection/board_session_notifier.dart';
 import '../connection/board_session_state.dart';
 import '../game/widgets/launcher_copy.dart';
@@ -295,6 +298,7 @@ class TabletopClockScreen extends StatelessWidget {
     this.initiallyRunning = true,
     this.onBack,
     this.wakelock = const WakelockPlusGate(),
+    this.evalLabelOverride,
   });
 
   /// The offline.
@@ -338,6 +342,9 @@ class TabletopClockScreen extends StatelessWidget {
   /// Final field. The value is fixed after initialization. Type `TabletopWakelock`.
   final TabletopWakelock wakelock;
 
+  /// Replaces the live evaluation line. Tests use this to pin the slot text.
+  final String? evalLabelOverride;
+
   bool get _followSession => !offline && status == null && timer == null;
 
   /// Builds the subtree for the current configuration.
@@ -353,6 +360,7 @@ class TabletopClockScreen extends StatelessWidget {
         initiallyRunning: initiallyRunning,
         onBack: onBack,
         wakelock: wakelock,
+        evalLabelOverride: evalLabelOverride,
       );
     }
     final feed = (status != null || timer != null)
@@ -370,6 +378,7 @@ class TabletopClockScreen extends StatelessWidget {
       initiallyRunning: initiallyRunning,
       onBack: onBack,
       wakelock: wakelock,
+      evalLabel: evalLabelOverride ?? '—',
     );
   }
 }
@@ -382,6 +391,7 @@ class _BoardLinkedTabletop extends ConsumerWidget {
     required this.initiallyRunning,
     required this.onBack,
     required this.wakelock,
+    this.evalLabelOverride,
   });
 
   final Duration initialWhite;
@@ -390,10 +400,16 @@ class _BoardLinkedTabletop extends ConsumerWidget {
   final bool initiallyRunning;
   final VoidCallback? onBack;
   final TabletopWakelock wakelock;
+  final String? evalLabelOverride;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final feed = tabletopFeedFromSession(ref.watch(boardSessionNotifierProvider));
+    final eval = ref.watch(moveEvalNotifierProvider);
+    final liveLabel = moveEvalSlotLabel(eval, context.l10n);
+    final liveColor = eval.lastQuality == null
+        ? null
+        : MoveQualityScale.color(eval.lastQuality!);
     return _TabletopClock(
       feed: feed,
       initialWhite: initialWhite,
@@ -402,6 +418,8 @@ class _BoardLinkedTabletop extends ConsumerWidget {
       initiallyRunning: initiallyRunning,
       onBack: onBack,
       wakelock: wakelock,
+      evalLabel: evalLabelOverride ?? liveLabel,
+      evalColor: liveColor,
       onApplyTime: (type, {int? minutes, int? increment}) {
         return ref
             .read(boardSessionNotifierProvider.notifier)
@@ -429,6 +447,8 @@ class _TabletopClock extends StatefulWidget {
     required this.initiallyRunning,
     required this.onBack,
     required this.wakelock,
+    required this.evalLabel,
+    this.evalColor,
     this.onPauseChanged,
     this.onApplyTime,
   });
@@ -440,6 +460,8 @@ class _TabletopClock extends StatefulWidget {
   final bool initiallyRunning;
   final VoidCallback? onBack;
   final TabletopWakelock wakelock;
+  final String evalLabel;
+  final Color? evalColor;
   final Future<void> Function(bool paused)? onPauseChanged;
 
   /// Sends a time control to the board. Null on a standalone clock.
@@ -1167,6 +1189,18 @@ class _TabletopClockState extends State<_TabletopClock>
             fontWeight: FontWeight.w600,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
+        ),
+      ),
+      SizedBox(
+        key: const Key('tabletop-eval-slot'),
+        width: landscape ? 96 : 112,
+        height: 28,
+        child: StableEvalReadout(
+          label: widget.evalLabel,
+          color: widget.evalColor,
+          centered: true,
+          scaleDown: true,
+          height: 28,
         ),
       ),
       IconButton(

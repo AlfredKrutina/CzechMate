@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_providers.dart';
 import '../../core/layout/form_factor.dart';
+import '../../core/localization/context_l10n.dart';
 import '../../core/models/game_status_models.dart';
 import '../../core/utils/fen_board_parser.dart';
 import '../../core/widgets/glass_snackbar.dart';
@@ -28,12 +29,19 @@ class EndgameTrainerScreen extends ConsumerStatefulWidget {
   /// Can be a compile-time constant when every argument is constant. Arguments
   /// declared with `this.` are stored on the new instance. Takes [key],
   /// [positionId].
-  const EndgameTrainerScreen({super.key, required this.positionId});
+  const EndgameTrainerScreen({
+    super.key,
+    required this.positionId,
+    this.initialPhase,
+  });
 
   /// The position ID.
   ///
   /// Final field. The value is fixed after initialization. Type `String`.
   final String positionId;
+
+  /// Skips the walk-up when a test opens the screen already finished.
+  final EndgamePhase? initialPhase;
 
   /// Creates the mutable state paired with this widget.
   ///
@@ -63,6 +71,9 @@ class _EndgameTrainerScreenState extends ConsumerState<EndgameTrainerScreen> {
     if (position == null) return;
     final session = EndgameTrainerSession(position);
     session.begin();
+    if (widget.initialPhase != null) {
+      session.phase = widget.initialPhase!;
+    }
     _session = session;
     _localFen = position.startFen;
     unawaited(_send(session.commands.last));
@@ -407,11 +418,29 @@ class _EndgameTrainerScreenState extends ConsumerState<EndgameTrainerScreen> {
                   child: Text(_cs ? 'LED nápověda' : 'LED hint'),
                 ),
               ],
-              if (session.phase == EndgamePhase.finished)
+              if (session.phase == EndgamePhase.finished) ...[
                 Text(
                   _cs ? 'Cíl splněn.' : 'Goal reached.',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 44,
+                  child: FilledButton(
+                    key: const Key('endgame-next'),
+                    onPressed: () {
+                      final next = EndgameCatalog.nextId(widget.positionId);
+                      if (next == null) return;
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute<void>(
+                          builder: (_) => EndgameTrainerScreen(positionId: next),
+                        ),
+                      );
+                    },
+                    child: Text(context.l10n.endgameNext),
+                  ),
+                ),
+              ],
             ],
           ),
         ),

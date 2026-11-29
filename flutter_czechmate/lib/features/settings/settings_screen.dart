@@ -24,6 +24,7 @@ import 'coach_ai_settings_screen.dart';
 import 'firmware_settings_screen.dart';
 import 'firmware_update_availability.dart';
 import 'home_assistant_mqtt_screen.dart';
+import 'board_new_game_button_section.dart';
 import 'settings_about_page.dart';
 import 'settings_board_appearance_page.dart';
 import 'settings_board_light_page.dart';
@@ -91,6 +92,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final p = ref.read(prefsRepositoryProvider);
     await p.setHapticsEnabled(v);
     await p.setSoundEffectsEnabled(v);
+    ref.invalidate(prefsRepositoryProvider);
+  }
+
+  Future<void> _setMoveHaptics(bool v) async {
+    await ref.read(prefsRepositoryProvider).setMoveConfirmHapticsEnabled(v);
     ref.invalidate(prefsRepositoryProvider);
   }
 
@@ -277,6 +283,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
               ],
             ),
+            const BoardNewGameButtonSection(),
             QuietGroup(
               title: l10n.settingsBoardGroupHome,
               children: [
@@ -409,6 +416,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   trailing: Switch(
                     value: prefs.hapticsEnabled || prefs.soundEffectsEnabled,
                     onChanged: _setFeedback,
+                  ),
+                ),
+                QuietRow(
+                  icon: Icons.touch_app_outlined,
+                  title: l10n.settingsMoveHapticsTitle,
+                  trailing: Switch(
+                    value: prefs.moveConfirmHapticsEnabled,
+                    onChanged: _setMoveHaptics,
                   ),
                 ),
                 QuietRow(

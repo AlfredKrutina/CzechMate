@@ -4847,6 +4847,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endReasonInsufficient => 'Insufficient material';
 
   @override
+  String get moveQualityBest => 'Excellent';
+
+  @override
+  String get moveQualityGood => 'Good';
+
+  @override
+  String get moveQualityInaccuracy => 'Inaccuracy';
+
+  @override
+  String get moveQualityMistake => 'Mistake';
+
+  @override
+  String get moveQualityBlunder => 'Blunder';
+
+  @override
+  String get settingsMoveHapticsTitle => 'Haptics on each move';
+
+  @override
+  String get gameRematch => 'Rematch';
+
+  @override
+  String get gameRematchSameTime => 'New game, same time';
+
+  @override
+  String get reportTrainOpening => 'Train this opening';
+
+  @override
+  String get reportAccuracyTitle => 'Accuracy';
+
+  @override
+  String reportAccuracySummary(
+      int percent, int best, int inaccuracies, int mistakes, int blunders) {
+    return '$percent% · ★ $best · ?! $inaccuracies · ? $mistakes · ?? $blunders';
+  }
+
+  @override
+  String get endgameNext => 'Next endgame →';
+
+  @override
+  String get openingPlayOnScreen => 'Play the move on the board';
+
+  @override
+  String get settingsBoardNewGameTitle => 'New game from the board button';
+
+  @override
+  String get settingsBoardNewGameNoTime => 'No clock (default)';
+
+  @override
+  String get settingsBoardNewGameLast => 'Last started game';
+
+  @override
+  String get settingsBoardNewGamePreset => 'Specific time control';
+
+  @override
+  String get settingsBoardNewGameTempo => 'Time control';
+
+  @override
+  String get settingsBoardNewGameHint =>
+      'The button on the wooden board starts a game with this setting.';
+
+  @override
+  String get settingsBoardNewGameNeedLink =>
+      'Connect the board before changing this.';
+
+  @override
+  String get settingsBoardNewGameFailed =>
+      'The board did not save the new-game setting.';
+
+  @override
   String get navLearn => 'Learn';
 
   @override
