@@ -15,5 +15,6 @@ var searchData=
   ['demo_5fshow_5ftick_12',['demo_show_tick',['../game__gesture_8c.html#a78bf1c4cb533e880dc42be3ce1d29219',1,'game_gesture.c']]],
   ['demo_5fwave_13',['demo_wave',['../game__gesture_8c.html#ae3fe16b76991650d18e5aa225cd7891b',1,'game_gesture.c']]],
   ['disable_5fall_5fcolors_14',['disable_all_colors',['../game__colors_8h.html#ad8228dde623643def2b9c5f77bfe178f',1,'game_colors.h']]],
-  ['dist2_5fhalf_15',['dist2_half',['../led__gesture__anim_8c.html#ac0655b5c3e1984a0a77231abfead00e5',1,'led_gesture_anim.c']]]
+  ['dist2_5fcenter_5fhalf_15',['dist2_center_half',['../led__gesture__anim_8c.html#a5e74177c1d5ee933e870aeb87b80b763',1,'led_gesture_anim.c']]],
+  ['dist2_5fhalf_16',['dist2_half',['../led__gesture__anim_8c.html#ac0655b5c3e1984a0a77231abfead00e5',1,'led_gesture_anim.c']]]
 ];

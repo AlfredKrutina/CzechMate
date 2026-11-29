@@ -33,6 +33,7 @@ var hall__i2c__squares_8h =
     [ "hall_i2c_squares_read_segment_raw", "hall__i2c__squares_8h.html#ada6fba983e1a89e40c1379c76acbba31", null ],
     [ "hall_i2c_squares_readings_usable", "hall__i2c__squares_8h.html#a66b38c74236b2a1517f79d2c10fa7d65", null ],
     [ "hall_i2c_squares_request_rest_measure", "hall__i2c__squares_8h.html#ad3a267f12566cb5eeb262390f6241f50", null ],
+    [ "hall_i2c_squares_rest_measure_active", "hall__i2c__squares_8h.html#a12d9f9f97d864813d0ad7cd30dd780ff", null ],
     [ "hall_i2c_squares_segment_count", "hall__i2c__squares_8h.html#a2aba0e6d759e6996753ae69796a532d7", null ],
     [ "hall_i2c_squares_segments_ok", "hall__i2c__squares_8h.html#a0f0cc3b341110869cd187befac3b1b87", null ],
     [ "hall_i2c_squares_set_logical_empty", "hall__i2c__squares_8h.html#a44755b87a7c35b634f30630d7efe5b6c", null ],

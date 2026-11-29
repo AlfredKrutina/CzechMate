@@ -5184,7 +5184,7 @@ The number of turns since the start of the game</dd></dl>
 <p>Drain <span class="tt"><a class="el" href="freertos__chess_8c.html#a4ed770cbe46604586e494bae84b62304" title="Queue for game commands (new game, move, status).">game_command_queue</a></span> and run each command. </p>
 <dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__dispatch_8c_source.html#l00216">216</a> of file <a class="el" href="game__dispatch_8c_source.html">game_dispatch.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__dispatch_8c_source.html#l00217">217</a> of file <a class="el" href="game__dispatch_8c_source.html">game_dispatch.c</a>.</p>
 
 </div>
 </div>
@@ -8089,7 +8089,7 @@ The number of turns since the start of the game</dd></dl>
 <p>Process game commands from the queue. </p>
 <p>Reads commands from game_command_queue and executes them. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__dispatch_8c_source.html#l00172">172</a> of file <a class="el" href="game__dispatch_8c_source.html">game_dispatch.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__dispatch_8c_source.html#l00173">173</a> of file <a class="el" href="game__dispatch_8c_source.html">game_dispatch.c</a>.</p>
 
 </div>
 </div>

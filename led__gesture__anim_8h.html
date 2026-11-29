@@ -123,6 +123,7 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#a7ef738df14880121fc3359bba9da4961ab2fd7b17e0e7fa5da9c16dea8045481f">LED_GESTURE_SHUTDOWN_DONE</a>
 , <a class="el" href="#a7ef738df14880121fc3359bba9da4961adf1d9e29aa4c8745d204455e914b2d90">LED_GESTURE_SHUTDOWN_CANCELLED</a>
 , <a class="el" href="#a7ef738df14880121fc3359bba9da4961a26537c51c7e447ae4d8186086bf89604">LED_GESTURE_PULSE_DONE</a>
+, <a class="el" href="#a7ef738df14880121fc3359bba9da4961af04ecc3a621eeb504c4d4c5bbdcc122b">LED_GESTURE_HALL_REST_DONE</a>
 <br />
  }</td></tr>
 </table><table class="memberdecls">
@@ -152,6 +153,12 @@ Functions</h2></td></tr>
 <tr class="memdesc:ae6fd186e2d523e171aadef46e73d1772"><td class="mdescLeft">&#160;</td><td class="mdescRight">End the pairing pulse with a smooth outro, then the saved board.  <br /></td></tr>
 <tr class="memitem:ae54ea531b6775d63fe0c930291e651b2" id="r_ae54ea531b6775d63fe0c930291e651b2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae54ea531b6775d63fe0c930291e651b2">led_gesture_pair_active</a> (void)</td></tr>
 <tr class="memdesc:ae54ea531b6775d63fe0c930291e651b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while pairing pulse or pairing outro is active.  <br /></td></tr>
+<tr class="memitem:a8e0f174dff5de215a13ca8237643a5e7" id="r_a8e0f174dff5de215a13ca8237643a5e7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e0f174dff5de215a13ca8237643a5e7">led_gesture_start_hall_rest</a> (void)</td></tr>
+<tr class="memdesc:a8e0f174dff5de215a13ca8237643a5e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Radial cyan-to-emerald calibration ripple for empty-board Hall reset.  <br /></td></tr>
+<tr class="memitem:a89bcffee94eb5faad3732b16a422af5a" id="r_a89bcffee94eb5faad3732b16a422af5a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89bcffee94eb5faad3732b16a422af5a">led_gesture_hall_rest_active</a> (void)</td></tr>
+<tr class="memdesc:a89bcffee94eb5faad3732b16a422af5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while the Hall rest calibration ripple is active.  <br /></td></tr>
+<tr class="memitem:aa8a245f1b87135a58b2b9f9320bd4adf" id="r_aa8a245f1b87135a58b2b9f9320bd4adf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8a245f1b87135a58b2b9f9320bd4adf">led_gesture_snake_cancel</a> (void)</td></tr>
+<tr class="memdesc:aa8a245f1b87135a58b2b9f9320bd4adf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel an active snake sweep animation immediately so LED guidance can run.  <br /></td></tr>
 <tr class="memitem:ae2f077302251b589f4371a95899023cd" id="r_ae2f077302251b589f4371a95899023cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2f077302251b589f4371a95899023cd">led_gesture_note_release</a> (void)</td></tr>
 <tr class="memdesc:ae2f077302251b589f4371a95899023cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Button went up.  <br /></td></tr>
 </table>
@@ -181,6 +188,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a7ef738df14880121fc3359bba9da4961ab2fd7b17e0e7fa5da9c16dea8045481f" name="a7ef738df14880121fc3359bba9da4961ab2fd7b17e0e7fa5da9c16dea8045481f"></a>LED_GESTURE_SHUTDOWN_DONE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a7ef738df14880121fc3359bba9da4961adf1d9e29aa4c8745d204455e914b2d90" name="a7ef738df14880121fc3359bba9da4961adf1d9e29aa4c8745d204455e914b2d90"></a>LED_GESTURE_SHUTDOWN_CANCELLED&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a7ef738df14880121fc3359bba9da4961a26537c51c7e447ae4d8186086bf89604" name="a7ef738df14880121fc3359bba9da4961a26537c51c7e447ae4d8186086bf89604"></a>LED_GESTURE_PULSE_DONE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a7ef738df14880121fc3359bba9da4961af04ecc3a621eeb504c4d4c5bbdcc122b" name="a7ef738df14880121fc3359bba9da4961af04ecc3a621eeb504c4d4c5bbdcc122b"></a>LED_GESTURE_HALL_REST_DONE&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="led__gesture__anim_8h_source.html#l00019">19</a> of file <a class="el" href="led__gesture__anim_8h_source.html">led_gesture_anim.h</a>.</p>
@@ -206,7 +214,7 @@ Functions</h2></td></tr>
 <p>Whether a gesture animation is running. </p>
 <dl class="section return"><dt>Returns</dt><dd>true when the phase is not idle. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00725">725</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00726">726</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -228,7 +236,7 @@ Functions</h2></td></tr>
 <p>Advance one frame. </p>
 <p>Called from the LED task. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00871">871</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00984">984</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -250,7 +258,28 @@ Functions</h2></td></tr>
 <p>Active-low. </p>
 <p>True for the gesture GPIO or for GPIO15 when it is not an NRST pin. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00758">758</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00871">871</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+
+</div>
+</div>
+<a id="a89bcffee94eb5faad3732b16a422af5a" name="a89bcffee94eb5faad3732b16a422af5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89bcffee94eb5faad3732b16a422af5a">&#9670;&#160;</a></span>led_gesture_hall_rest_active()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool led_gesture_hall_rest_active </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True while the Hall rest calibration ripple is active. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00732">732</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -272,7 +301,7 @@ Functions</h2></td></tr>
 <p>Button went up. </p>
 <p>Cancels a forward snake or a shutdown by playing it backwards from the current frame. Neither powers off or starts a game. A release during the reverse does nothing. Wave and pulse ignore the latch. The flag is stored even if the LED phase has not started yet. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01039">1039</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01165">1165</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -293,7 +322,7 @@ Functions</h2></td></tr>
 
 <p>True while pairing pulse or pairing outro is active. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01012">1012</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01138">1138</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -315,7 +344,7 @@ Functions</h2></td></tr>
 <p>Held SW1. </p>
 <p>The LED task lights rank 1 and rank 8 until a gesture animation starts. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00756">756</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00869">869</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -336,7 +365,50 @@ Functions</h2></td></tr>
 
 <p>True while the new-game sweep is moving forward or back. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00727">727</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00728">728</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+
+</div>
+</div>
+<a id="aa8a245f1b87135a58b2b9f9320bd4adf" name="aa8a245f1b87135a58b2b9f9320bd4adf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8a245f1b87135a58b2b9f9320bd4adf">&#9670;&#160;</a></span>led_gesture_snake_cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void led_gesture_snake_cancel </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancel an active snake sweep animation immediately so LED guidance can run. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00740">740</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+
+</div>
+</div>
+<a id="a8e0f174dff5de215a13ca8237643a5e7" name="a8e0f174dff5de215a13ca8237643a5e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e0f174dff5de215a13ca8237643a5e7">&#9670;&#160;</a></span>led_gesture_start_hall_rest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool led_gesture_start_hall_rest </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Radial cyan-to-emerald calibration ripple for empty-board Hall reset. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the animation started. false if another gesture is running. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01117">1117</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -358,7 +430,7 @@ Functions</h2></td></tr>
 <p>Calm blue pulse for as long as the pairing window is open. </p>
 <p>Does not take the exclusive gesture phase, so a lamp toggle or another triple-click still runs. Stop restores the board picture from when the pulse last had the squares to itself. </p><dl class="section return"><dt>Returns</dt><dd>true once the pulse is requested. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01001">1001</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01127">1127</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -380,7 +452,7 @@ Functions</h2></td></tr>
 <p>Red power symbol, then the ring goes out and the bar sinks. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if shutdown started. false if another gesture is running. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00997">997</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01113">1113</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -402,7 +474,7 @@ Functions</h2></td></tr>
 <p>Smooth sweep from h1 that wipes the board to black. </p>
 <p>Reverse on early release. A second call while this sweep is running replays it once from h1. </p><dl class="section return"><dt>Returns</dt><dd>true if the snake started or restarted. false if another gesture is running. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00975">975</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01091">1091</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -441,7 +513,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the wave started. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00941">941</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01057">1057</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -463,7 +535,7 @@ Functions</h2></td></tr>
 <p>End the pairing pulse with a smooth outro, then the saved board. </p>
 <p>Success breathes a bright green-warm pulse. Failure breathes orange-red. Both use the pairing smoothstep and fade into the picture captured when the pulse started. A pulse that never captured the board just stops. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01020">1020</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01146">1146</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>
@@ -485,7 +557,7 @@ Functions</h2></td></tr>
 <p>Take the completion code and clear it. </p>
 <dl class="section return"><dt>Returns</dt><dd>The latched result, or LED_GESTURE_RESULT_NONE if nothing finished. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l00932">932</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__gesture__anim_8c_source.html#l01048">1048</a> of file <a class="el" href="led__gesture__anim_8c_source.html">led_gesture_anim.c</a>.</p>
 
 </div>
 </div>

@@ -135,19 +135,19 @@ var NAVTREEINDEX =
 "game__task_8h.html#a5c653c95107d02420f46ba00eda941ae",
 "game__timer_8c.html#a95937d38b6f9490371d95bd51ec8460c",
 "ha__light__task_8c.html#ad56c453c955333ca1f41d89353226217",
-"led__game__events_8c.html#ac8b931173141c35472da6b1fb6b21357",
-"led__state__manager_8h.html#a6a4d0daaae2ff091dbdca1b728b3bed5",
-"led__task_8c.html#ad7200d35f2087aa4d23aa18fb79e87a5",
-"md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md119",
-"position_8h.html#a6d5083b3e62bbd258a0b2a3eb77a9a6a",
-"streaming__output_8h.html#aad4c641177bba008c8ec5c0a0265ac7c",
-"structgame__cmd__t.html#ac3f2212c13daa1fadac46a049cf9eaf4",
-"structgame__snapshot__v2__t.html#a9047dec2a7935d338640c562f791801f",
-"structmove__undo__meta__t.html#aff46dae271312092d4398a90ba8b855b",
-"test__task_8c.html#a771b98f001ed3e41e779472ee7cedc33a2ba728ab76fb4ef3eda879710a964f5f",
-"uart__task_8c.html#a415daeebd03dc489051a6019ab57d86c",
-"unified__animation__manager_8h.html#a7e703c09ba390bb0306ced9d307690dfa3a438bd15e4237a413b3a45dfbee4675",
-"web__server__task_8c.html#a0e726733246359d1abdcf0ac63e887a0"
+"led__game__events_8c.html#ab4c71111e50daaef922defa39b00947d",
+"led__state__manager_8h.html#a05a4f73280afa625afe196d1929a08a3",
+"led__task_8c.html#ac888595342bcfbaf64cb95f8c4272045",
+"md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md102",
+"position_8h.html#a3b173a7ac8f96064c5065d8f5c86a85aa80d724864a8f455bc12774f2be299bef",
+"streaming__output_8h.html#a19603309bb16a4e39d500f27a16101c1",
+"structgame__cmd__move__fields__t.html#aad8d9ff4ee538d586144a34720ce6b95",
+"structgame__snapshot__v2__t.html#a143942b0a01c3f3fa3de5ea08faa5658",
+"structmove__undo__meta__t.html#a022ee0cdbcb6208334ae1f39380822ab",
+"test__task_8c.html#a3bff828ce05f71a35ce5e7b77e2eff8c",
+"uart__task_8c.html#a18b6871f5839ec673f8d865a6e90c56b",
+"unified__animation__manager_8h.html#a1d14f93d2747753699b61ea7f84c97a6ac05057ec5b13965afd7265b2794b1f1c",
+"web__server__internal_8h.html#ab17ad7844a24ac3ce03f648f18a3c976"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

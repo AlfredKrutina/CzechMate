@@ -81,9 +81,15 @@ var searchData=
   ['hall_5fpresence_5freoccupy_5fscans_78',['HALL_PRESENCE_REOCCUPY_SCANS',['../hall__presence_8h.html#ae654bfa6886c4f5316bbfbbeab1f86c0',1,'hall_presence.h']]],
   ['hall_5fpresence_5fstable_5fms_79',['HALL_PRESENCE_STABLE_MS',['../hall__presence_8h.html#a381cf067db59b5d2dd262a3a9e1b849b',1,'hall_presence.h']]],
   ['hall_5fpresence_5fstable_5fscans_80',['HALL_PRESENCE_STABLE_SCANS',['../hall__presence_8h.html#aff384382bfee707b5d7fa8a0629b6325',1,'hall_presence.h']]],
-  ['hint_5ffade_5fms_81',['HINT_FADE_MS',['../led__task_8h.html#a6d5aed57b572a0042003504fb417ef62',1,'led_task.h']]],
-  ['http_5fserver_5fmax_5fclients_82',['HTTP_SERVER_MAX_CLIENTS',['../web__server__task_8c.html#a8fed04375198615d8723433210c7861a',1,'web_server_task.c']]],
-  ['http_5fserver_5fmax_5fheaders_83',['HTTP_SERVER_MAX_HEADERS',['../web__server__task_8c.html#aa471f425e7c4a8154dd0a6aef7b1c151',1,'web_server_task.c']]],
-  ['http_5fserver_5fmax_5furi_5flen_84',['HTTP_SERVER_MAX_URI_LEN',['../web__server__task_8c.html#ac6dafba2315f7dd8ef7954d67c1c58ef',1,'web_server_task.c']]],
-  ['http_5fserver_5fport_85',['HTTP_SERVER_PORT',['../web__server__task_8c.html#a4f905ddd4da1a3e205a8935f4babb25b',1,'web_server_task.c']]]
+  ['hall_5frest_5fcyan_81',['HALL_REST_CYAN',['../led__gesture__anim_8c.html#aca101f024757b302d10ab50d070b990a',1,'led_gesture_anim.c']]],
+  ['hall_5frest_5fdone_5fstep_82',['HALL_REST_DONE_STEP',['../led__gesture__anim_8c.html#a2e29df6694c785e952cfa5e61fbbc482',1,'led_gesture_anim.c']]],
+  ['hall_5frest_5femerald_83',['HALL_REST_EMERALD',['../led__gesture__anim_8c.html#a7d7dfff67572908dc1e6c6bdbf9ca2fa',1,'led_gesture_anim.c']]],
+  ['hall_5frest_5fmint_84',['HALL_REST_MINT',['../led__gesture__anim_8c.html#ac180d54980fc6d9dce45dff0c24ab125',1,'led_gesture_anim.c']]],
+  ['hall_5frest_5fpeak_5fend_85',['HALL_REST_PEAK_END',['../led__gesture__anim_8c.html#a71aec5c2112f85bae3377fc42a93285a',1,'led_gesture_anim.c']]],
+  ['hall_5frest_5fripple_5fend_86',['HALL_REST_RIPPLE_END',['../led__gesture__anim_8c.html#aa77164cc3096296079546e40e4db17ee',1,'led_gesture_anim.c']]],
+  ['hint_5ffade_5fms_87',['HINT_FADE_MS',['../led__task_8h.html#a6d5aed57b572a0042003504fb417ef62',1,'led_task.h']]],
+  ['http_5fserver_5fmax_5fclients_88',['HTTP_SERVER_MAX_CLIENTS',['../web__server__task_8c.html#a8fed04375198615d8723433210c7861a',1,'web_server_task.c']]],
+  ['http_5fserver_5fmax_5fheaders_89',['HTTP_SERVER_MAX_HEADERS',['../web__server__task_8c.html#aa471f425e7c4a8154dd0a6aef7b1c151',1,'web_server_task.c']]],
+  ['http_5fserver_5fmax_5furi_5flen_90',['HTTP_SERVER_MAX_URI_LEN',['../web__server__task_8c.html#ac6dafba2315f7dd8ef7954d67c1c58ef',1,'web_server_task.c']]],
+  ['http_5fserver_5fport_91',['HTTP_SERVER_PORT',['../web__server__task_8c.html#a4f905ddd4da1a3e205a8935f4babb25b',1,'web_server_task.c']]]
 ];
