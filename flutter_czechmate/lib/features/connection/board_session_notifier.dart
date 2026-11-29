@@ -534,6 +534,9 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   }
 
   BoardCommandPort? _commandPortOrNull() {
+    if (_orch.phase == TransportPlane.bleFallback && state.bleGattConnected) {
+      return BleBoardCommandPort(_ble);
+    }
     if (_orch.phase == TransportPlane.wifiSilent ||
         _orch.phase == TransportPlane.bleFallback ||
         _orch.phase == TransportPlane.bleConnecting) {
@@ -2208,7 +2211,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
   /// the work finishes, and uncaught errors propagate to the caller. Throws when
   /// the operation cannot finish. Returns immediately when `port == null`.
   Future<void> postNewGame({String? fen}) async {
-    if (_orch.blocksNewGame) {
+    if (_orch.blocksNewGameFor(bleGattConnected: state.bleGattConnected)) {
       throw StateError(_strings.errNoActiveSession);
     }
     final port = await _awaitCommandPort();
@@ -2787,6 +2790,16 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
         return null;
       }
     }
+    if (state.transport == BoardTransport.ble && state.bleGattConnected) {
+      final priorStateVersion = state.snapshot?.stateVersion;
+      try {
+        await _ble.requestSnapshotNow();
+        await _waitForBleSnapshotUpdate(
+          priorStateVersion: priorStateVersion,
+          timeout: const Duration(milliseconds: 600),
+        );
+      } catch (_) {}
+    }
     return state.snapshot?.status.matrixOccupied;
   }
 
@@ -2907,41 +2920,6 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       throw StateError(_strings.errLampNeedsBoard);
     }
     await port.postLightCommand(lampState: lampState, r: r, g: g, b: b);
-    await _refreshAfterWifiCommand();
-  }
-
-  /// Posts board light pattern.
-  ///
-  /// Takes [on], [pen], [ar], [ag], [ab], [br], and 3 more arguments. Returns
-  /// `Future<void>`. Asynchronous. The future completes when the work finishes, and
-  /// uncaught errors propagate to the caller. Throws when the operation cannot
-  /// finish.
-  Future<void> postBoardLightPattern({
-    required bool on,
-    required int pen,
-    required int ar,
-    required int ag,
-    required int ab,
-    required int br,
-    required int bg,
-    required int bb,
-    bool clear = false,
-  }) async {
-    final port = await _awaitCommandPort();
-    if (port == null) {
-      throw StateError(_strings.errLampNeedsBoard);
-    }
-    await port.postLightPattern(
-      on: on,
-      pen: pen,
-      ar: ar,
-      ag: ag,
-      ab: ab,
-      br: br,
-      bg: bg,
-      bb: bb,
-      clear: clear,
-    );
     await _refreshAfterWifiCommand();
   }
 

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -188,6 +189,24 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     final l10n = AppLocalizations.of(context)!;
     setState(() => _hintBusy = true);
     try {
+      final onBoardAp = session.wifiBaseUrl?.contains('192.168.4.') ?? false;
+      if (onBoardAp) {
+        var online = false;
+        try {
+          final res = await InternetAddress.lookup('chess-api.com')
+              .timeout(const Duration(milliseconds: 800));
+          online = res.isNotEmpty && res.first.rawAddress.isNotEmpty;
+        } catch (_) {
+          online = false;
+        }
+        if (!online) {
+          if (mounted) {
+            _showErrorToast(l10n.gameHintWifiNoInternetUseBle);
+          }
+          return;
+        }
+      }
+
       final prefs = ref.read(prefsRepositoryProvider);
       final depth = prefs.hintDepth.clamp(1, 18);
       final fen = fenFromSnapshot(snap);
@@ -198,7 +217,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             .bestMove(fen, depth: depth);
       } catch (e) {
         if (!mounted) return;
-        final onBoardAp = session.wifiBaseUrl?.contains('192.168.4.') ?? false;
         if (onBoardAp && _isNetworkHintError(e)) {
           _showErrorToast(l10n.gameHintWifiNoInternetUseBle);
         } else {
@@ -208,21 +226,23 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       }
 
       uiN.showHintOverlay(line.from, line.to);
+      if (mounted) setState(() => _hintBusy = false);
+
       if (session.transport == BoardTransport.wifi ||
           session.transport == BoardTransport.ble ||
           session.transport == BoardTransport.mock) {
-        try {
-          await ref.read(boardSessionNotifierProvider.notifier).postHintMove(
-                from: line.from,
-                to: line.to,
-              );
-        } catch (_) {
-          if (!mounted) return;
-          _showErrorToast(l10n.gameHintBoardLedFailed(line.from, line.to));
-        }
+        unawaited(
+          ref
+              .read(boardSessionNotifierProvider.notifier)
+              .postHintMove(from: line.from, to: line.to)
+              .catchError((Object _) {
+            if (!mounted) return;
+            _showErrorToast(l10n.gameHintBoardLedFailed(line.from, line.to));
+          }),
+        );
       }
     } finally {
-      if (mounted) setState(() => _hintBusy = false);
+      if (mounted && _hintBusy) setState(() => _hintBusy = false);
     }
   }
 

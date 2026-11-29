@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -246,24 +247,43 @@ class StockfishApiClient {
   StockfishApiClient({http.Client? httpClient, this.baseUrl = 'https://chess-api.com/v1'})
       : _client = httpClient ?? http.Client();
 
+  static const int _maxCacheEntries = 32;
+
   final http.Client _client;
   final String baseUrl;
+  final Map<String, StockfishBestMove> _cache = <String, StockfishBestMove>{};
+
+  void _putCache(String key, StockfishBestMove value) {
+    _cache.remove(key);
+    if (_cache.length >= _maxCacheEntries) {
+      _cache.remove(_cache.keys.first);
+    }
+    _cache[key] = value;
+  }
 
   Future<StockfishBestMove> fetchBestMove(String fen, {int depth = 10}) async {
     final d = depth.clamp(1, 18);
+    final cacheKey = '$fen|$d';
+    final cached = _cache.remove(cacheKey);
+    if (cached != null) {
+      _cache[cacheKey] = cached;
+      return cached;
+    }
+
     final failures = <String>[];
 
     try {
-      return await _postChessApiCompatible(fen, d);
-    } catch (e, st) {
-      failures.add(_formatFailure('primary ($baseUrl)', e));
-      if (AppEnvironment.staging) {
-        debugPrint('[staging][stockfish] primary failed: $e\n$st');
-      }
+      final move = await _racePrimaryAndLichess(fen, d, failures);
+      _putCache(cacheKey, move);
+      return move;
+    } catch (_) {
+      // Both Lichess cloud-eval and primary failed; fall back to stockfish.online.
     }
 
     try {
-      return await _getStockfishOnline(fen, d);
+      final move = await _getStockfishOnline(fen, d);
+      _putCache(cacheKey, move);
+      return move;
     } catch (e, st) {
       failures.add(_formatFailure('stockfish.online', e));
       if (AppEnvironment.staging) {
@@ -271,18 +291,50 @@ class StockfishApiClient {
       }
     }
 
-    try {
-      return await _getLichessCloudEval(fen);
-    } catch (e, st) {
-      failures.add(_formatFailure('lichess cloud-eval', e));
-      if (AppEnvironment.staging) {
-        debugPrint('[staging][stockfish] fallback lichess failed: $e\n$st');
-      }
-    }
-
     throw StockfishApiException(
       'All Stockfish backends failed:\n${failures.join('\n')}',
     );
+  }
+
+  Future<StockfishBestMove> _racePrimaryAndLichess(
+    String fen,
+    int depth,
+    List<String> failures,
+  ) {
+    final completer = Completer<StockfishBestMove>();
+    var remaining = 2;
+
+    void onSuccess(StockfishBestMove move) {
+      if (!completer.isCompleted) {
+        completer.complete(move);
+      }
+    }
+
+    void onFailure(String label, Object e, StackTrace st) {
+      failures.add(_formatFailure(label, e));
+      if (AppEnvironment.staging) {
+        debugPrint('[staging][stockfish] $label failed: $e\n$st');
+      }
+      remaining--;
+      if (remaining == 0 && !completer.isCompleted) {
+        completer.completeError(
+          StockfishApiException('Primary and Lichess failed'),
+        );
+      }
+    }
+
+    _getLichessCloudEval(fen).then(
+      onSuccess,
+      onError: (Object e, StackTrace st) =>
+          onFailure('lichess cloud-eval', e, st),
+    );
+    _postChessApiCompatible(fen, depth).then(
+      onSuccess,
+      onError: (Object e, StackTrace st) =>
+          onFailure('primary ($baseUrl)', e, st),
+    );
+
+    return completer.future;
   }
 
   String _formatFailure(String label, Object e) {
@@ -313,7 +365,7 @@ class StockfishApiClient {
           headers: const {'Content-Type': 'application/json', 'Accept': 'application/json'},
           body: jsonEncode({'fen': fen, 'depth': depth}),
         )
-        .timeout(const Duration(seconds: 20));
+        .timeout(const Duration(seconds: 6));
 
     if (res.statusCode < 200 || res.statusCode >= 300) {
       throw StockfishApiException('HTTP ${res.statusCode}', statusCode: res.statusCode);
@@ -336,7 +388,7 @@ class StockfishApiClient {
     );
     final res = await _client
         .get(uri, headers: const {'Accept': 'application/json'})
-        .timeout(const Duration(seconds: 25));
+        .timeout(const Duration(seconds: 6));
     if (res.statusCode < 200 || res.statusCode >= 300) {
       throw StockfishApiException('HTTP ${res.statusCode}', statusCode: res.statusCode);
     }
@@ -356,7 +408,7 @@ class StockfishApiClient {
     );
     final res = await _client
         .get(uri, headers: const {'Accept': 'application/json'})
-        .timeout(const Duration(seconds: 15));
+        .timeout(const Duration(seconds: 3));
     if (res.statusCode == 404) {
       throw StockfishApiException('No cached cloud evaluation for this position',
           statusCode: 404);

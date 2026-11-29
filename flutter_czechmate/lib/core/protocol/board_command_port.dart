@@ -85,21 +85,6 @@ abstract class BoardCommandPort {
   Future<void> postLightGameMode();
 
   /// Two-color lamp pattern.
-  ///
-  /// [pen] is the firmware pattern id. `a*` and `b*` are the two RGB triples.
-  /// [clear] drops a previous pattern before applying this one.
-  Future<void> postLightPattern({
-    required bool on,
-    required int pen,
-    required int ar,
-    required int ag,
-    required int ab,
-    required int br,
-    required int bg,
-    required int bb,
-    bool clear = false,
-  });
-
   /// Turns the lamp off after [seconds] of idle. Zero disables the timer
   /// only if the firmware treats zero that way.
   Future<void> postAutoLampTimeout(int seconds);
@@ -216,32 +201,6 @@ class HttpBoardCommandPort implements BoardCommandPort {
   Future<void> postLightGameMode() => _api.postLightGameMode(baseUrl);
 
   @override
-  Future<void> postLightPattern({
-    required bool on,
-    required int pen,
-    required int ar,
-    required int ag,
-    required int ab,
-    required int br,
-    required int bg,
-    required int bb,
-    bool clear = false,
-  }) {
-    return _api.postLightPattern(
-      baseUrl,
-      on: on,
-      pen: pen,
-      ar: ar,
-      ag: ag,
-      ab: ab,
-      br: br,
-      bg: bg,
-      bb: bb,
-      clear: clear,
-    );
-  }
-
-  @override
   Future<void> postAutoLampTimeout(int seconds) =>
       _api.postAutoLampTimeout(baseUrl, seconds);
 
@@ -335,31 +294,6 @@ class BleBoardCommandPort implements BoardCommandPort {
 
   @override
   Future<void> postLightGameMode() => _ble.postLightGameMode();
-
-  @override
-  Future<void> postLightPattern({
-    required bool on,
-    required int pen,
-    required int ar,
-    required int ag,
-    required int ab,
-    required int br,
-    required int bg,
-    required int bb,
-    bool clear = false,
-  }) {
-    return _ble.postLightPattern(
-      on: on,
-      pen: pen,
-      ar: ar,
-      ag: ag,
-      ab: ab,
-      br: br,
-      bg: bg,
-      bb: bb,
-      clear: clear,
-    );
-  }
 
   @override
   Future<void> postAutoLampTimeout(int seconds) =>
@@ -477,31 +411,6 @@ class WsBoardCommandPort implements BoardCommandPort {
   @override
   Future<void> postLightGameMode() =>
       _send(<String, dynamic>{'cmd': 'light_game_mode'});
-
-  @override
-  Future<void> postLightPattern({
-    required bool on,
-    required int pen,
-    required int ar,
-    required int ag,
-    required int ab,
-    required int br,
-    required int bg,
-    required int bb,
-    bool clear = false,
-  }) {
-    return _send(BoardCommandPayload.bleLightPattern(
-      on: on,
-      pen: pen,
-      ar: ar,
-      ag: ag,
-      ab: ab,
-      br: br,
-      bg: bg,
-      bb: bb,
-      clear: clear,
-    ));
-  }
 
   @override
   Future<void> postAutoLampTimeout(int seconds) =>

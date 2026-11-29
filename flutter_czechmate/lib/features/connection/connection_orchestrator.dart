@@ -85,9 +85,14 @@ class ConnectionOrchestrator {
   bool get holdsLastSnapshot =>
       phase == TransportPlane.wifiSilent || phase == TransportPlane.wifiData;
 
-  /// Silence and BLE fallback keep the last frame. `new_game` is refused.
+  /// Silence and BLE fallback keep the last frame. `new_game` is refused
+  /// unless BLE GATT is connected on fallback.
   bool get blocksNewGame =>
       phase == TransportPlane.wifiSilent || phase == TransportPlane.bleFallback;
+
+  bool blocksNewGameFor({required bool bleGattConnected}) =>
+      phase == TransportPlane.wifiSilent ||
+      (phase == TransportPlane.bleFallback && !bleGattConnected);
 
   /// Older `state_version` must not replace the frame already on screen.
   /// A payload with no version must not overwrite a game that already has one.

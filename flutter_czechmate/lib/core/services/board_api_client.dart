@@ -526,36 +526,6 @@ class BoardApiClient {
     );
   }
 
-  /// `POST /api/light/pattern` — two-color drawing shown on the board.
-  Future<void> postLightPattern(
-    String baseUrl, {
-    required bool on,
-    required int pen,
-    required int ar,
-    required int ag,
-    required int ab,
-    required int br,
-    required int bg,
-    required int bb,
-    bool clear = false,
-  }) async {
-    await _postStamped(
-      baseUrl,
-      'api/light/pattern',
-      BoardCommandPayload.lightPattern(
-        on: on,
-        pen: pen,
-        ar: ar,
-        ag: ag,
-        ab: ab,
-        br: br,
-        bg: bg,
-        bb: bb,
-        clear: clear,
-      ),
-    );
-  }
-
   /// `POST /api/light/game_mode` — LED by game mode.
   Future<void> postLightGameMode(String baseUrl) {
     return _postStamped(baseUrl, 'api/light/game_mode', const <String, dynamic>{});

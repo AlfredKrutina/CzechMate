@@ -9,6 +9,7 @@ import '../../core/localization/context_l10n.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/models/status_models.dart';
 import '../../core/utils/board_http_base_url.dart';
+import '../../core/utils/user_facing_error_message.dart';
 import '../../core/widgets/glass_snackbar.dart';
 import '../../core/widgets/pressable_scale.dart';
 import 'board_settings_error_message.dart';
@@ -126,15 +127,12 @@ class _HomeAssistantMqttScreenState
   }
 
   Future<void> _save() async {
-    final url = _resolvedBoardUrl();
-    if (url == null || url.isEmpty) return;
     setState(() => _busy = true);
     try {
       final p = int.tryParse(_port.text.trim()) ?? 1883;
-      await ref.read(boardMaintenanceServiceProvider).postMQTTConfig(
-            url,
-            _host.text.trim(),
-            p,
+      await ref.read(boardSessionNotifierProvider.notifier).configureBoardMqtt(
+            host: _host.text.trim(),
+            port: p,
             username: _user.text.trim().isEmpty ? null : _user.text.trim(),
             password: _pass.text.isEmpty ? null : _pass.text,
           );
@@ -144,10 +142,9 @@ class _HomeAssistantMqttScreenState
       await _refreshStatus();
     } catch (e) {
       if (mounted) {
-        final session = ref.read(boardSessionNotifierProvider);
         showAppSnackBar(
           context,
-          boardHttpSettingsUserMessage(context.l10n, e, session),
+          userFacingErrorSummary(context.l10n, e),
           errorStyle: true,
         );
       }

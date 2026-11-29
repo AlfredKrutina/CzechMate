@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,6 +60,27 @@ class _GameControlPanelState extends ConsumerState<GameControlPanel> {
     final l10n = AppLocalizations.of(context)!;
     setState(() => _hintBusy = true);
     try {
+      final onBoardAp = session.wifiBaseUrl?.contains('192.168.4.') ?? false;
+      if (onBoardAp) {
+        var online = false;
+        try {
+          final res = await InternetAddress.lookup('chess-api.com')
+              .timeout(const Duration(milliseconds: 800));
+          online = res.isNotEmpty && res.first.rawAddress.isNotEmpty;
+        } catch (_) {
+          online = false;
+        }
+        if (!online) {
+          if (!context.mounted) return;
+          showAppSnackBar(
+            context,
+            l10n.gameHintWifiNoInternetUseBle,
+            errorStyle: true,
+          );
+          return;
+        }
+      }
+
       final prefs = ref.read(prefsRepositoryProvider);
       final depth = prefs.hintDepth.clamp(1, 18);
       final fen = fenFromSnapshot(snap);
@@ -69,7 +91,6 @@ class _GameControlPanelState extends ConsumerState<GameControlPanel> {
             .fetchBestMove(fen, depth: depth);
       } catch (e) {
         if (!context.mounted) return;
-        final onBoardAp = session.wifiBaseUrl?.contains('192.168.4.') ?? false;
         showAppSnackBar(
           context,
           onBoardAp && _isNetworkHintError(e)
@@ -80,30 +101,29 @@ class _GameControlPanelState extends ConsumerState<GameControlPanel> {
         return;
       }
       uiN.showHintOverlay(best.from, best.to);
+      if (mounted) setState(() => _hintBusy = false);
+      if (context.mounted) {
+        showAppSnackBar(context, l10n.gameBestMoveSnack(best.from, best.to));
+      }
 
-      var ledOk = true;
       if (session.transport == BoardTransport.wifi ||
           session.transport == BoardTransport.ble) {
-        try {
-          await ref
+        unawaited(
+          ref
               .read(boardSessionNotifierProvider.notifier)
-              .postHintMove(from: best.from, to: best.to);
-        } catch (_) {
-          ledOk = false;
-        }
-      }
-      if (!context.mounted) return;
-      if (ledOk) {
-        showAppSnackBar(context, l10n.gameBestMoveSnack(best.from, best.to));
-      } else {
-        showAppSnackBar(
-          context,
-          l10n.gameHintBoardLedFailed(best.from, best.to),
-          errorStyle: true,
+              .postHintMove(from: best.from, to: best.to)
+              .catchError((Object _) {
+            if (!context.mounted) return;
+            showAppSnackBar(
+              context,
+              l10n.gameHintBoardLedFailed(best.from, best.to),
+              errorStyle: true,
+            );
+          }),
         );
       }
     } finally {
-      if (mounted) setState(() => _hintBusy = false);
+      if (mounted && _hintBusy) setState(() => _hintBusy = false);
     }
   }
 

@@ -558,19 +558,10 @@ class _DemoNvsSectionState extends ConsumerState<_DemoNvsSection> {
     } catch (_) {}
   }
 
-  Future<void> _run(Future<void> Function(String u) fn) async {
-    final session = ref.read(boardSessionNotifierProvider);
-    final prefs = ref.read(prefsRepositoryProvider);
-    final u = resolveBoardHttpBaseUrl(
-      wifiTransportActive: session.transport == BoardTransport.wifi,
-      sessionWifiBaseUrl: session.wifiBaseUrl,
-      prefsLastBoardBaseUrl: prefs.lastBoardBaseUrl,
-      bleStaIp: session.bleStaIp,
-    );
-    if (u == null || u.isEmpty) return;
+  Future<void> _run(Future<void> Function() fn) async {
     setState(() => _busy = true);
     try {
-      await fn(u);
+      await fn();
       await _refresh();
     } catch (e) {
       if (mounted) {
@@ -615,12 +606,14 @@ class _DemoNvsSectionState extends ConsumerState<_DemoNvsSection> {
         FilledButton.tonal(
           onPressed: _busy
               ? null
-              : () =>
-                  _run((u) => ref.read(boardMaintenanceServiceProvider).postDemoConfig(
-                        u,
-                        enabled: _enabled,
-                        speedMs: _speedMs.round(),
-                      )),
+              : () => _run(
+                    () => ref
+                        .read(boardSessionNotifierProvider.notifier)
+                        .configureBoardDemo(
+                          enabled: _enabled,
+                          speedMs: _speedMs.round(),
+                        ),
+                  ),
           child: Text(l10n.boardDemoSendConfig),
         ),
         const SizedBox(height: 8),
@@ -628,7 +621,10 @@ class _DemoNvsSectionState extends ConsumerState<_DemoNvsSection> {
           onPressed: _busy
               ? null
               : () => _run(
-                  (u) => ref.read(boardMaintenanceServiceProvider).postDemoStart(u)),
+                    () => ref
+                        .read(boardSessionNotifierProvider.notifier)
+                        .startBoardDemo(),
+                  ),
           child: Text(l10n.boardDemoStart),
         ),
       ],
@@ -664,33 +660,11 @@ class _LedGuidanceSectionState extends ConsumerState<_LedGuidanceSection> {
   }
 
   Future<void> _post() async {
-    final session = ref.read(boardSessionNotifierProvider);
-    final baseUrl = resolveBoardHttpBaseUrl(
-      wifiTransportActive: session.transport == BoardTransport.wifi,
-      sessionWifiBaseUrl: session.wifiBaseUrl,
-      prefsLastBoardBaseUrl: widget.baseUrlGetter(),
-      bleStaIp: session.bleStaIp,
-    );
-    if (baseUrl == null || baseUrl.isEmpty) {
-      if (mounted) {
-        final l10n = appStringsForPrefs(ref.read(prefsRepositoryProvider));
-        showAppSnackBar(
-          context,
-          boardHttpSettingsUserMessage(
-            l10n,
-            ArgumentError('Invalid argument(s): No host specified in URI'),
-            session,
-          ),
-          errorStyle: true,
-        );
-      }
-      return;
-    }
     setState(() => _busy = true);
     try {
       await ref
-          .read(boardMaintenanceServiceProvider)
-          .postLedGuidanceLevel(baseUrl, _level);
+          .read(boardSessionNotifierProvider.notifier)
+          .setBoardLedGuidance(_level);
       if (mounted) {
         final l10n = context.l10n;
         showAppSnackBar(context, l10n.boardLedSentSnack);
@@ -700,7 +674,7 @@ class _LedGuidanceSectionState extends ConsumerState<_LedGuidanceSection> {
         final l10n = context.l10n;
         showAppSnackBar(
           context,
-          boardHttpSettingsUserMessage(l10n, e, session),
+          userFacingErrorSummary(l10n, e),
           errorStyle: true,
         );
       }
@@ -764,40 +738,20 @@ class _GuidedCaptureSectionState extends ConsumerState<_GuidedCaptureSection> {
   }
 
   Future<void> _post(bool v) async {
-    final session = ref.read(boardSessionNotifierProvider);
-    final baseUrl = resolveBoardHttpBaseUrl(
-      wifiTransportActive: session.transport == BoardTransport.wifi,
-      sessionWifiBaseUrl: session.wifiBaseUrl,
-      prefsLastBoardBaseUrl: widget.baseUrlGetter(),
-      bleStaIp: session.bleStaIp,
-    );
-    if (baseUrl == null || baseUrl.isEmpty) {
-      if (mounted) {
-        final l10n = appStringsForPrefs(ref.read(prefsRepositoryProvider));
-        showAppSnackBar(
-          context,
-          boardHttpSettingsUserMessage(
-            l10n,
-            ArgumentError('Invalid argument(s): No host specified in URI'),
-            session,
-          ),
-          errorStyle: true,
-        );
-      }
-      return;
-    }
     setState(() {
       _enabled = v;
       _busy = true;
     });
     try {
-      await ref.read(boardMaintenanceServiceProvider).postGuidedCaptureHints(baseUrl, v);
+      await ref
+          .read(boardSessionNotifierProvider.notifier)
+          .setBoardGuidedHints(v);
     } catch (e) {
       if (mounted) {
         final l10n = context.l10n;
         showAppSnackBar(
           context,
-          boardHttpSettingsUserMessage(l10n, e, session),
+          userFacingErrorSummary(l10n, e),
           errorStyle: true,
         );
       }
