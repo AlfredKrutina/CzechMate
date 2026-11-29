@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -124,6 +124,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Shared Task Watchdog reset helpers (ESP_ERR_NOT_FOUND → WARNING). </p>
+<p>freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Shared Task Watchdog reset helpers (ESP_ERR_NOT_FOUND → WARNING). </p>
 
 <p class="definition">Definition in file <a class="el" href="task__wdt_8h_source.html">task_wdt.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -148,7 +149,7 @@ Functions</h2></td></tr>
 
 <p>Like <a class="el" href="#a1a0bf0442f56cb0e0a60859a7b56976f" title="Reset TWDT for the current task; log WARNING (not ERROR) if not subscribed yet.">chess_task_wdt_reset_safe()</a>, but no-op when <code class="param">owner</code> is non-NULL and the caller is not that task (HTTP/MQTT workers calling into LED/web code). </p>
 
-<p class="definition">Definition at line <a class="el" href="task__wdt_8c_source.html#l00027">27</a> of file <a class="el" href="task__wdt_8c_source.html">task_wdt.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__wdt_8c_source.html#l00029">29</a> of file <a class="el" href="task__wdt_8c_source.html">task_wdt.c</a>.</p>
 
 </div>
 </div>
@@ -169,7 +170,7 @@ Functions</h2></td></tr>
 
 <p>Reset TWDT for the current task; log WARNING (not ERROR) if not subscribed yet. </p>
 
-<p class="definition">Definition at line <a class="el" href="task__wdt_8c_source.html#l00011">11</a> of file <a class="el" href="task__wdt_8c_source.html">task_wdt.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="task__wdt_8c_source.html#l00013">13</a> of file <a class="el" href="task__wdt_8c_source.html">task_wdt.c</a>.</p>
 
 </div>
 </div>

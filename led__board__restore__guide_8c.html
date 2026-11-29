@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -176,23 +176,31 @@ Macros</h2></td></tr>
 <tr class="memitem:a94b047a0497edaf67447aa7562c18499" id="r_a94b047a0497edaf67447aa7562c18499"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94b047a0497edaf67447aa7562c18499">GUIDE_BREATHE_JITTER_MS</a>&#160;&#160;&#160;480U</td></tr>
 <tr class="memitem:a133ecec872bdd1b3a24a883fad3eceea" id="r_a133ecec872bdd1b3a24a883fad3eceea"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a133ecec872bdd1b3a24a883fad3eceea">GUIDE_WHITE_FLOOR</a>&#160;&#160;&#160;217U /* ~85% */</td></tr>
 <tr class="memitem:ae81b55846a79ebfddbfa8719061711d5" id="r_ae81b55846a79ebfddbfa8719061711d5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae81b55846a79ebfddbfa8719061711d5">GUIDE_BLACK_FLOOR</a>&#160;&#160;&#160;89U  /* ~35% */</td></tr>
-<tr class="memitem:a814abe3d507b5de794023e652d2d98d6" id="r_a814abe3d507b5de794023e652d2d98d6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a814abe3d507b5de794023e652d2d98d6">GUIDE_FADE_MS</a>&#160;&#160;&#160;360U</td></tr>
+<tr class="memitem:a814abe3d507b5de794023e652d2d98d6" id="r_a814abe3d507b5de794023e652d2d98d6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a814abe3d507b5de794023e652d2d98d6">GUIDE_FADE_MS</a>&#160;&#160;&#160;700U</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ae8dbb28d53185b0aad6b8bd86247f75d" id="r_ae8dbb28d53185b0aad6b8bd86247f75d"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8dbb28d53185b0aad6b8bd86247f75d">square_to_led</a> (uint8_t sq)</td></tr>
+<tr class="memdesc:ae8dbb28d53185b0aad6b8bd86247f75d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Square to led.  <br /></td></tr>
 <tr class="memitem:aae414575ce1a1b86af9c82eeadb34fcd" id="r_aae414575ce1a1b86af9c82eeadb34fcd"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae414575ce1a1b86af9c82eeadb34fcd">guide_hash</a> (uint8_t sq)</td></tr>
+<tr class="memdesc:aae414575ce1a1b86af9c82eeadb34fcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guide hash.  <br /></td></tr>
 <tr class="memitem:a15a60bd6996bd815fc08d5410ec6a27a" id="r_a15a60bd6996bd815fc08d5410ec6a27a"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15a60bd6996bd815fc08d5410ec6a27a">guide_period_ms</a> (uint8_t sq)</td></tr>
+<tr class="memdesc:a15a60bd6996bd815fc08d5410ec6a27a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guide period ms.  <br /></td></tr>
 <tr class="memitem:a2eddcb2d983658e532fdf14c60323c0f" id="r_a2eddcb2d983658e532fdf14c60323c0f"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2eddcb2d983658e532fdf14c60323c0f">guide_phase_ms</a> (uint8_t sq, uint16_t period)</td></tr>
+<tr class="memdesc:a2eddcb2d983658e532fdf14c60323c0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guide phase ms.  <br /></td></tr>
 <tr class="memitem:a5a98aba78df69940015ac9371d556620" id="r_a5a98aba78df69940015ac9371d556620"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structguide__rgb__t.html">guide_rgb_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a98aba78df69940015ac9371d556620">color_for_piece</a> (uint8_t type, uint8_t color)</td></tr>
+<tr class="memdesc:a5a98aba78df69940015ac9371d556620"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color for piece.  <br /></td></tr>
 <tr class="memitem:a38e7b41a7f5c733ea58177c855ea24b4" id="r_a38e7b41a7f5c733ea58177c855ea24b4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38e7b41a7f5c733ea58177c855ea24b4">scale_rgb</a> (<a class="el" href="structguide__rgb__t.html">guide_rgb_t</a> src, uint8_t level, uint8_t *<a class="el" href="ha__light__task_8c.html#a4c5c6ceb8ed33456261fa907136e0c3a">r</a>, uint8_t *<a class="el" href="ha__light__task_8c.html#a1673907d4d89d763bb7b94ec1eeb7b60">g</a>, uint8_t *<a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>)</td></tr>
 <tr class="memitem:acb6b05771d8a99c00e8d8591051aadb2" id="r_acb6b05771d8a99c00e8d8591051aadb2"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb6b05771d8a99c00e8d8591051aadb2">push_plan</a> (void)</td></tr>
+<tr class="memdesc:acb6b05771d8a99c00e8d8591051aadb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Push plan.  <br /></td></tr>
 <tr class="memitem:aafe5a5ce8456e609cec2dc1ed1f90b68" id="r_aafe5a5ce8456e609cec2dc1ed1f90b68"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafe5a5ce8456e609cec2dc1ed1f90b68">led_board_restore_guide_apply</a> (const <a class="el" href="led__board__restore__guide_8h.html#a37325356ba17dda14ea2ce5303165ecd">led_restore_guide_plan_t</a> *plan)</td></tr>
+<tr class="memdesc:aafe5a5ce8456e609cec2dc1ed1f90b68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a restore plan and mark it for the next LED tick.  <br /></td></tr>
 <tr class="memitem:ac3ab81bf863c1d16cd2838271bce4597" id="r_ac3ab81bf863c1d16cd2838271bce4597"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3ab81bf863c1d16cd2838271bce4597">led_board_restore_guide_blank</a> (void)</td></tr>
 <tr class="memdesc:ac3ab81bf863c1d16cd2838271bce4597"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the plan and fade every square toward off.  <br /></td></tr>
 <tr class="memitem:a19f51f22ffbf2e7a382503112f08bf2d" id="r_a19f51f22ffbf2e7a382503112f08bf2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19f51f22ffbf2e7a382503112f08bf2d">led_board_restore_guide_fade_out</a> (void)</td></tr>
 <tr class="memdesc:a19f51f22ffbf2e7a382503112f08bf2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the plan and fade whatever is still lit.  <br /></td></tr>
 <tr class="memitem:ab105bd680253db0f13b3506e6e30f3a1" id="r_ab105bd680253db0f13b3506e6e30f3a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab105bd680253db0f13b3506e6e30f3a1">led_board_restore_guide_clear</a> (void)</td></tr>
+<tr class="memdesc:ab105bd680253db0f13b3506e6e30f3a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the restore plan without painting black.  <br /></td></tr>
 <tr class="memitem:aefed614337e9f0d5de858a889caf36d7" id="r_aefed614337e9f0d5de858a889caf36d7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefed614337e9f0d5de858a889caf36d7">led_board_restore_guide_is_active</a> (void)</td></tr>
 <tr class="memitem:a0606b22b8d8159e761242a426f9063f2" id="r_a0606b22b8d8159e761242a426f9063f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0606b22b8d8159e761242a426f9063f2">led_board_restore_guide_yield</a> (void)</td></tr>
 <tr class="memdesc:a0606b22b8d8159e761242a426f9063f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forget the last painted guide colors so the next tick draws them again.  <br /></td></tr>
@@ -209,7 +217,8 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Per-piece setup glow. </p>
-<p>The LED task breathes the targets. </p>
+<p>The LED task breathes the targets.</p>
+<p>LED-task only. The stored plan is private. Do not call from the Hall scan task except through the public apply/clear API. </p>
 
 <p class="definition">Definition in file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -225,7 +234,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00016">16</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00017">17</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -241,7 +250,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00015">15</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00016">16</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -257,7 +266,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00013">13</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00014">14</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -273,7 +282,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00014">14</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00015">15</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -289,7 +298,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00022">22</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00023">23</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -305,7 +314,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00020">20</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00021">21</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -321,7 +330,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00019">19</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00020">20</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -332,12 +341,12 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define GUIDE_FADE_MS&#160;&#160;&#160;360U</td>
+          <td class="memname">#define GUIDE_FADE_MS&#160;&#160;&#160;700U</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00023">23</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00024">24</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -353,7 +362,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00021">21</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00022">22</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -385,7 +394,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00058">58</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p>Color for piece. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00064">64</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -412,7 +423,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00041">41</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p>Guide hash. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00044">44</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -439,7 +452,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00045">45</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p>Guide period ms. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00049">49</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -470,7 +485,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00051">51</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p>Guide phase ms. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00056">56</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -489,7 +506,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00137">137</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p>Copy a restore plan and mark it for the next LED tick. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">plan</td><td>Caller-owned plan. NULL clears the guide. The pixels are copied; the caller may reuse the buffer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>LED task, or a task that only posts the plan. Must not block. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00147">147</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -510,7 +536,7 @@ Variables</h2></td></tr>
 
 <p>Drop the plan and fade every square toward off. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00158">158</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00168">168</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -531,7 +557,7 @@ Variables</h2></td></tr>
 
 <p>Drop the guide without painting, so a demo or a game can own the squares. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00203">203</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00213">213</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -550,7 +576,10 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00191">191</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p>Drop the restore plan without painting black. </p>
+<dl class="section note"><dt>Note</dt><dd>The next full frame owns the squares. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00201">201</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -571,7 +600,7 @@ Variables</h2></td></tr>
 
 <p>Drop the plan and fade whatever is still lit. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00167">167</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00177">177</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -590,7 +619,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00195">195</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00205">205</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -609,7 +638,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00209">209</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00219">219</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -630,7 +659,7 @@ Variables</h2></td></tr>
 
 <p>Forget the last painted guide colors so the next tick draws them again. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00197">197</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00207">207</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -657,7 +686,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00095">95</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p>Push plan. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00102">102</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -703,7 +734,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00088">88</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00094">94</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -730,7 +761,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00037">37</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p>Square to led. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00039">39</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -755,7 +788,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00033">33</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00034">34</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -779,7 +812,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00034">34</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00035">35</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -803,7 +836,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00032">32</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00033">33</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>
@@ -827,7 +860,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00035">35</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__board__restore__guide_8c_source.html#l00036">36</a> of file <a class="el" href="led__board__restore__guide_8c_source.html">led_board_restore_guide.c</a>.</p>
 
 </div>
 </div>

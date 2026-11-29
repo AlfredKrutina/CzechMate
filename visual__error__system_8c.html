@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -196,7 +196,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a69eece35bee75f5f08536a8de6b06bdc" id="r_a69eece35bee75f5f08536a8de6b06bdc"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69eece35bee75f5f08536a8de6b06bdc">error_get_last_message</a> (void)</td></tr>
 <tr class="memdesc:a69eece35bee75f5f08536a8de6b06bdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the latest error message.  <br /></td></tr>
 <tr class="memitem:a4791aa096cc4979c684bea5221dc8f4f" id="r_a4791aa096cc4979c684bea5221dc8f4f"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4791aa096cc4979c684bea5221dc8f4f">error_get_recovery_hint</a> (void)</td></tr>
-<tr class="memdesc:a4791aa096cc4979c684bea5221dc8f4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ziskej napovedu k oprave.  <br /></td></tr>
+<tr class="memdesc:a4791aa096cc4979c684bea5221dc8f4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hint text for repairing the current error.  <br /></td></tr>
 <tr class="memitem:a43209f153740f14d9ad4fcbbf9cb94ce" id="r_a43209f153740f14d9ad4fcbbf9cb94ce"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43209f153740f14d9ad4fcbbf9cb94ce">error_get_error_type_name</a> (<a class="el" href="visual__error__system_8h.html#a1cf2e6ca0a08364ccdf0656c212380da">visual_error_type_t</a> type)</td></tr>
 <tr class="memitem:a463e7fa72dbf8c609d0e2740791d969f" id="r_a463e7fa72dbf8c609d0e2740791d969f"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a463e7fa72dbf8c609d0e2740791d969f">error_get_status</a> (char *buffer, size_t buffer_size)</td></tr>
 <tr class="memdesc:a463e7fa72dbf8c609d0e2740791d969f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get system error status.  <br /></td></tr>
@@ -642,7 +642,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ziskej napovedu k oprave. </p>
+<p>Hint text for repairing the current error. </p>
 <dl class="section return"><dt>Returns</dt><dd>Napoveda </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="visual__error__system_8c_source.html#l00340">340</a> of file <a class="el" href="visual__error__system_8c_source.html">visual_error_system.c</a>.</p>

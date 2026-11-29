@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -101,7 +101,7 @@ $(function(){initNavTree('structsystem__config__t.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:af8c07d8eebb3404469c34764d2c3fe74" id="r_af8c07d8eebb3404469c34764d2c3fe74"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8c07d8eebb3404469c34764d2c3fe74">verbose_mode</a></td></tr>
-<tr class="memdesc:af8c07d8eebb3404469c34764d2c3fe74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Podrobny logovaci rezim (detailni vypisy).  <br /></td></tr>
+<tr class="memdesc:af8c07d8eebb3404469c34764d2c3fe74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verbose log.  <br /></td></tr>
 <tr class="memitem:afb203397fdfbc87dd48936ede46fe9ab" id="r_afb203397fdfbc87dd48936ede46fe9ab"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb203397fdfbc87dd48936ede46fe9ab">quiet_mode</a></td></tr>
 <tr class="memdesc:afb203397fdfbc87dd48936ede46fe9ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Silent mode (minimum output).  <br /></td></tr>
 <tr class="memitem:aecf08a48b9e87f61d6aba81ddd5054e1" id="r_aecf08a48b9e87f61d6aba81ddd5054e1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aecf08a48b9e87f61d6aba81ddd5054e1">guided_capture_hints_enabled</a></td></tr>
@@ -109,7 +109,7 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a9f1a5c6814d795b4ba278b41a3782155" id="r_a9f1a5c6814d795b4ba278b41a3782155"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f1a5c6814d795b4ba278b41a3782155">led_guidance_level</a></td></tr>
 <tr class="memdesc:a9f1a5c6814d795b4ba278b41a3782155"><td class="mdescLeft">&#160;</td><td class="mdescRight">In-game LED help level: 1-5 (5 = full).  <br /></td></tr>
 <tr class="memitem:a5eaad775c73b62e2f1fad961c119f500" id="r_a5eaad775c73b62e2f1fad961c119f500"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5eaad775c73b62e2f1fad961c119f500">log_level</a></td></tr>
-<tr class="memdesc:a5eaad775c73b62e2f1fad961c119f500"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uroven logovania (ESP_LOG_ERROR, ESP_LOG_INFO, atd.).  <br /></td></tr>
+<tr class="memdesc:a5eaad775c73b62e2f1fad961c119f500"><td class="mdescLeft">&#160;</td><td class="mdescRight">ESP-IDF log level.  <br /></td></tr>
 <tr class="memitem:a439d7cee1b183f7a6c09b3e85b2faa59" id="r_a439d7cee1b183f7a6c09b3e85b2faa59"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a439d7cee1b183f7a6c09b3e85b2faa59">command_timeout_ms</a></td></tr>
 <tr class="memdesc:a439d7cee1b183f7a6c09b3e85b2faa59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Command timeout in milliseconds.  <br /></td></tr>
 <tr class="memitem:a05bbd482d93891e6ed1ec8d1068309d7" id="r_a05bbd482d93891e6ed1ec8d1068309d7"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05bbd482d93891e6ed1ec8d1068309d7">brightness_level</a></td></tr>
@@ -208,7 +208,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Uroven logovania (ESP_LOG_ERROR, ESP_LOG_INFO, atd.). </p>
+<p>ESP-IDF log level. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00540">540</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -262,7 +262,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Podrobny logovaci rezim (detailni vypisy). </p>
+<p>Verbose log. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00535">535</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 

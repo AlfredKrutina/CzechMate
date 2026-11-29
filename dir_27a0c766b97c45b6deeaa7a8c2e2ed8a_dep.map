@@ -2,15 +2,15 @@
 <area shape="rect" id="node1" href="dir_5c6c08d104c204cc3ac851f4559ad479.html" title="freertos_chess" alt="" coords="56,216,173,244"/>
 <area shape="rect" id="node2" href="dir_823818b8139416439cc2663b18364e63.html" title="unified_animation_manager" alt="" coords="213,141,416,168"/>
 <area shape="rect" id="node3" href="dir_a3cb721c9c1de213cf23ce20ac312914.html" title="led_state_manager" alt="" coords="440,141,586,168"/>
-<area shape="poly" id="edge2" href="dir_000042_000041.html" alt="" coords="149,90,267,134,262,136,148,95"/>
-<area shape="rect" id="edge2-headlabel" href="dir_000042_000041.html" title="1" alt="" coords="261,117,269,134"/>
-<area shape="poly" id="edge3" href="dir_000042_000031.html" alt="" coords="183,90,429,135,425,139,183,95"/>
-<area shape="rect" id="edge3-headlabel" href="dir_000042_000031.html" title="1" alt="" coords="421,120,429,137"/>
+<area shape="poly" id="edge2" href="dir_000043_000042.html" alt="" coords="149,90,267,134,262,136,148,95"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000043_000042.html" title="1" alt="" coords="261,117,269,134"/>
+<area shape="poly" id="edge3" href="dir_000043_000032.html" alt="" coords="183,90,429,135,425,139,183,95"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000043_000032.html" title="1" alt="" coords="421,120,429,137"/>
 <area shape="rect" id="node5" href="dir_152d5a1b526a9a9c7cf9ba0ff95f77c6.html" title="include" alt="" coords="80,141,149,168"/>
-<area shape="poly" id="edge1" href="dir_000042_000029.html" alt="" coords="116,90,117,126,112,124,114,95"/>
-<area shape="rect" id="edge1-headlabel" href="dir_000042_000029.html" title="1" alt="" coords="119,114,127,131"/>
-<area shape="poly" id="edge4" href="dir_000029_000005.html" alt="" coords="116,167,117,202,112,200,113,171"/>
-<area shape="rect" id="edge4-headlabel" href="dir_000029_000005.html" title="1" alt="" coords="119,189,127,206"/>
+<area shape="poly" id="edge1" href="dir_000043_000030.html" alt="" coords="116,90,117,126,112,124,114,95"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000043_000030.html" title="1" alt="" coords="119,114,127,131"/>
+<area shape="poly" id="edge4" href="dir_000030_000006.html" alt="" coords="116,167,117,202,112,200,113,171"/>
+<area shape="rect" id="edge4-headlabel" href="dir_000030_000006.html" title="1" alt="" coords="119,189,127,206"/>
 <area shape="rect" id="clust2" href="dir_27a0c766b97c45b6deeaa7a8c2e2ed8a.html" alt="" coords="27,54,203,179"/>
 <area shape="rect" id="clust1" href="dir_409f97388efe006bc3438b95e9edef48.html" title="components" alt="" coords="16,16,597,255"/>
 </map>

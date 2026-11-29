@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,73 +93,73 @@ $(function(){initNavTree('led__unified__api_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="led__unified__api_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifndef LED_UNIFIED_API_H</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define LED_UNIFIED_API_H</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;esp_err.h&quot;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/* Color constants below are not wired to hardware. The live API is</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment"> * led_set_pixel_safe / led_execute_command_new. */</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
-<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structled__color__t.html">   28</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structled__color__t.html#a2f586742abe86e32f633fbcefaf9db9d">   29</a></span>    uint8_t <a class="code hl_variable" href="structled__color__t.html#a371fbf1cdc3048a5c69fd727c2945761">r</a>, <a class="code hl_variable" href="structled__color__t.html#acb23349611560c14c762d951a03a732c">g</a>, <a class="code hl_variable" href="structled__color__t.html#a2f586742abe86e32f633fbcefaf9db9d">b</a>; </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>} <a class="code hl_struct" href="structled__color__t.html">led_color_t</a>;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#ifndef LED_UNIFIED_API_H</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#define LED_UNIFIED_API_H</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;esp_err.h&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">/* Color constants below are not wired to hardware. The live API is</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * led_set_pixel_safe / led_execute_command_new. */</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structled__color__t.html">   29</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structled__color__t.html#a2f586742abe86e32f633fbcefaf9db9d">   30</a></span>    uint8_t <a class="code hl_variable" href="structled__color__t.html#a371fbf1cdc3048a5c69fd727c2945761">r</a>, <a class="code hl_variable" href="structled__color__t.html#acb23349611560c14c762d951a03a732c">g</a>, <a class="code hl_variable" href="structled__color__t.html#a2f586742abe86e32f633fbcefaf9db9d">b</a>; </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>} <a class="code hl_struct" href="structled__color__t.html">led_color_t</a>;</div>
 </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">// Predefined colors for consistency</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a2b90b815358f1c78e36a5f4c56308449">   34</a></span><span class="preprocessor">#define LED_COLOR_OFF      ((led_color_t){0, 0, 0})</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#aa9bb2e0662b7efddf1e12bfaa241b8a8">   36</a></span><span class="preprocessor">#define LED_COLOR_WHITE    ((led_color_t){255, 255, 255})</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a8987a69d33df1353af6077ff67dfea28">   38</a></span><span class="preprocessor">#define LED_COLOR_RED      ((led_color_t){255, 0, 0})</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a913f289eb3203c4e3043b1ecb4047032">   40</a></span><span class="preprocessor">#define LED_COLOR_GREEN    ((led_color_t){0, 255, 0})</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a3de6c5690933de9d62c0897ef611cb19">   42</a></span><span class="preprocessor">#define LED_COLOR_BLUE     ((led_color_t){0, 0, 255})</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a97348e8acf253232595a481314f8a396">   44</a></span><span class="preprocessor">#define LED_COLOR_YELLOW   ((led_color_t){255, 255, 0})</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a8985352a22885bbb847bca6e772e98bc">   46</a></span><span class="preprocessor">#define LED_COLOR_CYAN     ((led_color_t){0, 255, 255})</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a6518de5003bcf7e4853f4dc29e372988">   48</a></span><span class="preprocessor">#define LED_COLOR_MAGENTA  ((led_color_t){255, 0, 255})</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment">/* Prototypes only. Nothing implements or calls them. */</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a03f1c23d367a417c885fbf0b77fa8e92">   59</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a03f1c23d367a417c885fbf0b77fa8e92">led_set</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>, <a class="code hl_struct" href="structled__color__t.html">led_color_t</a> color);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a738fcd34c4727af46498fbee998f5b27">   67</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a738fcd34c4727af46498fbee998f5b27">led_clear</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a323c87898912a4a4d62383dbe8bd7099">   74</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a323c87898912a4a4d62383dbe8bd7099">led_clear_all</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a489fc3062159f186eaf3110bb9448900">   81</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a489fc3062159f186eaf3110bb9448900">led_clear_board</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a746d846a8984178a6d25821b2485ff38">   90</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a746d846a8984178a6d25821b2485ff38">led_show_moves</a>(<span class="keyword">const</span> uint8_t* positions, uint8_t <a class="code hl_variable" href="game__events_8c.html#a20302e2c99a60d3f612dba57e3f6333b">count</a>);</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#add8f4af4ac4cd55c7f080b6a0e74c715">   99</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#add8f4af4ac4cd55c7f080b6a0e74c715">led_show_movable_pieces</a>(<span class="keyword">const</span> uint8_t* positions, uint8_t <a class="code hl_variable" href="game__events_8c.html#a20302e2c99a60d3f612dba57e3f6333b">count</a>);</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a1c171299071c1e2c7d6c0744279ea3e7">  109</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a1c171299071c1e2c7d6c0744279ea3e7">led_animate</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* type, uint8_t from_pos, uint8_t to_pos);</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#abb65c57a4635e4911d71902ef3bcbb3c">  116</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#abb65c57a4635e4911d71902ef3bcbb3c">led_stop_animations</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment">// ============================================================================</span></div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment">// SACH&#39;S SPECIFIC LED FUNCTIONS</span></div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="comment">// ============================================================================</span></div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a7dcadeeb97f7284b327666232439764a">  128</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a7dcadeeb97f7284b327666232439764a">led_show_error</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>);</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a49f0adcc708a2e5b8c5f665fa7e35a0e">  136</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a49f0adcc708a2e5b8c5f665fa7e35a0e">led_show_selection</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>);</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a323f5cd41bfd6e9ffa8c0e7a22a4f728">  144</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a323f5cd41bfd6e9ffa8c0e7a22a4f728">led_show_capture</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>);</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span></div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a036b1d0a0cf1289a8eec759f01b07233">  151</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a036b1d0a0cf1289a8eec759f01b07233">led_commit</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>}</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="preprocessor">#endif </span><span class="comment">// LED_UNIFIED_API_H</span></div>
-<div class="ttc" id="agame__events_8c_html_a20302e2c99a60d3f612dba57e3f6333b"><div class="ttname"><a href="game__events_8c.html#a20302e2c99a60d3f612dba57e3f6333b">count</a></div><div class="ttdeci">uint8_t count</div><div class="ttdef"><b>Definition</b> <a href="game__events_8c_source.html#l00379">game_events.c:379</a></div></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">// Predefined colors for consistency</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a2b90b815358f1c78e36a5f4c56308449">   35</a></span><span class="preprocessor">#define LED_COLOR_OFF      ((led_color_t){0, 0, 0})</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#aa9bb2e0662b7efddf1e12bfaa241b8a8">   37</a></span><span class="preprocessor">#define LED_COLOR_WHITE    ((led_color_t){255, 255, 255})</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a8987a69d33df1353af6077ff67dfea28">   39</a></span><span class="preprocessor">#define LED_COLOR_RED      ((led_color_t){255, 0, 0})</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a913f289eb3203c4e3043b1ecb4047032">   41</a></span><span class="preprocessor">#define LED_COLOR_GREEN    ((led_color_t){0, 255, 0})</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a3de6c5690933de9d62c0897ef611cb19">   43</a></span><span class="preprocessor">#define LED_COLOR_BLUE     ((led_color_t){0, 0, 255})</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a97348e8acf253232595a481314f8a396">   45</a></span><span class="preprocessor">#define LED_COLOR_YELLOW   ((led_color_t){255, 255, 0})</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a8985352a22885bbb847bca6e772e98bc">   47</a></span><span class="preprocessor">#define LED_COLOR_CYAN     ((led_color_t){0, 255, 255})</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a6518de5003bcf7e4853f4dc29e372988">   49</a></span><span class="preprocessor">#define LED_COLOR_MAGENTA  ((led_color_t){255, 0, 255})</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">/* Prototypes only. Nothing implements or calls them. */</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a03f1c23d367a417c885fbf0b77fa8e92">   60</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a03f1c23d367a417c885fbf0b77fa8e92">led_set</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>, <a class="code hl_struct" href="structled__color__t.html">led_color_t</a> color);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a738fcd34c4727af46498fbee998f5b27">   68</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a738fcd34c4727af46498fbee998f5b27">led_clear</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a323c87898912a4a4d62383dbe8bd7099">   75</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a323c87898912a4a4d62383dbe8bd7099">led_clear_all</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a489fc3062159f186eaf3110bb9448900">   82</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a489fc3062159f186eaf3110bb9448900">led_clear_board</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a746d846a8984178a6d25821b2485ff38">   91</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a746d846a8984178a6d25821b2485ff38">led_show_moves</a>(<span class="keyword">const</span> uint8_t* positions, uint8_t <a class="code hl_variable" href="game__events_8c.html#a20302e2c99a60d3f612dba57e3f6333b">count</a>);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#add8f4af4ac4cd55c7f080b6a0e74c715">  100</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#add8f4af4ac4cd55c7f080b6a0e74c715">led_show_movable_pieces</a>(<span class="keyword">const</span> uint8_t* positions, uint8_t <a class="code hl_variable" href="game__events_8c.html#a20302e2c99a60d3f612dba57e3f6333b">count</a>);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a1c171299071c1e2c7d6c0744279ea3e7">  110</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a1c171299071c1e2c7d6c0744279ea3e7">led_animate</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* type, uint8_t from_pos, uint8_t to_pos);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#abb65c57a4635e4911d71902ef3bcbb3c">  117</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#abb65c57a4635e4911d71902ef3bcbb3c">led_stop_animations</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment">// ============================================================================</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="comment">// Chess-specific LED functions</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="comment">// ============================================================================</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a7dcadeeb97f7284b327666232439764a">  129</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a7dcadeeb97f7284b327666232439764a">led_show_error</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a49f0adcc708a2e5b8c5f665fa7e35a0e">  137</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a49f0adcc708a2e5b8c5f665fa7e35a0e">led_show_selection</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a323f5cd41bfd6e9ffa8c0e7a22a4f728">  145</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a323f5cd41bfd6e9ffa8c0e7a22a4f728">led_show_capture</a>(uint8_t <a class="code hl_struct" href="structposition.html">position</a>);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="led__unified__api_8h.html#a036b1d0a0cf1289a8eec759f01b07233">  152</a></span>esp_err_t <a class="code hl_function" href="led__unified__api_8h.html#a036b1d0a0cf1289a8eec759f01b07233">led_commit</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>}</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="preprocessor">#endif </span><span class="comment">// LED_UNIFIED_API_H</span></div>
+<div class="ttc" id="agame__events_8c_html_a20302e2c99a60d3f612dba57e3f6333b"><div class="ttname"><a href="game__events_8c.html#a20302e2c99a60d3f612dba57e3f6333b">count</a></div><div class="ttdeci">uint8_t count</div><div class="ttdef"><b>Definition</b> <a href="game__events_8c_source.html#l00384">game_events.c:384</a></div></div>
 <div class="ttc" id="aled__unified__api_8h_html_a036b1d0a0cf1289a8eec759f01b07233"><div class="ttname"><a href="led__unified__api_8h.html#a036b1d0a0cf1289a8eec759f01b07233">led_commit</a></div><div class="ttdeci">esp_err_t led_commit(void)</div><div class="ttdoc">Commit all LED changes to hardware (batch update).</div></div>
 <div class="ttc" id="aled__unified__api_8h_html_a03f1c23d367a417c885fbf0b77fa8e92"><div class="ttname"><a href="led__unified__api_8h.html#a03f1c23d367a417c885fbf0b77fa8e92">led_set</a></div><div class="ttdeci">esp_err_t led_set(uint8_t position, led_color_t color)</div><div class="ttdoc">Unused.</div></div>
 <div class="ttc" id="aled__unified__api_8h_html_a1c171299071c1e2c7d6c0744279ea3e7"><div class="ttname"><a href="led__unified__api_8h.html#a1c171299071c1e2c7d6c0744279ea3e7">led_animate</a></div><div class="ttdeci">esp_err_t led_animate(const char *type, uint8_t from_pos, uint8_t to_pos)</div><div class="ttdoc">Unused.</div></div>
@@ -172,11 +172,11 @@ $(function(){initNavTree('led__unified__api_8h_source.html','',''); });
 <div class="ttc" id="aled__unified__api_8h_html_a7dcadeeb97f7284b327666232439764a"><div class="ttname"><a href="led__unified__api_8h.html#a7dcadeeb97f7284b327666232439764a">led_show_error</a></div><div class="ttdeci">esp_err_t led_show_error(uint8_t position)</div><div class="ttdoc">Show error indication (red highlight).</div></div>
 <div class="ttc" id="aled__unified__api_8h_html_abb65c57a4635e4911d71902ef3bcbb3c"><div class="ttname"><a href="led__unified__api_8h.html#abb65c57a4635e4911d71902ef3bcbb3c">led_stop_animations</a></div><div class="ttdeci">esp_err_t led_stop_animations(void)</div><div class="ttdoc">Stop all animations.</div></div>
 <div class="ttc" id="aled__unified__api_8h_html_add8f4af4ac4cd55c7f080b6a0e74c715"><div class="ttname"><a href="led__unified__api_8h.html#add8f4af4ac4cd55c7f080b6a0e74c715">led_show_movable_pieces</a></div><div class="ttdeci">esp_err_t led_show_movable_pieces(const uint8_t *positions, uint8_t count)</div><div class="ttdoc">Show figures that can move (highlighted in yellow).</div></div>
-<div class="ttc" id="astructled__color__t_html"><div class="ttname"><a href="structled__color__t.html">led_color_t</a></div><div class="ttdoc">RGB barevna struktura.</div><div class="ttdef"><b>Definition</b> <a href="#l00028">led_unified_api.h:28</a></div></div>
-<div class="ttc" id="astructled__color__t_html_a2f586742abe86e32f633fbcefaf9db9d"><div class="ttname"><a href="structled__color__t.html#a2f586742abe86e32f633fbcefaf9db9d">led_color_t::b</a></div><div class="ttdeci">uint8_t b</div><div class="ttdoc">Red, Green, Blue component (0-255).</div><div class="ttdef"><b>Definition</b> <a href="#l00029">led_unified_api.h:29</a></div></div>
-<div class="ttc" id="astructled__color__t_html_a371fbf1cdc3048a5c69fd727c2945761"><div class="ttname"><a href="structled__color__t.html#a371fbf1cdc3048a5c69fd727c2945761">led_color_t::r</a></div><div class="ttdeci">uint8_t r</div><div class="ttdef"><b>Definition</b> <a href="#l00029">led_unified_api.h:29</a></div></div>
-<div class="ttc" id="astructled__color__t_html_acb23349611560c14c762d951a03a732c"><div class="ttname"><a href="structled__color__t.html#acb23349611560c14c762d951a03a732c">led_color_t::g</a></div><div class="ttdeci">uint8_t g</div><div class="ttdef"><b>Definition</b> <a href="#l00029">led_unified_api.h:29</a></div></div>
-<div class="ttc" id="astructposition_html"><div class="ttname"><a href="structposition.html">position</a></div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00061">position.h:61</a></div></div>
+<div class="ttc" id="astructled__color__t_html"><div class="ttname"><a href="structled__color__t.html">led_color_t</a></div><div class="ttdoc">RGB color.</div><div class="ttdef"><b>Definition</b> <a href="#l00029">led_unified_api.h:29</a></div></div>
+<div class="ttc" id="astructled__color__t_html_a2f586742abe86e32f633fbcefaf9db9d"><div class="ttname"><a href="structled__color__t.html#a2f586742abe86e32f633fbcefaf9db9d">led_color_t::b</a></div><div class="ttdeci">uint8_t b</div><div class="ttdoc">Red, Green, Blue component (0-255).</div><div class="ttdef"><b>Definition</b> <a href="#l00030">led_unified_api.h:30</a></div></div>
+<div class="ttc" id="astructled__color__t_html_a371fbf1cdc3048a5c69fd727c2945761"><div class="ttname"><a href="structled__color__t.html#a371fbf1cdc3048a5c69fd727c2945761">led_color_t::r</a></div><div class="ttdeci">uint8_t r</div><div class="ttdef"><b>Definition</b> <a href="#l00030">led_unified_api.h:30</a></div></div>
+<div class="ttc" id="astructled__color__t_html_acb23349611560c14c762d951a03a732c"><div class="ttname"><a href="structled__color__t.html#acb23349611560c14c762d951a03a732c">led_color_t::g</a></div><div class="ttdeci">uint8_t g</div><div class="ttdef"><b>Definition</b> <a href="#l00030">led_unified_api.h:30</a></div></div>
+<div class="ttc" id="astructposition_html"><div class="ttname"><a href="structposition.html">position</a></div><div class="ttdef"><b>Definition</b> <a href="position_8h_source.html#l00063">position.h:63</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

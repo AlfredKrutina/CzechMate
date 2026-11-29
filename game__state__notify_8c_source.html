@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,12 +93,12 @@ $(function(){initNavTree('game__state__notify_8c_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="game__state__notify_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="game__state__notify_8h.html">game_state_notify.h</a>&quot;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="game__state__notify_8c.html#a201468129b483039afc5a619e2d31097">    7</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="game__state__notify_8c.html#a201468129b483039afc5a619e2d31097">__attribute__</a>((weak)) <a class="code hl_function" href="game__state__notify_8h.html#a8ea4cd3058a83430186ff45a9834eb3d">czechmate_on_game_state_changed</a>(<span class="keywordtype">void</span>) {}</div>
-<div class="ttc" id="agame__state__notify_8c_html_a201468129b483039afc5a619e2d31097"><div class="ttname"><a href="game__state__notify_8c.html#a201468129b483039afc5a619e2d31097">__attribute__</a></div><div class="ttdeci">void __attribute__((weak))</div><div class="ttdef"><b>Definition</b> <a href="#l00007">game_state_notify.c:7</a></div></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="game__state__notify_8h.html">game_state_notify.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="game__state__notify_8c.html#a201468129b483039afc5a619e2d31097">    8</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="game__state__notify_8c.html#a201468129b483039afc5a619e2d31097">__attribute__</a>((weak)) <a class="code hl_function" href="game__state__notify_8h.html#a8ea4cd3058a83430186ff45a9834eb3d">czechmate_on_game_state_changed</a>(<span class="keywordtype">void</span>) {}</div>
+<div class="ttc" id="agame__state__notify_8c_html_a201468129b483039afc5a619e2d31097"><div class="ttname"><a href="game__state__notify_8c.html#a201468129b483039afc5a619e2d31097">__attribute__</a></div><div class="ttdeci">void __attribute__((weak))</div><div class="ttdef"><b>Definition</b> <a href="#l00008">game_state_notify.c:8</a></div></div>
 <div class="ttc" id="agame__state__notify_8h_html"><div class="ttname"><a href="game__state__notify_8h.html">game_state_notify.h</a></div><div class="ttdoc">Thin hook from game_task — status change notification (WebSocket push, etc.).</div></div>
-<div class="ttc" id="agame__state__notify_8h_html_a8ea4cd3058a83430186ff45a9834eb3d"><div class="ttname"><a href="game__state__notify_8h.html#a8ea4cd3058a83430186ff45a9834eb3d">czechmate_on_game_state_changed</a></div><div class="ttdeci">void czechmate_on_game_state_changed(void)</div><div class="ttdoc">Call after a stable game state change (turn, reset, new game, ...).</div><div class="ttdef"><b>Definition</b> <a href="web__server__task_8c_source.html#l02716">web_server_task.c:2716</a></div></div>
+<div class="ttc" id="agame__state__notify_8h_html_a8ea4cd3058a83430186ff45a9834eb3d"><div class="ttname"><a href="game__state__notify_8h.html#a8ea4cd3058a83430186ff45a9834eb3d">czechmate_on_game_state_changed</a></div><div class="ttdeci">void czechmate_on_game_state_changed(void)</div><div class="ttdoc">Call after a stable game state change (turn, reset, new game, ...).</div><div class="ttdef"><b>Definition</b> <a href="web__server__task_8c_source.html#l02981">web_server_task.c:2981</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

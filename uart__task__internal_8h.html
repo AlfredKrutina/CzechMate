@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -140,18 +140,19 @@ Macros</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:af23b99c8b643d458fb1a6212dad5826c" id="r_af23b99c8b643d458fb1a6212dad5826c"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af23b99c8b643d458fb1a6212dad5826c">uart_task_wdt_reset_safe</a> (void)</td></tr>
+<tr class="memdesc:af23b99c8b643d458fb1a6212dad5826c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the task watchdog only when the UART task is the caller.  <br /></td></tr>
 <tr class="memitem:a24fe1d895d08ee05b18db4ebe08f7aa4" id="r_a24fe1d895d08ee05b18db4ebe08f7aa4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24fe1d895d08ee05b18db4ebe08f7aa4">uart_send_colored_line</a> (const char *color, const char *message)</td></tr>
-<tr class="memdesc:a24fe1d895d08ee05b18db4ebe08f7aa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send colored text with a new line via UART.  <br /></td></tr>
+<tr class="memdesc:a24fe1d895d08ee05b18db4ebe08f7aa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one line in an ANSI color.  <br /></td></tr>
 <tr class="memitem:a997485823479f84fcbc9b5121128fb8b" id="r_a997485823479f84fcbc9b5121128fb8b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a997485823479f84fcbc9b5121128fb8b">uart_send_error</a> (const char *message)</td></tr>
 <tr class="memdesc:a997485823479f84fcbc9b5121128fb8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send an error message via UART.  <br /></td></tr>
 <tr class="memitem:aadc15ad30b458f1f25f63c2400ed3e4e" id="r_aadc15ad30b458f1f25f63c2400ed3e4e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadc15ad30b458f1f25f63c2400ed3e4e">uart_send_success</a> (const char *message)</td></tr>
-<tr class="memdesc:aadc15ad30b458f1f25f63c2400ed3e4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send success message via UART.  <br /></td></tr>
+<tr class="memdesc:aadc15ad30b458f1f25f63c2400ed3e4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one green line.  <br /></td></tr>
 <tr class="memitem:afeb7b780595651e1cd61ff63516ebf09" id="r_afeb7b780595651e1cd61ff63516ebf09"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afeb7b780595651e1cd61ff63516ebf09">uart_send_warning</a> (const char *message)</td></tr>
-<tr class="memdesc:afeb7b780595651e1cd61ff63516ebf09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send warning message via UART.  <br /></td></tr>
+<tr class="memdesc:afeb7b780595651e1cd61ff63516ebf09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one yellow line.  <br /></td></tr>
 <tr class="memitem:af239b46472032f467e2a14bd6fb11109" id="r_af239b46472032f467e2a14bd6fb11109"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af239b46472032f467e2a14bd6fb11109">uart_send_info</a> (const char *message)</td></tr>
-<tr class="memdesc:af239b46472032f467e2a14bd6fb11109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send information message via UART.  <br /></td></tr>
+<tr class="memdesc:af239b46472032f467e2a14bd6fb11109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one cyan line.  <br /></td></tr>
 <tr class="memitem:a3fe9e611dc4f252d5c7cb8cc26ecb232" id="r_a3fe9e611dc4f252d5c7cb8cc26ecb232"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fe9e611dc4f252d5c7cb8cc26ecb232">uart_send_formatted</a> (const char *format,...)</td></tr>
-<tr class="memdesc:a3fe9e611dc4f252d5c7cb8cc26ecb232"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a formatted message via UART.  <br /></td></tr>
+<tr class="memdesc:a3fe9e611dc4f252d5c7cb8cc26ecb232"><td class="mdescLeft">&#160;</td><td class="mdescRight">printf-style console line.  <br /></td></tr>
 <tr class="memitem:a5e73cb389b8160054b07da47410b12da" id="r_a5e73cb389b8160054b07da47410b12da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e73cb389b8160054b07da47410b12da">uart_send_line</a> (const char *str)</td></tr>
 <tr class="memdesc:a5e73cb389b8160054b07da47410b12da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send lines of text via UART.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -164,6 +165,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Internal API between <a class="el" href="uart__task_8c.html" title="UART Terminal Task - diagnostics console (no chess commands).">uart_task.c</a> and sibling source files. </p>
+<p>Shared by <a class="el" href="uart__task_8c.html" title="UART Terminal Task - diagnostics console (no chess commands).">uart_task.c</a> and the command modules. Colored writes go straight to the console. Not for use from NimBLE or httpd. </p>
 
 <p class="definition">Definition in file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -179,7 +181,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00027">27</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00033">33</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -195,7 +197,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00031">31</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00037">37</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -211,7 +213,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00029">29</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00035">35</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -227,7 +229,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00040">40</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00046">46</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -243,7 +245,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00032">32</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00038">38</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -259,7 +261,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00034">34</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00040">40</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -275,7 +277,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00025">25</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00031">31</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -291,7 +293,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00041">41</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00047">47</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -307,7 +309,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00037">37</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00043">43</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -323,7 +325,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00028">28</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00034">34</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -339,7 +341,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00038">38</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00044">44</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -355,7 +357,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00024">24</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00030">30</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -371,7 +373,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00023">23</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00029">29</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -387,7 +389,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00039">39</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00045">45</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -403,7 +405,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00035">35</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00041">41</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -419,7 +421,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00036">36</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00042">42</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -435,7 +437,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00030">30</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00036">36</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -451,7 +453,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00026">26</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00032">32</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -470,9 +472,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#af23b99c8b643d458fb1a6212dad5826c">uart_task_wdt_reset_safe</a>()</div>
-<div class="ttc" id="auart__task__internal_8h_html_af23b99c8b643d458fb1a6212dad5826c"><div class="ttname"><a href="#af23b99c8b643d458fb1a6212dad5826c">uart_task_wdt_reset_safe</a></div><div class="ttdeci">esp_err_t uart_task_wdt_reset_safe(void)</div><div class="ttdef"><b>Definition</b> <a href="uart__task_8c_source.html#l00219">uart_task.c:219</a></div></div>
+<div class="ttc" id="auart__task__internal_8h_html_af23b99c8b643d458fb1a6212dad5826c"><div class="ttname"><a href="#af23b99c8b643d458fb1a6212dad5826c">uart_task_wdt_reset_safe</a></div><div class="ttdeci">esp_err_t uart_task_wdt_reset_safe(void)</div><div class="ttdoc">Reset the task watchdog only when the UART task is the caller.</div><div class="ttdef"><b>Definition</b> <a href="uart__task_8c_source.html#l00219">uart_task.c:219</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00020">20</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task__internal_8h_source.html#l00026">26</a> of file <a class="el" href="uart__task__internal_8h_source.html">uart_task_internal.h</a>.</p>
 
 </div>
 </div>
@@ -496,7 +498,15 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Send colored text with a new line via UART. </p>
+<p>Write one line in an ANSI color. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">message</td><td>Text. NULL is ignored. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Console output. Keep it off the NimBLE host stack when the line is large.</dd></dl>
+<p>Write one line in an ANSI color.</p>
 <p>This function sends text with color formatting and a new line via UART. Uses ANSI escape sequences for colors.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -507,7 +517,7 @@ Variables</h2></td></tr>
 </dl>
 <p>The function automatically adds new lines and resets the color to the end of the text and uses a mutex for thread-safe operations. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00782">782</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00784">784</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -527,6 +537,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Send an error message via UART. </p>
+<p>Write one red error line.</p>
 <p>This function will send an error message with red color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -535,7 +546,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00809">809</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00811">811</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -558,7 +569,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Send a formatted message via UART. </p>
+<p>printf-style console line. </p>
+<p>The format string is trusted firmware, not user text. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">format</td><td>printf format. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Nothing. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task or a caller that already serialized console access.</dd></dl>
+<p>printf-style console line.</p>
 <p>This function sends a formatted message with printf-style formatting via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -569,7 +589,7 @@ Variables</h2></td></tr>
 </dl>
 <p>The function uses vsnprintf for safe formatting and automatically adds a newline to the end of the message. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00902">902</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00904">904</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -588,7 +608,15 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Send information message via UART. </p>
+<p>Write one cyan line. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">message</td><td>Text. NULL is ignored. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Console output. Keep it off the NimBLE host stack when the line is large.</dd></dl>
+<p>Write one cyan line.</p>
 <p>This function sends an information message with blue color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -597,7 +625,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00842">842</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00844">844</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -617,6 +645,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Send lines of text via UART. </p>
+<p>Write one plain line and a newline.</p>
 <p>This function appends lines of text with a new line via UART. Uses mutex for thread-safe operations.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -626,7 +655,7 @@ Variables</h2></td></tr>
 </dl>
 <p>The function automatically adds new lines to the end of the text and uses short mutex timeouts to prevent WDT problems. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00925">925</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00927">927</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -645,7 +674,15 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Send success message via UART. </p>
+<p>Write one green line. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">message</td><td>Text. NULL is ignored. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Console output. Keep it off the NimBLE host stack when the line is large.</dd></dl>
+<p>Write one green line.</p>
 <p>This function will send a successful message with green color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -654,7 +691,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00820">820</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00822">822</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -673,7 +710,15 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Send warning message via UART. </p>
+<p>Write one yellow line. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">message</td><td>Text. NULL is ignored. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Console output. Keep it off the NimBLE host stack when the line is large.</dd></dl>
+<p>Write one yellow line.</p>
 <p>This function will send a yellow warning message via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -682,7 +727,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00831">831</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00833">833</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -700,6 +745,10 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Reset the task watchdog only when the UART task is the caller. </p>
+<dl class="section return"><dt>Returns</dt><dd>ESP_OK when reset or when the caller is some other task. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Other tasks are not subscribed; calling esp_task_wdt_reset() there logs an error. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00219">219</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
@@ -726,7 +775,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00446">446</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00448">448</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -750,7 +799,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00465">465</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00467">467</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -774,7 +823,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00466">466</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00468">468</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -798,7 +847,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00467">467</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00469">469</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>

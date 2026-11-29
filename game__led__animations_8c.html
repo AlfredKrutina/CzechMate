@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -176,11 +176,11 @@ Functions</h2></td></tr>
 <tr class="memitem:abb3b14cd5eb31a70450c0a404902e4e0" id="r_abb3b14cd5eb31a70450c0a404902e4e0"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb3b14cd5eb31a70450c0a404902e4e0">start_subtle_button_animation</a> (uint8_t button_id, <a class="el" href="game__led__animations_8h.html#aaf8aea34899d30734001c2e6a651bc08">subtle_anim_type_t</a> anim_type)</td></tr>
 <tr class="memdesc:abb3b14cd5eb31a70450c0a404902e4e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a soft animation for the button.  <br /></td></tr>
 <tr class="memitem:a5fb652dd2b2cbe7cdac3b9cbaa30763c" id="r_a5fb652dd2b2cbe7cdac3b9cbaa30763c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fb652dd2b2cbe7cdac3b9cbaa30763c">apply_subtle_animation</a> (uint8_t led_index, <a class="el" href="structsubtle__animation__state__t.html">subtle_animation_state_t</a> *anim)</td></tr>
-<tr class="memdesc:a5fb652dd2b2cbe7cdac3b9cbaa30763c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aplikuje jemnou animaci na LED.  <br /></td></tr>
+<tr class="memdesc:a5fb652dd2b2cbe7cdac3b9cbaa30763c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply one frame of the subtle animation.  <br /></td></tr>
 <tr class="memitem:aea794bf814cff2d03ccd30530878876f" id="r_aea794bf814cff2d03ccd30530878876f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea794bf814cff2d03ccd30530878876f">subtle_animation_timer_callback</a> (TimerHandle_t timer)</td></tr>
 <tr class="memdesc:aea794bf814cff2d03ccd30530878876f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer callback for fine animations.  <br /></td></tr>
 <tr class="memitem:af4170c2454c1c13a7c40fecb32c032d3" id="r_af4170c2454c1c13a7c40fecb32c032d3"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4170c2454c1c13a7c40fecb32c032d3">animation_timer_callback</a> (TimerHandle_t timer)</td></tr>
-<tr class="memdesc:af4170c2454c1c13a7c40fecb32c032d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer callback pro endgame animace.  <br /></td></tr>
+<tr class="memdesc:af4170c2454c1c13a7c40fecb32c032d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer callback that advances endgame animations.  <br /></td></tr>
 <tr class="memitem:a9c35ac742c83bf78240d93599dd54556" id="r_a9c35ac742c83bf78240d93599dd54556"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c35ac742c83bf78240d93599dd54556">game_led_animations_init</a> (void)</td></tr>
 <tr class="memdesc:a9c35ac742c83bf78240d93599dd54556"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialization of the animation system.  <br /></td></tr>
 <tr class="memitem:a512b0ba5745a638b00545a16423c4e17" id="r_a512b0ba5745a638b00545a16423c4e17"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a512b0ba5745a638b00545a16423c4e17">start_endgame_animation</a> (<a class="el" href="game__led__animations_8h.html#a30603ef39ed3a32a5ae1be1274874159">endgame_animation_type_t</a> animation_type, uint8_t king_position)</td></tr>
@@ -190,7 +190,7 @@ Functions</h2></td></tr>
 <tr class="memitem:abc332d95d86dbce7893f640161167edb" id="r_abc332d95d86dbce7893f640161167edb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc332d95d86dbce7893f640161167edb">is_endgame_animation_running</a> (void)</td></tr>
 <tr class="memdesc:abc332d95d86dbce7893f640161167edb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the endgame animation is running.  <br /></td></tr>
 <tr class="memitem:a657e1bb5d40ff05278f1fd817295a34b" id="r_a657e1bb5d40ff05278f1fd817295a34b"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a657e1bb5d40ff05278f1fd817295a34b">get_endgame_animation_name</a> (<a class="el" href="game__led__animations_8h.html#a30603ef39ed3a32a5ae1be1274874159">endgame_animation_type_t</a> animation_type)</td></tr>
-<tr class="memdesc:a657e1bb5d40ff05278f1fd817295a34b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ziskani nazvu animace.  <br /></td></tr>
+<tr class="memdesc:a657e1bb5d40ff05278f1fd817295a34b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Animation name for logs.  <br /></td></tr>
 <tr class="memitem:a7d2e178a6334fe293dd266e15b194ceb" id="r_a7d2e178a6334fe293dd266e15b194ceb"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d2e178a6334fe293dd266e15b194ceb">stop_all_subtle_animations</a> (void)</td></tr>
 <tr class="memdesc:a7d2e178a6334fe293dd266e15b194ceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop all fine animations.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -219,7 +219,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>ESP32-C6 Chess System - Advanced LED animation. </p>
-<p>Complete implementation of advanced LED animations for the Sacha system:</p><ul>
+<p>Complete implementation of advanced LED animations for the chess system:</p><ul>
 <li>5 endgame animations including wave animation</li>
 <li>Soft animations for figurines and buttons</li>
 <li>Full error handling</li>
@@ -228,7 +228,7 @@ Variables</h2></td></tr>
 <dl class="section author"><dt>Author</dt><dd>Alfred Krutina </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.8.0 </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2025-09-04</dd></dl>
-<p>This module contains all advanced LED animations for the sach system. Contains endgame animations, smooth effects and optimized color transitions. All animations are smooth and memory efficient. </p>
+<p>This module contains all advanced LED animations for the chess system. Contains endgame animations, smooth effects and optimized color transitions. All animations are smooth and memory efficient. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__led__animations_8c_source.html">game_led_animations.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -286,7 +286,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Timer callback pro endgame animace. </p>
+<p>Timer callback that advances endgame animations. </p>
 
 <p class="definition">Definition at line <a class="el" href="game__led__animations_8c_source.html#l00644">644</a> of file <a class="el" href="game__led__animations_8c_source.html">game_led_animations.c</a>.</p>
 
@@ -352,7 +352,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Aplikuje jemnou animaci na LED. </p>
+<p>Apply one frame of the subtle animation. </p>
 
 <p class="definition">Definition at line <a class="el" href="game__led__animations_8c_source.html#l00553">553</a> of file <a class="el" href="game__led__animations_8c_source.html">game_led_animations.c</a>.</p>
 
@@ -578,14 +578,14 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ziskani nazvu animace. </p>
+<p>Animation name for logs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">animation_type</td><td>Typ animace </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">animation_type</td><td>Animation kind. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Nazev animace jako string </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Stable string. Never NULL. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="game__led__animations_8c_source.html#l00780">780</a> of file <a class="el" href="game__led__animations_8c_source.html">game_led_animations.c</a>.</p>
 
@@ -1047,7 +1047,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">=</div>
 <div class="line">    <a class="code hl_enumvalue" href="game__led__animations_8h.html#a30603ef39ed3a32a5ae1be1274874159a7559cb124fcc149b6ba6375635c70757">ENDGAME_ANIM_VICTORY_WAVE</a></div>
-<div class="ttc" id="agame__led__animations_8h_html_a30603ef39ed3a32a5ae1be1274874159a7559cb124fcc149b6ba6375635c70757"><div class="ttname"><a href="game__led__animations_8h.html#a30603ef39ed3a32a5ae1be1274874159a7559cb124fcc149b6ba6375635c70757">ENDGAME_ANIM_VICTORY_WAVE</a></div><div class="ttdeci">@ ENDGAME_ANIM_VICTORY_WAVE</div><div class="ttdef"><b>Definition</b> <a href="game__led__animations_8h_source.html#l00040">game_led_animations.h:40</a></div></div>
+<div class="ttc" id="agame__led__animations_8h_html_a30603ef39ed3a32a5ae1be1274874159a7559cb124fcc149b6ba6375635c70757"><div class="ttname"><a href="game__led__animations_8h.html#a30603ef39ed3a32a5ae1be1274874159a7559cb124fcc149b6ba6375635c70757">ENDGAME_ANIM_VICTORY_WAVE</a></div><div class="ttdeci">@ ENDGAME_ANIM_VICTORY_WAVE</div><div class="ttdef"><b>Definition</b> <a href="game__led__animations_8h_source.html#l00041">game_led_animations.h:41</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="game__led__animations_8c_source.html#l00042">42</a> of file <a class="el" href="game__led__animations_8c_source.html">game_led_animations.c</a>.</p>
 

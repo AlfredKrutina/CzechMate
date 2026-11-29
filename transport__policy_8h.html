@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -133,6 +133,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>V2 connection session policy: BLE primary realtime, WiFi bulk/failover. </p>
+<p>Decides which link (UART, BLE, HTTP) may carry a command class. No sockets and no NimBLE calls; the caller applies the result.</p>
 <p>Central place for decisions that used to be spread across ble_task and web_server_task. Keeps the matrix/game tasks free of network I/O. </p>
 
 <p class="definition">Definition in file <a class="el" href="transport__policy_8h_source.html">transport_policy.h</a>.</p>
@@ -155,7 +156,7 @@ Functions</h2></td></tr>
 <p>Ensure WiFi is started before a connection attempt. </p>
 <p>Idempotent wrapper around esp_wifi_start(). Used by lazy-start paths. </p>
 
-<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00085">85</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00086">86</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
 
 </div>
 </div>
@@ -177,7 +178,7 @@ Functions</h2></td></tr>
 <p>Initialize policy state and log boot-time transport decision. </p>
 <p>Safe to call before WiFi or BLE are started. Does not start radios by itself. </p>
 
-<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00047">47</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00048">48</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
 
 </div>
 </div>
@@ -198,7 +199,7 @@ Functions</h2></td></tr>
 
 <p>Log automatic failover from BLE to WiFi. </p>
 
-<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00173">173</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00177">177</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
 
 </div>
 </div>
@@ -219,7 +220,7 @@ Functions</h2></td></tr>
 
 <p>Log that realtime commands currently travel over BLE. </p>
 
-<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00165">165</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00169">169</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
 
 </div>
 </div>
@@ -240,7 +241,7 @@ Functions</h2></td></tr>
 
 <p>Log that realtime commands currently travel over WiFi. </p>
 
-<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00169">169</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00173">173</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
 
 </div>
 </div>
@@ -262,7 +263,7 @@ Functions</h2></td></tr>
 <p>Called when a BLE GAP connection comes up. </p>
 <p>Logs the realtime-path change, sets preferred low-latency connection parameters, and shifts coexistence toward BLE while the link lasts. </p>
 
-<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00152">152</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00156">156</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
 
 </div>
 </div>
@@ -284,7 +285,7 @@ Functions</h2></td></tr>
 <p>Called when the BLE GAP connection drops. </p>
 <p>Logs the loss and shifts coexistence back toward WiFi. </p>
 
-<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00160">160</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00164">164</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
 
 </div>
 </div>
@@ -306,7 +307,7 @@ Functions</h2></td></tr>
 <p>Decide whether the WiFi subsystem should be started at boot. </p>
 <p>Returns true when STA credentials are stored in NVS or when the user has explicitly enabled the board hotspot (AP). Keeps WiFi off on a fresh board with no credentials to save airtime/power on V2. </p>
 
-<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00055">55</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transport__policy_8c_source.html#l00056">56</a> of file <a class="el" href="transport__policy_8c_source.html">transport_policy.c</a>.</p>
 
 </div>
 </div>

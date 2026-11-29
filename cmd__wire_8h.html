@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -143,6 +143,17 @@ Functions</h2></td></tr>
 <tr class="memdesc:a134871ab3287ab3cce070104d0d7b125"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remember a successful enqueue.  <br /></td></tr>
 <tr class="memitem:a000623307c12ecd5f950006a589b916f" id="r_a000623307c12ecd5f950006a589b916f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a000623307c12ecd5f950006a589b916f">cmd_wire_on_ble_disconnect</a> (void)</td></tr>
 <tr class="memdesc:a000623307c12ecd5f950006a589b916f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop a BLE write owner.  <br /></td></tr>
+<tr class="memitem:a61af579afd7434cd7497a3f31a3b2c35" id="r_a61af579afd7434cd7497a3f31a3b2c35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61af579afd7434cd7497a3f31a3b2c35">cmd_wire_on_ble_connect</a> (void)</td></tr>
+<tr class="memdesc:a61af579afd7434cd7497a3f31a3b2c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">New BLE link.  <br /></td></tr>
+<tr class="memitem:a03ea379ecdf5b9ed85ab0c1139fe86b9" id="r_a03ea379ecdf5b9ed85ab0c1139fe86b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03ea379ecdf5b9ed85ab0c1139fe86b9">cmd_wire_note_ws_session</a> (bool up)</td></tr>
+<tr class="memdesc:a03ea379ecdf5b9ed85ab0c1139fe86b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active /ws session (handshake up, or the last socket closed).  <br /></td></tr>
+<tr class="memitem:abd79145495144e49d73a576c445abfed" id="r_abd79145495144e49d73a576c445abfed"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd79145495144e49d73a576c445abfed">cmd_wire_ble_snapshots_muted</a> (void)</td></tr>
+<tr class="memdesc:abd79145495144e49d73a576c445abfed"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLE <span class="tt">CM</span> snapshot notifies stay off while a /ws session owns the board, until session_claim(transport=ble) or the socket closes.  <br /></td></tr>
+<tr class="memitem:a7016f3490aa5b509cbae77a77fc98178" id="r_a7016f3490aa5b509cbae77a77fc98178"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7016f3490aa5b509cbae77a77fc98178">cmd_wire_set_ack_fd</a> (int fd)</td></tr>
+<tr class="memdesc:a7016f3490aa5b509cbae77a77fc98178"><td class="mdescLeft">&#160;</td><td class="mdescRight">-1 sends cmd_ack on BLE.  <br /></td></tr>
+<tr class="memitem:a2d3f24488af52cea485cc56604cc6f75" id="r_a2d3f24488af52cea485cc56604cc6f75"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d3f24488af52cea485cc56604cc6f75">cmd_wire_ack_fd</a> (void)</td></tr>
+<tr class="memitem:ad6000445f14146b1aab940f05d719b8a" id="r_ad6000445f14146b1aab940f05d719b8a"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6000445f14146b1aab940f05d719b8a">cmd_wire_ack_code</a> (esp_err_t err, bool *ok)</td></tr>
+<tr class="memdesc:ad6000445f14146b1aab940f05d719b8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map a dispatch esp_err_t to the cmd_ack <span class="tt">code</span> token.  <br /></td></tr>
 <tr class="memitem:a95b4c728d64c557b572893d54e634c07" id="r_a95b4c728d64c557b572893d54e634c07"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95b4c728d64c557b572893d54e634c07">cmd_wire_prefix_id</a> (char *dst, size_t cap, const char *json, uint32_t id, bool has_id)</td></tr>
 <tr class="memdesc:a95b4c728d64c557b572893d54e634c07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prefix <span class="tt">"id":N,</span> into a JSON object when has_id is set.  <br /></td></tr>
 <tr class="memitem:a357d52f94d24c04985354ef688d6e721" id="r_a357d52f94d24c04985354ef688d6e721"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a357d52f94d24c04985354ef688d6e721">cmd_wire_notify_with_current</a> (const char *json)</td></tr>
@@ -158,6 +169,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Shared command id, session epoch, and last-success cache for BLE and HTTP. </p>
+<p>Ack means the board accepted or refused the command. It does not mean game_task has applied a move. GATT writes must return without waiting for that.</p>
 <p>Ack means the board accepted or refused the command immediately. It does not mean the move is already in the game. Callers must not block a GATT write on game_task. </p>
 
 <p class="definition">Definition in file <a class="el" href="cmd__wire_8h_source.html">cmd_wire.h</a>.</p>
@@ -181,11 +193,77 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a22c60196eb5b95a2b1766e4598120bf4a76df8270e5af4c2fd46a65c6df007193" name="a22c60196eb5b95a2b1766e4598120bf4a76df8270e5af4c2fd46a65c6df007193"></a>CMD_WIRE_DONE_ERR&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8h_source.html#l00023">23</a> of file <a class="el" href="cmd__wire_8h_source.html">cmd_wire.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8h_source.html#l00024">24</a> of file <a class="el" href="cmd__wire_8h_source.html">cmd_wire.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ad6000445f14146b1aab940f05d719b8a" name="ad6000445f14146b1aab940f05d719b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6000445f14146b1aab940f05d719b8a">&#9670;&#160;</a></span>cmd_wire_ack_code()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * cmd_wire_ack_code </td>
+          <td>(</td>
+          <td class="paramtype">esp_err_t</td>          <td class="paramname"><span class="paramname"><em>err</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>ok</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Map a dispatch esp_err_t to the cmd_ack <span class="tt">code</span> token. </p>
+<p>*ok is true only for ESP_OK. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00323">323</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a2d3f24488af52cea485cc56604cc6f75" name="a2d3f24488af52cea485cc56604cc6f75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d3f24488af52cea485cc56604cc6f75">&#9670;&#160;</a></span>cmd_wire_ack_fd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cmd_wire_ack_fd </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00315">315</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="abd79145495144e49d73a576c445abfed" name="abd79145495144e49d73a576c445abfed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd79145495144e49d73a576c445abfed">&#9670;&#160;</a></span>cmd_wire_ble_snapshots_muted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cmd_wire_ble_snapshots_muted </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>BLE <span class="tt">CM</span> snapshot notifies stay off while a /ws session owns the board, until session_claim(transport=ble) or the socket closes. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00301">301</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
 <a id="ad538b78b63675acd8666717a1a781355" name="ad538b78b63675acd8666717a1a781355"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad538b78b63675acd8666717a1a781355">&#9670;&#160;</a></span>cmd_wire_copy_request_id()</h2>
 
@@ -207,7 +285,7 @@ Functions</h2></td></tr>
 
 <p>Copy the id of the BLE command currently inside dispatch. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00298">298</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00429">429</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -233,7 +311,7 @@ Functions</h2></td></tr>
 <p>Command correlation id. </p>
 <p>Prefers <span class="tt">"req"</span> so a semantic <span class="tt">"id"</span> (puzzle catalog) is not reused as the ack token. Echoed back as ack <span class="tt">"id"</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00076">76</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00083">83</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -264,7 +342,7 @@ Functions</h2></td></tr>
 <p>Session and idempotency gate. </p>
 <p>On DONE_*, *out_err is the dispatch result and the caller must not submit again. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00190">190</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00221">221</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -283,7 +361,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00440">440</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00574">574</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -311,7 +389,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00326">326</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00458">458</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -330,7 +408,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00444">444</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00578">578</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -373,7 +451,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00362">362</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00494">494</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -394,7 +472,7 @@ Functions</h2></td></tr>
 
 <p>ping, wifi_survey, ota_ble_status, pairing, and session commands. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00127">127</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00134">134</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -427,7 +505,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00093">93</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00100">100</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -455,7 +533,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00043">43</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00050">50</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -477,7 +555,28 @@ Functions</h2></td></tr>
 <p>Remember a successful enqueue. </p>
 <p>busy / errors are not cached. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00236">236</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00275">275</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a03ea379ecdf5b9ed85ab0c1139fe86b9" name="a03ea379ecdf5b9ed85ab0c1139fe86b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03ea379ecdf5b9ed85ab0c1139fe86b9">&#9670;&#160;</a></span>cmd_wire_note_ws_session()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_wire_note_ws_session </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>up</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Active /ws session (handshake up, or the last socket closed). </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00283">283</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -498,7 +597,7 @@ Functions</h2></td></tr>
 
 <p>Notify cmd_ack, adding id only when the current BLE request carried one. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00309">309</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00440">440</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -528,7 +627,29 @@ Functions</h2></td></tr>
 
 <p>Notify cmd_ack with an explicit id snapshot (async tasks). </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00273">273</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00400">400</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a61af579afd7434cd7497a3f31a3b2c35" name="a61af579afd7434cd7497a3f31a3b2c35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61af579afd7434cd7497a3f31a3b2c35">&#9670;&#160;</a></span>cmd_wire_on_ble_connect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_wire_on_ble_connect </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>New BLE link. </p>
+<p>Drops a leftover BLE epoch so the phone is not stale. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00379">379</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -550,7 +671,7 @@ Functions</h2></td></tr>
 <p>Drop a BLE write owner. </p>
 <p>A Wi-Fi claim stays until release or a higher epoch. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00244">244</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00369">369</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -591,7 +712,29 @@ Functions</h2></td></tr>
 <p>Prefix <span class="tt">"id":N,</span> into a JSON object when has_id is set. </p>
 <dl class="section return"><dt>Returns</dt><dd>false when the stamped text does not fit. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00254">254</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00381">381</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a7016f3490aa5b509cbae77a77fc98178" name="a7016f3490aa5b509cbae77a77fc98178"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7016f3490aa5b509cbae77a77fc98178">&#9670;&#160;</a></span>cmd_wire_set_ack_fd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_wire_set_ack_fd </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>-1 sends cmd_ack on BLE. </p>
+<p>A socket fd sends it on that /ws client. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00309">309</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>

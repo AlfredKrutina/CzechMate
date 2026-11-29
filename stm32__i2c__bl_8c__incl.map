@@ -1,5 +1,5 @@
 <map id="stm32_i2c_bl.c" name="stm32_i2c_bl.c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="829,5,948,33"/>
+<area shape="rect" id="Node000001" title="I2C client for the STM32 ROM bootloader." alt="" coords="829,5,948,33"/>
 <area shape="rect" id="Node000002" href="$stm32__i2c__bl_8h.html" title="STM32 ROM I2C bootloader for the four Hall segments (AN4221)." alt="" coords="213,81,332,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="826,26,621,50,348,83,347,78,620,44,831,25"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="5,157,156,184"/>

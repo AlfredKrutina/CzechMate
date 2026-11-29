@@ -4,6 +4,6 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,39,215,104,211,107,108,44"/>
 <area shape="rect" id="Node000003" href="$structposition__status__t.html" title=" " alt="" coords="168,5,301,33"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,47,237,107,232,104,233,50"/>
-<area shape="rect" id="Node000004" href="$structchess__move__t.html" title="The basic structure of a sach move." alt="" coords="325,5,440,33"/>
+<area shape="rect" id="Node000004" href="$structchess__move__t.html" title="One committed move." alt="" coords="325,5,440,33"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="364,43,320,84,273,108,271,103,317,80,359,45"/>
 </map>

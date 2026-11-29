@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -131,6 +131,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>BLE layer — NimBLE when CONFIG_BT_ENABLED (see <a class="el" href="ble__nimble__impl_8c.html" title="NimBLE GATT — only compiles when CONFIG_BT_ENABLED.">ble_nimble_impl.c</a>). </p>
+<p><a class="el" href="#a673bf35c9275637c2030e5e6676564a8" title="Start the NimBLE host task.">ble_task_init()</a> starts the NimBLE host. It does not create a separate FreeRTOS task named BLE.</p>
 <p>The separate FreeRTOS task "BLE" is not in this file — the guest runs in the task created from nimble_port_freertos_init(ble_host_task) in <a class="el" href="ble__nimble__impl_8c.html#af8fc7a27c506d40b2942c0741d9bc86e">ble_nimble_stack_init()</a>. </p>
 
 <p class="definition">Definition in file <a class="el" href="ble__task_8c_source.html">ble_task.c</a>.</p>
@@ -153,7 +154,7 @@ Variables</h2></td></tr>
 <p>Start the NimBLE host task. </p>
 <p>No-op when CONFIG_BT_ENABLED is off. </p>
 
-<p class="definition">Definition at line <a class="el" href="ble__task_8c_source.html#l00017">17</a> of file <a class="el" href="ble__task_8c_source.html">ble_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__task_8c_source.html#l00018">18</a> of file <a class="el" href="ble__task_8c_source.html">ble_task.c</a>.</p>
 
 </div>
 </div>
@@ -178,7 +179,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ble__task_8c_source.html#l00015">15</a> of file <a class="el" href="ble__task_8c_source.html">ble_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__task_8c_source.html#l00016">16</a> of file <a class="el" href="ble__task_8c_source.html">ble_task.c</a>.</p>
 
 </div>
 </div>

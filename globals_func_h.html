@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -92,6 +92,8 @@ $(function(){initNavTree('globals_func_h.html','',''); });
 <div class="textblock">Here is a list of all functions with links to the files they belong to:</div>
 
 <h3 class="doxsection"><a id="index_h" name="index_h"></a>- h -</h3><ul>
+<li>ha_cmd_enqueue()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a6a05afb5da65091e432051cbe65ccd5d">ha_light_task.c</a></li>
+<li>ha_cmd_protected()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a77bdf567b60fbff837c41ab0d091df63">ha_light_task.c</a></li>
 <li>ha_discovery_pump()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a62aaa8192dcfe3080093b9b0a1115fba">ha_light_task.c</a></li>
 <li>ha_game_apply()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#aa1c545966b3171c5127e24a8e4f3b57b">ha_light_task.c</a></li>
 <li>ha_game_event_name()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a30ae1a2ce0ae1178cc5dd37b7036bb82">ha_light_task.c</a></li>
@@ -128,14 +130,18 @@ $(function(){initNavTree('globals_func_h.html','',''); });
 <li>ha_light_switch_to_ha_mode()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#aff8e250ad01ba14909377eaea2f0dce6">ha_light_task.c</a></li>
 <li>ha_light_task_start()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#adeb86d27a08d24abfd9a912c9c89a729">ha_light_task.c</a>, <a class="el" href="ha__light__task_8h.html#adeb86d27a08d24abfd9a912c9c89a729">ha_light_task.h</a></li>
 <li>ha_light_wdt_feed_if_own_task()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#aa4ede6db32474aa8aa601b4b1b1a3108">ha_light_task.c</a></li>
-<li>ha_mqtt_consider_start()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#ad97b914d13b859c984c12b71e17b12d4">ha_light_task.c</a></li>
+<li>ha_mqtt_ensure_started()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a761dde879e87c9de0feaa9cc682a7d9f">ha_light_task.c</a></li>
 <li>ha_mqtt_log_hold()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a07ea236d9c21f15298e3b9a3513266f5">ha_light_task.c</a></li>
+<li>ha_mqtt_log_skip()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a0e9ff4184f88e349dddaed581911c48b">ha_light_task.c</a></li>
+<li>ha_mqtt_publish()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a9dc29058d64181f14526700749bf6be0">ha_light_task.c</a></li>
 <li>ha_mqtt_read_mem()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a98403e864cac21b06119ec71d769c8ec">ha_light_task.c</a></li>
 <li>ha_mqtt_release_client()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#ad0acf34b465ad710ca2c1cb362707839">ha_light_task.c</a></li>
 <li>ha_mqtt_send()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#ad56c453c955333ca1f41d89353226217">ha_light_task.c</a></li>
-<li>ha_mqtt_set()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#ac932a0d59af290274d358f745111e85e">ha_light_task.c</a></li>
 <li>ha_mqtt_start_ok()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a3238a38fac824737acdcacab76d95d06">ha_light_task.c</a></li>
 <li>ha_mqtt_stop_if_low()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a1ff92241a6444b087dc7749cb8160d1d">ha_light_task.c</a></li>
+<li>ha_overflow_pending()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#afb0777cad90e867117eead2e5aab0a86">ha_light_task.c</a></li>
+<li>ha_overflow_store()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#af6f3a94c8f811d7d72d8504f2dfbb720">ha_light_task.c</a></li>
+<li>ha_overflow_take()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#ab4167fafcae1783e4179df6a4bb8c1df">ha_light_task.c</a></li>
 <li>ha_pattern_nvs_erase_once()&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a010a27e1617821d32f1a54b4c9c947b7">ha_light_task.c</a></li>
 <li>hall_i2c_spec_read_le16()&#160;:&#160;<a class="el" href="hall__i2c__spec_8h.html#a65ecc18f5bc9bd64a1087788fcb31d85">hall_i2c_spec.h</a></li>
 <li>hall_i2c_spec_write_le16()&#160;:&#160;<a class="el" href="hall__i2c__spec_8h.html#a2e0cdc2e147c38d88f1116de66e7afb6">hall_i2c_spec.h</a></li>
@@ -183,6 +189,7 @@ $(function(){initNavTree('globals_func_h.html','',''); });
 <li>http_remember()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#af6030e8f4ca32628741a879b88b79017">cmd_wire.c</a></li>
 <li>http_session_handler()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a4b4b31d1e58ff9a1dd6e04b0f3e9da5e">cmd_wire.c</a></li>
 <li>http_take_body()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a9c45e70be90a6e2a916f52af9c50ad6b">cmd_wire.c</a></li>
+<li>http_url_on_local_lan()&#160;:&#160;<a class="el" href="ota__update_8c.html#aa9dd2652a5a6406c9ad1562629ddd92b">ota_update.c</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

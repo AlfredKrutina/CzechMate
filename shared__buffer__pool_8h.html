@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -178,7 +178,7 @@ Functions</h2></td></tr>
 <div class="line">printf(<span class="stringliteral">&quot;%s\n&quot;</span>, buffer);</div>
 <div class="line"><a class="code hl_function" href="#a2dcea7230ff8c3509b7b7adaeba9874e">release_shared_buffer</a>(buffer);</div>
 <div class="line">}</div>
-<div class="ttc" id="ashared__buffer__pool_8h_html_a2dcea7230ff8c3509b7b7adaeba9874e"><div class="ttname"><a href="#a2dcea7230ff8c3509b7b7adaeba9874e">release_shared_buffer</a></div><div class="ttdeci">esp_err_t release_shared_buffer(char *buffer)</div><div class="ttdoc">Release the shared buffer back into the pool.</div><div class="ttdef"><b>Definition</b> <a href="shared__buffer__pool_8c_source.html#l00225">shared_buffer_pool.c:225</a></div></div>
+<div class="ttc" id="ashared__buffer__pool_8h_html_a2dcea7230ff8c3509b7b7adaeba9874e"><div class="ttname"><a href="#a2dcea7230ff8c3509b7b7adaeba9874e">release_shared_buffer</a></div><div class="ttdeci">esp_err_t release_shared_buffer(char *buffer)</div><div class="ttdoc">Release the shared buffer back into the pool.</div><div class="ttdef"><b>Definition</b> <a href="shared__buffer__pool_8c_source.html#l00226">shared_buffer_pool.c:226</a></div></div>
 <div class="ttc" id="ashared__buffer__pool_8h_html_a70318c0bb964a91191f81e8b06a264eb"><div class="ttname"><a href="#a70318c0bb964a91191f81e8b06a264eb">get_shared_buffer</a></div><div class="ttdeci">#define get_shared_buffer(size)</div><div class="ttdoc">Get a shared buffer with automatic file/line tracking.</div><div class="ttdef"><b>Definition</b> <a href="shared__buffer__pool_8h_source.html#l00063">shared_buffer_pool.h:63</a></div></div>
 </div><!-- fragment --> 
 <p class="definition">Definition in file <a class="el" href="shared__buffer__pool_8h_source.html">shared_buffer_pool.h</a>.</p>
@@ -198,7 +198,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="#a985626f60ba733d611f238158cd15aac">get_shared_buffer_debug</a>(size, __FILE__, __LINE__)</div>
-<div class="ttc" id="ashared__buffer__pool_8h_html_a985626f60ba733d611f238158cd15aac"><div class="ttname"><a href="#a985626f60ba733d611f238158cd15aac">get_shared_buffer_debug</a></div><div class="ttdeci">char * get_shared_buffer_debug(size_t min_size, const char *file, int line)</div><div class="ttdoc">Get the shared buffer from the pool (internal function).</div><div class="ttdef"><b>Definition</b> <a href="shared__buffer__pool_8c_source.html#l00161">shared_buffer_pool.c:161</a></div></div>
+<div class="ttc" id="ashared__buffer__pool_8h_html_a985626f60ba733d611f238158cd15aac"><div class="ttname"><a href="#a985626f60ba733d611f238158cd15aac">get_shared_buffer_debug</a></div><div class="ttdeci">char * get_shared_buffer_debug(size_t min_size, const char *file, int line)</div><div class="ttdoc">Get the shared buffer from the pool (internal function).</div><div class="ttdef"><b>Definition</b> <a href="shared__buffer__pool_8c_source.html#l00162">shared_buffer_pool.c:162</a></div></div>
 </div><!-- fragment -->
 <p>Get a shared buffer with automatic file/line tracking. </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -370,7 +370,7 @@ Functions</h2></td></tr>
 <p>Deinicializuje buffer pool a uvolni prostredky. </p>
 <p>Checks whether buffers have not been released (leak detection) a uvolni mutex. </p>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00127">127</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00128">128</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -392,7 +392,7 @@ Functions</h2></td></tr>
 <p>Detekuj potencialni buffer leaky. </p>
 <p>Logs warnings for buffers held longer than expected. Pomaha identifikovat zapomnute uvolneni bufferu. </p>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00430">430</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00431">431</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -414,7 +414,7 @@ Functions</h2></td></tr>
 <p>Get buffer pool statistics. </p>
 <dl class="section return"><dt>Returns</dt><dd>Structure with current statistics </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00372">372</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00373">373</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -437,7 +437,7 @@ Functions</h2></td></tr>
 <p>Creates a mutex for thread-safe access and initializes all buffers as free. Resets stats.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, ESP_ERR_NO_MEM on failure of mutex creation </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00084">84</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00085">85</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -460,7 +460,7 @@ Functions</h2></td></tr>
 <p>Checks whether there are overflows, leaks or other problems.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if the pool is healthy, false if problems are detected </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00393">393</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00394">394</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -482,7 +482,7 @@ Functions</h2></td></tr>
 <p>Vypis detailni status buffer poolu do konzole. </p>
 <p>Displays all buffers, their status (free/used), vlastnika a statistiky. </p>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00332">332</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00333">333</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -523,7 +523,7 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to buffer or NULL if allocation failed</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Don't use directly - use <a class="el" href="#a70318c0bb964a91191f81e8b06a264eb" title="Get a shared buffer with automatic file/line tracking.">get_shared_buffer()</a> macro </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00161">161</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00162">162</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -552,7 +552,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, ESP_ERR_INVALID_ARG if the buffer is invalid </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00225">225</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00226">226</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -573,7 +573,7 @@ Functions</h2></td></tr>
 
 <p>Capacity in bytes of a buffer returned by <a class="el" href="#a70318c0bb964a91191f81e8b06a264eb" title="Get a shared buffer with automatic file/line tracking.">get_shared_buffer()</a>, or 0 if unknown. </p>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00281">281</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00282">282</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>
@@ -598,7 +598,7 @@ Functions</h2></td></tr>
 
 <p>True when two distinct free slabs can cover both sizes (order does not matter). </p>
 
-<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00294">294</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8c_source.html#l00295">295</a> of file <a class="el" href="shared__buffer__pool_8c_source.html">shared_buffer_pool.c</a>.</p>
 
 </div>
 </div>

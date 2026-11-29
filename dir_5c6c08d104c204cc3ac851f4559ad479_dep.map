@@ -1,13 +1,13 @@
 <map id="freertos_chess" name="freertos_chess">
 <area shape="rect" id="node1" href="dir_2c8c9ab3b152afb528f35b2c32a919e8.html" title="led_task" alt="" coords="176,141,253,168"/>
 <area shape="rect" id="node2" href="dir_862d50d9bf3f5ceb46867d0cb4c38d54.html" title="button_task" alt="" coords="278,141,376,168"/>
-<area shape="poly" id="edge1" href="dir_000005_000032.html" alt="" coords="117,90,183,131,178,133,116,95"/>
-<area shape="rect" id="edge1-headlabel" href="dir_000005_000032.html" title="1" alt="" coords="179,115,187,132"/>
-<area shape="poly" id="edge2" href="dir_000005_000001.html" alt="" coords="135,90,273,134,269,137,135,95"/>
-<area shape="rect" id="edge2-headlabel" href="dir_000005_000001.html" title="1" alt="" coords="267,118,275,135"/>
+<area shape="poly" id="edge1" href="dir_000006_000033.html" alt="" coords="117,90,183,131,178,133,116,95"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000006_000033.html" title="1" alt="" coords="179,115,187,132"/>
+<area shape="poly" id="edge2" href="dir_000006_000001.html" alt="" coords="135,90,273,134,269,137,135,95"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000006_000001.html" title="1" alt="" coords="267,118,275,135"/>
 <area shape="rect" id="node4" href="dir_f37fe88dea145212e3c3ec30fa23d01d.html" title="include" alt="" coords="62,141,130,168"/>
-<area shape="poly" id="edge3" href="dir_000005_000014.html" alt="" coords="97,90,99,126,93,124,95,94"/>
-<area shape="rect" id="edge3-headlabel" href="dir_000005_000014.html" title="15" alt="" coords="96,114,112,131"/>
+<area shape="poly" id="edge3" href="dir_000006_000015.html" alt="" coords="97,90,99,126,93,124,95,94"/>
+<area shape="rect" id="edge3-headlabel" href="dir_000006_000015.html" title="15" alt="" coords="96,114,112,131"/>
 <area shape="rect" id="clust2" href="dir_5c6c08d104c204cc3ac851f4559ad479.html" alt="" coords="27,54,165,179"/>
 <area shape="rect" id="clust1" href="dir_409f97388efe006bc3438b95e9edef48.html" title="components" alt="" coords="16,16,387,190"/>
 </map>

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -172,20 +172,24 @@ Functions</h2></td></tr>
 <tr class="memdesc:ae3afd4faf59e0c9b138456675661de9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the configuration to the default value.  <br /></td></tr>
 <tr class="memitem:ab4ecf373d6de350322f0debacd3a145d" id="r_ab4ecf373d6de350322f0debacd3a145d"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4ecf373d6de350322f0debacd3a145d">config_get_defaults</a> (<a class="el" href="structsystem__config__t.html">system_config_t</a> *config)</td></tr>
 <tr class="memitem:a2ba1745f97042165032c102c1957290b" id="r_a2ba1745f97042165032c102c1957290b"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ba1745f97042165032c102c1957290b">config_save_blob_to_nvs</a> (const char *key, const void *data, size_t len)</td></tr>
-<tr class="memdesc:a2ba1745f97042165032c102c1957290b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ulozi binarni blob do NVS pod danym klicem.  <br /></td></tr>
+<tr class="memdesc:a2ba1745f97042165032c102c1957290b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store a binary blob in NVS under the given key.  <br /></td></tr>
 <tr class="memitem:aa686528527fc11f58962e83e0b12683e" id="r_aa686528527fc11f58962e83e0b12683e"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa686528527fc11f58962e83e0b12683e">config_load_blob_from_nvs</a> (const char *key, void *data, size_t *len)</td></tr>
-<tr class="memdesc:aa686528527fc11f58962e83e0b12683e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nacte binarni blob z NVS pod danym klicem.  <br /></td></tr>
+<tr class="memdesc:aa686528527fc11f58962e83e0b12683e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load a binary blob from NVS for the given key.  <br /></td></tr>
 <tr class="memitem:ababa7ac95bd8941407fd857d511e4173" id="r_ababa7ac95bd8941407fd857d511e4173"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ababa7ac95bd8941407fd857d511e4173">config_erase_key_from_nvs</a> (const char *key)</td></tr>
-<tr class="memdesc:ababa7ac95bd8941407fd857d511e4173"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smaze hodnotu pod danym klicem z NVS.  <br /></td></tr>
+<tr class="memdesc:ababa7ac95bd8941407fd857d511e4173"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erase one NVS key.  <br /></td></tr>
 <tr class="memitem:a3e28996662f413c40b50841ebe18ecd1" id="r_a3e28996662f413c40b50841ebe18ecd1"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e28996662f413c40b50841ebe18ecd1">config_ui_prefs_note_saved</a> (const char *json, size_t len)</td></tr>
+<tr class="memdesc:a3e28996662f413c40b50841ebe18ecd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Config ui prefs note saved.  <br /></td></tr>
 <tr class="memitem:aec173cc4386c2247aae898a09e3035fa" id="r_aec173cc4386c2247aae898a09e3035fa"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec173cc4386c2247aae898a09e3035fa">config_save_ui_prefs_json</a> (const char *json, size_t len)</td></tr>
-<tr class="memdesc:aec173cc4386c2247aae898a09e3035fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ulozi web UI JSON do NVS (jednoducha validace tvaru).  <br /></td></tr>
+<tr class="memdesc:aec173cc4386c2247aae898a09e3035fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Store web UI JSON in NVS after a shape check.  <br /></td></tr>
 <tr class="memitem:adc3adbe5159f66435ab716dc74026f9b" id="r_adc3adbe5159f66435ab716dc74026f9b"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc3adbe5159f66435ab716dc74026f9b">config_load_ui_prefs_json</a> (char *out_buf, size_t out_buf_size, size_t *out_len)</td></tr>
-<tr class="memdesc:adc3adbe5159f66435ab716dc74026f9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load web UI JSON from NVS into buffer (null terminator if misto).  <br /></td></tr>
+<tr class="memdesc:adc3adbe5159f66435ab716dc74026f9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load web UI JSON from NVS into buffer (NUL-terminated when the buffer has room).  <br /></td></tr>
 <tr class="memitem:afe78d0f2ba75481d47c2f958b38654ae" id="r_afe78d0f2ba75481d47c2f958b38654ae"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe78d0f2ba75481d47c2f958b38654ae">config_ui_prefs_parse_bool_key</a> (const char *json, const char *key, bool default_value)</td></tr>
 <tr class="memitem:a09bddd0a72ba391a66160d5cbabca18a" id="r_a09bddd0a72ba391a66160d5cbabca18a"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09bddd0a72ba391a66160d5cbabca18a">config_ui_prefs_parse_hint</a> (const char *json)</td></tr>
+<tr class="memdesc:a09bddd0a72ba391a66160d5cbabca18a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Config ui prefs parse hint.  <br /></td></tr>
 <tr class="memitem:a6ad7682ce2a635de1edc5454e3198bbb" id="r_a6ad7682ce2a635de1edc5454e3198bbb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ad7682ce2a635de1edc5454e3198bbb">config_ui_prefs_apply_json</a> (const char *json)</td></tr>
+<tr class="memdesc:a6ad7682ce2a635de1edc5454e3198bbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Config ui prefs apply json.  <br /></td></tr>
 <tr class="memitem:afdfadde9793b4abfa21e5646084513f5" id="r_afdfadde9793b4abfa21e5646084513f5"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdfadde9793b4abfa21e5646084513f5">config_ui_prefs_ensure</a> (void)</td></tr>
+<tr class="memdesc:afdfadde9793b4abfa21e5646084513f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Config ui prefs ensure.  <br /></td></tr>
 <tr class="memitem:aa4b3c9a341d63bf470ac2f0213fe9cc0" id="r_aa4b3c9a341d63bf470ac2f0213fe9cc0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4b3c9a341d63bf470ac2f0213fe9cc0">config_ui_prefs_get_chess_physical_takeback</a> (void)</td></tr>
 <tr class="memdesc:aa4b3c9a341d63bf470ac2f0213fe9cc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Physical takeback on board (default true when key missing).  <br /></td></tr>
 <tr class="memitem:a2384ec2b6d40470fce3f919e0aa3ae86" id="r_a2384ec2b6d40470fce3f919e0aa3ae86"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2384ec2b6d40470fce3f919e0aa3ae86">config_ui_prefs_get_chess_hint_limit</a> (void)</td></tr>
@@ -258,7 +262,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Smaze hodnotu pod danym klicem z NVS. </p>
+<p>Erase one NVS key. </p>
 
 <p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00342">342</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
@@ -307,7 +311,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Nacte binarni blob z NVS pod danym klicem. </p>
+<p>Load a binary blob from NVS for the given key. </p>
 
 <p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00326">326</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
@@ -365,7 +369,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Load web UI JSON from NVS into buffer (null terminator if misto). </p>
+<p>Load web UI JSON from NVS into buffer (NUL-terminated when the buffer has room). </p>
 
 <p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00391">391</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
@@ -441,7 +445,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ulozi binarni blob do NVS pod danym klicem. </p>
+<p>Store a binary blob in NVS under the given key. </p>
 
 <p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00306">306</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
@@ -494,7 +498,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ulozi web UI JSON do NVS (jednoducha validace tvaru). </p>
+<p>Store web UI JSON in NVS after a shape check. </p>
 
 <p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00363">363</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
@@ -523,7 +527,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00467">467</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
+<p>Config ui prefs apply json. </p>
+
+<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00469">469</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
 </div>
 </div>
@@ -550,7 +556,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00483">483</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
+<p>Config ui prefs ensure. </p>
+
+<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00487">487</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
 </div>
 </div>
@@ -571,7 +579,7 @@ Variables</h2></td></tr>
 
 <p>Returns chessHintLimit from stored UI prefs JSON (0-99, 0 = unlimited / key missing). </p>
 
-<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00504">504</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00508">508</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
 </div>
 </div>
@@ -592,7 +600,7 @@ Variables</h2></td></tr>
 
 <p>Physical takeback on board (default true when key missing). </p>
 
-<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00499">499</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00503">503</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
 </div>
 </div>
@@ -623,7 +631,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00474">474</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
+<p>Config ui prefs note saved. </p>
+
+<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00477">477</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
 </div>
 </div>
@@ -686,7 +696,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00441">441</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
+<p>Config ui prefs parse hint. </p>
+
+<p class="definition">Definition at line <a class="el" href="config__manager_8c_source.html#l00442">442</a> of file <a class="el" href="config__manager_8c_source.html">config_manager.c</a>.</p>
 
 </div>
 </div>

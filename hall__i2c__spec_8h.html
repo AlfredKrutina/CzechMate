@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -132,6 +132,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>I2C standard between ESP32 (master) and 4× STM32 — 128 Hall channels → 64 fields. </p>
+<p>Wire-level constants for the Hall I2C front-end. Values match the PCB, not a software preference.</p>
 <p>Keep in sync with firmware/stm32_hall_c031/Inc/hall_i2c_spec.h. Copy this file to the STM32 project (without dependency on ESP-IDF).</p>
 <p>=== Topology ===</p><ul>
 <li>4 identical segments (planes), each one I2C slave (own 7-bit address).</li>
@@ -161,7 +162,7 @@ Functions</h2></td></tr>
 
 <p>Number of squares on one segment (a quarter of the board). </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00033">33</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00034">34</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>
@@ -179,7 +180,7 @@ Functions</h2></td></tr>
 
 <p>Bytes transferred when reading pointer 0x00 (32 × 2). </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00041">41</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00042">42</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>
@@ -195,7 +196,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00030">30</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00031">31</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>
@@ -213,7 +214,7 @@ Functions</h2></td></tr>
 
 <p>Optional on STM: after reading 1 B, master verifies compatibility (ESP does not read yet). </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00029">29</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00030">30</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>
@@ -229,7 +230,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00026">26</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00027">27</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>
@@ -248,7 +249,7 @@ Functions</h2></td></tr>
 <p>Hall sensors per square (differential pair / mux channel pair). </p>
 <p>PCB center-to-center pitch of the pair: 6.267 mm (see docs/reference/HARDWARE_VERSIONS.md). </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00036">36</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00037">37</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>
@@ -266,7 +267,7 @@ Functions</h2></td></tr>
 
 <p>uint16 samples per segment (16 × 2). </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00038">38</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00039">39</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>
@@ -307,7 +308,7 @@ Functions</h2></td></tr>
 </ul>
 <p>=== Default I2C addresses (7 bits, can be changed straps / EEPROM per segment) === 0x30, 0x31, 0x32, 0x33 — corresponds to CONFIG_CHESS_HALL_SEGx_ADDR on ESP. </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00080">80</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00081">81</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>
@@ -338,7 +339,7 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00084">84</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__spec_8h_source.html#l00085">85</a> of file <a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>.</p>
 
 </div>
 </div>

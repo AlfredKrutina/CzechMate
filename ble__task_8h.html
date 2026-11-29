@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -124,6 +124,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a673bf35c9275637c2030e5e6676564a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the NimBLE host task.  <br /></td></tr>
 <tr class="memitem:a0cab5d9344d6f549e499d0d068171b7d" id="r_a0cab5d9344d6f549e499d0d068171b7d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cab5d9344d6f549e499d0d068171b7d">ble_task_conn_is_encrypted</a> (void)</td></tr>
 <tr class="memdesc:a0cab5d9344d6f549e499d0d068171b7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the current GATT link has encryption enabled (SMP).  <br /></td></tr>
+<tr class="memitem:a0705d50236066a188a7ff1735e8ec893" id="r_a0705d50236066a188a7ff1735e8ec893"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0705d50236066a188a7ff1735e8ec893">ble_task_link_up</a> (void)</td></tr>
+<tr class="memdesc:a0705d50236066a188a7ff1735e8ec893"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while a central holds the GATT link (encryption not required).  <br /></td></tr>
 <tr class="memitem:a82996ed011d3ad3549aadab2935c7882" id="r_a82996ed011d3ad3549aadab2935c7882"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82996ed011d3ad3549aadab2935c7882">ble_task_host_synced</a> (void)</td></tr>
 <tr class="memdesc:a82996ed011d3ad3549aadab2935c7882"><td class="mdescLeft">&#160;</td><td class="mdescRight">NimBLE host synced with the controller (GATT + OTA reachable over BLE).  <br /></td></tr>
 <tr class="memitem:a2697e0c5cc513fd6cd85ff2582f26aaf" id="r_a2697e0c5cc513fd6cd85ff2582f26aaf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2697e0c5cc513fd6cd85ff2582f26aaf">ble_task_should_push_snapshot</a> (void)</td></tr>
@@ -132,18 +134,26 @@ Functions</h2></td></tr>
 <tr class="memdesc:a0dd461464f4847a6b8944d0c3911852a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a JSON snapshot to the connected central (chunked, CM header).  <br /></td></tr>
 <tr class="memitem:ae3f14fff1b4f2adebb8e416728e07fec" id="r_ae3f14fff1b4f2adebb8e416728e07fec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3f14fff1b4f2adebb8e416728e07fec">ble_task_push_network_info</a> (void)</td></tr>
 <tr class="memdesc:ae3f14fff1b4f2adebb8e416728e07fec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notify IP, SSID, and online status.  <br /></td></tr>
+<tr class="memitem:ae109ef05b868c4e2576d5957b24ec9cf" id="r_ae109ef05b868c4e2576d5957b24ec9cf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae109ef05b868c4e2576d5957b24ec9cf">ble_task_link_quality</a> (int *rssi, int *interval_hundredths, uint32_t *drops)</td></tr>
+<tr class="memdesc:ae109ef05b868c4e2576d5957b24ec9cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active-link quality for UART, HTTP and the BLE network characteristic.  <br /></td></tr>
 <tr class="memitem:a6b4a8c3038cad15fbaa84b624d0c76db" id="r_a6b4a8c3038cad15fbaa84b624d0c76db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b4a8c3038cad15fbaa84b624d0c76db">ble_task_format_status</a> (char *buf, size_t cap)</td></tr>
 <tr class="memdesc:a6b4a8c3038cad15fbaa84b624d0c76db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one BLE status line (NimBLE / GATT) for the UART BLE command.  <br /></td></tr>
 <tr class="memitem:aaee353732e7076c851cae405b1efe174" id="r_aaee353732e7076c851cae405b1efe174"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaee353732e7076c851cae405b1efe174">ble_task_notify_command_result</a> (esp_err_t err, const char *json_body)</td></tr>
 <tr class="memdesc:aaee353732e7076c851cae405b1efe174"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notify the cmd_ack characteristic after a GATT command write.  <br /></td></tr>
 <tr class="memitem:a1993d0374ca8f378da44d083d6846652" id="r_a1993d0374ca8f378da44d083d6846652"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1993d0374ca8f378da44d083d6846652">ble_task_notify_cmd_ack_json</a> (const char *json_utf8)</td></tr>
 <tr class="memdesc:a1993d0374ca8f378da44d083d6846652"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notify a full cmd_ack JSON payload (for example a wifi survey, up to ~2 KiB).  <br /></td></tr>
+<tr class="memitem:a4c940b0ebc7380b0a0d3c6c96fd8f913" id="r_a4c940b0ebc7380b0a0d3c6c96fd8f913"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c940b0ebc7380b0a0d3c6c96fd8f913">ble_task_cmd_ack_max_bytes</a> (void)</td></tr>
+<tr class="memdesc:a4c940b0ebc7380b0a0d3c6c96fd8f913"><td class="mdescLeft">&#160;</td><td class="mdescRight">ATT payload that one cmd_ack notification can carry (MTU − 3).  <br /></td></tr>
 <tr class="memitem:a384893b40a2b2f818241081b931d35c3" id="r_a384893b40a2b2f818241081b931d35c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a384893b40a2b2f818241081b931d35c3">ble_task_request_pairing</a> (void)</td></tr>
 <tr class="memdesc:a384893b40a2b2f818241081b931d35c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open the 60 s pairing window, or cancel it if it is already open.  <br /></td></tr>
 <tr class="memitem:a746f62b25f979d32bc2310ee25de1965" id="r_a746f62b25f979d32bc2310ee25de1965"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a746f62b25f979d32bc2310ee25de1965">ble_task_pair_after_first_flash</a> (void)</td></tr>
 <tr class="memdesc:a746f62b25f979d32bc2310ee25de1965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kept for callers.  <br /></td></tr>
 <tr class="memitem:ae65733cc3e5b201aeb813e817b5956d7" id="r_ae65733cc3e5b201aeb813e817b5956d7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae65733cc3e5b201aeb813e817b5956d7">ble_task_pairing_window_is_open</a> (void)</td></tr>
 <tr class="memitem:aab8556fac36fb64bff3697b281142537" id="r_aab8556fac36fb64bff3697b281142537"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab8556fac36fb64bff3697b281142537">ble_task_pairing_pulse_wanted</a> (void)</td></tr>
+<tr class="memitem:a10048e5d41be1a1b985ce4ff957dcd22" id="r_a10048e5d41be1a1b985ce4ff957dcd22"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10048e5d41be1a1b985ce4ff957dcd22">ble_task_publish_pairing_result</a> (bool success)</td></tr>
+<tr class="memdesc:a10048e5d41be1a1b985ce4ff957dcd22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish the one-shot pairing outcome and end the pulse.  <br /></td></tr>
+<tr class="memitem:a554d87d6371d17eab11977fc13d5587b" id="r_a554d87d6371d17eab11977fc13d5587b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a554d87d6371d17eab11977fc13d5587b">ble_task_take_pairing_result</a> (bool *success)</td></tr>
+<tr class="memdesc:a554d87d6371d17eab11977fc13d5587b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Take the pairing outcome published with the pulse end.  <br /></td></tr>
 <tr class="memitem:acffd502204e5dca54975c46de341c682" id="r_acffd502204e5dca54975c46de341c682"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acffd502204e5dca54975c46de341c682">ble_task_claim_pairing_success</a> (void)</td></tr>
 <tr class="memdesc:acffd502204e5dca54975c46de341c682"><td class="mdescLeft">&#160;</td><td class="mdescRight">First successful new device takes the window.  <br /></td></tr>
 <tr class="memitem:a7c467bc80ad28146a58649711641db32" id="r_a7c467bc80ad28146a58649711641db32"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c467bc80ad28146a58649711641db32">ble_task_finish_pairing_window</a> (void)</td></tr>
@@ -151,6 +161,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>CzechMate BLE GATT (NimBLE) when CONFIG_BT_ENABLED. </p>
+<p>Public entry points are safe to call when Bluetooth is compiled out: they become no-ops. Notify helpers must not be called with a pointer into a buffer the caller will reuse before the function returns; the bytes are copied into an mbuf first.</p>
 <p>Snapshot and command-ack notifies are no-ops without a connection or when Bluetooth is compiled out. This header does not define the JSON schema; callers pass bytes that already match the firmware contract. </p>
 
 <p class="definition">Definition in file <a class="el" href="ble__task_8h_source.html">ble_task.h</a>.</p>
@@ -173,7 +184,28 @@ Functions</h2></td></tr>
 <p>First successful new device takes the window. </p>
 <dl class="section return"><dt>Returns</dt><dd>false if the window was already closed or taken. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01451">1451</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01698">1698</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+
+</div>
+</div>
+<a id="a4c940b0ebc7380b0a0d3c6c96fd8f913" name="a4c940b0ebc7380b0a0d3c6c96fd8f913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c940b0ebc7380b0a0d3c6c96fd8f913">&#9670;&#160;</a></span>ble_task_cmd_ack_max_bytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t ble_task_cmd_ack_max_bytes </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>ATT payload that one cmd_ack notification can carry (MTU − 3). </p>
+
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01687">1687</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -195,7 +227,7 @@ Functions</h2></td></tr>
 <p>Whether the current GATT link has encryption enabled (SMP). </p>
 <dl class="section return"><dt>Returns</dt><dd>false when Bluetooth is off or no encrypted connection is up. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01431">1431</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01659">1659</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -217,7 +249,7 @@ Functions</h2></td></tr>
 <p>Stop the window timer and drop an unfinished new bond. </p>
 <p>NimBLE context or queued. </p>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01452">1452</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01699">1699</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -249,7 +281,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01454">1454</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01701">1701</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -271,7 +303,7 @@ Functions</h2></td></tr>
 <p>NimBLE host synced with the controller (GATT + OTA reachable over BLE). </p>
 <p>Used by main as one of the health conditions before confirming a new OTA image. </p><dl class="section return"><dt>Returns</dt><dd>false when Bluetooth is off or the host has not synced yet. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01432">1432</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01661">1661</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -293,7 +325,66 @@ Functions</h2></td></tr>
 <p>Start the NimBLE host task. </p>
 <p>No-op when CONFIG_BT_ENABLED is off. </p>
 
-<p class="definition">Definition at line <a class="el" href="ble__task_8c_source.html#l00017">17</a> of file <a class="el" href="ble__task_8c_source.html">ble_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__task_8c_source.html#l00018">18</a> of file <a class="el" href="ble__task_8c_source.html">ble_task.c</a>.</p>
+
+</div>
+</div>
+<a id="ae109ef05b868c4e2576d5957b24ec9cf" name="ae109ef05b868c4e2576d5957b24ec9cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae109ef05b868c4e2576d5957b24ec9cf">&#9670;&#160;</a></span>ble_task_link_quality()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ble_task_link_quality </td>
+          <td>(</td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>rssi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>interval_hundredths</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *</td>          <td class="paramname"><span class="paramname"><em>drops</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Active-link quality for UART, HTTP and the BLE network characteristic. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rssi</td><td>dBm. 0 when there is no link or the controller read fails. </td></tr>
+    <tr><td class="paramname">interval_hundredths</td><td>Negotiated interval as conn_itvl * 1.25 ms, in hundredths (interval 6 -&gt; 750 = 7.50 ms). 0 when there is no link. </td></tr>
+    <tr><td class="paramname">drops</td><td>Disconnects and discarded notifications since boot. Any pointer may be NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01669">1669</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+
+</div>
+</div>
+<a id="a0705d50236066a188a7ff1735e8ec893" name="a0705d50236066a188a7ff1735e8ec893"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0705d50236066a188a7ff1735e8ec893">&#9670;&#160;</a></span>ble_task_link_up()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ble_task_link_up </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True while a central holds the GATT link (encryption not required). </p>
+
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01660">1660</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -320,7 +411,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01445">1445</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01686">1686</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -352,7 +443,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01440">1440</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01681">1681</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -374,7 +465,7 @@ Functions</h2></td></tr>
 <p>Kept for callers. </p>
 <p>Does not open pairing; only a triple click does. </p>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01448">1448</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01690">1690</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -394,7 +485,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true while the calm pairing pulse should cover the board. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01450">1450</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01692">1692</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -414,7 +505,29 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true while a new device may complete pairing. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01449">1449</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01691">1691</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+
+</div>
+</div>
+<a id="a10048e5d41be1a1b985ce4ff957dcd22" name="a10048e5d41be1a1b985ce4ff957dcd22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10048e5d41be1a1b985ce4ff957dcd22">&#9670;&#160;</a></span>ble_task_publish_pairing_result()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ble_task_publish_pairing_result </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>success</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish the one-shot pairing outcome and end the pulse. </p>
+<p>Call once, from the task that closed the window, after the token result is known. game_gesture_poll takes it when the pulse is no longer wanted. </p>
+
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01693">1693</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -436,7 +549,7 @@ Functions</h2></td></tr>
 <p>Notify IP, SSID, and online status. </p>
 <p>Call when the address or Wi-Fi status changes. No-op without Bluetooth or without a connection. </p>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01438">1438</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01667">1667</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -468,7 +581,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01434">1434</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01663">1663</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -490,7 +603,7 @@ Functions</h2></td></tr>
 <p>Open the 60 s pairing window, or cancel it if it is already open. </p>
 <p>Advertising itself stays up either way. A new bond is accepted only while the window is open. A second press before it expires cancels it. </p>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01447">1447</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01689">1689</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>
@@ -512,7 +625,29 @@ Functions</h2></td></tr>
 <p>Whether a central is connected and has snapshot CCC notifications on. </p>
 <p>When this is false, a snapshot push is a no-op. The web server should not build JSON that would only be discarded. Also false while an OTA receive is active on the link. </p><dl class="section return"><dt>Returns</dt><dd>true only when a push would be delivered. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01433">1433</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01662">1662</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
+
+</div>
+</div>
+<a id="a554d87d6371d17eab11977fc13d5587b" name="a554d87d6371d17eab11977fc13d5587b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a554d87d6371d17eab11977fc13d5587b">&#9670;&#160;</a></span>ble_task_take_pairing_result()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ble_task_take_pairing_result </td>
+          <td>(</td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>success</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Take the pairing outcome published with the pulse end. </p>
+<dl class="section return"><dt>Returns</dt><dd>false if no outcome is waiting. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="ble__nimble__impl_8c_source.html#l01694">1694</a> of file <a class="el" href="ble__nimble__impl_8c_source.html">ble_nimble_impl.c</a>.</p>
 
 </div>
 </div>

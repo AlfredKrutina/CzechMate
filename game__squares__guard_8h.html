@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -103,26 +103,27 @@ Include dependency graph for game_squares_guard.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__squares__guard_8h__incl.png" border="0" usemap="#agame__squares__guard_8h" loading="lazy" alt=""/></div>
 <map name="agame__squares__guard_8h" id="agame__squares__guard_8h">
-<area shape="rect" title="Pause play when the physical board disagrees with the logical position." alt="" coords="414,5,586,33"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="288,81,401,109"/>
-<area shape="poly" title=" " alt="" coords="470,35,387,76,385,72,475,32"/>
-<area shape="rect" title=" " alt="" coords="386,232,457,260"/>
-<area shape="poly" title=" " alt="" coords="512,31,535,61,556,100,563,121,567,143,565,165,556,186,539,205,518,220,472,238,471,233,516,215,535,201,551,183,559,164,561,144,558,123,551,102,530,64,511,36"/>
-<area shape="rect" title=" " alt="" coords="460,157,541,184"/>
-<area shape="poly" title=" " alt="" coords="502,31,503,142,498,140,498,35"/>
-<area shape="rect" title=" " alt="" coords="304,157,384,184"/>
-<area shape="poly" title=" " alt="" coords="346,107,346,142,342,140,343,111"/>
-<area shape="rect" title=" " alt="" coords="158,232,309,260"/>
-<area shape="poly" title=" " alt="" coords="284,99,254,107,220,117,189,134,164,158,159,175,165,191,180,207,199,224,194,223,176,211,161,194,154,175,159,155,186,130,218,112,253,101,289,97"/>
-<area shape="rect" title=" " alt="" coords="5,232,134,260"/>
-<area shape="poly" title=" " alt="" coords="285,107,220,127,185,141,152,159,117,189,89,222,85,218,113,185,149,154,183,136,219,122,289,105"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="174,157,280,184"/>
-<area shape="poly" title=" " alt="" coords="326,108,261,151,259,146,321,110"/>
-<area shape="poly" title=" " alt="" coords="359,107,380,129,399,155,411,187,419,219,415,216,406,188,394,158,376,132,358,112"/>
-<area shape="poly" title=" " alt="" coords="372,107,461,150,456,150,372,112"/>
-<area shape="poly" title=" " alt="" coords="230,183,233,218,229,215,226,187"/>
-<area shape="poly" title=" " alt="" coords="201,185,112,228,110,223,196,185"/>
-<area shape="poly" title=" " alt="" coords="262,182,376,226,370,227,261,188"/>
+<area shape="rect" title="Pause play when the physical board disagrees with the logical position." alt="" coords="197,5,370,33"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="227,81,340,109"/>
+<area shape="poly" title=" " alt="" coords="285,31,286,66,281,64,282,36"/>
+<area shape="rect" title=" " alt="" coords="5,232,87,260"/>
+<area shape="poly" title=" " alt="" coords="263,35,199,87,119,159,66,222,62,218,115,155,196,83,267,32"/>
+<area shape="rect" title=" " alt="" coords="448,232,518,260"/>
+<area shape="poly" title=" " alt="" coords="322,31,364,49,410,76,453,111,472,132,487,156,495,187,492,219,488,215,490,187,482,158,468,135,450,115,407,80,362,54,322,36"/>
+<area shape="rect" title=" " alt="" coords="366,157,446,184"/>
+<area shape="poly" title=" " alt="" coords="306,107,374,148,369,149,305,112"/>
+<area shape="rect" title=" " alt="" coords="111,232,261,260"/>
+<area shape="poly" title=" " alt="" coords="235,111,204,130,188,143,176,158,171,172,170,187,176,219,171,217,165,188,166,171,172,155,185,139,201,125,240,108"/>
+<area shape="rect" title=" " alt="" coords="286,232,414,260"/>
+<area shape="poly" title=" " alt="" coords="291,107,340,218,335,217,287,111"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="185,157,291,184"/>
+<area shape="poly" title=" " alt="" coords="277,108,256,145,252,141,273,111"/>
+<area shape="poly" title=" " alt="" coords="251,110,211,133,163,159,115,192,74,225,71,220,112,188,161,154,208,128,256,108"/>
+<area shape="poly" title=" " alt="" coords="341,100,403,118,434,133,460,155,477,185,484,219,480,216,472,187,456,158,431,138,401,123,341,105"/>
+<area shape="poly" title=" " alt="" coords="231,184,206,222,202,218,226,186"/>
+<area shape="poly" title=" " alt="" coords="259,182,320,224,315,224,257,187"/>
+<area shape="poly" title=" " alt="" coords="205,187,95,229,93,224,203,182"/>
+<area shape="poly" title=" " alt="" coords="282,182,436,229,431,231,281,188"/>
 </map>
 </div>
 </div>
@@ -153,7 +154,8 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Pause play when the physical board disagrees with the logical position. </p>
-<p>JSON keys and Kconfig stay matrix_guard_* / CONFIG_CHESS_MATRIX_*. This module only decides pause, LED layers, and resync. It does not merge reed GPIO with Hall I2C. </p>
+<p>JSON keys and Kconfig stay matrix_guard_* / CONFIG_CHESS_MATRIX_*. This module only decides pause, LED layers, and resync. It does not merge reed GPIO with Hall I2C.</p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Pause play when the physical board disagrees with the logical position. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__squares__guard_8h_source.html">game_squares_guard.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -175,7 +177,7 @@ Variables</h2></td></tr>
 <p>After an NVS restore, pause if sensors still disagree with logic. </p>
 <p>No-op until Hall readings are usable, or when guard / NVS resync is disabled. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00285">285</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00294">294</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>
@@ -197,7 +199,7 @@ Variables</h2></td></tr>
 <p>Drop both pause masks and the resync-required flag. </p>
 <p>Does not redraw LEDs and does not notify clients. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00156">156</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00165">165</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>
@@ -219,7 +221,7 @@ Variables</h2></td></tr>
 <p>Enter the guard pause because the Hall restore guide saw a global mismatch. </p>
 <p>No-op when the guard is disabled or a pause is already active. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00361">361</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00370">370</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>
@@ -246,7 +248,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00203">203</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00212">212</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>
@@ -267,7 +269,7 @@ Variables</h2></td></tr>
 
 <p>Drop a Hall-guide hold whose lifted and dropped masks are all zero. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00385">385</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00394">394</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>
@@ -289,7 +291,7 @@ Variables</h2></td></tr>
 <p>Paint the active guard overlay through led_task. </p>
 <p>Returns immediately when the pause is inactive or guard LEDs are disabled. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00180">180</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00189">189</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>
@@ -316,7 +318,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00168">168</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00177">177</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>
@@ -338,7 +340,7 @@ Variables</h2></td></tr>
 <p>Leave the pause when auto-clear is enabled and the board matches again. </p>
 <p>No-op when auto-clear is off or the pause is not active. Hall builds ask the restore guide to recompute first. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00336">336</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00345">345</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>
@@ -363,7 +365,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00034">34</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__squares__guard_8c_source.html#l00036">36</a> of file <a class="el" href="game__squares__guard_8c_source.html">game_squares_guard.c</a>.</p>
 
 </div>
 </div>

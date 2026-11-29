@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -97,6 +97,7 @@ $(function(){initNavTree('cmd__wire_8c.html','',''); });
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="cmd__wire_8h_source.html">cmd_wire.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="ble__task_8h_source.html">ble_task.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="web__server__task_8h_source.html">web_server_task.h</a>&quot;</code><br />
 <code>#include &quot;freertos/FreeRTOS.h&quot;</code><br />
 <code>#include &quot;freertos/portmacro.h&quot;</code><br />
 <code>#include &lt;ctype.h&gt;</code><br />
@@ -109,39 +110,72 @@ Include dependency graph for cmd_wire.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="cmd__wire_8c__incl.png" border="0" usemap="#acmd__wire_8c" loading="lazy" alt=""/></div>
 <map name="acmd__wire_8c" id="acmd__wire_8c">
-<area shape="rect" title="One write session and one cached command id for BLE and HTTP." alt="" coords="677,5,772,33"/>
-<area shape="rect" href="cmd__wire_8h.html" title="Shared command id, session epoch, and last&#45;success cache for BLE and HTTP." alt="" coords="215,81,312,109"/>
-<area shape="poly" title=" " alt="" coords="674,28,525,51,327,83,326,78,525,46,679,26"/>
-<area shape="rect" href="ble__task_8h.html" title="CzechMate BLE GATT (NimBLE) when CONFIG_BT_ENABLED." alt="" coords="103,81,192,109"/>
-<area shape="poly" title=" " alt="" coords="674,25,476,47,344,63,207,83,206,78,343,58,475,41,679,24"/>
-<area shape="rect" title=" " alt="" coords="336,81,486,109"/>
-<area shape="poly" title=" " alt="" coords="679,31,483,80,482,74,674,32"/>
-<area shape="rect" title=" " alt="" coords="511,81,666,109"/>
-<area shape="poly" title=" " alt="" coords="703,33,627,76,625,71,698,34"/>
-<area shape="rect" title=" " alt="" coords="690,81,759,109"/>
-<area shape="poly" title=" " alt="" coords="726,32,727,67,723,64,723,36"/>
-<area shape="rect" title=" " alt="" coords="783,81,869,109"/>
-<area shape="poly" title=" " alt="" coords="743,31,798,72,793,71,742,36"/>
-<area shape="rect" title=" " alt="" coords="893,81,959,109"/>
-<area shape="poly" title=" " alt="" coords="761,31,882,76,876,76,760,36"/>
-<area shape="rect" title=" " alt="" coords="983,81,1053,109"/>
-<area shape="poly" title=" " alt="" coords="773,29,971,80,966,80,773,35"/>
-<area shape="rect" title=" " alt="" coords="1076,81,1146,109"/>
-<area shape="poly" title=" " alt="" coords="773,25,900,46,1064,80,1058,80,899,51,773,30"/>
-<area shape="rect" title=" " alt="" coords="303,157,384,184"/>
-<area shape="poly" title=" " alt="" coords="279,107,320,146,315,146,277,112"/>
-<area shape="rect" title=" " alt="" coords="407,157,544,184"/>
-<area shape="poly" title=" " alt="" coords="302,107,426,151,420,152,301,112"/>
-<area shape="rect" title=" " alt="" coords="5,157,87,184"/>
-<area shape="poly" title=" " alt="" coords="225,112,100,154,98,149,224,107"/>
-<area shape="rect" title=" " alt="" coords="111,157,184,184"/>
-<area shape="poly" title=" " alt="" coords="245,109,182,150,180,146,240,110"/>
-<area shape="rect" title=" " alt="" coords="208,157,278,184"/>
-<area shape="poly" title=" " alt="" coords="262,108,253,144,249,140,258,111"/>
-<area shape="poly" title=" " alt="" coords="183,107,297,150,292,152,182,112"/>
-<area shape="poly" title=" " alt="" coords="132,108,78,150,75,145,127,110"/>
-<area shape="poly" title=" " alt="" coords="149,107,150,142,145,140,146,111"/>
-<area shape="poly" title=" " alt="" coords="165,107,217,147,212,147,164,112"/>
+<area shape="rect" title="One write session and one cached command id for BLE and HTTP." alt="" coords="1814,5,1910,33"/>
+<area shape="rect" href="cmd__wire_8h.html" title="Shared command id, session epoch, and last&#45;success cache for BLE and HTTP." alt="" coords="84,232,181,260"/>
+<area shape="poly" title=" " alt="" coords="1812,21,1654,27,1414,36,1133,54,846,84,741,99,659,115,475,159,195,230,194,225,473,154,658,110,740,94,846,78,1133,49,1414,31,1653,22,1817,21"/>
+<area shape="rect" href="ble__task_8h.html" title="CzechMate BLE GATT (NimBLE) when CONFIG_BT_ENABLED." alt="" coords="255,232,344,260"/>
+<area shape="poly" title=" " alt="" coords="1812,22,1616,33,1311,55,1134,72,949,95,762,124,580,159,454,193,349,229,347,224,453,188,579,154,761,119,948,90,1133,67,1311,50,1616,28,1817,21"/>
+<area shape="rect" href="web__server__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Web Server Task Header." alt="" coords="1185,81,1328,109"/>
+<area shape="poly" title=" " alt="" coords="1811,27,1344,86,1343,80,1817,26"/>
+<area shape="rect" title=" " alt="" coords="1534,308,1684,336"/>
+<area shape="poly" title=" " alt="" coords="1816,28,1758,49,1731,64,1707,83,1686,107,1668,134,1641,192,1624,248,1614,295,1611,291,1619,246,1636,190,1664,131,1682,104,1703,79,1728,59,1756,44,1811,29"/>
+<area shape="rect" title=" " alt="" coords="1716,81,1872,109"/>
+<area shape="poly" title=" " alt="" coords="1852,32,1818,72,1815,67,1847,35"/>
+<area shape="rect" title=" " alt="" coords="1895,81,1965,109"/>
+<area shape="poly" title=" " alt="" coords="1875,31,1910,70,1905,69,1873,36"/>
+<area shape="rect" title=" " alt="" coords="1988,81,2074,109"/>
+<area shape="poly" title=" " alt="" coords="1893,31,1990,75,1985,74,1892,36"/>
+<area shape="rect" title=" " alt="" coords="2099,81,2164,109"/>
+<area shape="poly" title=" " alt="" coords="1910,31,2086,80,2081,80,1910,36"/>
+<area shape="rect" title=" " alt="" coords="2189,81,2258,109"/>
+<area shape="poly" title=" " alt="" coords="1910,26,2027,47,2176,80,2171,80,2026,52,1910,31"/>
+<area shape="rect" title=" " alt="" coords="2282,81,2352,109"/>
+<area shape="poly" title=" " alt="" coords="1910,23,2065,43,2269,80,2264,80,2064,49,1910,28"/>
+<area shape="rect" title=" " alt="" coords="788,308,869,336"/>
+<area shape="poly" title=" " alt="" coords="181,250,244,257,774,312,772,317,243,263,181,256"/>
+<area shape="rect" title=" " alt="" coords="103,308,240,336"/>
+<area shape="poly" title=" " alt="" coords="141,258,160,295,155,294,138,263"/>
+<area shape="rect" title=" " alt="" coords="264,308,345,336"/>
+<area shape="poly" title=" " alt="" coords="164,258,263,301,258,302,163,263"/>
+<area shape="rect" title=" " alt="" coords="5,308,79,336"/>
+<area shape="poly" title=" " alt="" coords="119,260,72,300,68,296,114,261"/>
+<area shape="rect" title=" " alt="" coords="370,308,440,336"/>
+<area shape="poly" title=" " alt="" coords="182,258,357,305,352,309,181,263"/>
+<area shape="poly" title=" " alt="" coords="344,251,775,311,772,315,344,256"/>
+<area shape="poly" title=" " alt="" coords="302,259,305,294,300,291,299,263"/>
+<area shape="poly" title=" " alt="" coords="255,263,94,308,93,303,254,258"/>
+<area shape="poly" title=" " alt="" coords="319,258,376,299,371,299,317,263"/>
+<area shape="poly" title=" " alt="" coords="1284,107,1333,134,1383,172,1402,194,1414,216,1415,239,1403,262,1375,276,1325,287,1181,304,1018,316,884,321,884,316,1018,310,1181,299,1324,282,1373,271,1399,258,1410,238,1409,218,1398,197,1379,176,1330,139,1283,112"/>
+<area shape="poly" title=" " alt="" coords="1182,101,953,119,653,146,509,164,385,185,292,209,263,221,245,234,240,249,245,265,258,282,275,299,270,298,254,285,240,268,235,249,241,231,260,217,291,204,384,180,508,159,653,141,952,113,1187,100"/>
+<area shape="poly" title=" " alt="" coords="1182,97,1035,103,833,112,603,130,370,159,281,167,209,171,176,176,144,187,110,206,75,234,64,247,56,262,47,294,42,292,51,260,59,244,71,230,107,201,141,182,175,171,208,165,281,162,370,154,602,125,832,107,1035,98,1187,96"/>
+<area shape="poly" title=" " alt="" coords="1182,101,1014,118,800,143,693,161,596,182,516,206,458,235,444,247,432,262,415,296,412,291,428,259,440,243,455,230,514,201,595,177,692,156,799,138,1014,112,1187,100"/>
+<area shape="poly" title=" " alt="" coords="1329,94,1376,99,1427,110,1478,127,1524,155,1554,186,1577,223,1594,260,1604,295,1600,292,1589,262,1573,225,1550,189,1520,159,1475,132,1426,115,1375,104,1329,99"/>
+<area shape="rect" title=" " alt="" coords="1362,308,1490,336"/>
+<area shape="poly" title=" " alt="" coords="1329,102,1429,122,1471,136,1497,155,1512,181,1516,206,1510,232,1498,261,1483,283,1463,301,1461,296,1479,280,1493,259,1505,230,1510,206,1507,183,1493,158,1468,141,1427,127,1329,107"/>
+<area shape="rect" href="freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="911,157,1040,184"/>
+<area shape="poly" title=" " alt="" coords="1209,109,1041,155,1039,150,1204,110"/>
+<area shape="poly" title=" " alt="" coords="931,184,890,206,872,219,856,234,841,263,833,295,829,291,836,261,852,231,868,214,888,201,926,186"/>
+<area shape="poly" title=" " alt="" coords="908,171,820,176,706,185,580,203,518,217,458,235,390,266,335,301,333,296,388,261,456,230,517,212,579,198,705,180,820,171,914,171"/>
+<area shape="poly" title=" " alt="" coords="947,184,844,229,753,263,673,282,591,298,455,318,455,312,590,293,671,277,752,257,842,224,942,186"/>
+<area shape="poly" title=" " alt="" coords="1040,171,1120,177,1218,187,1324,204,1429,230,1510,262,1578,301,1573,299,1508,267,1428,235,1323,209,1217,192,1119,182,1040,177"/>
+<area shape="poly" title=" " alt="" coords="1040,170,1134,174,1240,184,1338,201,1376,214,1402,230,1414,244,1421,260,1428,294,1423,291,1416,261,1409,247,1399,234,1373,219,1336,207,1240,189,1133,179,1040,175"/>
+<area shape="rect" title=" " alt="" coords="866,232,962,260"/>
+<area shape="poly" title=" " alt="" coords="967,184,936,223,933,218,962,186"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="1275,232,1388,260"/>
+<area shape="poly" title=" " alt="" coords="1040,182,1262,230,1257,230,1039,188"/>
+<area shape="rect" title=" " alt="" coords="986,232,1090,260"/>
+<area shape="poly" title=" " alt="" coords="988,182,1020,221,1015,220,986,187"/>
+<area shape="rect" title=" " alt="" coords="1114,232,1250,260"/>
+<area shape="poly" title=" " alt="" coords="1013,182,1133,227,1128,227,1012,188"/>
+<area shape="rect" title=" " alt="" coords="469,232,586,260"/>
+<area shape="poly" title=" " alt="" coords="908,182,601,234,600,229,913,181"/>
+<area shape="rect" title=" " alt="" coords="610,232,740,260"/>
+<area shape="poly" title=" " alt="" coords="924,185,745,231,743,226,919,185"/>
+<area shape="poly" title=" " alt="" coords="1277,258,1262,263,885,316,884,311,1262,257,1272,258"/>
+<area shape="poly" title=" " alt="" coords="1277,258,1262,263,1126,276,1011,282,813,283,614,286,498,295,361,311,360,305,497,289,614,281,813,278,1011,276,1126,270,1262,257,1272,259"/>
+<area shape="poly" title=" " alt="" coords="1277,258,1262,263,1026,287,794,305,455,321,455,316,794,299,1026,282,1262,257,1272,259"/>
+<area shape="poly" title=" " alt="" coords="1381,258,1547,304,1542,303,1381,263"/>
+<area shape="poly" title=" " alt="" coords="1349,258,1400,299,1395,298,1347,263"/>
 </map>
 </div>
 </div>
@@ -152,6 +186,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a92d638030a86fd259063b074c20e74eb" id="r_a92d638030a86fd259063b074c20e74eb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92d638030a86fd259063b074c20e74eb">lock</a> (void)</td></tr>
 <tr class="memitem:abb7cc7eb4e959fda6a43c8dd85f20090" id="r_abb7cc7eb4e959fda6a43c8dd85f20090"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb7cc7eb4e959fda6a43c8dd85f20090">unlock</a> (void)</td></tr>
 <tr class="memitem:ad66a2f819750414d4bfecd97130e92af" id="r_ad66a2f819750414d4bfecd97130e92af"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad66a2f819750414d4bfecd97130e92af">cache_clear_locked</a> (void)</td></tr>
+<tr class="memdesc:ad66a2f819750414d4bfecd97130e92af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cache clear locked.  <br /></td></tr>
 <tr class="memitem:a072e2e55aaf25470a22bd470dfb0eadd" id="r_a072e2e55aaf25470a22bd470dfb0eadd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a072e2e55aaf25470a22bd470dfb0eadd">cmd_wire_json_u32</a> (const char *json, const char *key, uint32_t *out)</td></tr>
 <tr class="memdesc:a072e2e55aaf25470a22bd470dfb0eadd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Command correlation id (<span class="tt">req</span>, else <span class="tt">id</span>) and session helpers used by BLE.  <br /></td></tr>
 <tr class="memitem:aad6d6a8d2694b5434a5c82be05c3d0e8" id="r_aad6d6a8d2694b5434a5c82be05c3d0e8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad6d6a8d2694b5434a5c82be05c3d0e8">cmd_wire_correlation_id</a> (const char *json, uint32_t *out)</td></tr>
@@ -160,16 +195,32 @@ Functions</h2></td></tr>
 <tr class="memitem:ad2c9631de5d12871da6334e5cb89a80a" id="r_ad2c9631de5d12871da6334e5cb89a80a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2c9631de5d12871da6334e5cb89a80a">cmd_wire_is_session_exempt</a> (const char *cmd)</td></tr>
 <tr class="memdesc:ad2c9631de5d12871da6334e5cb89a80a"><td class="mdescLeft">&#160;</td><td class="mdescRight">ping, wifi_survey, ota_ble_status, pairing, and session commands.  <br /></td></tr>
 <tr class="memitem:af110a26177ff849ab710487d0ef60eab" id="r_af110a26177ff849ab710487d0ef60eab"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af110a26177ff849ab710487d0ef60eab">claim_locked</a> (uint32_t epoch, const char *transport)</td></tr>
+<tr class="memdesc:af110a26177ff849ab710487d0ef60eab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Claim locked.  <br /></td></tr>
 <tr class="memitem:a3f5125673c67a1a88f1b8bae4ea1f710" id="r_a3f5125673c67a1a88f1b8bae4ea1f710"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f5125673c67a1a88f1b8bae4ea1f710">release_locked</a> (bool has_epoch, uint32_t epoch)</td></tr>
+<tr class="memdesc:a3f5125673c67a1a88f1b8bae4ea1f710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release locked.  <br /></td></tr>
 <tr class="memitem:a73499b2891ccd52c1eba5a3efcb3a201" id="r_a73499b2891ccd52c1eba5a3efcb3a201"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73499b2891ccd52c1eba5a3efcb3a201">epoch_ok_locked</a> (const char *cmd, bool has_epoch, uint32_t epoch)</td></tr>
+<tr class="memdesc:a73499b2891ccd52c1eba5a3efcb3a201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Epoch ok locked.  <br /></td></tr>
 <tr class="memitem:a4088c1efe4941c9b15e286c112ef65bb" id="r_a4088c1efe4941c9b15e286c112ef65bb"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4088c1efe4941c9b15e286c112ef65bb">cache_hit_locked</a> (uint32_t id, const char *cmd)</td></tr>
+<tr class="memdesc:a4088c1efe4941c9b15e286c112ef65bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cache hit locked.  <br /></td></tr>
 <tr class="memitem:ae79224bde7ff63332a1681539e6fb59d" id="r_ae79224bde7ff63332a1681539e6fb59d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae79224bde7ff63332a1681539e6fb59d">cache_store_locked</a> (uint32_t id, const char *cmd)</td></tr>
+<tr class="memdesc:ae79224bde7ff63332a1681539e6fb59d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cache store locked.  <br /></td></tr>
 <tr class="memitem:a42907e8cedf515150f18ef52e2dd82a3" id="r_a42907e8cedf515150f18ef52e2dd82a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cmd__wire_8h.html#a22c60196eb5b95a2b1766e4598120bf4">cmd_wire_gate_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42907e8cedf515150f18ef52e2dd82a3">cmd_wire_gate</a> (const char *cmd, const char *json, esp_err_t *out_err)</td></tr>
 <tr class="memdesc:a42907e8cedf515150f18ef52e2dd82a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Session and idempotency gate.  <br /></td></tr>
 <tr class="memitem:a134871ab3287ab3cce070104d0d7b125" id="r_a134871ab3287ab3cce070104d0d7b125"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a134871ab3287ab3cce070104d0d7b125">cmd_wire_note_dispatch_result</a> (esp_err_t err)</td></tr>
 <tr class="memdesc:a134871ab3287ab3cce070104d0d7b125"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remember a successful enqueue.  <br /></td></tr>
+<tr class="memitem:a03ea379ecdf5b9ed85ab0c1139fe86b9" id="r_a03ea379ecdf5b9ed85ab0c1139fe86b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03ea379ecdf5b9ed85ab0c1139fe86b9">cmd_wire_note_ws_session</a> (bool up)</td></tr>
+<tr class="memdesc:a03ea379ecdf5b9ed85ab0c1139fe86b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active /ws session (handshake up, or the last socket closed).  <br /></td></tr>
+<tr class="memitem:abd79145495144e49d73a576c445abfed" id="r_abd79145495144e49d73a576c445abfed"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd79145495144e49d73a576c445abfed">cmd_wire_ble_snapshots_muted</a> (void)</td></tr>
+<tr class="memdesc:abd79145495144e49d73a576c445abfed"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLE <span class="tt">CM</span> snapshot notifies stay off while a /ws session owns the board, until session_claim(transport=ble) or the socket closes.  <br /></td></tr>
+<tr class="memitem:a7016f3490aa5b509cbae77a77fc98178" id="r_a7016f3490aa5b509cbae77a77fc98178"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7016f3490aa5b509cbae77a77fc98178">cmd_wire_set_ack_fd</a> (int fd)</td></tr>
+<tr class="memdesc:a7016f3490aa5b509cbae77a77fc98178"><td class="mdescLeft">&#160;</td><td class="mdescRight">-1 sends cmd_ack on BLE.  <br /></td></tr>
+<tr class="memitem:a2d3f24488af52cea485cc56604cc6f75" id="r_a2d3f24488af52cea485cc56604cc6f75"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d3f24488af52cea485cc56604cc6f75">cmd_wire_ack_fd</a> (void)</td></tr>
+<tr class="memitem:ad6000445f14146b1aab940f05d719b8a" id="r_ad6000445f14146b1aab940f05d719b8a"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6000445f14146b1aab940f05d719b8a">cmd_wire_ack_code</a> (esp_err_t err, bool *ok)</td></tr>
+<tr class="memdesc:ad6000445f14146b1aab940f05d719b8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map a dispatch esp_err_t to the cmd_ack <span class="tt">code</span> token.  <br /></td></tr>
 <tr class="memitem:a000623307c12ecd5f950006a589b916f" id="r_a000623307c12ecd5f950006a589b916f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a000623307c12ecd5f950006a589b916f">cmd_wire_on_ble_disconnect</a> (void)</td></tr>
 <tr class="memdesc:a000623307c12ecd5f950006a589b916f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop a BLE write owner.  <br /></td></tr>
+<tr class="memitem:a61af579afd7434cd7497a3f31a3b2c35" id="r_a61af579afd7434cd7497a3f31a3b2c35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61af579afd7434cd7497a3f31a3b2c35">cmd_wire_on_ble_connect</a> (void)</td></tr>
+<tr class="memdesc:a61af579afd7434cd7497a3f31a3b2c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">New BLE link.  <br /></td></tr>
 <tr class="memitem:a95b4c728d64c557b572893d54e634c07" id="r_a95b4c728d64c557b572893d54e634c07"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95b4c728d64c557b572893d54e634c07">cmd_wire_prefix_id</a> (char *dst, size_t cap, const char *json, uint32_t id, bool has_id)</td></tr>
 <tr class="memdesc:a95b4c728d64c557b572893d54e634c07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prefix <span class="tt">"id":N,</span> into a JSON object when has_id is set.  <br /></td></tr>
 <tr class="memitem:a75eac7e4450dc1a2df0b5972d38944cd" id="r_a75eac7e4450dc1a2df0b5972d38944cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75eac7e4450dc1a2df0b5972d38944cd">cmd_wire_notify_with_id</a> (const char *json, uint32_t id, bool has_id)</td></tr>
@@ -179,10 +230,13 @@ Functions</h2></td></tr>
 <tr class="memitem:a357d52f94d24c04985354ef688d6e721" id="r_a357d52f94d24c04985354ef688d6e721"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a357d52f94d24c04985354ef688d6e721">cmd_wire_notify_with_current</a> (const char *json)</td></tr>
 <tr class="memdesc:a357d52f94d24c04985354ef688d6e721"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notify cmd_ack, adding id only when the current BLE request carried one.  <br /></td></tr>
 <tr class="memitem:af6030e8f4ca32628741a879b88b79017" id="r_af6030e8f4ca32628741a879b88b79017"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6030e8f4ca32628741a879b88b79017">http_remember</a> (const char *request, const char *cmd)</td></tr>
+<tr class="memdesc:af6030e8f4ca32628741a879b88b79017"><td class="mdescLeft">&#160;</td><td class="mdescRight">Http remember.  <br /></td></tr>
 <tr class="memitem:ac7acfbbe05ed1471eb6fc061c817b4ca" id="r_ac7acfbbe05ed1471eb6fc061c817b4ca"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7acfbbe05ed1471eb6fc061c817b4ca">cmd_wire_http_guard</a> (httpd_req_t *req, const char *body, const char *cmd)</td></tr>
 <tr class="memitem:a9034ce9692f736c4ecba163305b64957" id="r_a9034ce9692f736c4ecba163305b64957"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9034ce9692f736c4ecba163305b64957">cmd_wire_http_send</a> (httpd_req_t *req, const char *status, const char *json, const char *request, bool remember, const char *cmd)</td></tr>
 <tr class="memitem:a9c45e70be90a6e2a916f52af9c50ad6b" id="r_a9c45e70be90a6e2a916f52af9c50ad6b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c45e70be90a6e2a916f52af9c50ad6b">http_take_body</a> (httpd_req_t *req, char *body, size_t cap)</td></tr>
+<tr class="memdesc:a9c45e70be90a6e2a916f52af9c50ad6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Http take body.  <br /></td></tr>
 <tr class="memitem:a4b4b31d1e58ff9a1dd6e04b0f3e9da5e" id="r_a4b4b31d1e58ff9a1dd6e04b0f3e9da5e"><td class="memItemLeft" align="right" valign="top">static esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b4b31d1e58ff9a1dd6e04b0f3e9da5e">http_session_handler</a> (httpd_req_t *req, bool claim)</td></tr>
+<tr class="memdesc:a4b4b31d1e58ff9a1dd6e04b0f3e9da5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Http session handler.  <br /></td></tr>
 <tr class="memitem:a9a3d72ae11eba3edf55e7c0d9c6f3521" id="r_a9a3d72ae11eba3edf55e7c0d9c6f3521"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a3d72ae11eba3edf55e7c0d9c6f3521">cmd_wire_http_claim_handler</a> (httpd_req_t *req)</td></tr>
 <tr class="memitem:ab9e6685e0ec52b290ab74c215a1e0894" id="r_ab9e6685e0ec52b290ab74c215a1e0894"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9e6685e0ec52b290ab74c215a1e0894">cmd_wire_http_release_handler</a> (httpd_req_t *req)</td></tr>
 </table><table class="memberdecls">
@@ -192,6 +246,10 @@ Variables</h2></td></tr>
 <tr class="memitem:a95c0d4852541c54e2e54f73d03906258" id="r_a95c0d4852541c54e2e54f73d03906258"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95c0d4852541c54e2e54f73d03906258">s_active</a></td></tr>
 <tr class="memitem:a385e3e4d9715fb04debf89e453d4764e" id="r_a385e3e4d9715fb04debf89e453d4764e"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a385e3e4d9715fb04debf89e453d4764e">s_epoch</a></td></tr>
 <tr class="memitem:acce0825aeaf91282bdb7f4d3568e026a" id="r_acce0825aeaf91282bdb7f4d3568e026a"><td class="memItemLeft" align="right" valign="top">static char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acce0825aeaf91282bdb7f4d3568e026a">s_transport</a> [8]</td></tr>
+<tr class="memitem:a79bd42c87b37f49a341292561770cfa5" id="r_a79bd42c87b37f49a341292561770cfa5"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79bd42c87b37f49a341292561770cfa5">s_ws_up</a></td></tr>
+<tr class="memitem:a0d2a7c7b8a698a48f875e2e85763fb2b" id="r_a0d2a7c7b8a698a48f875e2e85763fb2b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d2a7c7b8a698a48f875e2e85763fb2b">s_claim_ws</a></td></tr>
+<tr class="memitem:a76e7d4cd06c6868257132983e2078ff6" id="r_a76e7d4cd06c6868257132983e2078ff6"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76e7d4cd06c6868257132983e2078ff6">s_ble_snap_override</a></td></tr>
+<tr class="memitem:aab349bbb77e8b5b988b0672ab37d6b2c" id="r_aab349bbb77e8b5b988b0672ab37d6b2c"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab349bbb77e8b5b988b0672ab37d6b2c">s_ack_ws_fd</a> = -1</td></tr>
 <tr class="memitem:a3c81d9e918db23d715830e23d0818960" id="r_a3c81d9e918db23d715830e23d0818960"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c81d9e918db23d715830e23d0818960">s_cache_valid</a></td></tr>
 <tr class="memitem:a0bdcf5f822502ce9149d9fdb395e8441" id="r_a0bdcf5f822502ce9149d9fdb395e8441"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0bdcf5f822502ce9149d9fdb395e8441">s_cache_id</a></td></tr>
 <tr class="memitem:ac3c947bc0b7e3ad9ad53786208da2c7f" id="r_ac3c947bc0b7e3ad9ad53786208da2c7f"><td class="memItemLeft" align="right" valign="top">static char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3c947bc0b7e3ad9ad53786208da2c7f">s_cache_cmd</a> [40]</td></tr>
@@ -202,6 +260,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One write session and one cached command id for BLE and HTTP. </p>
+<p>One in-flight command id for BLE and HTTP. s_lock is a portMUX spinlock: callers must not block while holding it. The 1024-byte stack buffer is used only when the framed ack fits. </p>
 
 <p class="definition">Definition in file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -228,7 +287,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00037">37</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Cache clear locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00044">44</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -259,7 +320,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00175">175</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Cache hit locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00205">205</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -290,7 +353,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00180">180</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Cache store locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00211">211</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -321,7 +386,75 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00137">137</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Claim locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00145">145</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="ad6000445f14146b1aab940f05d719b8a" name="ad6000445f14146b1aab940f05d719b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6000445f14146b1aab940f05d719b8a">&#9670;&#160;</a></span>cmd_wire_ack_code()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * cmd_wire_ack_code </td>
+          <td>(</td>
+          <td class="paramtype">esp_err_t</td>          <td class="paramname"><span class="paramname"><em>err</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>ok</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Map a dispatch esp_err_t to the cmd_ack <span class="tt">code</span> token. </p>
+<p>*ok is true only for ESP_OK. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00323">323</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a2d3f24488af52cea485cc56604cc6f75" name="a2d3f24488af52cea485cc56604cc6f75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d3f24488af52cea485cc56604cc6f75">&#9670;&#160;</a></span>cmd_wire_ack_fd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cmd_wire_ack_fd </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00315">315</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="abd79145495144e49d73a576c445abfed" name="abd79145495144e49d73a576c445abfed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd79145495144e49d73a576c445abfed">&#9670;&#160;</a></span>cmd_wire_ble_snapshots_muted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cmd_wire_ble_snapshots_muted </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>BLE <span class="tt">CM</span> snapshot notifies stay off while a /ws session owns the board, until session_claim(transport=ble) or the socket closes. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00301">301</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -346,7 +479,7 @@ Variables</h2></td></tr>
 
 <p>Copy the id of the BLE command currently inside dispatch. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00298">298</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00429">429</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -372,7 +505,7 @@ Variables</h2></td></tr>
 <p>Command correlation id. </p>
 <p>Prefers <span class="tt">"req"</span> so a semantic <span class="tt">"id"</span> (puzzle catalog) is not reused as the ack token. Echoed back as ack <span class="tt">"id"</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00076">76</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00083">83</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -403,7 +536,7 @@ Variables</h2></td></tr>
 <p>Session and idempotency gate. </p>
 <p>On DONE_*, *out_err is the dispatch result and the caller must not submit again. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00190">190</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00221">221</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -422,7 +555,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00440">440</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00574">574</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -450,7 +583,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00326">326</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00458">458</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -469,7 +602,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00444">444</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00578">578</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -512,7 +645,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00362">362</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00494">494</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -533,7 +666,7 @@ Variables</h2></td></tr>
 
 <p>ping, wifi_survey, ota_ble_status, pairing, and session commands. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00127">127</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00134">134</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -566,7 +699,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00093">93</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00100">100</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -596,7 +729,7 @@ Variables</h2></td></tr>
 
 <p>Command correlation id (<span class="tt">req</span>, else <span class="tt">id</span>) and session helpers used by BLE. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00043">43</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00050">50</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -618,7 +751,28 @@ Variables</h2></td></tr>
 <p>Remember a successful enqueue. </p>
 <p>busy / errors are not cached. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00236">236</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00275">275</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a03ea379ecdf5b9ed85ab0c1139fe86b9" name="a03ea379ecdf5b9ed85ab0c1139fe86b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03ea379ecdf5b9ed85ab0c1139fe86b9">&#9670;&#160;</a></span>cmd_wire_note_ws_session()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_wire_note_ws_session </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>up</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Active /ws session (handshake up, or the last socket closed). </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00283">283</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -639,7 +793,7 @@ Variables</h2></td></tr>
 
 <p>Notify cmd_ack, adding id only when the current BLE request carried one. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00309">309</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00440">440</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -669,7 +823,29 @@ Variables</h2></td></tr>
 
 <p>Notify cmd_ack with an explicit id snapshot (async tasks). </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00273">273</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00400">400</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a61af579afd7434cd7497a3f31a3b2c35" name="a61af579afd7434cd7497a3f31a3b2c35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61af579afd7434cd7497a3f31a3b2c35">&#9670;&#160;</a></span>cmd_wire_on_ble_connect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_wire_on_ble_connect </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>New BLE link. </p>
+<p>Drops a leftover BLE epoch so the phone is not stale. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00379">379</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -691,7 +867,7 @@ Variables</h2></td></tr>
 <p>Drop a BLE write owner. </p>
 <p>A Wi-Fi claim stays until release or a higher epoch. </p>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00244">244</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00369">369</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -732,7 +908,29 @@ Variables</h2></td></tr>
 <p>Prefix <span class="tt">"id":N,</span> into a JSON object when has_id is set. </p>
 <dl class="section return"><dt>Returns</dt><dd>false when the stamped text does not fit. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00254">254</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00381">381</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a7016f3490aa5b509cbae77a77fc98178" name="a7016f3490aa5b509cbae77a77fc98178"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7016f3490aa5b509cbae77a77fc98178">&#9670;&#160;</a></span>cmd_wire_set_ack_fd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cmd_wire_set_ack_fd </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>-1 sends cmd_ack on BLE. </p>
+<p>A socket fd sends it on that /ws client. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00309">309</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -768,7 +966,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00168">168</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Epoch ok locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00197">197</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -799,7 +999,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00316">316</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Http remember. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00448">448</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -830,7 +1032,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00406">406</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Http session handler. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00540">540</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -866,7 +1070,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00386">386</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Http take body. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00519">519</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -893,7 +1099,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00034">34</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00040">40</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -924,7 +1130,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00155">155</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p>Release locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00180">180</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -951,11 +1159,35 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00035">35</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00041">41</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="aab349bbb77e8b5b988b0672ab37d6b2c" name="aab349bbb77e8b5b988b0672ab37d6b2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab349bbb77e8b5b988b0672ab37d6b2c">&#9670;&#160;</a></span>s_ack_ws_fd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int s_ack_ws_fd = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00029">29</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
 <a id="a95c0d4852541c54e2e54f73d03906258" name="a95c0d4852541c54e2e54f73d03906258"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a95c0d4852541c54e2e54f73d03906258">&#9670;&#160;</a></span>s_active</h2>
 
@@ -976,7 +1208,31 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00021">21</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00023">23</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a76e7d4cd06c6868257132983e2078ff6" name="a76e7d4cd06c6868257132983e2078ff6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76e7d4cd06c6868257132983e2078ff6">&#9670;&#160;</a></span>s_ble_snap_override</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_ble_snap_override</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00028">28</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1000,7 +1256,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00027">27</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00033">33</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1024,7 +1280,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00026">26</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00032">32</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1048,7 +1304,31 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00025">25</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00031">31</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a0d2a7c7b8a698a48f875e2e85763fb2b" name="a0d2a7c7b8a698a48f875e2e85763fb2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d2a7c7b8a698a48f875e2e85763fb2b">&#9670;&#160;</a></span>s_claim_ws</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_claim_ws</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00027">27</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1072,7 +1352,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00022">22</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00024">24</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1096,7 +1376,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00019">19</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00021">21</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1120,7 +1400,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00031">31</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00037">37</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1144,7 +1424,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00032">32</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00038">38</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1168,7 +1448,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00030">30</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00036">36</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1192,7 +1472,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00029">29</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00035">35</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>
@@ -1216,7 +1496,31 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00023">23</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00025">25</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
+
+</div>
+</div>
+<a id="a79bd42c87b37f49a341292561770cfa5" name="a79bd42c87b37f49a341292561770cfa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79bd42c87b37f49a341292561770cfa5">&#9670;&#160;</a></span>s_ws_up</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_ws_up</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="cmd__wire_8c_source.html#l00026">26</a> of file <a class="el" href="cmd__wire_8c_source.html">cmd_wire.c</a>.</p>
 
 </div>
 </div>

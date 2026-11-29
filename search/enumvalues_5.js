@@ -53,13 +53,14 @@ var searchData=
   ['gcmd_5ftimer_5freset_50',['GCMD_TIMER_RESET',['../game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7a42e5bb58ddae4f02d7d2875a1f29a425',1,'game_cmd.h']]],
   ['gcmd_5ftimer_5fresume_51',['GCMD_TIMER_RESUME',['../game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7adf96d926aeb7f5474386976543cf1ac8',1,'game_cmd.h']]],
   ['gcmd_5ftimer_5fset_52',['GCMD_TIMER_SET',['../game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7a0536b6cbf0b21a034f147f39d64cf692',1,'game_cmd.h']]],
-  ['gcmd_5fundo_53',['GCMD_UNDO',['../game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7a6ecb93c2c100541586793270173bbdaa',1,'game_cmd.h']]],
-  ['gcmd_5fweb_5fhint_54',['GCMD_WEB_HINT',['../game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7aca1067943cd6094933bd4c144dad16e6',1,'game_cmd.h']]],
-  ['gesture_5fcolor_55',['GESTURE_COLOR',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07a1ba278a511ecfacdc12fa736adbe1b57',1,'button_gesture.h']]],
-  ['gesture_5fdemo_56',['GESTURE_DEMO',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07a89197ce88becc70ce9e8c3b5b3bfaf1a',1,'button_gesture.h']]],
-  ['gesture_5fnone_57',['GESTURE_NONE',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07abc76c50ba9bf454600d15eb73e991b6b',1,'button_gesture.h']]],
-  ['gesture_5fpair_58',['GESTURE_PAIR',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07a0273e520560c3fc28cb3f1de0f996ae7',1,'button_gesture.h']]],
-  ['gesture_5fshutdown_5fstart_59',['GESTURE_SHUTDOWN_START',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07aa65d6b8b0d9a3406a8d324d700a59e39',1,'button_gesture.h']]],
-  ['gesture_5fsnake_5fstart_60',['GESTURE_SNAKE_START',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07ac638adb229a510af0e0aa2485ff4ee96',1,'button_gesture.h']]],
-  ['gesture_5ftoggle_61',['GESTURE_TOGGLE',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07a7c23959eb91c74afa3f56ef7e5873d7f',1,'button_gesture.h']]]
+  ['gcmd_5ftutorial_5fstep_53',['GCMD_TUTORIAL_STEP',['../game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7a70abf74ab25d2af2b6fdea45f21757e2',1,'game_cmd.h']]],
+  ['gcmd_5fundo_54',['GCMD_UNDO',['../game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7a6ecb93c2c100541586793270173bbdaa',1,'game_cmd.h']]],
+  ['gcmd_5fweb_5fhint_55',['GCMD_WEB_HINT',['../game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7aca1067943cd6094933bd4c144dad16e6',1,'game_cmd.h']]],
+  ['gesture_5fcolor_56',['GESTURE_COLOR',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07a1ba278a511ecfacdc12fa736adbe1b57',1,'button_gesture.h']]],
+  ['gesture_5fdemo_57',['GESTURE_DEMO',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07a89197ce88becc70ce9e8c3b5b3bfaf1a',1,'button_gesture.h']]],
+  ['gesture_5fnone_58',['GESTURE_NONE',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07abc76c50ba9bf454600d15eb73e991b6b',1,'button_gesture.h']]],
+  ['gesture_5fpair_59',['GESTURE_PAIR',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07a0273e520560c3fc28cb3f1de0f996ae7',1,'button_gesture.h']]],
+  ['gesture_5fshutdown_5fstart_60',['GESTURE_SHUTDOWN_START',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07aa65d6b8b0d9a3406a8d324d700a59e39',1,'button_gesture.h']]],
+  ['gesture_5fsnake_5fstart_61',['GESTURE_SNAKE_START',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07ac638adb229a510af0e0aa2485ff4ee96',1,'button_gesture.h']]],
+  ['gesture_5ftoggle_62',['GESTURE_TOGGLE',['../button__gesture_8h.html#abc4fd64e3f6b9eba848ca76a65bfff07a7c23959eb91c74afa3f56ef7e5873d7f',1,'button_gesture.h']]]
 ];

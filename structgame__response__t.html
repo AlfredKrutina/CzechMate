@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -105,7 +105,7 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a94891c48651d30f6ab358f269e789130" id="r_a94891c48651d30f6ab358f269e789130"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94891c48651d30f6ab358f269e789130">command_type</a></td></tr>
 <tr class="memdesc:a94891c48651d30f6ab358f269e789130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Response tag (unused by the command queue).  <br /></td></tr>
 <tr class="memitem:a9b46f74a2c06621c440e9cd5bfd1c04e" id="r_a9b46f74a2c06621c440e9cd5bfd1c04e"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b46f74a2c06621c440e9cd5bfd1c04e">error_code</a></td></tr>
-<tr class="memdesc:a9b46f74a2c06621c440e9cd5bfd1c04e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error code (<a class="el" href="chess__types_8h.html#ad29cfdba222dc553f977a701312d18c1" title="Pull error types.">move_error_t</a>, 0 if no error).  <br /></td></tr>
+<tr class="memdesc:a9b46f74a2c06621c440e9cd5bfd1c04e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error code (<a class="el" href="chess__types_8h.html#ad29cfdba222dc553f977a701312d18c1" title="Move error codes.">move_error_t</a>, 0 if no error).  <br /></td></tr>
 <tr class="memitem:a1b9907db84187372f7e5df9135e8d522" id="r_a1b9907db84187372f7e5df9135e8d522"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b9907db84187372f7e5df9135e8d522">data</a> [64]</td></tr>
 <tr class="memdesc:a1b9907db84187372f7e5df9135e8d522"><td class="mdescLeft">&#160;</td><td class="mdescRight">Response data (reduced from 3584 to 64 bytes for memory optimization).  <br /></td></tr>
 <tr class="memitem:a6ca9b6d2062bf38fa5e6c8fb01a3ca04" id="r_a6ca9b6d2062bf38fa5e6c8fb01a3ca04"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ca9b6d2062bf38fa5e6c8fb01a3ca04">timestamp</a></td></tr>
@@ -115,7 +115,7 @@ Data Fields</h2></td></tr>
 <div class="textblock"><p>Game response structure for UART communication. </p>
 <p>This structure contains the response of the game task to the command. It is sent back via UART for display by the user. </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00246">246</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00243">243</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a94891c48651d30f6ab358f269e789130" name="a94891c48651d30f6ab358f269e789130"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a94891c48651d30f6ab358f269e789130">&#9670;&#160;</a></span>command_type</h2>
@@ -131,7 +131,7 @@ Data Fields</h2></td></tr>
 
 <p>Response tag (unused by the command queue). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00248">248</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00245">245</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -149,7 +149,7 @@ Data Fields</h2></td></tr>
 
 <p>Response data (reduced from 3584 to 64 bytes for memory optimization). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00250">250</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00247">247</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -165,9 +165,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Error code (<a class="el" href="chess__types_8h.html#ad29cfdba222dc553f977a701312d18c1" title="Pull error types.">move_error_t</a>, 0 if no error). </p>
+<p>Error code (<a class="el" href="chess__types_8h.html#ad29cfdba222dc553f977a701312d18c1" title="Move error codes.">move_error_t</a>, 0 if no error). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00249">249</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00246">246</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -185,7 +185,7 @@ Data Fields</h2></td></tr>
 
 <p>Response timestamp (in milliseconds). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00252">252</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00249">249</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -203,7 +203,7 @@ Data Fields</h2></td></tr>
 
 <p>Response Type (<a class="el" href="chess__types_8h.html#a03211d5ca1b7406c1cb6ab6851e79502" title="Game response types.">game_response_type_t</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00247">247</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00244">244</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>

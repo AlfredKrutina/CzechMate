@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -98,20 +98,31 @@ $(function(){initNavTree('structhall__presence__state__t.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a67f244f1b99bf43e51cf675f68693765" id="r_a67f244f1b99bf43e51cf675f68693765"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67f244f1b99bf43e51cf675f68693765">occupied</a></td></tr>
+<tr class="memdesc:a67f244f1b99bf43e51cf675f68693765"><td class="mdescLeft">&#160;</td><td class="mdescRight">Debounced piece present.  <br /></td></tr>
 <tr class="memitem:a15f5bdfb07f47fab37a5305aaacd2622" id="r_a15f5bdfb07f47fab37a5305aaacd2622"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15f5bdfb07f47fab37a5305aaacd2622">reported</a></td></tr>
+<tr class="memdesc:a15f5bdfb07f47fab37a5305aaacd2622"><td class="mdescLeft">&#160;</td><td class="mdescRight">Occupancy already published upstream.  <br /></td></tr>
 <tr class="memitem:a4132c4157534b50f19f2cd963ac93c80" id="r_a4132c4157534b50f19f2cd963ac93c80"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4132c4157534b50f19f2cd963ac93c80">lift_block</a></td></tr>
+<tr class="memdesc:a4132c4157534b50f19f2cd963ac93c80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hold vacant until re-arm conditions pass.  <br /></td></tr>
 <tr class="memitem:ae9d82d8cca5f5fecf0d9a9f575133864" id="r_ae9d82d8cca5f5fecf0d9a9f575133864"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9d82d8cca5f5fecf0d9a9f575133864">piece_is_none</a></td></tr>
+<tr class="memdesc:ae9d82d8cca5f5fecf0d9a9f575133864"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expected piece type is empty.  <br /></td></tr>
 <tr class="memitem:a02121a4294d7e33a51a8306945836581" id="r_a02121a4294d7e33a51a8306945836581"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02121a4294d7e33a51a8306945836581">prove_scans</a></td></tr>
+<tr class="memdesc:a02121a4294d7e33a51a8306945836581"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scans still required to prove a change.  <br /></td></tr>
 <tr class="memitem:ae0635bf5b409f42dd4f4e1170da44c79" id="r_ae0635bf5b409f42dd4f4e1170da44c79"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0635bf5b409f42dd4f4e1170da44c79">vacant_scans</a></td></tr>
+<tr class="memdesc:ae0635bf5b409f42dd4f4e1170da44c79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consecutive vacant scans.  <br /></td></tr>
 <tr class="memitem:a3aa5392d070092649428020322113849" id="r_a3aa5392d070092649428020322113849"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3aa5392d070092649428020322113849">stable_scans</a></td></tr>
+<tr class="memdesc:a3aa5392d070092649428020322113849"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consecutive scans in the current state.  <br /></td></tr>
 <tr class="memitem:aa2981c37b9a317633a0a9b46ad545958" id="r_aa2981c37b9a317633a0a9b46ad545958"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2981c37b9a317633a0a9b46ad545958">mask_scans</a></td></tr>
+<tr class="memdesc:aa2981c37b9a317633a0a9b46ad545958"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scans left in the post-lift mask.  <br /></td></tr>
 <tr class="memitem:a6a23be163e9b635f7d9d054d7b92fc5e" id="r_a6a23be163e9b635f7d9d054d7b92fc5e"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a23be163e9b635f7d9d054d7b92fc5e">lift_vacant_peak</a></td></tr>
+<tr class="memdesc:a6a23be163e9b635f7d9d054d7b92fc5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Highest energy seen while vacant.  <br /></td></tr>
 <tr class="memitem:a4aa3f5af2436032cc493d5db9f16bff9" id="r_a4aa3f5af2436032cc493d5db9f16bff9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4aa3f5af2436032cc493d5db9f16bff9">lift_ctx_fresh</a></td></tr>
+<tr class="memdesc:a4aa3f5af2436032cc493d5db9f16bff9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Context sample is from this lift.  <br /></td></tr>
 <tr class="memitem:a04602191c3f342a91dc72d8135b765ac" id="r_a04602191c3f342a91dc72d8135b765ac"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a04602191c3f342a91dc72d8135b765ac">lift_block_scans</a></td></tr>
+<tr class="memdesc:a04602191c3f342a91dc72d8135b765ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scans spent in lift_block.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00028">28</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00035">35</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a4132c4157534b50f19f2cd963ac93c80" name="a4132c4157534b50f19f2cd963ac93c80"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4132c4157534b50f19f2cd963ac93c80">&#9670;&#160;</a></span>lift_block</h2>
@@ -125,7 +136,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00031">31</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Hold vacant until re-arm conditions pass. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00038">38</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -141,7 +154,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00039">39</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Scans spent in lift_block. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00046">46</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -157,7 +172,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00038">38</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Context sample is from this lift. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00045">45</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -173,7 +190,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00037">37</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Highest energy seen while vacant. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00044">44</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -189,7 +208,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00036">36</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Scans left in the post-lift mask. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00043">43</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -205,7 +226,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00029">29</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Debounced piece present. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00036">36</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -221,7 +244,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00032">32</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Expected piece type is empty. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00039">39</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -237,7 +262,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00033">33</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Scans still required to prove a change. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00040">40</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -253,7 +280,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00030">30</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Occupancy already published upstream. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00037">37</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -269,7 +298,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00035">35</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Consecutive scans in the current state. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00042">42</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>
@@ -285,7 +316,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00034">34</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
+<p>Consecutive vacant scans. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__presence_8h_source.html#l00041">41</a> of file <a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>.</p>
 
 </div>
 </div>

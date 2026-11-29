@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -92,7 +92,7 @@ $(function(){initNavTree('functions_r.html','',''); });
 <div class="textblock">Here is a list of all struct and union fields with links to the structures/unions they belong to:</div>
 
 <h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
-<li>r&#160;:&#160;<a class="el" href="structanimation__state__struct.html#a81ba55cfe9c438efcb2f3a01ba0c250d">animation_state_struct</a>, <a class="el" href="structgame__evt__breathe__t.html#ae71933361640ed1d131369dcc0f0ed3f">game_evt_breathe_t</a>, <a class="el" href="structgame__evt__hint__pixel__t.html#a28a9c658b9998be7b4340ca2ed8c2a21">game_evt_hint_pixel_t</a>, <a class="el" href="structguide__rgb__t.html#ae15ca1a66dfd72def39ff2ad8b0d7203">guide_rgb_t</a>, <a class="el" href="structha__light__command__t.html#a3e086a18624effe55d318b717328c9fb">ha_light_command_t</a>, <a class="el" href="structled__color__t.html#a371fbf1cdc3048a5c69fd727c2945761">led_color_t</a>, <a class="el" href="structled__pixel__t.html#afd559e1dbe5d5b0e95df5c1a71ac673e">led_pixel_t</a>, <a class="el" href="structrgb__color__t.html#a43cb2f2dc1e60fa14bf93d90f9d7015e">rgb_color_t</a></li>
+<li>r&#160;:&#160;<a class="el" href="structanimation__state__struct.html#a81ba55cfe9c438efcb2f3a01ba0c250d">animation_state_struct</a>, <a class="el" href="structgame__evt__breathe__t.html#ae71933361640ed1d131369dcc0f0ed3f">game_evt_breathe_t</a>, <a class="el" href="structgame__evt__hint__pixel__t.html#a28a9c658b9998be7b4340ca2ed8c2a21">game_evt_hint_pixel_t</a>, <a class="el" href="structgame__led__guide__sq__t.html#ac25f38883de21c2ffe036dec65fa66a2">game_led_guide_sq_t</a>, <a class="el" href="structguide__rgb__t.html#ae15ca1a66dfd72def39ff2ad8b0d7203">guide_rgb_t</a>, <a class="el" href="structha__light__command__t.html#a3e086a18624effe55d318b717328c9fb">ha_light_command_t</a>, <a class="el" href="structled__color__t.html#a371fbf1cdc3048a5c69fd727c2945761">led_color_t</a>, <a class="el" href="structled__pixel__t.html#afd559e1dbe5d5b0e95df5c1a71ac673e">led_pixel_t</a>, <a class="el" href="structrgb__color__t.html#a43cb2f2dc1e60fa14bf93d90f9d7015e">rgb_color_t</a></li>
 <li>radius&#160;:&#160;<a class="el" href="structendgame__wave__state__t.html#a4021256197ca82c15a0f27f26c51bfd1">endgame_wave_state_t</a>, <a class="el" href="structfirework__t.html#a25ee75b0312399808b4c1aa7d36cdacb">firework_t</a>, <a class="el" href="structwave__t.html#a1962dccb7b6f3344dd1dc371bef551fb">wave_t</a></li>
 <li>reason&#160;:&#160;<a class="el" href="structboard__machine__out__t.html#aaa22641d833c3e58073aa8c088eab508">board_machine_out_t</a>, <a class="el" href="structendgame__wave__state__t.html#aed963ee622d100380216da300d823a9d">endgame_wave_state_t</a>, <a class="el" href="structota__guard__status__t.html#a03fbd8eae4ca4c18b8b410b46188c0ed">ota_guard_status_t</a>, <a class="el" href="structota__journal__t.html#a32f37f841a66bcad284d981b81158729">ota_journal_t</a></li>
 <li>recovery_hint&#160;:&#160;<a class="el" href="structerror__guidance__t.html#aadbc3531a0c7adcf1a4878cac4d67b85">error_guidance_t</a></li>
@@ -111,7 +111,7 @@ $(function(){initNavTree('functions_r.html','',''); });
 <li>result_type&#160;:&#160;<a class="el" href="structgame__snapshot__v2__t.html#aadde11fa8d27c5411a910ddd8a953062">game_snapshot_v2_t</a></li>
 <li>resumable&#160;:&#160;<a class="el" href="structota__guard__status__t.html#ae7f49a681d82af4b0f340697f40439c1">ota_guard_status_t</a></li>
 <li>reveal&#160;:&#160;<a class="el" href="structendgame__wave__state__t.html#acbfa18549b13538906b9d1afb9aa457c">endgame_wave_state_t</a></li>
-<li>role&#160;:&#160;<a class="el" href="structgame__restore__mark__t.html#a337e0e37aff8bb5c4951c6cacd33c97b">game_restore_mark_t</a></li>
+<li>role&#160;:&#160;<a class="el" href="structgame__led__guide__sq__t.html#a9a8f85970a8f7f39e925bb023a732bc6">game_led_guide_sq_t</a>, <a class="el" href="structgame__restore__mark__t.html#a337e0e37aff8bb5c4951c6cacd33c97b">game_restore_mark_t</a></li>
 <li>rollback_active&#160;:&#160;<a class="el" href="structota__guard__status__t.html#a11bdbad383b49bbc297ab2b439c46282">ota_guard_status_t</a></li>
 <li>rook_castle_col&#160;:&#160;<a class="el" href="structgame__snapshot__hist__v2__t.html#af0b7f338986ec74ec619a3c907e1bd3d">game_snapshot_hist_v2_t</a>, <a class="el" href="structmove__undo__meta__t.html#a29949299446ccf3239659620dc0451bd">move_undo_meta_t</a></li>
 <li>rook_from_col&#160;:&#160;<a class="el" href="structcastling__state__t.html#afde7ce6130b7476c3bc926c09e267d10">castling_state_t</a>, <a class="el" href="structgame__snapshot__v2__t.html#a9cc59ca31a6277eec414efe0dddeb376">game_snapshot_v2_t</a></li>

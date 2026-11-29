@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -101,40 +101,42 @@ Include dependency graph for uart_cli_panel.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="uart__cli__panel_8h__incl.png" border="0" usemap="#auart__cli__panel_8h" loading="lazy" alt=""/></div>
 <map name="auart__cli__panel_8h" id="auart__cli__panel_8h">
-<area shape="rect" title="Unified panel wiring — prototypes are in uart_task.h." alt="" coords="275,5,400,33"/>
-<area shape="rect" href="uart__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; UART Task Header." alt="" coords="290,81,385,109"/>
-<area shape="poly" title=" " alt="" coords="339,31,340,66,335,64,336,36"/>
-<area shape="rect" title=" " alt="" coords="414,308,485,336"/>
-<area shape="poly" title=" " alt="" coords="385,100,448,118,479,134,507,155,531,179,547,204,551,231,541,261,522,285,497,303,495,298,519,281,537,259,546,230,542,206,527,182,504,159,477,139,446,123,385,106"/>
-<area shape="rect" title=" " alt="" coords="34,232,116,260"/>
-<area shape="poly" title=" " alt="" coords="325,108,278,147,219,187,173,210,128,229,125,224,171,205,216,182,275,143,320,111"/>
-<area shape="rect" title=" " alt="" coords="78,308,229,336"/>
-<area shape="poly" title=" " alt="" coords="288,99,219,106,138,116,66,133,40,145,22,158,14,173,9,197,11,227,24,259,48,283,79,301,75,303,44,287,19,261,5,228,4,197,9,171,18,155,37,140,65,128,137,111,219,101,292,97"/>
-<area shape="rect" title=" " alt="" coords="261,308,390,336"/>
-<area shape="poly" title=" " alt="" coords="373,107,431,132,488,168,510,189,525,212,528,236,517,262,500,276,473,288,405,308,404,302,471,283,497,271,513,258,523,235,520,213,506,192,485,172,428,137,373,112"/>
-<area shape="rect" title=" " alt="" coords="423,232,503,260"/>
-<area shape="poly" title=" " alt="" coords="355,106,382,128,409,155,433,187,452,220,447,218,428,190,405,158,379,132,354,112"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="281,157,394,184"/>
-<area shape="poly" title=" " alt="" coords="339,107,340,142,335,140,336,111"/>
-<area shape="rect" href="uart__queue__message_8h.html" title="Common message type for UART output queue (one true for sizeof)." alt="" coords="33,157,205,184"/>
-<area shape="poly" title=" " alt="" coords="297,111,174,154,171,149,300,107"/>
-<area shape="poly" title=" " alt="" coords="349,182,434,296,428,295,346,187"/>
-<area shape="poly" title=" " alt="" coords="290,187,131,232,130,227,292,182"/>
-<area shape="poly" title=" " alt="" coords="278,182,229,202,204,216,182,234,166,262,158,294,154,291,161,260,178,231,201,211,227,197,283,180"/>
-<area shape="poly" title=" " alt="" coords="339,183,330,294,326,291,334,186"/>
-<area shape="poly" title=" " alt="" coords="361,182,431,224,425,225,360,188"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="192,232,297,260"/>
-<area shape="poly" title=" " alt="" coords="323,184,274,225,271,220,319,186"/>
-<area shape="poly" title=" " alt="" coords="281,258,402,302,397,303,281,263"/>
-<area shape="poly" title=" " alt="" coords="231,260,183,300,180,296,226,261"/>
-<area shape="poly" title=" " alt="" coords="260,258,303,298,297,297,258,263"/>
-<area shape="poly" title=" " alt="" coords="113,183,93,220,88,218,110,187"/>
+<area shape="rect" title="Unified panel wiring — prototypes are in uart_task.h." alt="" coords="427,5,551,33"/>
+<area shape="rect" href="uart__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; UART Task Header." alt="" coords="442,81,536,109"/>
+<area shape="poly" title=" " alt="" coords="490,31,491,67,486,64,487,36"/>
+<area shape="rect" title=" " alt="" coords="332,308,403,336"/>
+<area shape="poly" title=" " alt="" coords="474,108,421,160,395,195,377,233,371,263,368,294,364,291,365,263,372,231,391,192,417,157,469,111"/>
+<area shape="rect" title=" " alt="" coords="202,308,283,336"/>
+<area shape="poly" title=" " alt="" coords="467,108,432,132,396,159,320,232,263,298,260,294,317,228,392,155,429,128,462,111"/>
+<area shape="rect" title=" " alt="" coords="608,308,759,336"/>
+<area shape="poly" title=" " alt="" coords="536,99,613,118,654,133,692,154,723,177,747,200,755,213,759,227,758,243,753,261,738,283,719,301,717,296,734,280,748,259,753,242,753,228,750,215,743,203,719,181,689,159,651,138,611,123,536,105"/>
+<area shape="rect" title=" " alt="" coords="455,308,584,336"/>
+<area shape="poly" title=" " alt="" coords="536,105,586,121,640,147,691,183,713,205,731,231,737,247,731,262,713,272,680,284,593,306,592,301,678,278,711,267,727,258,731,246,726,234,709,209,688,187,638,151,584,126,536,110"/>
+<area shape="rect" title=" " alt="" coords="637,232,717,260"/>
+<area shape="poly" title=" " alt="" coords="506,106,651,222,646,223,504,111"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="432,157,546,184"/>
+<area shape="poly" title=" " alt="" coords="490,107,491,142,487,140,487,111"/>
+<area shape="rect" href="uart__queue__message_8h.html" title="Common message type for UART output queue (one true for sizeof)." alt="" coords="5,157,178,184"/>
+<area shape="poly" title=" " alt="" coords="440,107,178,156,177,151,442,102"/>
+<area shape="poly" title=" " alt="" coords="460,184,426,206,396,234,381,263,373,295,369,291,376,261,392,231,422,202,455,186"/>
+<area shape="poly" title=" " alt="" coords="465,184,376,235,274,301,271,296,373,230,460,186"/>
+<area shape="poly" title=" " alt="" coords="507,182,657,298,652,298,505,187"/>
+<area shape="poly" title=" " alt="" coords="500,182,515,205,526,232,530,263,527,295,523,291,524,263,521,233,510,208,498,187"/>
+<area shape="poly" title=" " alt="" coords="523,182,632,226,627,227,522,188"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="406,232,511,260"/>
+<area shape="poly" title=" " alt="" coords="485,183,471,220,468,216,481,187"/>
+<area shape="poly" title=" " alt="" coords="444,260,397,300,394,296,439,261"/>
+<area shape="poly" title=" " alt="" coords="422,260,296,305,294,300,417,261"/>
+<area shape="poly" title=" " alt="" coords="499,258,632,303,626,303,498,263"/>
+<area shape="poly" title=" " alt="" coords="470,258,502,297,496,295,468,263"/>
+<area shape="poly" title=" " alt="" coords="106,182,221,296,216,298,103,187"/>
 </map>
 </div>
 </div>
 <p><a href="uart__cli__panel_8h_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Unified panel wiring — prototypes are in <span class="tt"><a class="el" href="uart__task_8h.html" title="ESP32-C6 Chess System v1.8.0 - UART Task Header.">uart_task.h</a></span>. </p>
+<p>Includes <a class="el" href="uart__task_8h.html" title="ESP32-C6 Chess System v1.8.0 - UART Task Header.">uart_task.h</a> so the STM32 panel can see <a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a>. Prototypes of the panel commands live in <a class="el" href="uart__task_8h.html" title="ESP32-C6 Chess System v1.8.0 - UART Task Header.">uart_task.h</a>. </p>
 
 <p class="definition">Definition in file <a class="el" href="uart__cli__panel_8h_source.html">uart_cli_panel.h</a>.</p>
 </div></div><!-- contents -->

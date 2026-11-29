@@ -32,7 +32,8 @@ var game__cmd_8h =
       [ "GCMD_MODE_OPENING", "game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7ac30277da952179546f840b001502fc79", null ],
       [ "GCMD_MODE_TUTORIAL", "game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7adeb8e1cd706c7bee2c399254754e2140", null ],
       [ "GCMD_PROMOTION_CHOICE", "game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7abe82f27f0b7a1541f0378d1437cba550", null ],
-      [ "GCMD_WEB_HINT", "game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7aca1067943cd6094933bd4c144dad16e6", null ]
+      [ "GCMD_WEB_HINT", "game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7aca1067943cd6094933bd4c144dad16e6", null ],
+      [ "GCMD_TUTORIAL_STEP", "game__cmd_8h.html#aff9a1d3476ef1e2650058ea35f3359b7a70abf74ab25d2af2b6fdea45f21757e2", null ]
     ] ],
     [ "opening_act_t", "game__cmd_8h.html#a4e263724100be13c2120d2e876a3f447", [
       [ "OPENING_ACT_CANCEL", "game__cmd_8h.html#a4e263724100be13c2120d2e876a3f447a63da4fdd42125bc6941a7963669a4686", null ],

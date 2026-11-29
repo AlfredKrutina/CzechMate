@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -100,12 +100,47 @@ $(function(){initNavTree('structwifi__ble__prov__msg__t.html','',''); });
 Data Fields</h2></td></tr>
 <tr class="memitem:a337dc299c91bde89dd7b403ee2a6bf1c" id="r_a337dc299c91bde89dd7b403ee2a6bf1c"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a337dc299c91bde89dd7b403ee2a6bf1c">ssid</a> [33]</td></tr>
 <tr class="memitem:a6813cb76c6bae3a25e589156df053480" id="r_a6813cb76c6bae3a25e589156df053480"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6813cb76c6bae3a25e589156df053480">password</a> [65]</td></tr>
+<tr class="memitem:abdf1b17b1af16e22c48589933235261f" id="r_abdf1b17b1af16e22c48589933235261f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdf1b17b1af16e22c48589933235261f">ws_fd</a></td></tr>
+<tr class="memitem:a617de433c5e695659dad76d99238903a" id="r_a617de433c5e695659dad76d99238903a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a617de433c5e695659dad76d99238903a">id</a></td></tr>
+<tr class="memitem:a70018207a80850861dbc02fd2c6f6d83" id="r_a70018207a80850861dbc02fd2c6f6d83"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70018207a80850861dbc02fd2c6f6d83">has_id</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Message for asynchronous STA provisioning from BLE (wifi_connect_sta can take up to ~30s). </p>
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00763">763</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00769">769</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="a70018207a80850861dbc02fd2c6f6d83" name="a70018207a80850861dbc02fd2c6f6d83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70018207a80850861dbc02fd2c6f6d83">&#9670;&#160;</a></span>has_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wifi_ble_prov_msg_t::has_id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00774">774</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+
+</div>
+</div>
+<a id="a617de433c5e695659dad76d99238903a" name="a617de433c5e695659dad76d99238903a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a617de433c5e695659dad76d99238903a">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t wifi_ble_prov_msg_t::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00773">773</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+
+</div>
+</div>
 <a id="a6813cb76c6bae3a25e589156df053480" name="a6813cb76c6bae3a25e589156df053480"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6813cb76c6bae3a25e589156df053480">&#9670;&#160;</a></span>password</h2>
 
@@ -118,7 +153,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00765">765</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00771">771</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -134,7 +169,23 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00764">764</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00770">770</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+
+</div>
+</div>
+<a id="abdf1b17b1af16e22c48589933235261f" name="abdf1b17b1af16e22c48589933235261f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdf1b17b1af16e22c48589933235261f">&#9670;&#160;</a></span>ws_fd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int wifi_ble_prov_msg_t::ws_fd</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00772">772</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>

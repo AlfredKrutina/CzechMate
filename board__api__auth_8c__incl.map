@@ -1,5 +1,5 @@
 <map id="board_api_auth.c" name="board_api_auth.c">
-<area shape="rect" id="Node000001" title="NVS API token + Bearer kontrola pro admin HTTP endpointy." alt="" coords="714,5,846,33"/>
+<area shape="rect" id="Node000001" title="NVS API token and Bearer check for admin HTTP endpoints." alt="" coords="714,5,846,33"/>
 <area shape="rect" id="Node000002" href="$board__api__auth_8h.html" title="Board REST API token (NVS) + HTTP Bearer check for sensitive endpoints." alt="" coords="185,157,318,184"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="710,25,509,46,408,62,368,72,338,83,318,96,300,112,270,146,267,142,296,108,315,92,336,79,366,67,407,57,509,40,715,23"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="299,232,394,260"/>

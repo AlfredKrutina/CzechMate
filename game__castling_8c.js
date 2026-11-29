@@ -1,5 +1,7 @@
 var game__castling_8c =
 [
+    [ "game_castling_is_in_progress", "game__castling_8c.html#af80dd6a63e8f044c5b6e6b1efd498322", null ],
+    [ "game_castling_note_king_placed", "game__castling_8c.html#a47c65250a39a255cb46bc90bc4b3295e", null ],
     [ "game_check_castling_completion", "game__castling_8c.html#a6974209fc82de9bbb764a014d9badec0", null ],
     [ "game_complete_castle_animation", "game__castling_8c.html#a98af1de0d72580a78b6f87a672710bc7", null ],
     [ "game_detect_and_handle_castling", "game__castling_8c.html#a1bab09959bb451eacb7eadf20da5aff1", null ],
@@ -14,5 +16,6 @@ var game__castling_8c =
     [ "pending_castle_move", "game__castling_8c.html#aec956796e1629a92f299b1725070b1c2", null ],
     [ "rook_animation_active", "game__castling_8c.html#a0c4431921d8a29ef2f1347ffae4941cf", null ],
     [ "rook_animation_timer", "game__castling_8c.html#ae342d6a960ec01e2dfef5b8876cccb9b", null ],
+    [ "s_king_on_castle_square", "game__castling_8c.html#a2c2dbb32493b05e93629ac9c5ee10044", null ],
     [ "TAG", "game__castling_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c", null ]
 ];

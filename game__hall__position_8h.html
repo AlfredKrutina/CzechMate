@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -104,38 +104,296 @@ Include dependency graph for game_hall_position.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__hall__position_8h__incl.png" border="0" usemap="#agame__hall__position_8h" loading="lazy" alt=""/></div>
 <map name="agame__hall__position_8h" id="agame__hall__position_8h">
-<area shape="rect" title="Last legal position compared with the live Hall snapshot." alt="" coords="341,5,502,33"/>
-<area shape="rect" title=" " alt="" coords="183,81,278,109"/>
-<area shape="poly" title=" " alt="" coords="385,35,280,78,278,73,390,32"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="302,81,416,109"/>
-<area shape="poly" title=" " alt="" coords="412,32,381,71,378,67,408,35"/>
-<area shape="rect" title=" " alt="" coords="386,232,457,260"/>
-<area shape="poly" title=" " alt="" coords="447,31,491,58,534,95,552,116,562,138,565,162,556,186,539,205,518,220,472,238,471,233,516,215,535,201,551,183,559,161,557,140,547,119,531,98,487,62,446,36"/>
-<area shape="rect" title=" " alt="" coords="460,157,541,184"/>
-<area shape="poly" title=" " alt="" coords="430,31,489,143,483,142,427,35"/>
-<area shape="rect" title=" " alt="" coords="304,157,384,184"/>
-<area shape="poly" title=" " alt="" coords="358,107,352,143,348,140,354,111"/>
-<area shape="rect" title=" " alt="" coords="158,232,309,260"/>
-<area shape="poly" title=" " alt="" coords="302,111,216,136,181,149,164,158,159,174,165,191,180,207,199,224,194,223,176,211,161,194,153,175,159,155,179,144,215,131,307,108"/>
-<area shape="rect" title=" " alt="" coords="5,232,134,260"/>
-<area shape="poly" title=" " alt="" coords="299,110,217,134,179,147,152,159,116,189,89,222,85,218,113,185,149,154,177,142,215,129,304,108"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="174,157,280,184"/>
-<area shape="poly" title=" " alt="" coords="338,108,265,151,262,146,333,110"/>
-<area shape="poly" title=" " alt="" coords="369,107,399,156,418,219,413,216,394,158,367,111"/>
-<area shape="poly" title=" " alt="" coords="385,107,464,149,459,149,384,112"/>
-<area shape="poly" title=" " alt="" coords="230,183,233,218,229,215,226,187"/>
-<area shape="poly" title=" " alt="" coords="201,185,112,228,110,223,196,185"/>
-<area shape="poly" title=" " alt="" coords="262,182,376,226,370,227,261,188"/>
+<area shape="rect" title="Last legal position compared with the live Hall snapshot." alt="" coords="154,5,314,33"/>
+<area shape="rect" title=" " alt="" coords="5,81,101,109"/>
+<area shape="poly" title=" " alt="" coords="200,36,101,77,98,73,203,31"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="274,81,387,109"/>
+<area shape="poly" title=" " alt="" coords="252,31,304,71,299,72,251,36"/>
+<area shape="rect" title=" " alt="" coords="98,232,179,260"/>
+<area shape="poly" title=" " alt="" coords="232,33,152,219,148,217,226,33"/>
+<area shape="rect" title=" " alt="" coords="540,232,611,260"/>
+<area shape="poly" title=" " alt="" coords="315,24,383,37,456,61,492,78,525,99,555,125,579,155,586,170,589,187,586,219,582,216,583,187,581,172,575,158,551,128,522,104,489,83,454,66,382,42,315,30"/>
+<area shape="rect" title=" " alt="" coords="458,157,538,184"/>
+<area shape="poly" title=" " alt="" coords="361,107,457,150,452,151,360,112"/>
+<area shape="rect" title=" " alt="" coords="203,232,354,260"/>
+<area shape="poly" title=" " alt="" coords="312,108,287,131,269,158,265,172,264,187,270,219,265,216,259,188,260,171,264,156,283,128,307,111"/>
+<area shape="rect" title=" " alt="" coords="378,232,506,260"/>
+<area shape="poly" title=" " alt="" coords="348,107,373,128,398,155,418,187,434,220,429,217,413,189,394,158,370,132,347,112"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="278,157,383,184"/>
+<area shape="poly" title=" " alt="" coords="332,107,333,142,328,140,329,111"/>
+<area shape="poly" title=" " alt="" coords="316,110,169,225,166,220,311,108"/>
+<area shape="poly" title=" " alt="" coords="387,94,428,99,472,110,515,128,552,155,563,169,570,185,577,218,572,215,565,186,558,171,548,159,512,132,471,115,427,105,388,100"/>
+<area shape="poly" title=" " alt="" coords="323,184,298,222,295,218,319,186"/>
+<area shape="poly" title=" " alt="" coords="351,182,413,224,407,224,350,187"/>
+<area shape="poly" title=" " alt="" coords="299,185,188,229,186,224,293,185"/>
+<area shape="poly" title=" " alt="" coords="375,182,529,230,523,230,374,188"/>
 </map>
 </div>
 </div>
 <p><a href="game__hall__position_8h_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a510b09c5883ceafae6c13636d0a3e6bb" id="r_a510b09c5883ceafae6c13636d0a3e6bb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a510b09c5883ceafae6c13636d0a3e6bb">game_hall_note_user_clock_control</a> (void)</td></tr>
+<tr class="memitem:a82a4b5969f7a403e83b0c15bbd4c995b" id="r_a82a4b5969f7a403e83b0c15bbd4c995b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82a4b5969f7a403e83b0c15bbd4c995b">game_hall_remote_defer_snapshot</a> (bool defer)</td></tr>
+<tr class="memitem:a2c0cb5ebcb27ee43398c61a4841aed01" id="r_a2c0cb5ebcb27ee43398c61a4841aed01"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c0cb5ebcb27ee43398c61a4841aed01">game_hall_remote_snapshot_deferred</a> (void)</td></tr>
+<tr class="memitem:ad444385528f5628f66cdb6bbb202d195" id="r_ad444385528f5628f66cdb6bbb202d195"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad444385528f5628f66cdb6bbb202d195">game_hall_remote_move_finish</a> (uint8_t from_row, uint8_t from_col, uint8_t to_row, uint8_t to_col, bool capture)</td></tr>
+<tr class="memitem:a0beaab98c146185107054f1b4f9fe7e2" id="r_a0beaab98c146185107054f1b4f9fe7e2"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0beaab98c146185107054f1b4f9fe7e2">game_hall_remote_move_waiting</a> (void)</td></tr>
+<tr class="memitem:ad8ff891ea52d4a88b6bec0aaf3f103a4" id="r_ad8ff891ea52d4a88b6bec0aaf3f103a4"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8ff891ea52d4a88b6bec0aaf3f103a4">game_hall_defer_ai_move</a> (const <a class="el" href="structchess__move__t.html">chess_move_t</a> *move, char promotion)</td></tr>
+<tr class="memitem:a617c13d503b59923aa2eb49d891bf698" id="r_a617c13d503b59923aa2eb49d891bf698"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a617c13d503b59923aa2eb49d891bf698">game_hall_clear_deferred_ai</a> (void)</td></tr>
+<tr class="memitem:a12709cb10f491ccdbed540a51e0974ce" id="r_a12709cb10f491ccdbed540a51e0974ce"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12709cb10f491ccdbed540a51e0974ce">game_hall_deferred_ai_notation</a> (char from[4], char to[4])</td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Last legal position compared with the live Hall snapshot. </p>
-<p>Hall only. board[][] stays the last legal position. Moves, takeback, and restore are decided from that diff. Pickup and drop events do not commit. </p>
+<p>Hall only. board[][] stays the last legal position. Moves, takeback, and restore are decided from that diff. Pickup and drop events do not commit.</p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Last legal position compared with the live Hall snapshot. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
-</div></div><!-- contents -->
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a617c13d503b59923aa2eb49d891bf698" name="a617c13d503b59923aa2eb49d891bf698"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a617c13d503b59923aa2eb49d891bf698">&#9670;&#160;</a></span>game_hall_clear_deferred_ai()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_hall_clear_deferred_ai </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__hall__position_8h_source.html#l00141">141</a> of file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
+
+</div>
+</div>
+<a id="ad8ff891ea52d4a88b6bec0aaf3f103a4" name="ad8ff891ea52d4a88b6bec0aaf3f103a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8ff891ea52d4a88b6bec0aaf3f103a4">&#9670;&#160;</a></span>game_hall_defer_ai_move()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool game_hall_defer_ai_move </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structchess__move__t.html">chess_move_t</a> *</td>          <td class="paramname"><span class="paramname"><em>move</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>promotion</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__hall__position_8h_source.html#l00135">135</a> of file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
+
+</div>
+</div>
+<a id="a12709cb10f491ccdbed540a51e0974ce" name="a12709cb10f491ccdbed540a51e0974ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12709cb10f491ccdbed540a51e0974ce">&#9670;&#160;</a></span>game_hall_deferred_ai_notation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool game_hall_deferred_ai_notation </td>
+          <td>(</td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>from</em></span>[4], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char</td>          <td class="paramname"><span class="paramname"><em>to</em></span>[4]&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__hall__position_8h_source.html#l00142">142</a> of file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
+
+</div>
+</div>
+<a id="a510b09c5883ceafae6c13636d0a3e6bb" name="a510b09c5883ceafae6c13636d0a3e6bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a510b09c5883ceafae6c13636d0a3e6bb">&#9670;&#160;</a></span>game_hall_note_user_clock_control()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_hall_note_user_clock_control </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__hall__position_8h_source.html#l00121">121</a> of file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
+
+</div>
+</div>
+<a id="a82a4b5969f7a403e83b0c15bbd4c995b" name="a82a4b5969f7a403e83b0c15bbd4c995b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82a4b5969f7a403e83b0c15bbd4c995b">&#9670;&#160;</a></span>game_hall_remote_defer_snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_hall_remote_defer_snapshot </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>defer</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__hall__position_8h_source.html#l00122">122</a> of file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
+
+</div>
+</div>
+<a id="ad444385528f5628f66cdb6bbb202d195" name="ad444385528f5628f66cdb6bbb202d195"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad444385528f5628f66cdb6bbb202d195">&#9670;&#160;</a></span>game_hall_remote_move_finish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool game_hall_remote_move_finish </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>from_row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>from_col</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>to_row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>to_col</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>capture</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__hall__position_8h_source.html#l00124">124</a> of file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
+
+</div>
+</div>
+<a id="a0beaab98c146185107054f1b4f9fe7e2" name="a0beaab98c146185107054f1b4f9fe7e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0beaab98c146185107054f1b4f9fe7e2">&#9670;&#160;</a></span>game_hall_remote_move_waiting()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool game_hall_remote_move_waiting </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__hall__position_8h_source.html#l00134">134</a> of file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
+
+</div>
+</div>
+<a id="a2c0cb5ebcb27ee43398c61a4841aed01" name="a2c0cb5ebcb27ee43398c61a4841aed01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c0cb5ebcb27ee43398c61a4841aed01">&#9670;&#160;</a></span>game_hall_remote_snapshot_deferred()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool game_hall_remote_snapshot_deferred </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__hall__position_8h_source.html#l00123">123</a> of file <a class="el" href="game__hall__position_8h_source.html">game_hall_position.h</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

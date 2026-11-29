@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -104,32 +104,33 @@ Include dependency graph for game_board_machine.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__board__machine_8h__incl.png" border="0" usemap="#agame__board__machine_8h" loading="lazy" alt=""/></div>
 <map name="agame__board__machine_8h" id="agame__board__machine_8h">
-<area shape="rect" title="Physical board state machine (lift/drop); does not write position_t." alt="" coords="420,5,597,33"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="298,81,412,109"/>
-<area shape="poly" title=" " alt="" coords="483,32,397,76,395,72,479,35"/>
-<area shape="rect" title=" " alt="" coords="423,232,493,260"/>
-<area shape="poly" title=" " alt="" coords="508,32,466,219,462,216,503,35"/>
-<area shape="rect" title=" " alt="" coords="521,157,602,184"/>
-<area shape="poly" title=" " alt="" coords="515,31,555,142,549,141,512,35"/>
-<area shape="rect" href="position_8h.html" title="Standalone chess position." alt="" coords="591,81,676,109"/>
-<area shape="poly" title=" " alt="" coords="531,31,602,73,596,73,530,36"/>
-<area shape="rect" title=" " alt="" coords="315,157,395,184"/>
-<area shape="poly" title=" " alt="" coords="357,107,357,142,353,140,354,111"/>
+<area shape="rect" title="Physical board state machine (lift/drop); does not write position_t." alt="" coords="458,5,636,33"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="258,81,372,109"/>
+<area shape="poly" title=" " alt="" coords="503,35,372,78,370,73,508,32"/>
+<area shape="rect" title=" " alt="" coords="365,232,446,260"/>
+<area shape="poly" title=" " alt="" coords="542,32,424,221,420,217,537,34"/>
+<area shape="rect" title=" " alt="" coords="471,232,541,260"/>
+<area shape="poly" title=" " alt="" coords="566,31,599,59,632,97,645,119,653,141,653,164,644,186,631,198,609,210,556,232,555,226,607,206,627,194,640,183,648,163,647,142,640,121,628,101,595,63,564,36"/>
+<area shape="rect" href="position_8h.html" title="Standalone chess position." alt="" coords="544,157,630,184"/>
+<area shape="poly" title=" " alt="" coords="552,31,582,143,577,141,549,35"/>
+<area shape="rect" title=" " alt="" coords="107,157,187,184"/>
+<area shape="poly" title=" " alt="" coords="283,111,192,153,190,148,287,108"/>
 <area shape="rect" title=" " alt="" coords="5,232,156,260"/>
-<area shape="poly" title=" " alt="" coords="296,107,231,127,196,141,163,159,128,189,100,222,96,218,124,185,160,154,194,136,230,122,301,105"/>
-<area shape="rect" title=" " alt="" coords="180,232,309,260"/>
-<area shape="poly" title=" " alt="" coords="295,99,265,107,231,117,200,134,175,158,170,175,176,191,191,207,210,224,205,223,187,211,172,194,165,175,170,155,197,130,229,112,264,101,300,97"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="185,157,290,184"/>
-<area shape="poly" title=" " alt="" coords="337,108,272,151,270,146,332,110"/>
-<area shape="poly" title=" " alt="" coords="368,107,409,155,447,219,442,218,405,158,367,112"/>
-<area shape="poly" title=" " alt="" coords="392,107,513,151,508,151,392,112"/>
-<area shape="poly" title=" " alt="" coords="212,185,123,228,121,223,207,185"/>
-<area shape="poly" title=" " alt="" coords="241,183,244,218,240,215,237,187"/>
-<area shape="poly" title=" " alt="" coords="278,182,410,228,405,229,277,188"/>
-<area shape="poly" title=" " alt="" coords="637,107,635,146,628,167,617,186,594,207,566,223,509,241,508,236,564,218,591,203,613,183,624,165,629,145,633,111"/>
-<area shape="poly" title=" " alt="" coords="623,108,587,148,584,143,619,110"/>
-<area shape="rect" title=" " alt="" coords="678,157,752,184"/>
-<area shape="poly" title=" " alt="" coords="649,107,692,147,687,146,648,112"/>
+<area shape="poly" title=" " alt="" coords="256,97,218,103,174,113,132,131,97,158,89,171,84,186,80,218,75,216,78,185,84,169,93,155,129,126,172,108,217,97,261,95"/>
+<area shape="rect" title=" " alt="" coords="202,232,330,260"/>
+<area shape="poly" title=" " alt="" coords="296,108,271,131,252,158,248,172,248,187,255,219,251,217,243,188,243,172,247,156,267,127,291,110"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="262,157,368,184"/>
+<area shape="poly" title=" " alt="" coords="317,107,317,142,313,140,314,111"/>
+<area shape="poly" title=" " alt="" coords="334,107,359,128,381,155,396,186,404,219,399,216,391,188,377,158,355,132,333,112"/>
+<area shape="poly" title=" " alt="" coords="337,107,406,155,483,222,478,221,403,159,335,112"/>
+<area shape="poly" title=" " alt="" coords="275,187,137,230,136,225,272,183"/>
+<area shape="poly" title=" " alt="" coords="309,184,285,221,281,217,304,186"/>
+<area shape="poly" title=" " alt="" coords="332,182,381,223,375,222,330,187"/>
+<area shape="poly" title=" " alt="" coords="350,182,460,226,455,227,349,188"/>
+<area shape="poly" title=" " alt="" coords="557,184,453,229,451,224,552,185"/>
+<area shape="poly" title=" " alt="" coords="575,184,533,224,530,220,570,186"/>
+<area shape="rect" title=" " alt="" coords="565,232,638,260"/>
+<area shape="poly" title=" " alt="" coords="591,183,598,219,594,216,588,187"/>
 </map>
 </div>
 </div>
@@ -176,12 +177,19 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a810a3fb8dc8bb43a9a909bee16b6f31b" id="r_a810a3fb8dc8bb43a9a909bee16b6f31b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a810a3fb8dc8bb43a9a909bee16b6f31b">board_machine_reset</a> (<a class="el" href="structboard__machine__t.html">board_machine_t</a> *m)</td></tr>
+<tr class="memdesc:a810a3fb8dc8bb43a9a909bee16b6f31b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the machine to idle and clear the lifted square.  <br /></td></tr>
 <tr class="memitem:a512a1460e1bd89304666ee4ad01dd11c" id="r_a512a1460e1bd89304666ee4ad01dd11c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structboard__machine__out__t.html">board_machine_out_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a512a1460e1bd89304666ee4ad01dd11c">board_machine_lift</a> (<a class="el" href="structboard__machine__t.html">board_machine_t</a> *m, const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *pos, uint8_t square)</td></tr>
+<tr class="memdesc:a512a1460e1bd89304666ee4ad01dd11c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record a lift.  <br /></td></tr>
 <tr class="memitem:aaea6202f41caa7af68df7ccda7ba02f3" id="r_aaea6202f41caa7af68df7ccda7ba02f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structboard__machine__out__t.html">board_machine_out_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaea6202f41caa7af68df7ccda7ba02f3">board_machine_drop</a> (<a class="el" href="structboard__machine__t.html">board_machine_t</a> *m, const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *pos, uint8_t from, uint8_t to, bool has_from)</td></tr>
+<tr class="memdesc:aaea6202f41caa7af68df7ccda7ba02f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classify a drop.  <br /></td></tr>
 <tr class="memitem:a60305e0d058315289627015a689994b8" id="r_a60305e0d058315289627015a689994b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60305e0d058315289627015a689994b8">board_machine_on_capture_victim_lifted</a> (<a class="el" href="structboard__machine__t.html">board_machine_t</a> *m, uint8_t victim_sq)</td></tr>
+<tr class="memdesc:a60305e0d058315289627015a689994b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Note that the captured piece has been lifted.  <br /></td></tr>
 <tr class="memitem:a433767a38aab74975fa920c93b049019" id="r_a433767a38aab74975fa920c93b049019"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a433767a38aab74975fa920c93b049019">board_machine_on_castle_king_applied</a> (<a class="el" href="structboard__machine__t.html">board_machine_t</a> *m, uint8_t rook_from, uint8_t rook_to)</td></tr>
+<tr class="memdesc:a433767a38aab74975fa920c93b049019"><td class="mdescLeft">&#160;</td><td class="mdescRight">After the king moves, wait for the rook.  <br /></td></tr>
 <tr class="memitem:a017b44cf2ababee950a7a8d633e19662" id="r_a017b44cf2ababee950a7a8d633e19662"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a017b44cf2ababee950a7a8d633e19662">board_machine_on_promo_pawn_applied</a> (<a class="el" href="structboard__machine__t.html">board_machine_t</a> *m, uint8_t promo_sq)</td></tr>
+<tr class="memdesc:a017b44cf2ababee950a7a8d633e19662"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enter the wait for a promotion piece on this square.  <br /></td></tr>
 <tr class="memitem:a6cfc34dcf7e5d6e5748ffc02677dda7a" id="r_a6cfc34dcf7e5d6e5748ffc02677dda7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structboard__machine__t.html">board_machine_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cfc34dcf7e5d6e5748ffc02677dda7a">game_board_machine</a> (void)</td></tr>
+<tr class="memdesc:a6cfc34dcf7e5d6e5748ffc02677dda7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the session board machine.  <br /></td></tr>
 <tr class="memitem:a7be73b6ffa7faac6308ccb5f3e0eaa62" id="r_a7be73b6ffa7faac6308ccb5f3e0eaa62"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7be73b6ffa7faac6308ccb5f3e0eaa62">game_board_set_piece_lifted</a> (bool lifted, uint8_t row, uint8_t col, <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece)</td></tr>
 <tr class="memdesc:a7be73b6ffa7faac6308ccb5f3e0eaa62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sync piece_lifted, lifted_* globals, and m-&gt;lifted_sq for rules/LED paths.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -211,6 +219,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Physical board state machine (lift/drop); does not write <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a>. </p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Physical board state machine (lift/drop); does not write <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a>. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -226,7 +235,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8h_source.html#l00112">112</a> of file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8h_source.html#l00161">161</a> of file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
 
 </div>
 </div>
@@ -249,7 +258,7 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="addb941a7b87867601825711a424dcca4a8bfd20c4720600b06e3a0a17c87b0591" name="addb941a7b87867601825711a424dcca4a8bfd20c4720600b06e3a0a17c87b0591"></a>BM_OUT_NEED_PROMO&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8h_source.html#l00022">22</a> of file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8h_source.html#l00024">24</a> of file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
 
 </div>
 </div>
@@ -273,7 +282,7 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="abc6a509d196d9674782bd2a2b9c672a6a73b7dd74a9fb0785864c667ae9c94e81" name="abc6a509d196d9674782bd2a2b9c672a6a73b7dd74a9fb0785864c667ae9c94e81"></a>BM_REJECT_PROMO_PENDING&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8h_source.html#l00029">29</a> of file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8h_source.html#l00031">31</a> of file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
 
 </div>
 </div>
@@ -296,7 +305,7 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="a1523452377d976bbf78cfd0ee36f7dc3a60c97becabcd0d221d656c21940c9efe" name="a1523452377d976bbf78cfd0ee36f7dc3a60c97becabcd0d221d656c21940c9efe"></a>BM_STATE_WAIT_PROMO&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8h_source.html#l00014">14</a> of file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8h_source.html#l00016">16</a> of file <a class="el" href="game__board__machine_8h_source.html">game_board_machine.h</a>.</p>
 
 </div>
 </div>
@@ -335,7 +344,21 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00195">195</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p>Classify a drop. </p>
+<p>Does not change <span class="tt"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a></span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Board machine. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pos</td><td>Position to read. Not modified by a mode hook. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">from</td><td>Source square 0..63. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">to</td><td>Destination square 0..63. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">has_from</td><td>true when the drop names a source square. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Move, reject, or a request for a promotion piece. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Caller owns <span class="tt">m</span> and <span class="tt">pos</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00204">204</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -363,7 +386,19 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00158">158</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p>Record a lift. </p>
+<p>Does not change <span class="tt"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a></span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Board machine. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pos</td><td>Position to read. Not modified by a mode hook. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">square</td><td>Square 0..63, a1 = 0, rank-major. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Output kind. <span class="tt"><a class="el" href="#addb941a7b87867601825711a424dcca4a5eaa3392d57d3f50f2d4cdced1cc6640">BM_OUT_NONE</a></span> when the lift is only remembered. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Caller owns <span class="tt">m</span> and <span class="tt">pos</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00167">167</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -386,7 +421,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00132">132</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p>Note that the captured piece has been lifted. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Board machine. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">victim_sq</td><td>Square of the piece that must be lifted. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Caller owns <span class="tt">m</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00141">141</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -414,7 +459,18 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00140">140</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p>After the king moves, wait for the rook. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Board machine. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rook_from</td><td>Rook source square 0..63. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rook_to</td><td>Rook destination square 0..63. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Caller owns <span class="tt">m</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00149">149</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -437,7 +493,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00150">150</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p>Enter the wait for a promotion piece on this square. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Board machine. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">promo_sq</td><td>Square of the pawn waiting for a piece. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Caller owns <span class="tt">m</span>. The pawn stays a pawn until a piece is chosen. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00159">159</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -456,7 +522,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00124">124</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p>Return the machine to idle and clear the lifted square. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">m</td><td>Board machine. Caller-owned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Caller owns <span class="tt">m</span>. Does not write <span class="tt"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00133">133</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -475,7 +550,11 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00098">98</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p>Return the session board machine. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer owned by <span class="tt">game_task</span>. Do not free it. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00107">107</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -510,7 +589,7 @@ Variables</h2></td></tr>
 
 <p>Sync piece_lifted, lifted_* globals, and m-&gt;lifted_sq for rules/LED paths. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00100">100</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00109">109</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -535,7 +614,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00019">19</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00021">21</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -559,7 +638,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00022">22</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00024">24</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -583,7 +662,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00021">21</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00023">23</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -607,7 +686,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00020">20</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00022">22</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -631,7 +710,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00013">13</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00015">15</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -655,7 +734,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00012">12</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00014">14</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -679,7 +758,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00023">23</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00025">25</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -703,7 +782,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00018">18</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00020">20</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -727,7 +806,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00017">17</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00019">19</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -751,7 +830,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00016">16</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00018">18</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -775,7 +854,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00029">29</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00031">31</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -799,7 +878,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00028">28</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00030">30</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -823,7 +902,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00027">27</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00029">29</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -847,7 +926,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00026">26</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00028">28</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -871,7 +950,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00024">24</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00026">26</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -895,7 +974,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00025">25</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00027">27</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -919,7 +998,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00015">15</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00017">17</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -943,7 +1022,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00014">14</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00016">16</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -967,7 +1046,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00014">14</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00016">16</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -991,7 +1070,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00014">14</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00016">16</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>
@@ -1015,7 +1094,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00014">14</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__machine_8c_source.html#l00016">16</a> of file <a class="el" href="game__board__machine_8c_source.html">game_board_machine.c</a>.</p>
 
 </div>
 </div>

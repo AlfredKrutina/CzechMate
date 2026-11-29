@@ -1,6 +1,6 @@
 <map id="power_guard.c" name="power_guard.c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="294,5,410,33"/>
-<area shape="rect" id="Node000002" href="$power__guard_8h.html" title=" " alt="" coords="122,81,240,109"/>
+<area shape="rect" id="Node000001" title="NVS&#45;backed brownout streak for the LED brightness cap." alt="" coords="294,5,410,33"/>
+<area shape="rect" id="Node000002" href="$power__guard_8h.html" title="Brownout streak that can cap LED brightness at half." alt="" coords="122,81,240,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="319,35,226,77,224,72,324,32"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="263,81,347,109"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="345,32,323,70,320,66,341,35"/>

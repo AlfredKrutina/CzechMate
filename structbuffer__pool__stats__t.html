@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -103,7 +103,7 @@ Data Fields</h2></td></tr>
 <tr class="memitem:ab36127065062a985fffa4951c5b033b3" id="r_ab36127065062a985fffa4951c5b033b3"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab36127065062a985fffa4951c5b033b3">pool_size</a></td></tr>
 <tr class="memdesc:ab36127065062a985fffa4951c5b033b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Celkovy pocet bufferu v poolu.  <br /></td></tr>
 <tr class="memitem:a8273dd396e87398156b713e2770687cc" id="r_a8273dd396e87398156b713e2770687cc"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8273dd396e87398156b713e2770687cc">buffer_size</a></td></tr>
-<tr class="memdesc:a8273dd396e87398156b713e2770687cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velikost jednoho bufferu v bajtech.  <br /></td></tr>
+<tr class="memdesc:a8273dd396e87398156b713e2770687cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bytes in one slot.  <br /></td></tr>
 <tr class="memitem:a42990bc34dd3c40cfb396f6aa3723bbc" id="r_a42990bc34dd3c40cfb396f6aa3723bbc"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42990bc34dd3c40cfb396f6aa3723bbc">current_usage</a></td></tr>
 <tr class="memdesc:a42990bc34dd3c40cfb396f6aa3723bbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Currently allocated buffers.  <br /></td></tr>
 <tr class="memitem:ae2d19a60f60e93b6b4144919fa1ef156" id="r_ae2d19a60f60e93b6b4144919fa1ef156"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2d19a60f60e93b6b4144919fa1ef156">peak_usage</a></td></tr>
@@ -151,7 +151,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Velikost jednoho bufferu v bajtech. </p>
+<p>Bytes in one slot. </p>
 
 <p class="definition">Definition at line <a class="el" href="shared__buffer__pool_8h_source.html#l00076">76</a> of file <a class="el" href="shared__buffer__pool_8h_source.html">shared_buffer_pool.h</a>.</p>
 

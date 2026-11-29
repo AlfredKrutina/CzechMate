@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -169,16 +169,24 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a50601f963dc63925ff6ae9542ada9711" id="r_a50601f963dc63925ff6ae9542ada9711"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50601f963dc63925ff6ae9542ada9711">position_reset</a> (<a class="el" href="#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a50601f963dc63925ff6ae9542ada9711"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the standard start position and clear history.  <br /></td></tr>
 <tr class="memitem:affdb2687859e18e4a135b54af6e5f0ea" id="r_affdb2687859e18e4a135b54af6e5f0ea"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea">position_from_fen</a> (<a class="el" href="#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, const char *fen)</td></tr>
+<tr class="memdesc:affdb2687859e18e4a135b54af6e5f0ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a FEN into <span class="tt">p</span>.  <br /></td></tr>
 <tr class="memitem:a6d5083b3e62bbd258a0b2a3eb77a9a6a" id="r_a6d5083b3e62bbd258a0b2a3eb77a9a6a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d5083b3e62bbd258a0b2a3eb77a9a6a">position_to_fen</a> (const <a class="el" href="#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, char *out, size_t out_cap)</td></tr>
+<tr class="memdesc:a6d5083b3e62bbd258a0b2a3eb77a9a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a FEN.  <br /></td></tr>
 <tr class="memitem:ad2079e180b86856d66c763bc569471d0" id="r_ad2079e180b86856d66c763bc569471d0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2079e180b86856d66c763bc569471d0">position_legal</a> (const <a class="el" href="#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, <a class="el" href="structposition__move__t.html">position_move_t</a> mv)</td></tr>
+<tr class="memdesc:ad2079e180b86856d66c763bc569471d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.  <br /></td></tr>
 <tr class="memitem:a9e19c6bea6cf3b4858890c630456ef48" id="r_a9e19c6bea6cf3b4858890c630456ef48"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48">position_apply</a> (<a class="el" href="#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, <a class="el" href="structposition__move__t.html">position_move_t</a> mv)</td></tr>
+<tr class="memdesc:a9e19c6bea6cf3b4858890c630456ef48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a move.  <br /></td></tr>
 <tr class="memitem:a8c25baec884822d42eb63c4a66291f60" id="r_a8c25baec884822d42eb63c4a66291f60"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c25baec884822d42eb63c4a66291f60">position_undo</a> (<a class="el" href="#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a8c25baec884822d42eb63c4a66291f60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reverse one ply from history.  <br /></td></tr>
 <tr class="memitem:a45a51b6cdf3eb99a0e8fb14977544d6c" id="r_a45a51b6cdf3eb99a0e8fb14977544d6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structposition__status__t.html">position_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45a51b6cdf3eb99a0e8fb14977544d6c">position_status</a> (const <a class="el" href="#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a45a51b6cdf3eb99a0e8fb14977544d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check, mate, stalemate, fifty-move, repetition, and insufficient material.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Standalone chess position. </p>
-<p>No FreeRTOS, LED, queues, or game_task. </p>
+<p>No FreeRTOS, LED, queues, or game_task.</p>
+<p>Standalone chess rules. No FreeRTOS, LED, or queue. Two static <span class="tt"><a class="el" href="#af4dc030c1cd0aa4a06faddec003c076e">position_t</a></span> buffers live in this component: <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span> (FEN parse, legality, repetition) and <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span> (apply scratch). They are not reentrant and must be used only from <span class="tt">game_task</span>, without nesting. History keeps at most 200 plies; older plies are dropped, so undo and threefold repetition cannot see them. A last-rank pawn move with <span class="tt"><a class="el" href="#a5cf55a544e022c7d8d14b8facf276657a41bb248a6f3c868971ec377d5a994348">POS_PROMO_NONE</a></span> is accepted, leaves the pawn in place, and does not switch side: that is the promotion-entry state. </p>
 
 <p class="definition">Definition in file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -194,7 +202,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00032">32</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00034">34</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 
 </div>
 </div>
@@ -210,7 +218,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00033">33</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00035">35</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 
 </div>
 </div>
@@ -226,7 +234,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00030">30</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00032">32</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 
 </div>
 </div>
@@ -242,7 +250,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00031">31</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00033">33</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 
 </div>
 </div>
@@ -258,7 +266,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00035">35</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00037">37</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 
 </div>
 </div>
@@ -274,7 +282,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00034">34</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00036">36</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 
 </div>
 </div>
@@ -321,7 +329,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a3b173a7ac8f96064c5065d8f5c86a85aa0aff7331830456fe53d763d0df8b8c00" name="a3b173a7ac8f96064c5065d8f5c86a85aa0aff7331830456fe53d763d0df8b8c00"></a>POS_BLACK_KING&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00014">14</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00016">16</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 
 </div>
 </div>
@@ -344,7 +352,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a5cf55a544e022c7d8d14b8facf276657a8f02213dda16f2ed36bd87bd100c0aa2" name="a5cf55a544e022c7d8d14b8facf276657a8f02213dda16f2ed36bd87bd100c0aa2"></a>POS_PROMO_N&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00037">37</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8h_source.html#l00039">39</a> of file <a class="el" href="position_8h_source.html">position.h</a>.</p>
 
 </div>
 </div>
@@ -368,7 +376,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00385">385</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Apply a move. </p>
+<p>On failure <span class="tt">p</span> is unchanged, unless <span class="tt">p</span> aliases <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mv</td><td>Move under test. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when the move is illegal or leaves the mover in check. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. A last-rank pawn with <span class="tt"><a class="el" href="#a5cf55a544e022c7d8d14b8facf276657a41bb248a6f3c868971ec377d5a994348">POS_PROMO_NONE</a></span> stays a pawn and the side does not change. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00398">398</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -391,7 +410,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00203">203</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Parse a FEN into <span class="tt">p</span>. </p>
+<p>The parse buffer is <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">fen</td><td>NUL-terminated FEN. Not retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when <span class="tt">p</span> or <span class="tt">fen</span> is NULL or the FEN is illegal. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00212">212</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -414,7 +444,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="movegen_8c_source.html#l00116">116</a> of file <a class="el" href="movegen_8c_source.html">movegen.c</a>.</p>
+<p>Return true when the move can be applied, including a last-rank pawn with no promotion piece yet. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mv</td><td>Move under test. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when <span class="tt"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> accepts the move. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="movegen_8c_source.html#l00121">121</a> of file <a class="el" href="movegen_8c_source.html">movegen.c</a>.</p>
 
 </div>
 </div>
@@ -433,7 +474,16 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00018">18</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Load the standard start position and clear history. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00020">20</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -452,7 +502,17 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00578">578</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Check, mate, stalemate, fifty-move, repetition, and insufficient material. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Zeroed status when <span class="tt">p</span> is NULL. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. Repetition only sees history still inside the 200-ply cap. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00597">597</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -480,7 +540,19 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00328">328</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Write a FEN. </p>
+<p>Does not use the static trial buffer. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Caller-owned output. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">out_cap</td><td>Capacity of <span class="tt">out</span> in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when <span class="tt">out_cap</span> is below 128. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Caller owns <span class="tt">out</span>. Stack use is a small local board string. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00337">337</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -499,7 +571,17 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00404">404</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Reverse one ply from history. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when <span class="tt">p</span> is NULL or history is empty. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00417">417</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>

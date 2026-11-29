@@ -1,42 +1,43 @@
 <map id="led_state_manager.h" name="led_state_manager.h">
-<area shape="rect" id="Node000001" title="LED State Manager &#45; Advanced LED state and layer management." alt="" coords="750,5,907,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="72,308,143,336"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="747,24,608,33,438,44,276,61,210,71,160,84,120,97,89,109,63,128,35,158,23,176,17,192,11,233,9,247,11,259,32,283,61,301,56,304,29,287,6,261,3,247,6,232,12,191,18,174,31,155,59,124,87,105,118,92,159,78,209,66,275,55,437,39,608,27,752,22"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="35,232,116,260"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="747,24,584,35,381,57,283,75,196,97,126,125,100,141,80,158,73,171,69,186,71,218,66,217,64,186,68,169,76,155,96,137,123,120,194,92,282,69,381,52,583,30,752,22"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="791,232,872,260"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="895,31,976,53,1018,68,1055,86,1086,106,1105,130,1110,143,1110,157,1106,171,1096,186,1082,198,1062,208,1008,224,945,235,887,243,887,237,945,230,1006,219,1060,203,1079,193,1092,183,1101,169,1105,156,1104,144,1101,132,1082,110,1053,90,1016,73,975,58,895,36"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="618,308,768,336"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="908,20,951,25,998,36,1043,54,1084,79,1110,103,1128,128,1134,156,1130,171,1122,186,1100,207,1067,226,980,260,879,287,784,307,783,302,877,282,978,255,1065,221,1097,202,1117,183,1125,169,1128,156,1123,130,1106,106,1081,83,1041,58,996,41,951,31,908,25"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="946,157,1082,184"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="845,31,989,147,984,147,844,36"/>
-<area shape="rect" id="Node000007" href="$freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="538,81,666,109"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="786,34,658,78,656,73,791,33"/>
-<area shape="poly" id="edge26_Node000007_Node000002" title=" " alt="" coords="535,98,425,104,291,114,166,132,116,144,79,159,49,179,26,202,20,215,17,228,18,243,24,259,42,281,66,299,61,301,38,285,20,261,13,244,12,228,15,213,22,199,45,175,77,154,114,139,165,127,290,109,425,99,540,96"/>
-<area shape="poly" id="edge25_Node000007_Node000003" title=" " alt="" coords="535,96,428,100,299,108,236,116,180,127,134,141,103,159,92,171,85,186,78,218,73,216,80,184,88,168,99,155,132,136,179,121,235,111,298,103,428,95,540,95"/>
-<area shape="poly" id="edge19_Node000007_Node000004" title=" " alt="" coords="667,102,766,121,808,136,835,155,843,170,846,186,842,219,838,216,840,187,838,172,831,158,806,141,764,127,667,107"/>
-<area shape="poly" id="edge20_Node000007_Node000005" title=" " alt="" coords="666,102,777,122,826,137,858,155,874,172,880,190,886,232,890,247,886,261,865,283,840,299,812,310,784,317,783,312,810,305,837,294,862,279,881,259,884,247,881,233,875,191,869,175,855,159,824,142,775,127,666,107"/>
-<area shape="poly" id="edge22_Node000007_Node000006" title=" " alt="" coords="667,105,933,154,928,155,667,110"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="597,157,692,184"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="611,107,632,144,627,142,609,112"/>
-<area shape="rect" id="Node000009" href="$chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="408,157,521,184"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="580,108,504,152,501,147,575,110"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="405,308,533,336"/>
-<area shape="poly" id="edge21_Node000007_Node000010" title=" " alt="" coords="601,107,578,177,559,220,535,262,499,300,496,296,531,258,554,218,573,175,597,111"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="717,157,820,184"/>
-<area shape="poly" id="edge18_Node000007_Node000012" title=" " alt="" coords="632,107,728,150,723,150,632,112"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="113,157,230,184"/>
-<area shape="poly" id="edge23_Node000007_Node000013" title=" " alt="" coords="536,109,246,159,244,154,539,104"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="254,157,385,184"/>
-<area shape="poly" id="edge24_Node000007_Node000014" title=" " alt="" coords="549,110,385,155,384,150,554,108"/>
-<area shape="poly" id="edge17_Node000009_Node000002" title=" " alt="" coords="435,187,153,304,151,299,433,182"/>
-<area shape="poly" id="edge16_Node000009_Node000003" title=" " alt="" coords="408,185,132,237,131,232,408,180"/>
-<area shape="poly" id="edge9_Node000009_Node000004" title=" " alt="" coords="522,181,779,233,774,234,522,186"/>
-<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="486,182,663,299,658,300,484,187"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="447,184,429,201,413,219,404,239,406,259,419,280,438,299,433,298,415,283,401,261,399,238,409,216,425,197,442,186"/>
-<area shape="rect" id="Node000011" href="$game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="416,232,521,260"/>
-<area shape="poly" id="edge12_Node000009_Node000011" title=" " alt="" coords="467,183,470,218,465,215,464,187"/>
-<area shape="poly" id="edge15_Node000011_Node000002" title=" " alt="" coords="416,261,158,313,157,308,415,256"/>
-<area shape="poly" id="edge13_Node000011_Node000005" title=" " alt="" coords="509,258,641,303,636,303,508,263"/>
-<area shape="poly" id="edge14_Node000011_Node000010" title=" " alt="" coords="471,259,471,294,467,291,467,262"/>
+<area shape="rect" id="Node000001" title="LED State Manager &#45; Advanced LED state and layer management." alt="" coords="712,5,870,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="203,308,273,336"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="710,23,543,34,441,43,337,56,237,73,148,95,77,124,50,140,31,158,19,181,22,203,36,224,60,244,124,278,191,305,186,306,121,283,57,248,32,228,17,205,14,181,26,155,47,136,74,119,146,90,236,68,336,50,440,37,542,29,715,21"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="42,308,124,336"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="710,22,566,28,389,38,221,56,153,68,103,84,72,97,48,111,30,129,14,158,9,177,8,204,12,234,20,259,34,279,53,297,48,299,30,283,15,261,7,235,3,205,4,176,9,156,26,126,45,106,69,92,101,78,152,63,221,51,389,33,566,23,715,21"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="583,232,663,260"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="863,31,950,53,995,68,1034,86,1066,106,1087,130,1091,143,1091,157,1086,171,1076,186,1048,206,1007,221,956,232,898,240,779,248,679,249,679,243,779,242,898,235,955,227,1005,216,1046,201,1072,182,1082,169,1086,156,1086,144,1082,132,1063,110,1032,90,993,73,949,58,863,36"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="673,308,824,336"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="870,18,918,23,968,34,1018,52,1063,79,1090,102,1109,128,1114,155,1111,170,1103,186,1078,216,1048,241,1016,262,980,279,908,303,840,316,839,311,906,297,978,274,1013,257,1045,236,1074,212,1098,183,1106,169,1109,155,1104,130,1086,106,1060,83,1016,57,967,39,917,29,871,23"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="926,157,1062,184"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="810,31,967,147,961,147,808,36"/>
+<area shape="rect" id="Node000007" href="$freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="500,81,629,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="748,35,620,78,618,73,753,33"/>
+<area shape="poly" id="edge27_Node000007_Node000002" title=" " alt="" coords="507,110,445,132,376,159,317,195,263,234,249,263,242,295,238,291,244,261,258,231,315,190,374,154,444,127,512,108"/>
+<area shape="poly" id="edge26_Node000007_Node000003" title=" " alt="" coords="497,100,373,108,225,120,97,136,53,147,30,159,21,174,17,191,19,209,24,228,42,264,65,296,59,297,38,267,19,229,13,210,12,190,16,172,27,155,51,142,96,131,224,114,373,103,502,98"/>
+<area shape="poly" id="edge20_Node000007_Node000004" title=" " alt="" coords="571,107,615,219,610,217,568,111"/>
+<area shape="poly" id="edge21_Node000007_Node000005" title=" " alt="" coords="629,97,695,104,765,115,826,131,849,142,865,155,876,175,876,196,870,216,857,236,822,273,783,302,781,297,818,269,853,233,865,214,871,195,870,176,861,158,847,147,825,136,764,120,695,109,629,103"/>
+<area shape="poly" id="edge23_Node000007_Node000006" title=" " alt="" coords="629,105,913,154,908,156,629,110"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="627,157,723,184"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="585,107,646,148,641,148,584,112"/>
+<area shape="rect" id="Node000009" href="$chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="388,157,501,184"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="545,108,480,151,477,146,541,110"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="380,308,509,336"/>
+<area shape="poly" id="edge22_Node000007_Node000010" title=" " alt="" coords="560,108,461,296,457,292,555,110"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="747,157,851,184"/>
+<area shape="poly" id="edge19_Node000007_Node000012" title=" " alt="" coords="607,107,746,151,740,152,606,112"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="41,157,157,184"/>
+<area shape="poly" id="edge24_Node000007_Node000013" title=" " alt="" coords="499,108,173,159,172,154,500,103"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="182,157,312,184"/>
+<area shape="poly" id="edge25_Node000007_Node000014" title=" " alt="" coords="505,111,320,155,318,150,510,108"/>
+<area shape="poly" id="edge18_Node000009_Node000002" title=" " alt="" coords="385,185,338,205,313,218,290,234,266,264,249,296,246,292,262,261,287,230,310,214,335,200,390,183"/>
+<area shape="poly" id="edge17_Node000009_Node000003" title=" " alt="" coords="396,186,333,208,261,235,186,269,121,303,119,298,184,264,259,230,332,203,401,184"/>
+<area shape="poly" id="edge9_Node000009_Node000004" title=" " alt="" coords="477,182,580,226,575,226,476,188"/>
+<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="461,182,510,219,572,258,629,282,686,303,681,303,627,287,570,262,507,223,459,187"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="446,183,447,293,442,291,442,186"/>
+<area shape="rect" id="Node000011" href="$game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="301,232,406,260"/>
+<area shape="poly" id="edge12_Node000009_Node000011" title=" " alt="" coords="431,184,383,225,380,220,426,186"/>
+<area shape="poly" id="edge16_Node000011_Node000002" title=" " alt="" coords="336,260,272,302,270,297,331,261"/>
+<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="306,263,140,308,138,303,305,258"/>
+<area shape="poly" id="edge13_Node000011_Node000005" title=" " alt="" coords="407,255,665,304,660,305,407,260"/>
+<area shape="poly" id="edge14_Node000011_Node000010" title=" " alt="" coords="371,258,419,298,414,298,369,263"/>
 </map>

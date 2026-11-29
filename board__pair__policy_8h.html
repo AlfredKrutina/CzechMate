@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -134,6 +134,7 @@ Macros</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:acedc3bd7d2eca357c6916ebf11a81d8a" id="r_acedc3bd7d2eca357c6916ebf11a81d8a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acedc3bd7d2eca357c6916ebf11a81d8a">board_pair_book_init</a> (<a class="el" href="structboard__pair__book__t.html">board_pair_book_t</a> *book)</td></tr>
+<tr class="memdesc:acedc3bd7d2eca357c6916ebf11a81d8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero a pairing book.  <br /></td></tr>
 <tr class="memitem:a466c079590df35cdafa24ad1057ec455" id="r_a466c079590df35cdafa24ad1057ec455"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a466c079590df35cdafa24ad1057ec455">board_pair_book_put</a> (<a class="el" href="structboard__pair__book__t.html">board_pair_book_t</a> *book, uint8_t kind, uint8_t addr_type, const uint8_t addr[6], const uint8_t token[32])</td></tr>
 <tr class="memdesc:a466c079590df35cdafa24ad1057ec455"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remember a token.  <br /></td></tr>
 <tr class="memitem:a30966ac9163c04039e41dc022a0b8929" id="r_a30966ac9163c04039e41dc022a0b8929"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30966ac9163c04039e41dc022a0b8929">board_pair_book_find_token</a> (const <a class="el" href="structboard__pair__book__t.html">board_pair_book_t</a> *book, const uint8_t token[32])</td></tr>
@@ -152,6 +153,7 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Pure commander / token-slot rules. </p>
 <p>No ESP, NVS, or BLE calls.</p>
+<p>No ESP-IDF calls. Slot 0..2 hold 32-byte tokens. A fourth device replaces the oldest seq. wifi_fd of -1 means no socket holds the seat.</p>
 <p>One writer. Up to three remembered devices. A Wi-Fi command needs a token from one of those slots. While a BLE commander is up, only that device's token may write. Otherwise the token that holds the seat may write, and a different valid token is told the board is busy. </p>
 
 <p class="definition">Definition in file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
@@ -168,7 +170,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00024">24</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00025">25</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
 
 </div>
 </div>
@@ -184,7 +186,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00026">26</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00027">27</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
 
 </div>
 </div>
@@ -200,7 +202,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00025">25</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00026">26</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
 
 </div>
 </div>
@@ -216,7 +218,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00021">21</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00022">22</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
 
 </div>
 </div>
@@ -232,7 +234,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00020">20</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00021">21</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
 
 </div>
 </div>
@@ -248,7 +250,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00022">22</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00023">23</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
 
 </div>
 </div>
@@ -264,7 +266,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00017">17</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00018">18</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
 
 </div>
 </div>
@@ -280,7 +282,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00018">18</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8h_source.html#l00019">19</a> of file <a class="el" href="board__pair__policy_8h_source.html">board_pair_policy.h</a>.</p>
 
 </div>
 </div>
@@ -350,7 +352,16 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00031">31</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
+<p>Zero a pairing book. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">book</td><td>Storage owned by the caller. Not NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Pure. The caller supplies the mutex. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00034">34</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -373,7 +384,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00167">167</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00171">171</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -401,7 +412,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00191">191</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00195">195</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -466,7 +477,7 @@ Functions</h2></td></tr>
 <p>Socket gone. </p>
 <p>Drops the Wi-Fi seat when BLE is not the commander. </p>
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00174">174</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00178">178</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -488,7 +499,7 @@ Functions</h2></td></tr>
 <p>Drop a POST lease that has no live socket. </p>
 <p>A held socket stays. </p>
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00184">184</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00188">188</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -521,7 +532,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00152">152</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00156">156</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -543,7 +554,7 @@ Functions</h2></td></tr>
 <p>Second call while open cancels. </p>
 <dl class="section return"><dt>Returns</dt><dd>true when the window is open. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00206">206</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__pair__policy_8c_source.html#l00210">210</a> of file <a class="el" href="board__pair__policy_8c_source.html">board_pair_policy.c</a>.</p>
 
 </div>
 </div>

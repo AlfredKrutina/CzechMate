@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -134,7 +134,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a04e4428b02d2b0776670b98802395a84" id="r_a04e4428b02d2b0776670b98802395a84"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a04e4428b02d2b0776670b98802395a84">led_system_is_initialized</a> (void)</td></tr>
 <tr class="memdesc:a04e4428b02d2b0776670b98802395a84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if the LED system is initialized.  <br /></td></tr>
 <tr class="memitem:a4ada7a56726ed5c0f46cdb989c4dcb4f" id="r_a4ada7a56726ed5c0f46cdb989c4dcb4f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ada7a56726ed5c0f46cdb989c4dcb4f">led_get_color</a> (uint8_t index)</td></tr>
-<tr class="memdesc:a4ada7a56726ed5c0f46cdb989c4dcb4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ziskej barvu LED.  <br /></td></tr>
+<tr class="memdesc:a4ada7a56726ed5c0f46cdb989c4dcb4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one LED color.  <br /></td></tr>
 <tr class="memitem:a5c2b466a04fcadba97ca90ee811927d8" id="r_a5c2b466a04fcadba97ca90ee811927d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c2b466a04fcadba97ca90ee811927d8">led_task_start</a> (void *pvParameters)</td></tr>
 <tr class="memdesc:a5c2b466a04fcadba97ca90ee811927d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a simple LED task.  <br /></td></tr>
 <tr class="memitem:ada9e83fe87bb057aa60e7bf6d3b23215" id="r_ada9e83fe87bb057aa60e7bf6d3b23215"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada9e83fe87bb057aa60e7bf6d3b23215">led_set_pixel</a> (uint8_t index, uint8_t <a class="el" href="ha__light__task_8c.html#a4c5c6ceb8ed33456261fa907136e0c3a">r</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a1673907d4d89d763bb7b94ec1eeb7b60">g</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>)</td></tr>
@@ -155,7 +155,7 @@ Functions</h2></td></tr>
 <dl class="section author"><dt>Author</dt><dd>Alfred Krutina </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.8.0 </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2025-09-02</dd></dl>
-<p>Simple LED system provides clean, safe multi-fiber interfaces for LED control without complex queues and a tax system. It uses the WS2812B driver directly with mutex protection for multi-fiber security.</p>
+<p>Simple LED system provides clean, safe multi-fiber interfaces for LED control without complex queues and a tax system. It uses the WS2812B driver directly with mutex protection for safety across tasks.</p>
 <p>Features:</p><ul>
 <li>Instant LED updates without tax delay</li>
 <li>Multi-thread safe with mutex to prevent concurrent access</li>
@@ -208,7 +208,7 @@ Functions</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>This function is thread-safe</dd></dl>
 <p>Safely clear all LEDs from multiple fibers. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03420">3420</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03459">3459</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -227,14 +227,14 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ziskej barvu LED. </p>
+<p>Read one LED color. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">index</td><td>LED index (0-72) </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>LED barva jako uint32_t RGB (0x00RRGGBB) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Packed RGB as uint32_t (0x00RRGGBB). </dd></dl>
 
 </div>
 </div>
@@ -321,7 +321,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03428">3428</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03467">3467</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -409,10 +409,10 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure</dd></dl>
-<p>Set the color of a single LED pixel. The feature will update instantly without tax system. It uses mutex for multi-fiber security and is optimized for ESP32-C6 RMT.</p>
+<p>Set the color of a single LED pixel. The feature will update instantly without tax system. It uses mutex for safety across tasks and is optimized for ESP32-C6 RMT.</p>
 <dl class="section note"><dt>Note</dt><dd>This function is thread-safe and can be called from any task </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03399">3399</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03438">3438</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -488,7 +488,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02170">2170</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02177">2177</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -107,32 +107,33 @@ Include dependency graph for uart_task.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="uart__task_8h__incl.png" border="0" usemap="#auart__task_8h" loading="lazy" alt=""/></div>
 <map name="auart__task_8h" id="auart__task_8h">
-<area shape="rect" title="ESP32&#45;C6 Chess System v1.8.0 &#45; UART Task Header." alt="" coords="290,5,385,33"/>
-<area shape="rect" title=" " alt="" coords="414,232,485,260"/>
-<area shape="poly" title=" " alt="" coords="385,25,448,43,479,58,507,79,531,103,547,128,551,155,541,186,522,209,497,227,495,222,519,206,537,183,546,155,542,130,527,107,504,83,477,63,446,48,385,30"/>
-<area shape="rect" title=" " alt="" coords="34,157,116,184"/>
-<area shape="poly" title=" " alt="" coords="325,32,278,72,219,111,173,134,128,153,125,148,171,129,216,106,275,67,320,35"/>
-<area shape="rect" title=" " alt="" coords="78,232,229,260"/>
-<area shape="poly" title=" " alt="" coords="288,24,219,30,138,41,66,58,40,69,22,83,14,98,9,122,11,151,24,183,48,207,79,225,75,228,44,211,19,186,5,152,4,121,9,96,18,79,37,65,65,53,137,35,219,25,292,21"/>
-<area shape="rect" title=" " alt="" coords="261,232,390,260"/>
-<area shape="poly" title=" " alt="" coords="373,31,431,56,488,92,510,113,525,136,528,160,517,186,500,200,473,212,405,232,404,227,471,207,497,195,513,183,523,160,520,138,506,116,485,96,428,61,373,36"/>
-<area shape="rect" title=" " alt="" coords="423,157,503,184"/>
-<area shape="poly" title=" " alt="" coords="355,31,382,53,409,79,433,111,452,144,447,143,428,114,405,83,379,56,354,36"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="281,81,394,109"/>
-<area shape="poly" title=" " alt="" coords="339,31,340,66,335,64,336,36"/>
-<area shape="rect" href="uart__queue__message_8h.html" title="Common message type for UART output queue (one true for sizeof)." alt="" coords="33,81,205,109"/>
-<area shape="poly" title=" " alt="" coords="297,35,174,78,171,73,300,32"/>
-<area shape="poly" title=" " alt="" coords="349,107,434,220,428,220,346,111"/>
-<area shape="poly" title=" " alt="" coords="290,112,131,156,130,151,292,107"/>
-<area shape="poly" title=" " alt="" coords="278,106,229,126,204,140,182,158,166,187,158,218,154,215,161,185,178,155,201,136,227,121,283,104"/>
-<area shape="poly" title=" " alt="" coords="339,107,330,218,326,216,334,110"/>
-<area shape="poly" title=" " alt="" coords="361,107,431,149,425,149,360,112"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="192,157,297,184"/>
-<area shape="poly" title=" " alt="" coords="323,108,274,149,271,145,319,110"/>
-<area shape="poly" title=" " alt="" coords="281,182,402,227,397,227,281,188"/>
-<area shape="poly" title=" " alt="" coords="231,184,183,225,180,220,226,186"/>
-<area shape="poly" title=" " alt="" coords="260,182,303,222,297,222,258,187"/>
-<area shape="poly" title=" " alt="" coords="113,107,93,145,88,142,110,111"/>
+<area shape="rect" title="ESP32&#45;C6 Chess System v1.8.0 &#45; UART Task Header." alt="" coords="442,5,536,33"/>
+<area shape="rect" title=" " alt="" coords="332,232,403,260"/>
+<area shape="poly" title=" " alt="" coords="474,32,421,85,395,119,377,158,371,188,368,219,364,215,365,187,372,156,391,116,417,81,469,35"/>
+<area shape="rect" title=" " alt="" coords="202,232,283,260"/>
+<area shape="poly" title=" " alt="" coords="467,32,432,57,396,83,320,156,263,222,260,218,317,152,392,79,429,52,462,35"/>
+<area shape="rect" title=" " alt="" coords="608,232,759,260"/>
+<area shape="poly" title=" " alt="" coords="536,24,613,42,654,58,692,79,723,101,747,124,755,137,759,152,758,168,753,185,738,207,719,225,717,221,734,204,748,183,753,167,753,152,750,139,743,127,719,105,689,83,651,63,611,47,536,29"/>
+<area shape="rect" title=" " alt="" coords="455,232,584,260"/>
+<area shape="poly" title=" " alt="" coords="536,29,586,46,640,71,691,107,713,130,731,155,737,171,731,186,713,196,680,208,593,231,592,226,678,203,711,192,727,183,731,171,726,158,709,133,688,111,638,76,584,51,536,34"/>
+<area shape="rect" title=" " alt="" coords="637,157,717,184"/>
+<area shape="poly" title=" " alt="" coords="506,31,651,147,646,147,504,36"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="432,81,546,109"/>
+<area shape="poly" title=" " alt="" coords="490,31,491,67,487,64,487,36"/>
+<area shape="rect" href="uart__queue__message_8h.html" title="Common message type for UART output queue (one true for sizeof)." alt="" coords="5,81,178,109"/>
+<area shape="poly" title=" " alt="" coords="440,32,178,80,177,75,442,27"/>
+<area shape="poly" title=" " alt="" coords="460,108,426,131,396,158,381,187,373,219,369,215,376,186,392,155,422,127,455,110"/>
+<area shape="poly" title=" " alt="" coords="465,108,376,159,274,226,271,221,373,154,460,110"/>
+<area shape="poly" title=" " alt="" coords="507,107,657,223,652,223,505,112"/>
+<area shape="poly" title=" " alt="" coords="500,107,515,129,526,156,530,188,527,219,523,215,524,188,521,157,510,132,498,112"/>
+<area shape="poly" title=" " alt="" coords="523,107,632,151,627,151,522,112"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="406,157,511,184"/>
+<area shape="poly" title=" " alt="" coords="485,108,471,144,468,140,481,111"/>
+<area shape="poly" title=" " alt="" coords="444,184,397,225,394,220,439,186"/>
+<area shape="poly" title=" " alt="" coords="422,185,296,230,294,224,417,185"/>
+<area shape="poly" title=" " alt="" coords="499,182,632,227,626,227,498,188"/>
+<area shape="poly" title=" " alt="" coords="470,182,502,221,496,220,468,187"/>
+<area shape="poly" title=" " alt="" coords="106,107,221,220,216,222,103,111"/>
 </map>
 </div>
 </div>
@@ -172,25 +173,32 @@ Functions</h2></td></tr>
 <tr class="memdesc:a5d7ec4b42454dcce2b73a82b7e928484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write character immediately to UART.  <br /></td></tr>
 <tr class="memitem:a25d0a7a7a3f253ef4ba5f55e6764f879" id="r_a25d0a7a7a3f253ef4ba5f55e6764f879"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25d0a7a7a3f253ef4ba5f55e6764f879">uart_cmd_help</a> (const char *args)</td></tr>
 <tr class="memitem:a21313e7215e44d82c987a6e19ec0dbf3" id="r_a21313e7215e44d82c987a6e19ec0dbf3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21313e7215e44d82c987a6e19ec0dbf3">uart_cmd_status</a> (const char *args)</td></tr>
-<tr class="memdesc:a21313e7215e44d82c987a6e19ec0dbf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zobrazi help specificky pro hru.  <br /></td></tr>
+<tr class="memdesc:a21313e7215e44d82c987a6e19ec0dbf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the game-specific help.  <br /></td></tr>
 <tr class="memitem:adbe2f7e4f05f1b0c256c81eefb34e95a" id="r_adbe2f7e4f05f1b0c256c81eefb34e95a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbe2f7e4f05f1b0c256c81eefb34e95a">uart_cmd_clear</a> (const char *args)</td></tr>
 <tr class="memitem:af305f126d46460f209547def7ade998f" id="r_af305f126d46460f209547def7ade998f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af305f126d46460f209547def7ade998f">uart_cmd_reset</a> (const char *args)</td></tr>
+<tr class="memdesc:af305f126d46460f209547def7ade998f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restart the chip.  <br /></td></tr>
 <tr class="memitem:ac0b5541aa713dea4c61168ad9bb49118" id="r_ac0b5541aa713dea4c61168ad9bb49118"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0b5541aa713dea4c61168ad9bb49118">uart_cmd_ledtest</a> (const char *args)</td></tr>
-<tr class="memdesc:ac0b5541aa713dea4c61168ad9bb49118"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggle starting position check (hlidani postaveni figurek).  <br /></td></tr>
+<tr class="memdesc:ac0b5541aa713dea4c61168ad9bb49118"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cycle every LED through a color test.  <br /></td></tr>
 <tr class="memitem:a7bdf944197064a7daf05666345650c9c" id="r_a7bdf944197064a7daf05666345650c9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7bdf944197064a7daf05666345650c9c">uart_cmd_anim</a> (const char *args)</td></tr>
+<tr class="memdesc:a7bdf944197064a7daf05666345650c9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play one named animation, or ALL.  <br /></td></tr>
 <tr class="memitem:ae3e1d270bce963f46ae25884ff307b33" id="r_ae3e1d270bce963f46ae25884ff307b33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3e1d270bce963f46ae25884ff307b33">uart_cmd_demo</a> (const char *args)</td></tr>
-<tr class="memdesc:ae3e1d270bce963f46ae25884ff307b33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggle demo/screensaver mode.  <br /></td></tr>
+<tr class="memdesc:ae3e1d270bce963f46ae25884ff307b33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loop the animation show until DEMO OFF.  <br /></td></tr>
 <tr class="memitem:ad361491fdcfaf9f9fb1515f5464ece17" id="r_ad361491fdcfaf9f9fb1515f5464ece17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad361491fdcfaf9f9fb1515f5464ece17">uart_cmd_hall</a> (const char *args)</td></tr>
+<tr class="memdesc:ad361491fdcfaf9f9fb1515f5464ece17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the Hall image, or light one square.  <br /></td></tr>
 <tr class="memitem:a6af874e0f87720e05598373335bdc2ad" id="r_a6af874e0f87720e05598373335bdc2ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6af874e0f87720e05598373335bdc2ad">uart_cmd_hall_stop</a> (const char *args)</td></tr>
+<tr class="memdesc:a6af874e0f87720e05598373335bdc2ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop the Hall print.  <br /></td></tr>
 <tr class="memitem:ab1540937c3c2ea9ff23c071a73ec3c5d" id="r_ab1540937c3c2ea9ff23c071a73ec3c5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1540937c3c2ea9ff23c071a73ec3c5d">uart_cmd_mag</a> (const char *args)</td></tr>
+<tr class="memdesc:ab1540937c3c2ea9ff23c071a73ec3c5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Magnet bench.  <br /></td></tr>
 <tr class="memitem:ac421e26a41b78ff56764d4c1d2cd01b9" id="r_ac421e26a41b78ff56764d4c1d2cd01b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac421e26a41b78ff56764d4c1d2cd01b9">uart_cmd_stm32</a> (const char *args)</td></tr>
+<tr class="memdesc:ac421e26a41b78ff56764d4c1d2cd01b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">STM32 ROM bootloader subcommands.  <br /></td></tr>
 <tr class="memitem:ad4d957bf08f9f0c3667ce1909378b269" id="r_ad4d957bf08f9f0c3667ce1909378b269"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4d957bf08f9f0c3667ce1909378b269">uart_cmd_log</a> (const char *args)</td></tr>
+<tr class="memdesc:ad4d957bf08f9f0c3667ce1909378b269"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the log level.  <br /></td></tr>
 <tr class="memitem:a997485823479f84fcbc9b5121128fb8b" id="r_a997485823479f84fcbc9b5121128fb8b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a997485823479f84fcbc9b5121128fb8b">uart_send_error</a> (const char *message)</td></tr>
-<tr class="memdesc:a997485823479f84fcbc9b5121128fb8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send an error message via UART.  <br /></td></tr>
+<tr class="memdesc:a997485823479f84fcbc9b5121128fb8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one red error line.  <br /></td></tr>
 <tr class="memitem:a3fe9e611dc4f252d5c7cb8cc26ecb232" id="r_a3fe9e611dc4f252d5c7cb8cc26ecb232"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fe9e611dc4f252d5c7cb8cc26ecb232">uart_send_formatted</a> (const char *format,...)</td></tr>
-<tr class="memdesc:a3fe9e611dc4f252d5c7cb8cc26ecb232"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a formatted message via UART.  <br /></td></tr>
+<tr class="memdesc:a3fe9e611dc4f252d5c7cb8cc26ecb232"><td class="mdescLeft">&#160;</td><td class="mdescRight">printf-style console line.  <br /></td></tr>
 <tr class="memitem:a5e73cb389b8160054b07da47410b12da" id="r_a5e73cb389b8160054b07da47410b12da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e73cb389b8160054b07da47410b12da">uart_send_line</a> (const char *str)</td></tr>
-<tr class="memdesc:a5e73cb389b8160054b07da47410b12da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send lines of text via UART.  <br /></td></tr>
+<tr class="memdesc:a5e73cb389b8160054b07da47410b12da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one plain line and a newline.  <br /></td></tr>
 <tr class="memitem:a751f514352196d75fcb5afef4a54bc76" id="r_a751f514352196d75fcb5afef4a54bc76"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a751f514352196d75fcb5afef4a54bc76">uart_display_main_help</a> (void)</td></tr>
 <tr class="memdesc:a751f514352196d75fcb5afef4a54bc76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show main help.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -285,7 +293,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01879">1879</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Play one named animation, or ALL. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01906">1906</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -304,7 +322,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01621">1621</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01640">1640</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -323,10 +341,19 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Toggle demo/screensaver mode. </p>
+<p>Loop the animation show until DEMO OFF. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host.</dd></dl>
+<p>Loop the animation show until DEMO OFF.</p>
 <p>Show demo mode status </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01650">1650</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01669">1669</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -345,7 +372,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02011">2011</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Print the Hall image, or light one square. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02039">2039</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -364,7 +401,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02058">2058</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Stop the Hall print. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02086">2086</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -383,7 +430,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01402">1402</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01404">1404</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -402,11 +449,23 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Toggle starting position check (hlidani postaveni figurek). </p>
+<p>Cycle every LED through a color test. </p>
+<p>Toggle starting position check (hlidani postaveni figurek).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host.</dd></dl>
+<p>Show the evaluation of the position</p>
+<p>Test all LEDs</p>
+<p>Cycle every LED through a color test.</p>
 <p>Show the evaluation of the position</p>
 <p>Test all LEDs </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01713">1713</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01732">1732</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -425,7 +484,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01427">1427</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Set the log level. </p>
+<p>The argument is none, error, warn, info, debug, or verbose. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01429">1429</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -444,7 +513,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02064">2064</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Magnet bench. </p>
+<p>The argument is a square such as e4. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02092">2092</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -463,7 +542,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01675">1675</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Restart the chip. </p>
+<p><code class="param">args</code> is ignored. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01694">1694</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -482,14 +571,14 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Zobrazi help specificky pro hru. </p>
-<p>Zobrazi help specificky pro system</p>
-<p>Zobrazi help pro zacatecniky</p>
+<p>Show the game-specific help. </p>
+<p>Show the system-specific help</p>
+<p>Show the beginner help</p>
 <p>Display help for the web interface</p>
 <p>CZECHMATE and Bluetooth LE mobile applications — users + developers</p>
-<p>Zobrazi help pro debug a testovani </p>
+<p>Show help for debug and test commands </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01506">1506</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01508">1508</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -508,7 +597,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__cli__panel_8c_source.html#l00054">54</a> of file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
+<p>STM32 ROM bootloader subcommands. </p>
+<p>See STM32 HELP. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__cli__panel_8c_source.html#l00056">56</a> of file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
 
 </div>
 </div>
@@ -530,7 +629,7 @@ Variables</h2></td></tr>
 <p>Show main help. </p>
 <p>Show main help. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01473">1473</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01475">1475</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -549,7 +648,15 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Send an error message via UART. </p>
+<p>Write one red error line. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">message</td><td>Text. NULL is ignored. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Console output. Keep it off the NimBLE host stack when the line is large.</dd></dl>
+<p>Write one red error line.</p>
 <p>This function will send an error message with red color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -558,7 +665,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00809">809</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00811">811</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -581,7 +688,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Send a formatted message via UART. </p>
+<p>printf-style console line. </p>
+<p>The format string is trusted firmware, not user text. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">format</td><td>printf format. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Nothing. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task or a caller that already serialized console access.</dd></dl>
+<p>printf-style console line.</p>
 <p>This function sends a formatted message with printf-style formatting via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -592,7 +708,7 @@ Variables</h2></td></tr>
 </dl>
 <p>The function uses vsnprintf for safe formatting and automatically adds a newline to the end of the message. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00902">902</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00904">904</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -611,7 +727,24 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Send lines of text via UART. </p>
+<p>Write one plain line and a newline. </p>
+<p>Send lines of text via UART.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">message</td><td>Text. NULL is ignored. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Console output. Keep it off the NimBLE host stack when the line is large.</dd></dl>
+<p>This function appends lines of text with a new line via UART. Uses mutex for thread-safe operations.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">str</td><td>String to send</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>The function automatically adds new lines to the end of the text and uses short mutex timeouts to prevent WDT problems.</p>
+<p>Write one plain line and a newline.</p>
 <p>This function appends lines of text with a new line via UART. Uses mutex for thread-safe operations.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -621,7 +754,7 @@ Variables</h2></td></tr>
 </dl>
 <p>The function automatically adds new lines to the end of the text and uses short mutex timeouts to prevent WDT problems. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00925">925</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00927">927</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -648,7 +781,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02276">2276</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02304">2304</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -731,7 +864,7 @@ Variables</h2></td></tr>
 </dl>
 <p>Write string immediately to UART. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00366">366</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00368">368</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -758,7 +891,7 @@ Variables</h2></td></tr>
 
 <p>Queue for UART output. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00462">462</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00464">464</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>

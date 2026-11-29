@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,28 +93,28 @@ $(function(){initNavTree('ble__task_8c_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="ble__task_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="ble__task_8h.html">ble_task.h</a>&quot;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;esp_log.h&quot;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#if CONFIG_BT_ENABLED</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">extern</span> <span class="keywordtype">void</span> <a class="code hl_function" href="ble__nimble__impl_8c.html#af8fc7a27c506d40b2942c0741d9bc86e">ble_nimble_stack_init</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="ble__task_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">   15</a></span><span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = <span class="stringliteral">&quot;BLE_TASK&quot;</span>;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="ble__task_8c.html#a673bf35c9275637c2030e5e6676564a8">   17</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="ble__task_8c.html#a673bf35c9275637c2030e5e6676564a8">ble_task_init</a>(<span class="keywordtype">void</span>) {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#if CONFIG_BT_ENABLED</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  ESP_LOGI(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Starting NimBLE stack (CZECHMATE GATT; host task = nimble_port_freertos_init)&quot;</span>);</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <a class="code hl_function" href="ble__nimble__impl_8c.html#af8fc7a27c506d40b2942c0741d9bc86e">ble_nimble_stack_init</a>();</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  ESP_LOGD(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;[STAGING] ble_task_init: nimble_port_init + host task queued&quot;</span>);</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  ESP_LOGD(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;BLE disabled — set CONFIG_BT_ENABLED=y for GATT&quot;</span>);</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="ble__task_8h.html">ble_task.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;esp_log.h&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#if CONFIG_BT_ENABLED</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">extern</span> <span class="keywordtype">void</span> <a class="code hl_function" href="ble__nimble__impl_8c.html#af8fc7a27c506d40b2942c0741d9bc86e">ble_nimble_stack_init</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="ble__task_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">   16</a></span><span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = <span class="stringliteral">&quot;BLE_TASK&quot;</span>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="ble__task_8c.html#a673bf35c9275637c2030e5e6676564a8">   18</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="ble__task_8c.html#a673bf35c9275637c2030e5e6676564a8">ble_task_init</a>(<span class="keywordtype">void</span>) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#if CONFIG_BT_ENABLED</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  ESP_LOGI(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Starting NimBLE stack (CZECHMATE GATT; host task = nimble_port_freertos_init)&quot;</span>);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <a class="code hl_function" href="ble__nimble__impl_8c.html#af8fc7a27c506d40b2942c0741d9bc86e">ble_nimble_stack_init</a>();</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  ESP_LOGD(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;[STAGING] ble_task_init: nimble_port_init + host task queued&quot;</span>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  ESP_LOGD(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;BLE disabled — set CONFIG_BT_ENABLED=y for GATT&quot;</span>);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
 </div>
-<div class="ttc" id="able__nimble__impl_8c_html_af8fc7a27c506d40b2942c0741d9bc86e"><div class="ttname"><a href="ble__nimble__impl_8c.html#af8fc7a27c506d40b2942c0741d9bc86e">ble_nimble_stack_init</a></div><div class="ttdeci">void ble_nimble_stack_init(void)</div><div class="ttdef"><b>Definition</b> <a href="ble__nimble__impl_8c_source.html#l01430">ble_nimble_impl.c:1430</a></div></div>
-<div class="ttc" id="able__task_8c_html_a673bf35c9275637c2030e5e6676564a8"><div class="ttname"><a href="ble__task_8c.html#a673bf35c9275637c2030e5e6676564a8">ble_task_init</a></div><div class="ttdeci">void ble_task_init(void)</div><div class="ttdoc">Start the NimBLE host task.</div><div class="ttdef"><b>Definition</b> <a href="#l00017">ble_task.c:17</a></div></div>
+<div class="ttc" id="able__nimble__impl_8c_html_af8fc7a27c506d40b2942c0741d9bc86e"><div class="ttname"><a href="ble__nimble__impl_8c.html#af8fc7a27c506d40b2942c0741d9bc86e">ble_nimble_stack_init</a></div><div class="ttdeci">void ble_nimble_stack_init(void)</div><div class="ttdef"><b>Definition</b> <a href="ble__nimble__impl_8c_source.html#l01658">ble_nimble_impl.c:1658</a></div></div>
+<div class="ttc" id="able__task_8c_html_a673bf35c9275637c2030e5e6676564a8"><div class="ttname"><a href="ble__task_8c.html#a673bf35c9275637c2030e5e6676564a8">ble_task_init</a></div><div class="ttdeci">void ble_task_init(void)</div><div class="ttdoc">Start the NimBLE host task.</div><div class="ttdef"><b>Definition</b> <a href="#l00018">ble_task.c:18</a></div></div>
 <div class="ttc" id="able__task_8h_html"><div class="ttname"><a href="ble__task_8h.html">ble_task.h</a></div><div class="ttdoc">CzechMate BLE GATT (NimBLE) when CONFIG_BT_ENABLED.</div></div>
 <div class="ttc" id="amain_8c_html_a5a85b9c772bbeb480b209a3e6ea92b4c"><div class="ttname"><a href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a></div><div class="ttdeci">static const char * TAG</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00114">main.c:114</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -109,86 +109,87 @@ Include dependency graph for game_board_core.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__board__core_8c__incl.png" border="0" usemap="#agame__board__core_8c" loading="lazy" alt=""/></div>
 <map name="agame__board__core_8c" id="agame__board__core_8c">
-<area shape="rect" title="Board setup, FEN parsing, and piece/position helpers." alt="" coords="1401,5,1549,33"/>
-<area shape="rect" href="game__board__core_8h.html" title="Board initialization, FEN load, and piece helpers (internal + public API in game_task...." alt="" coords="1288,157,1437,184"/>
-<area shape="poly" title=" " alt="" coords="1453,32,1423,56,1397,83,1381,112,1370,144,1367,140,1376,110,1393,79,1420,52,1448,35"/>
-<area shape="rect" href="game__hall__position_8h.html" title="Last legal position compared with the live Hall snapshot." alt="" coords="856,157,1016,184"/>
-<area shape="poly" title=" " alt="" coords="1425,34,999,155,997,149,1430,33"/>
-<area shape="rect" href="game__task_8h.html" title="Game task entry: rules, command dispatch, and JSON export." alt="" coords="465,157,570,184"/>
-<area shape="poly" title=" " alt="" coords="1398,32,1050,87,590,159,586,160,585,155,589,154,1050,81,1403,31"/>
-<area shape="rect" href="game__board__machine_8h.html" title="Physical board state machine (lift/drop); does not write position_t." alt="" coords="1706,157,1883,184"/>
-<area shape="poly" title=" " alt="" coords="1503,31,1756,150,1751,150,1502,36"/>
-<area shape="rect" href="position_8h.html" title="Standalone chess position." alt="" coords="1800,241,1885,268"/>
-<area shape="poly" title=" " alt="" coords="1549,30,1650,49,1761,77,1814,94,1860,112,1896,133,1921,155,1926,166,1927,177,1919,199,1901,218,1879,235,1877,230,1898,214,1914,196,1922,177,1921,167,1917,158,1893,137,1857,117,1812,99,1760,82,1649,55,1549,35"/>
-<area shape="rect" href="game__snapshot_8h.html" title="NVS game snapshot save/load and boot restore logic." alt="" coords="1407,81,1543,109"/>
-<area shape="poly" title=" " alt="" coords="1476,31,1477,67,1473,64,1473,36"/>
-<area shape="rect" href="game__squares__guard_8h.html" title="Pause play when the physical board disagrees with the logical position." alt="" coords="1091,157,1264,184"/>
-<area shape="poly" title=" " alt="" coords="1451,33,1218,152,1216,147,1446,34"/>
-<area shape="rect" title=" " alt="" coords="2009,81,2092,109"/>
-<area shape="poly" title=" " alt="" coords="1549,24,1750,45,1991,78,1997,82,1991,82,1990,84,1749,51,1550,30"/>
-<area shape="rect" title=" " alt="" coords="2117,81,2187,109"/>
-<area shape="poly" title=" " alt="" coords="1549,21,1791,39,1945,55,2104,81,2099,81,1944,60,1791,44,1550,26"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="1121,241,1234,268"/>
-<area shape="poly" title=" " alt="" coords="1336,184,1222,237,1220,232,1330,186"/>
-<area shape="rect" title=" " alt="" coords="1238,401,1309,428"/>
-<area shape="poly" title=" " alt="" coords="1381,182,1419,214,1457,256,1471,281,1480,305,1480,330,1469,354,1439,382,1401,401,1362,411,1325,416,1324,410,1361,406,1400,396,1436,378,1465,351,1475,329,1475,306,1467,283,1453,260,1415,217,1380,187"/>
-<area shape="rect" title=" " alt="" coords="1373,325,1454,353"/>
-<area shape="poly" title=" " alt="" coords="1372,183,1395,231,1406,272,1412,311,1408,308,1400,273,1390,233,1369,187"/>
-<area shape="rect" title=" " alt="" coords="568,325,648,353"/>
-<area shape="poly" title=" " alt="" coords="1123,266,1058,280,948,294,862,302,777,312,667,328,664,328,663,323,666,322,776,306,862,297,947,289,1057,274,1118,267"/>
-<area shape="rect" title=" " alt="" coords="738,401,889,428"/>
-<area shape="poly" title=" " alt="" coords="1150,269,858,397,857,392,1144,269"/>
-<area shape="rect" title=" " alt="" coords="585,401,714,428"/>
-<area shape="poly" title=" " alt="" coords="1123,266,1058,280,1004,285,957,286,877,283,839,283,801,290,760,303,714,327,697,340,684,355,662,389,659,385,679,352,694,336,711,323,758,298,800,284,839,278,877,277,958,281,1004,280,1057,274,1118,267"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="723,325,829,353"/>
-<area shape="poly" title=" " alt="" coords="1123,267,844,326,844,321,1118,268"/>
-<area shape="poly" title=" " alt="" coords="1187,267,1260,388,1255,386,1184,271"/>
-<area shape="poly" title=" " alt="" coords="1216,266,1364,320,1359,319,1215,272"/>
-<area shape="poly" title=" " alt="" coords="784,351,802,388,798,386,781,355"/>
-<area shape="poly" title=" " alt="" coords="756,353,686,395,684,390,751,354"/>
-<area shape="poly" title=" " alt="" coords="830,345,1226,406,1221,406,829,351"/>
-<area shape="poly" title=" " alt="" coords="975,182,1127,235,1122,235,975,188"/>
-<area shape="poly" title=" " alt="" coords="968,182,1012,203,1059,230,1086,252,1111,275,1248,391,1243,390,1108,279,1082,256,1056,235,1010,208,967,188"/>
-<area shape="poly" title=" " alt="" coords="1017,177,1128,195,1189,210,1248,230,1288,248,1326,270,1388,316,1383,315,1323,275,1285,253,1246,235,1188,215,1127,200,1017,182"/>
-<area shape="rect" title=" " alt="" coords="950,241,1045,268"/>
-<area shape="poly" title=" " alt="" coords="947,182,981,229,976,228,945,187"/>
-<area shape="poly" title=" " alt="" coords="570,174,784,196,1058,230,1108,240,1103,240,1057,235,783,201,571,179"/>
-<area shape="poly" title=" " alt="" coords="526,183,596,312,591,311,523,187"/>
-<area shape="poly" title=" " alt="" coords="462,172,366,175,249,183,193,190,144,201,104,216,78,234,71,245,69,255,71,265,78,275,103,286,159,300,335,334,724,398,721,402,335,339,158,305,101,291,74,279,66,267,64,255,66,242,74,230,101,211,142,196,192,185,249,177,366,169,467,170"/>
-<area shape="poly" title=" " alt="" coords="462,176,350,185,214,197,95,213,55,223,34,234,15,264,8,293,14,322,34,351,60,364,109,375,255,392,424,403,572,411,567,411,423,408,254,397,108,380,58,369,30,355,10,324,3,293,10,261,30,230,53,218,94,208,213,191,350,179,467,173"/>
-<area shape="poly" title=" " alt="" coords="534,182,599,227,641,253,685,275,793,309,945,345,1226,404,1220,404,943,350,792,314,683,279,639,257,596,232,533,187"/>
-<area shape="poly" title=" " alt="" coords="570,169,637,172,718,181,804,200,847,213,888,230,904,241,914,253,924,265,939,275,973,286,1019,297,1134,313,1360,334,1355,335,1134,318,1018,302,972,291,936,279,920,269,910,257,900,245,886,235,845,218,803,205,717,187,636,177,571,174"/>
-<area shape="rect" title=" " alt="" coords="88,241,224,268"/>
-<area shape="poly" title=" " alt="" coords="463,185,237,235,221,239,218,234,236,230,466,180"/>
-<area shape="rect" title=" " alt="" coords="249,241,365,268"/>
-<area shape="poly" title=" " alt="" coords="481,186,356,237,354,232,486,184"/>
-<area shape="rect" title=" " alt="" coords="390,241,520,268"/>
-<area shape="poly" title=" " alt="" coords="510,183,476,231,472,226,505,186"/>
-<area shape="rect" href="timer__system_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Timer System component." alt="" coords="696,232,875,277"/>
-<area shape="poly" title=" " alt="" coords="561,182,703,227,698,228,560,188"/>
-<area shape="poly" title=" " alt="" coords="741,277,651,321,649,316,736,278"/>
-<area shape="poly" title=" " alt="" coords="845,275,1065,350,1226,400,1220,399,1063,355,845,280"/>
-<area shape="poly" title=" " alt="" coords="875,271,894,274,1153,308,1360,332,1355,332,1152,314,893,280,875,277"/>
-<area shape="poly" title=" " alt="" coords="1703,184,1250,246,1249,241,1708,183"/>
-<area shape="poly" title=" " alt="" coords="1782,184,1678,266,1604,314,1524,355,1472,375,1419,390,1324,409,1324,404,1417,384,1470,369,1522,350,1601,309,1675,262,1777,186"/>
-<area shape="poly" title=" " alt="" coords="1767,184,1458,321,1457,316,1762,185"/>
-<area shape="poly" title=" " alt="" coords="1804,183,1830,229,1825,226,1801,187"/>
-<area shape="poly" title=" " alt="" coords="1851,266,1865,309,1864,333,1854,355,1826,369,1774,380,1626,398,1459,409,1325,414,1324,409,1459,403,1625,392,1773,375,1824,364,1850,351,1859,332,1859,310,1848,271"/>
-<area shape="poly" title=" " alt="" coords="1802,264,1470,330,1469,324,1797,264"/>
-<area shape="rect" title=" " alt="" coords="1766,325,1839,353"/>
-<area shape="poly" title=" " alt="" coords="1839,268,1817,314,1814,309,1834,271"/>
-<area shape="poly" title=" " alt="" coords="1404,97,1318,102,1220,112,1134,130,1102,143,1081,158,1075,168,1074,177,1085,197,1107,215,1136,234,1130,233,1104,220,1081,200,1069,179,1070,167,1077,155,1099,138,1132,125,1219,107,1318,97,1409,96"/>
-<area shape="poly" title=" " alt="" coords="1404,95,1297,100,1156,108,1000,127,921,141,845,159,796,173,759,186,725,204,686,234,650,273,623,314,620,310,646,270,682,230,723,200,757,181,795,168,843,154,920,136,999,121,1155,103,1297,94,1409,95"/>
-<area shape="poly" title=" " alt="" coords="1474,108,1422,312,1419,308,1469,111"/>
-<area shape="poly" title=" " alt="" coords="1543,93,1638,96,1743,104,1794,112,1838,123,1874,137,1898,155,1906,175,1901,195,1888,215,1871,233,1869,228,1884,212,1896,193,1901,175,1894,158,1871,142,1836,128,1793,117,1743,110,1637,101,1543,98"/>
-<area shape="rect" href="game__physical__undo_8h.html" title="Physical takeback: lift the last mover, restore the piece, then rewind." alt="" coords="1512,157,1683,184"/>
-<area shape="poly" title=" " alt="" coords="1497,107,1565,149,1560,148,1496,112"/>
-<area shape="poly" title=" " alt="" coords="1533,184,1250,242,1249,237,1527,185"/>
-<area shape="poly" title=" " alt="" coords="1596,183,1584,219,1563,265,1533,313,1514,336,1492,355,1452,379,1408,396,1364,406,1324,412,1324,407,1363,401,1406,391,1450,374,1489,351,1510,332,1528,310,1558,263,1579,217,1592,186"/>
-<area shape="poly" title=" " alt="" coords="1588,184,1548,229,1495,279,1445,318,1443,313,1492,275,1544,225,1583,186"/>
-<area shape="poly" title=" " alt="" coords="1179,183,1180,227,1175,224,1176,187"/>
-<area shape="poly" title=" " alt="" coords="1200,182,1227,203,1249,231,1265,271,1274,313,1277,387,1273,383,1269,313,1260,272,1244,234,1223,207,1199,187"/>
-<area shape="poly" title=" " alt="" coords="1239,182,1293,201,1343,230,1362,248,1379,269,1404,312,1399,310,1375,272,1359,252,1340,234,1290,206,1239,188"/>
+<area shape="rect" title="Board setup, FEN parsing, and piece/position helpers." alt="" coords="1463,5,1611,33"/>
+<area shape="rect" href="game__board__core_8h.html" title="Board initialization, FEN load, and piece helpers (internal + public API in game_task...." alt="" coords="1284,157,1433,184"/>
+<area shape="poly" title=" " alt="" coords="1524,32,1387,149,1385,144,1519,34"/>
+<area shape="rect" href="game__hall__position_8h.html" title="Last legal position compared with the live Hall snapshot." alt="" coords="1457,157,1617,184"/>
+<area shape="poly" title=" " alt="" coords="1539,31,1539,142,1535,139,1535,35"/>
+<area shape="rect" href="game__task_8h.html" title="Game task entry: rules, command dispatch, and JSON export." alt="" coords="448,157,554,184"/>
+<area shape="poly" title=" " alt="" coords="1460,31,1077,84,570,161,569,156,1077,78,1465,29"/>
+<area shape="rect" href="game__board__machine_8h.html" title="Physical board state machine (lift/drop); does not write position_t." alt="" coords="1692,157,1870,184"/>
+<area shape="poly" title=" " alt="" coords="1559,31,1750,149,1744,148,1558,36"/>
+<area shape="rect" href="position_8h.html" title="Standalone chess position." alt="" coords="1741,241,1826,268"/>
+<area shape="poly" title=" " alt="" coords="1612,21,1686,33,1767,56,1807,73,1845,95,1879,122,1907,155,1913,168,1913,181,1899,204,1872,222,1840,237,1839,232,1870,218,1895,200,1908,180,1908,169,1903,158,1875,126,1842,99,1805,78,1765,61,1684,38,1612,27"/>
+<area shape="rect" href="game__snapshot_8h.html" title="NVS game snapshot save/load and boot restore logic." alt="" coords="1182,81,1319,109"/>
+<area shape="poly" title=" " alt="" coords="1483,34,1317,79,1316,74,1488,33"/>
+<area shape="rect" href="game__squares__guard_8h.html" title="Pause play when the physical board disagrees with the logical position." alt="" coords="842,157,1014,184"/>
+<area shape="poly" title=" " alt="" coords="1460,29,1326,51,1171,84,1064,118,973,153,971,148,1062,113,1170,78,1325,46,1465,28"/>
+<area shape="rect" title=" " alt="" coords="1995,81,2079,109"/>
+<area shape="poly" title=" " alt="" coords="1612,27,1780,48,1978,78,1983,82,1978,82,1977,84,1779,53,1612,32"/>
+<area shape="rect" title=" " alt="" coords="2103,81,2174,109"/>
+<area shape="poly" title=" " alt="" coords="1612,23,1822,41,1953,57,2091,81,2085,81,1953,62,1822,46,1612,28"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="990,241,1103,268"/>
+<area shape="poly" title=" " alt="" coords="1311,184,1112,239,1110,234,1306,185"/>
+<area shape="rect" title=" " alt="" coords="1468,401,1550,428"/>
+<area shape="poly" title=" " alt="" coords="1364,183,1386,228,1402,253,1422,275,1436,285,1450,291,1478,295,1505,301,1518,310,1530,324,1536,339,1536,356,1526,389,1523,385,1531,355,1531,340,1525,326,1515,314,1503,306,1477,300,1448,296,1433,290,1418,279,1397,256,1381,231,1362,187"/>
+<area shape="rect" title=" " alt="" coords="1094,401,1164,428"/>
+<area shape="poly" title=" " alt="" coords="1340,184,1308,208,1276,234,1238,274,1202,317,1147,390,1145,386,1198,313,1234,271,1273,230,1305,204,1335,186"/>
+<area shape="rect" title=" " alt="" coords="552,325,632,353"/>
+<area shape="poly" title=" " alt="" coords="992,265,651,328,648,328,647,323,650,322,987,266"/>
+<area shape="rect" title=" " alt="" coords="690,401,840,428"/>
+<area shape="poly" title=" " alt="" coords="992,265,843,296,780,312,759,320,748,327,742,340,742,355,752,389,747,386,736,356,737,339,744,323,757,315,778,307,842,291,987,266"/>
+<area shape="rect" title=" " alt="" coords="537,401,665,428"/>
+<area shape="poly" title=" " alt="" coords="992,262,870,286,801,304,734,327,677,359,629,393,627,388,674,354,732,323,799,298,869,280,987,263"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="758,325,863,353"/>
+<area shape="poly" title=" " alt="" coords="1011,269,863,322,862,317,1006,270"/>
+<area shape="poly" title=" " alt="" coords="1086,267,1459,395,1454,395,1085,272"/>
+<area shape="poly" title=" " alt="" coords="1055,267,1118,388,1113,386,1052,271"/>
+<area shape="poly" title=" " alt="" coords="805,352,783,390,780,385,800,355"/>
+<area shape="poly" title=" " alt="" coords="776,353,653,398,652,393,770,354"/>
+<area shape="poly" title=" " alt="" coords="864,343,1455,407,1450,408,863,348"/>
+<area shape="poly" title=" " alt="" coords="864,350,1081,402,1076,402,863,355"/>
+<area shape="poly" title=" " alt="" coords="1456,185,1119,244,1118,239,1461,184"/>
+<area shape="poly" title=" " alt="" coords="1547,182,1565,214,1582,257,1590,306,1588,330,1581,354,1566,376,1546,394,1544,389,1562,372,1576,352,1583,329,1585,306,1576,259,1560,217,1544,187"/>
+<area shape="poly" title=" " alt="" coords="1513,184,1421,235,1276,322,1162,394,1160,389,1273,317,1418,230,1508,186"/>
+<area shape="rect" title=" " alt="" coords="1432,241,1527,268"/>
+<area shape="poly" title=" " alt="" coords="1530,184,1499,230,1496,226,1526,186"/>
+<area shape="poly" title=" " alt="" coords="554,176,920,230,978,241,972,241,919,235,554,182"/>
+<area shape="poly" title=" " alt="" coords="446,178,378,190,309,209,283,222,267,237,262,255,272,275,289,288,315,300,385,317,464,327,539,335,533,336,464,332,384,322,313,305,287,293,268,279,257,255,262,235,280,218,307,204,377,185,451,176"/>
+<area shape="poly" title=" " alt="" coords="445,176,374,187,300,205,271,218,253,234,247,252,256,275,276,289,314,304,427,337,562,369,685,397,680,397,560,374,426,342,312,309,273,293,252,279,242,253,248,231,268,213,298,200,373,182,450,174"/>
+<area shape="poly" title=" " alt="" coords="446,176,334,184,197,197,78,213,37,223,16,234,10,244,8,254,17,276,29,290,47,304,97,329,161,350,234,367,388,392,524,408,519,408,387,397,233,373,159,355,95,334,44,309,26,294,12,278,3,254,5,242,13,230,35,218,77,208,197,191,333,179,451,173"/>
+<area shape="poly" title=" " alt="" coords="554,174,701,192,789,208,877,230,928,251,979,275,1111,316,1246,350,1455,401,1450,401,1244,355,1110,321,977,279,926,256,875,235,788,213,700,197,554,179"/>
+<area shape="poly" title=" " alt="" coords="526,182,553,203,574,231,580,254,574,278,561,301,545,319,536,335,536,342,541,351,563,358,612,366,764,382,1081,410,1076,410,763,388,612,371,562,363,538,355,531,344,530,334,540,316,557,298,569,276,574,254,569,233,549,207,525,188"/>
+<area shape="rect" title=" " alt="" coords="282,241,419,268"/>
+<area shape="poly" title=" " alt="" coords="479,184,389,235,387,231,475,186"/>
+<area shape="rect" title=" " alt="" coords="443,241,559,268"/>
+<area shape="poly" title=" " alt="" coords="503,183,503,227,499,224,500,187"/>
+<area shape="rect" title=" " alt="" coords="27,241,157,268"/>
+<area shape="poly" title=" " alt="" coords="447,183,176,235,158,239,156,234,175,230,449,178"/>
+<area shape="rect" href="timer__system_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Timer System component." alt="" coords="685,232,864,277"/>
+<area shape="poly" title=" " alt="" coords="545,182,690,227,685,228,545,188"/>
+<area shape="poly" title=" " alt="" coords="729,277,636,321,634,316,723,278"/>
+<area shape="poly" title=" " alt="" coords="823,275,920,314,1035,350,1150,374,1266,390,1455,410,1450,410,1265,396,1149,379,1034,355,918,319,822,280"/>
+<area shape="poly" title=" " alt="" coords="805,275,864,313,934,350,1010,379,1082,402,1076,401,1008,384,932,355,862,318,804,280"/>
+<area shape="poly" title=" " alt="" coords="1689,182,1119,248,1118,243,1695,181"/>
+<area shape="poly" title=" " alt="" coords="1800,182,1823,204,1841,231,1855,265,1863,295,1861,324,1843,354,1824,369,1796,381,1722,399,1639,409,1565,414,1565,409,1639,404,1721,393,1794,376,1821,365,1839,351,1855,323,1858,296,1850,267,1836,234,1819,207,1798,187"/>
+<area shape="poly" title=" " alt="" coords="1756,184,1661,230,1541,279,1468,305,1394,328,1179,399,1178,394,1392,322,1466,300,1539,275,1658,225,1751,186"/>
+<area shape="poly" title=" " alt="" coords="1783,183,1785,227,1781,224,1780,187"/>
+<area shape="poly" title=" " alt="" coords="1776,268,1739,312,1714,335,1686,355,1626,384,1565,403,1564,398,1624,379,1684,350,1711,331,1735,308,1771,270"/>
+<area shape="poly" title=" " alt="" coords="1743,266,1180,404,1179,398,1738,266"/>
+<area shape="rect" title=" " alt="" coords="1755,325,1828,353"/>
+<area shape="poly" title=" " alt="" coords="1787,267,1791,311,1787,308,1783,271"/>
+<area shape="poly" title=" " alt="" coords="1184,104,1127,126,1102,140,1079,159,1068,173,1060,191,1051,227,1047,223,1055,189,1063,171,1075,155,1099,136,1125,121,1179,106"/>
+<area shape="poly" title=" " alt="" coords="1179,100,1019,119,924,136,830,159,747,187,714,205,675,234,637,274,608,314,605,310,633,270,671,230,711,201,745,182,828,154,923,130,1019,114,1184,99"/>
+<area shape="poly" title=" " alt="" coords="1319,94,1404,98,1497,108,1579,126,1610,139,1631,155,1644,177,1650,195,1652,218,1650,244,1642,276,1627,313,1603,354,1582,378,1556,396,1554,391,1578,374,1599,351,1622,310,1637,274,1645,244,1647,218,1645,196,1640,180,1627,158,1607,143,1577,131,1496,113,1403,104,1319,100"/>
+<area shape="poly" title=" " alt="" coords="1319,95,1468,100,1645,111,1801,128,1855,140,1884,155,1891,166,1892,178,1881,200,1857,220,1829,236,1827,231,1854,215,1876,197,1887,177,1886,168,1881,159,1853,145,1800,133,1645,116,1467,105,1319,100"/>
+<area shape="rect" href="game__physical__undo_8h.html" title="Physical takeback: lift the last mover, restore the piece, then rewind." alt="" coords="1089,157,1260,184"/>
+<area shape="poly" title=" " alt="" coords="1239,108,1200,148,1197,144,1234,110"/>
+<area shape="poly" title=" " alt="" coords="1156,184,1081,235,1079,230,1151,186"/>
+<area shape="poly" title=" " alt="" coords="1200,182,1381,275,1409,286,1433,293,1456,303,1479,323,1497,353,1507,387,1502,384,1492,356,1475,327,1453,308,1432,298,1408,291,1379,279,1199,188"/>
+<area shape="poly" title=" " alt="" coords="1174,183,1136,387,1132,383,1170,186"/>
+<area shape="poly" title=" " alt="" coords="947,182,1018,232,1012,231,946,188"/>
+<area shape="poly" title=" " alt="" coords="974,182,1117,230,1317,316,1472,393,1467,393,1315,321,1115,235,974,188"/>
+<area shape="poly" title=" " alt="" coords="933,182,952,226,981,275,1009,309,1041,340,1101,392,1096,391,1038,344,1005,313,976,279,947,228,931,187"/>
 </map>
 </div>
 </div>
@@ -197,30 +198,34 @@ Include dependency graph for game_board_core.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a9b4b4ef6ba4260c09a59192fc68be834" id="r_a9b4b4ef6ba4260c09a59192fc68be834"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b4b4ef6ba4260c09a59192fc68be834">game_initialize_board</a> (void)</td></tr>
-<tr class="memdesc:a9b4b4ef6ba4260c09a59192fc68be834"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the inbox to the default position.  <br /></td></tr>
+<tr class="memdesc:a9b4b4ef6ba4260c09a59192fc68be834"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the board to the start position.  <br /></td></tr>
 <tr class="memitem:ae2fece07cf1a0e656387ebff64200332" id="r_ae2fece07cf1a0e656387ebff64200332"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2fece07cf1a0e656387ebff64200332">game_parse_fen</a> (const char *fen, <a class="el" href="structgame__fen__position__t.html">game_fen_position_t</a> *out)</td></tr>
 <tr class="memdesc:ae2fece07cf1a0e656387ebff64200332"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure parse.  <br /></td></tr>
 <tr class="memitem:a2bee90ad546979bc31ca65dfde7d94af" id="r_a2bee90ad546979bc31ca65dfde7d94af"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bee90ad546979bc31ca65dfde7d94af">game_load_position_from_fen</a> (const char *fen, <a class="el" href="chess__types_8h.html#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> *active_player)</td></tr>
+<tr class="memdesc:a2bee90ad546979bc31ca65dfde7d94af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the live position with a FEN.  <br /></td></tr>
 <tr class="memitem:a93dee8ccd518ae0092501007a420e4bb" id="r_a93dee8ccd518ae0092501007a420e4bb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93dee8ccd518ae0092501007a420e4bb">game_is_valid_position</a> (int row, int col)</td></tr>
-<tr class="memdesc:a93dee8ccd518ae0092501007a420e4bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if the position is valid on the inbox.  <br /></td></tr>
+<tr class="memdesc:a93dee8ccd518ae0092501007a420e4bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when the square is on the board.  <br /></td></tr>
 <tr class="memitem:ab1f6294f23b24a27514d95c3b0ca0a4d" id="r_ab1f6294f23b24a27514d95c3b0ca0a4d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1f6294f23b24a27514d95c3b0ca0a4d">game_get_piece</a> (int row, int col)</td></tr>
-<tr class="memdesc:ab1f6294f23b24a27514d95c3b0ca0a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a figure for the given position.  <br /></td></tr>
+<tr class="memdesc:ab1f6294f23b24a27514d95c3b0ca0a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the piece on a square.  <br /></td></tr>
 <tr class="memitem:aa4038744b3eaf0cd1e95d7db267276ca" id="r_aa4038744b3eaf0cd1e95d7db267276ca"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4038744b3eaf0cd1e95d7db267276ca">game_logic_store_square</a> (int row, int col, uint8_t piece)</td></tr>
 <tr class="memitem:a3fc7b98c71a5a479e4f1965cb8229074" id="r_a3fc7b98c71a5a479e4f1965cb8229074"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fc7b98c71a5a479e4f1965cb8229074">game_set_piece</a> (int row, int col, <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece)</td></tr>
+<tr class="memdesc:a3fc7b98c71a5a479e4f1965cb8229074"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one square of the logical board.  <br /></td></tr>
 <tr class="memitem:a2f77ab43a39a2a3ebc640df092f9cdc1" id="r_a2f77ab43a39a2a3ebc640df092f9cdc1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f77ab43a39a2a3ebc640df092f9cdc1">game_is_empty</a> (int row, int col)</td></tr>
 <tr class="memdesc:a2f77ab43a39a2a3ebc640df092f9cdc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the position is empty.  <br /></td></tr>
 <tr class="memitem:a8f69768eebdeba16538566a535f25351" id="r_a8f69768eebdeba16538566a535f25351"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f69768eebdeba16538566a535f25351">game_is_white_piece</a> (<a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece)</td></tr>
-<tr class="memdesc:a8f69768eebdeba16538566a535f25351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the figure is beaten.  <br /></td></tr>
+<tr class="memdesc:a8f69768eebdeba16538566a535f25351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when the piece has been captured.  <br /></td></tr>
 <tr class="memitem:a304560a99cb8733e12bdcd9461b66926" id="r_a304560a99cb8733e12bdcd9461b66926"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a304560a99cb8733e12bdcd9461b66926">game_is_black_piece</a> (<a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece)</td></tr>
-<tr class="memdesc:a304560a99cb8733e12bdcd9461b66926"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the figure is black.  <br /></td></tr>
+<tr class="memdesc:a304560a99cb8733e12bdcd9461b66926"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true for a black piece.  <br /></td></tr>
 <tr class="memitem:afd3cb102b201b005212505e9fcc86612" id="r_afd3cb102b201b005212505e9fcc86612"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd3cb102b201b005212505e9fcc86612">game_is_same_color</a> (<a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece1, <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece2)</td></tr>
-<tr class="memdesc:afd3cb102b201b005212505e9fcc86612"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if two figures are of the same color.  <br /></td></tr>
+<tr class="memdesc:afd3cb102b201b005212505e9fcc86612"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when two pieces share a color.  <br /></td></tr>
 <tr class="memitem:a7f6d6a865d66f62cfe46e3e29212f872" id="r_a7f6d6a865d66f62cfe46e3e29212f872"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f6d6a865d66f62cfe46e3e29212f872">game_is_opponent_piece</a> (<a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece, <a class="el" href="chess__types_8h.html#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> player)</td></tr>
 <tr class="memitem:ab56044cd969f401453aa3a217db5b9be" id="r_ab56044cd969f401453aa3a217db5b9be"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab56044cd969f401453aa3a217db5b9be">game_square_to_row_col</a> (uint8_t square, uint8_t *row, uint8_t *col)</td></tr>
 <tr class="memitem:a3afb4ceab07672b59709acff743526b5" id="r_a3afb4ceab07672b59709acff743526b5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3afb4ceab07672b59709acff743526b5">game_logic_sync_globals_from_position</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
 <tr class="memdesc:a3afb4ceab07672b59709acff743526b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sync side, castling bools, and en passant globals from a <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a>.  <br /></td></tr>
 <tr class="memitem:a2907c6d76234a858162f546165668a7e" id="r_a2907c6d76234a858162f546165668a7e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2907c6d76234a858162f546165668a7e">game_logic_fill</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, bool clear_hist)</td></tr>
+<tr class="memdesc:a2907c6d76234a858162f546165668a7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy side, castling, en passant, and clocks into a <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a>.  <br /></td></tr>
 <tr class="memitem:a968edcfac629b2a2acc04fa76514facc" id="r_a968edcfac629b2a2acc04fa76514facc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a968edcfac629b2a2acc04fa76514facc">game_logic_sync_clock</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a968edcfac629b2a2acc04fa76514facc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the position halfmove clock back into the session counters.  <br /></td></tr>
 <tr class="memitem:ae13536f63eda6229aaa783bb15d0fb4d" id="r_ae13536f63eda6229aaa783bb15d0fb4d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae13536f63eda6229aaa783bb15d0fb4d">game_logic_copy_globals</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *out)</td></tr>
 <tr class="memdesc:ae13536f63eda6229aaa783bb15d0fb4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy live globals into out.  <br /></td></tr>
 <tr class="memitem:ad5a3aad872767033bb14092ea7e54a23" id="r_ad5a3aad872767033bb14092ea7e54a23"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5a3aad872767033bb14092ea7e54a23">game_logic_adopt_globals</a> (void)</td></tr>
@@ -260,6 +265,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Board setup, FEN parsing, and piece/position helpers. </p>
+<p>Live session mirrors: side, castling rights, en passant, halfmove clock. <span class="tt"><a class="el" href="#ae2fece07cf1a0e656387ebff64200332" title="Pure parse.">game_parse_fen</a></span> and <span class="tt"><a class="el" href="#a2bee90ad546979bc31ca65dfde7d94af" title="Replace the live position with a FEN.">game_load_position_from_fen</a></span> write <span class="tt"><a class="el" href="#a965fa436d8339bef767a2b0f4d193548" title="Shared scratch position for non-reentrant game_task helpers.">game_logic_scratch_position()</a></span>, which lift/drop also use. Do not parse a FEN while a move is being classified in that scratch. Halfmoves above 65535 are saturated when copied into <span class="tt"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a></span>. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -282,7 +288,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Get a figure for the given position. </p>
+<p>Return the piece on a square. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">row</td><td>Row (0-7) </td></tr>
@@ -290,9 +296,9 @@ Variables</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The type of the figure at the position </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Piece on that square </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00145">145</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00147">147</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -311,10 +317,10 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initialize the inbox to the default position. </p>
+<p>Initialize the board to the start position. </p>
 <p>Set all pieces to the standard starting position. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00046">46</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00048">48</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -333,16 +339,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Check if the figure is black. </p>
+<p>Return true for a black piece. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">piece</td><td>The piece to verify </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Piece to test </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the figure is black </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true for a black piece </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00176">176</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00178">178</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -375,7 +381,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if position is empty </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00168">168</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00170">170</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -398,7 +404,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00188">188</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00190">190</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -421,7 +427,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Check if two figures are of the same color. </p>
+<p>Return true when two pieces share a color. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">piece1</td><td>The first piece </td></tr>
@@ -431,7 +437,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the pieces are the same color </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00180">180</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00182">182</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -454,7 +460,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verify if the position is valid on the inbox. </p>
+<p>Return true when the square is on the board. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">row</td><td>Row (0-7) </td></tr>
@@ -464,7 +470,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if position is valid </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00141">141</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00143">143</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -483,16 +489,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Check if the figure is beaten. </p>
+<p>Return true when the piece has been captured. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">piece</td><td>The piece to verify </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Piece to test </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the figure was beaten </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true when that piece is in the captured list </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00172">172</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00174">174</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -515,7 +521,18 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00110">110</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p>Replace the live position with a FEN. </p>
+<p>Uses the shared logic scratch buffer. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">fen</td><td>NUL-terminated FEN. Not retained. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">active_player</td><td>Side to move after a successful load. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when the FEN parses. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="fen_8c.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. Also overwrites <span class="tt"><a class="el" href="#a965fa436d8339bef767a2b0f4d193548" title="Shared scratch position for non-reentrant game_task helpers.">game_logic_scratch_position()</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00112">112</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -537,7 +554,7 @@ Variables</h2></td></tr>
 <p>Copy live globals into the session position. </p>
 <p>History in <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> is cleared. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00305">305</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00309">309</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -559,7 +576,7 @@ Variables</h2></td></tr>
 <p>Copy live globals into out. </p>
 <p>Does not keep move history. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00298">298</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00302">302</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -590,7 +607,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00250">250</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p>Copy side, castling, en passant, and clocks into a <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a>. </p>
+<p>Halfmoves above 65535 saturate. </p><dl class="section note"><dt>Note</dt><dd>Called from <span class="tt">game_task</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00253">253</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -631,7 +651,7 @@ Variables</h2></td></tr>
 <p>Apply one move on the session position and publish. </p>
 <p>promo is POS_PROMO_*. A castling-rook completion only publishes. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00317">317</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00321">321</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -650,7 +670,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00307">307</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00311">311</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -671,7 +691,7 @@ Variables</h2></td></tr>
 
 <p>Starting position in <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a>, then publish. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00311">311</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00315">315</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -692,7 +712,7 @@ Variables</h2></td></tr>
 
 <p>Shared scratch position for non-reentrant game_task helpers. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00309">309</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00313">313</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -728,7 +748,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00157">157</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00159">159</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -755,7 +775,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00290">290</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p>Copy the position halfmove clock back into the session counters. </p>
+<dl class="section note"><dt>Note</dt><dd>Called from <span class="tt">game_task</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00294">294</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -776,7 +799,7 @@ Variables</h2></td></tr>
 
 <p>Sync side, castling bools, and en passant globals from a <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00205">205</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00207">207</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -802,7 +825,7 @@ Variables</h2></td></tr>
 <p>Pure parse. </p>
 <p>Does not touch the live board. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00067">67</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00069">69</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -830,7 +853,18 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00161">161</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p>Write one square of the logical board. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index, 0 = rank 1. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index, 0 = file a. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Engine piece. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00163">163</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -866,7 +900,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00200">200</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00202">202</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -883,7 +917,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00029">29</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00031">31</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -899,7 +933,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00030">30</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00032">32</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -915,7 +949,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00031">31</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00033">33</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -931,7 +965,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00022">22</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00024">24</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -947,7 +981,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00023">23</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00025">25</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -963,7 +997,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00032">32</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00034">34</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -979,7 +1013,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00034">34</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00036">36</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -995,7 +1029,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00033">33</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00035">35</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1011,7 +1045,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00036">36</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00038">38</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1027,7 +1061,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00035">35</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00037">37</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1043,7 +1077,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00025">25</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00027">27</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1059,7 +1093,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00039">39</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00041">41</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1075,7 +1109,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00024">24</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00026">26</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1091,7 +1125,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00038">38</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00040">40</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1107,7 +1141,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00037">37</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00039">39</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1123,7 +1157,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00040">40</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00042">42</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1147,7 +1181,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00043">43</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00045">45</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1171,7 +1205,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00042">42</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00044">44</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1195,7 +1229,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00020">20</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00022">22</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1211,7 +1245,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00026">26</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00028">28</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1227,7 +1261,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00027">27</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00029">29</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -1243,7 +1277,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00028">28</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00030">30</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>

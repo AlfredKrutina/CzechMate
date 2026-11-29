@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -124,22 +124,22 @@ Include dependency graph for game_led_animations.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:rgb_5Fcolor_5Ft" id="r_rgb_5Fcolor_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrgb__color__t.html">rgb_color_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RGB barva.  <a href="structrgb__color__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One RGB color.  <a href="structrgb__color__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:wave_5Ft" id="r_wave_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structwave__t.html">wave_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stav jedne vlny.  <a href="structwave__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">State of a single wave.  <a href="structwave__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:wave_5Fanimation_5Fstate_5Ft" id="r_wave_5Fanimation_5Fstate_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structwave__animation__state__t.html">wave_animation_state_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stav vlnove animace.  <a href="structwave__animation__state__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wave-animation state.  <a href="structwave__animation__state__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:firework_5Ft" id="r_firework_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfirework__t.html">firework_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stav ohnostroje.  <a href="structfirework__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fireworks-animation state.  <a href="structfirework__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:subtle_5Fanimation_5Fstate_5Ft" id="r_subtle_5Fanimation_5Fstate_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsubtle__animation__state__t.html">subtle_animation_state_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stav jemne animace.  <a href="structsubtle__animation__state__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtle-animation state.  <a href="structsubtle__animation__state__t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a1767d604401a9b047932166494ed7b9e" id="r_a1767d604401a9b047932166494ed7b9e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1767d604401a9b047932166494ed7b9e">MAX_WAVES</a>&#160;&#160;&#160;5</td></tr>
 <tr class="memitem:ad146c422c93828b517dc1801a40ca01f" id="r_ad146c422c93828b517dc1801a40ca01f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad146c422c93828b517dc1801a40ca01f">MAX_FIREWORKS</a>&#160;&#160;&#160;6</td></tr>
 <tr class="memitem:aff587ca038d004104b274391cb221113" id="r_aff587ca038d004104b274391cb221113"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff587ca038d004104b274391cb221113">init_endgame_animation_system</a>()</td></tr>
-<tr class="memdesc:aff587ca038d004104b274391cb221113"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias pro kompatibilitu s existujicim kodem.  <br /></td></tr>
+<tr class="memdesc:aff587ca038d004104b274391cb221113"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias kept for existing callers.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -153,7 +153,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a30603ef39ed3a32a5ae1be1274874159a2e296498d5b85c7d2d71fbd804fc78d9">ENDGAME_ANIM_MAX</a>
 <br />
  }</td></tr>
-<tr class="memdesc:a30603ef39ed3a32a5ae1be1274874159"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typy endgame animaci.  <a href="#a30603ef39ed3a32a5ae1be1274874159">More...</a><br /></td></tr>
+<tr class="memdesc:a30603ef39ed3a32a5ae1be1274874159"><td class="mdescLeft">&#160;</td><td class="mdescRight">Endgame animation kinds.  <a href="#a30603ef39ed3a32a5ae1be1274874159">More...</a><br /></td></tr>
 <tr class="memitem:aaf8aea34899d30734001c2e6a651bc08" id="r_aaf8aea34899d30734001c2e6a651bc08"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf8aea34899d30734001c2e6a651bc08">subtle_anim_type_t</a> { <br />
 &#160;&#160;<a class="el" href="#aaf8aea34899d30734001c2e6a651bc08ad9382dfe9593aaba6deae21d6cac0a03">SUBTLE_ANIM_GENTLE_WAVE</a> = 0
 , <a class="el" href="#aaf8aea34899d30734001c2e6a651bc08abfaa1ef48fd45abad603d05144e2d0e0">SUBTLE_ANIM_WARM_GLOW</a> = 1
@@ -164,7 +164,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#aaf8aea34899d30734001c2e6a651bc08aa698d92cab2634b768d1062dfb68e61f">SUBTLE_ANIM_DRAW</a> = 5
 <br />
  }</td></tr>
-<tr class="memdesc:aaf8aea34899d30734001c2e6a651bc08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typy jemnych animaci.  <a href="#aaf8aea34899d30734001c2e6a651bc08">More...</a><br /></td></tr>
+<tr class="memdesc:aaf8aea34899d30734001c2e6a651bc08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subtle animation kinds.  <a href="#aaf8aea34899d30734001c2e6a651bc08">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -177,7 +177,7 @@ Functions</h2></td></tr>
 <tr class="memitem:abc332d95d86dbce7893f640161167edb" id="r_abc332d95d86dbce7893f640161167edb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc332d95d86dbce7893f640161167edb">is_endgame_animation_running</a> (void)</td></tr>
 <tr class="memdesc:abc332d95d86dbce7893f640161167edb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the endgame animation is running.  <br /></td></tr>
 <tr class="memitem:a657e1bb5d40ff05278f1fd817295a34b" id="r_a657e1bb5d40ff05278f1fd817295a34b"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a657e1bb5d40ff05278f1fd817295a34b">get_endgame_animation_name</a> (<a class="el" href="#a30603ef39ed3a32a5ae1be1274874159">endgame_animation_type_t</a> animation_type)</td></tr>
-<tr class="memdesc:a657e1bb5d40ff05278f1fd817295a34b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ziskani nazvu animace.  <br /></td></tr>
+<tr class="memdesc:a657e1bb5d40ff05278f1fd817295a34b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Animation name for logs.  <br /></td></tr>
 <tr class="memitem:ac3099afed7bffbea6eaba00603a015a9" id="r_ac3099afed7bffbea6eaba00603a015a9"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3099afed7bffbea6eaba00603a015a9">start_subtle_piece_animation</a> (uint8_t piece_position, <a class="el" href="#aaf8aea34899d30734001c2e6a651bc08">subtle_anim_type_t</a> anim_type)</td></tr>
 <tr class="memdesc:ac3099afed7bffbea6eaba00603a015a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a soft animation for the figurine.  <br /></td></tr>
 <tr class="memitem:abb3b14cd5eb31a70450c0a404902e4e0" id="r_abb3b14cd5eb31a70450c0a404902e4e0"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb3b14cd5eb31a70450c0a404902e4e0">start_subtle_button_animation</a> (uint8_t button_id, <a class="el" href="#aaf8aea34899d30734001c2e6a651bc08">subtle_anim_type_t</a> anim_type)</td></tr>
@@ -191,7 +191,8 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>ESP32-C6 Chess System - Advanced LED Animations Header. </p>
-<p>Header pro pokrocile LED animace s kompletnim API</p>
+<p>Animation frames advance from the LED task. Starting an animation must not block. Pixel buffers are owned by the LED task.</p>
+<p>Advanced LED animations. Frames are advanced by the LED task; callers only start and stop them.</p>
 <p>Author: Alfred Krutina Version: 2.5 - ADVANCED ANIMATIONS Date: 2025-09-04 </p>
 
 <p class="definition">Definition in file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
@@ -213,9 +214,9 @@ Functions</h2></td></tr>
 <b>Value:</b><div class="fragment"><div class="line"><a class="code hl_function" href="game__led__animations_8c.html#a9c35ac742c83bf78240d93599dd54556">game_led_animations_init</a>()</div>
 <div class="ttc" id="agame__led__animations_8c_html_a9c35ac742c83bf78240d93599dd54556"><div class="ttname"><a href="game__led__animations_8c.html#a9c35ac742c83bf78240d93599dd54556">game_led_animations_init</a></div><div class="ttdeci">esp_err_t game_led_animations_init(void)</div><div class="ttdoc">Initialization of the animation system.</div><div class="ttdef"><b>Definition</b> <a href="game__led__animations_8c_source.html#l00684">game_led_animations.c:684</a></div></div>
 </div><!-- fragment -->
-<p>Alias pro kompatibilitu s existujicim kodem. </p>
+<p>Alias kept for existing callers. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00206">206</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00207">207</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
 
 </div>
 </div>
@@ -231,7 +232,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00030">30</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00031">31</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
 
 </div>
 </div>
@@ -247,7 +248,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00029">29</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00030">30</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
 
 </div>
 </div>
@@ -264,7 +265,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Typy endgame animaci. </p>
+<p>Endgame animation kinds. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a30603ef39ed3a32a5ae1be1274874159a7559cb124fcc149b6ba6375635c70757" name="a30603ef39ed3a32a5ae1be1274874159a7559cb124fcc149b6ba6375635c70757"></a>ENDGAME_ANIM_VICTORY_WAVE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a30603ef39ed3a32a5ae1be1274874159a79de3a208cf30fd7a25d2232fdcdfde6" name="a30603ef39ed3a32a5ae1be1274874159a79de3a208cf30fd7a25d2232fdcdfde6"></a>ENDGAME_ANIM_VICTORY_CIRCLES&#160;</td><td class="fielddoc"></td></tr>
@@ -274,7 +275,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a30603ef39ed3a32a5ae1be1274874159a2e296498d5b85c7d2d71fbd804fc78d9" name="a30603ef39ed3a32a5ae1be1274874159a2e296498d5b85c7d2d71fbd804fc78d9"></a>ENDGAME_ANIM_MAX&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00039">39</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00040">40</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
 
 </div>
 </div>
@@ -290,7 +291,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Typy jemnych animaci. </p>
+<p>Subtle animation kinds. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aaf8aea34899d30734001c2e6a651bc08ad9382dfe9593aaba6deae21d6cac0a03" name="aaf8aea34899d30734001c2e6a651bc08ad9382dfe9593aaba6deae21d6cac0a03"></a>SUBTLE_ANIM_GENTLE_WAVE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aaf8aea34899d30734001c2e6a651bc08abfaa1ef48fd45abad603d05144e2d0e0" name="aaf8aea34899d30734001c2e6a651bc08abfaa1ef48fd45abad603d05144e2d0e0"></a>SUBTLE_ANIM_WARM_GLOW&#160;</td><td class="fielddoc"></td></tr>
@@ -300,7 +301,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aaf8aea34899d30734001c2e6a651bc08aa698d92cab2634b768d1062dfb68e61f" name="aaf8aea34899d30734001c2e6a651bc08aa698d92cab2634b768d1062dfb68e61f"></a>SUBTLE_ANIM_DRAW&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00051">51</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__animations_8h_source.html#l00052">52</a> of file <a class="el" href="game__led__animations_8h_source.html">game_led_animations.h</a>.</p>
 
 </div>
 </div>
@@ -404,14 +405,14 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ziskani nazvu animace. </p>
+<p>Animation name for logs. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">animation_type</td><td>Typ animace </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">animation_type</td><td>Animation kind. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Nazev animace jako string </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Stable string. Never NULL. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="game__led__animations_8c_source.html#l00780">780</a> of file <a class="el" href="game__led__animations_8c_source.html">game_led_animations.c</a>.</p>
 

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -385,22 +385,33 @@ Functions</h2></td></tr>
 <tr class="memitem:a5b7fa70a4ee1ec4d587a1c7d7ec5a4d1" id="r_a5b7fa70a4ee1ec4d587a1c7d7ec5a4d1"><td class="memItemLeft" align="right" valign="top">uint32_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b7fa70a4ee1ec4d587a1c7d7ec5a4d1">game_state_game_state_revision</a> (void)</td></tr>
 <tr class="memitem:a4d50bfa969a045bb9a4d1f747c058fc9" id="r_a4d50bfa969a045bb9a4d1f747c058fc9"><td class="memItemLeft" align="right" valign="top">bool *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d50bfa969a045bb9a4d1f747c058fc9">game_state_auto_new_game_blocked_until_move</a> (void)</td></tr>
 <tr class="memitem:a53cfa060cd5a582c5ffcd4df96c06506" id="r_a53cfa060cd5a582c5ffcd4df96c06506"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53cfa060cd5a582c5ffcd4df96c06506">game_mode_set</a> (const <a class="el" href="game__mode_8h.html#af05d873dd171135d2d97fe50c9e75e2a">game_mode_t</a> *mode)</td></tr>
+<tr class="memdesc:a53cfa060cd5a582c5ffcd4df96c06506"><td class="mdescLeft">&#160;</td><td class="mdescRight">Install the active session mode.  <br /></td></tr>
 <tr class="memitem:ab9a0ff89b0549e06f69b71f4c6ced70b" id="r_ab9a0ff89b0549e06f69b71f4c6ced70b"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="game__mode_8h.html#af05d873dd171135d2d97fe50c9e75e2a">game_mode_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9a0ff89b0549e06f69b71f4c6ced70b">game_mode_current</a> (void)</td></tr>
+<tr class="memdesc:ab9a0ff89b0549e06f69b71f4c6ced70b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the active mode vtable.  <br /></td></tr>
 <tr class="memitem:a1ed201f76d2a643615af1d4b2490a1ba" id="r_a1ed201f76d2a643615af1d4b2490a1ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ed201f76d2a643615af1d4b2490a1ba">game_mode_clear</a> (const <a class="el" href="game__mode_8h.html#af05d873dd171135d2d97fe50c9e75e2a">game_mode_t</a> *mode)</td></tr>
 <tr class="memdesc:a1ed201f76d2a643615af1d4b2490a1ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop <span class="tt">mode</span> if it is active or waiting under the guard.  <br /></td></tr>
 <tr class="memitem:a750a6b8845f765be11eb2c62380dde42" id="r_a750a6b8845f765be11eb2c62380dde42"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a750a6b8845f765be11eb2c62380dde42">game_mode_suspend_for</a> (const <a class="el" href="game__mode_8h.html#af05d873dd171135d2d97fe50c9e75e2a">game_mode_t</a> *mode)</td></tr>
 <tr class="memdesc:a750a6b8845f765be11eb2c62380dde42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guard becomes the only active mode and keeps the previous one.  <br /></td></tr>
 <tr class="memitem:a6c5917c27085266b9b9305ef146f69b0" id="r_a6c5917c27085266b9b9305ef146f69b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c5917c27085266b9b9305ef146f69b0">game_mode_resume</a> (const <a class="el" href="game__mode_8h.html#af05d873dd171135d2d97fe50c9e75e2a">game_mode_t</a> *mode)</td></tr>
+<tr class="memdesc:a6c5917c27085266b9b9305ef146f69b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore the mode that was saved under the matrix guard.  <br /></td></tr>
 <tr class="memitem:a4cc9af42fbc8cbac6ea673fc85801f3e" id="r_a4cc9af42fbc8cbac6ea673fc85801f3e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4cc9af42fbc8cbac6ea673fc85801f3e">game_mode_reject_drop</a> (void)</td></tr>
 <tr class="memdesc:a4cc9af42fbc8cbac6ea673fc85801f3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">on_drop asks the board machine to reject this drop.  <br /></td></tr>
 <tr class="memitem:a91cb62e326fdbdbb2c2a75d56947b952" id="r_a91cb62e326fdbdbb2c2a75d56947b952"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91cb62e326fdbdbb2c2a75d56947b952">game_mode_take_drop_reject</a> (void)</td></tr>
+<tr class="memdesc:a91cb62e326fdbdbb2c2a75d56947b952"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return and clear the mode's request to reject this drop.  <br /></td></tr>
 <tr class="memitem:a37df8b7e8bca59565d1cfc58ffe137b4" id="r_a37df8b7e8bca59565d1cfc58ffe137b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37df8b7e8bca59565d1cfc58ffe137b4">game_mode_call_lift</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *pos, uint8_t square)</td></tr>
+<tr class="memdesc:a37df8b7e8bca59565d1cfc58ffe137b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call the active mode's lift hook.  <br /></td></tr>
 <tr class="memitem:ada32ceee9eee9275f94c0410d31cc459" id="r_ada32ceee9eee9275f94c0410d31cc459"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada32ceee9eee9275f94c0410d31cc459">game_mode_call_drop</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *pos, uint8_t from, uint8_t to, bool has_from)</td></tr>
+<tr class="memdesc:ada32ceee9eee9275f94c0410d31cc459"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call the active mode's drop hook.  <br /></td></tr>
 <tr class="memitem:accbd942ce417f5a20be942b3883d17c9" id="r_accbd942ce417f5a20be942b3883d17c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accbd942ce417f5a20be942b3883d17c9">game_mode_call_move_applied</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *pos, <a class="el" href="structposition__move__t.html">position_move_t</a> mv)</td></tr>
+<tr class="memdesc:accbd942ce417f5a20be942b3883d17c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call the active mode after a move was applied.  <br /></td></tr>
 <tr class="memitem:a2fdb7d6ca3d338b461a8a5528d708297" id="r_a2fdb7d6ca3d338b461a8a5528d708297"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fdb7d6ca3d338b461a8a5528d708297">game_mode_call_leds</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *pos)</td></tr>
+<tr class="memdesc:a2fdb7d6ca3d338b461a8a5528d708297"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call the active mode's LED hook.  <br /></td></tr>
 <tr class="memitem:ac1b26d46d5ef6c23b5af088b575a05fe" id="r_ac1b26d46d5ef6c23b5af088b575a05fe"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1b26d46d5ef6c23b5af088b575a05fe">game_led_guidance_show_destinations</a> (void)</td></tr>
+<tr class="memdesc:ac1b26d46d5ef6c23b5af088b575a05fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when a lift may light legal destinations.  <br /></td></tr>
 <tr class="memitem:a19da473c3ec7190a7a9219fb1bfb8a81" id="r_a19da473c3ec7190a7a9219fb1bfb8a81"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19da473c3ec7190a7a9219fb1bfb8a81">game_led_guidance_show_movable_yellow</a> (void)</td></tr>
+<tr class="memdesc:a19da473c3ec7190a7a9219fb1bfb8a81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when movable pieces may be shown in yellow.  <br /></td></tr>
 <tr class="memitem:a533bac02283a6ac9ad131d757b1c875b" id="r_a533bac02283a6ac9ad131d757b1c875b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a533bac02283a6ac9ad131d757b1c875b">game_led_guidance_show_check_anim</a> (void)</td></tr>
+<tr class="memdesc:a533bac02283a6ac9ad131d757b1c875b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when a check may play the check animation.  <br /></td></tr>
 <tr class="memitem:a017fffa13a512611e5a17abb76e89c06" id="r_a017fffa13a512611e5a17abb76e89c06"><td class="memItemLeft" align="right" valign="top">bool *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a017fffa13a512611e5a17abb76e89c06">game_state_auto_new_game_in_starting_position</a> (void)</td></tr>
 <tr class="memitem:a3f92df38167569cd587b89fdfe263f7e" id="r_a3f92df38167569cd587b89fdfe263f7e"><td class="memItemLeft" align="right" valign="top">uint32_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f92df38167569cd587b89fdfe263f7e">game_state_auto_new_game_timer_start</a> (void)</td></tr>
 <tr class="memitem:aef25fffd6838f3a628f76a55d49b4b69" id="r_aef25fffd6838f3a628f76a55d49b4b69"><td class="memItemLeft" align="right" valign="top">bool *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef25fffd6838f3a628f76a55d49b4b69">game_state_auto_new_game_triggered</a> (void)</td></tr>
@@ -410,8 +421,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ac0947d47a459bf07d5d4c180c299f9b0" id="r_ac0947d47a459bf07d5d4c180c299f9b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0947d47a459bf07d5d4c180c299f9b0">game_get_starting_position_check</a> (void)</td></tr>
 <tr class="memdesc:ac0947d47a459bf07d5d4c180c299f9b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the initial position guard status.  <br /></td></tr>
 <tr class="memitem:aa65e9de8e98330442c967532ae250c9f" id="r_aa65e9de8e98330442c967532ae250c9f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa65e9de8e98330442c967532ae250c9f">game_cmd_is_squares_origin</a> (const <a class="el" href="structgame__cmd__t.html">game_cmd_t</a> *cmd)</td></tr>
-<tr class="memdesc:aa65e9de8e98330442c967532ae250c9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pesce graduation status.  <br /></td></tr>
+<tr class="memdesc:aa65e9de8e98330442c967532ae250c9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Promotion status.  <br /></td></tr>
 <tr class="memitem:a372a178141cd4d42682ec1b5a5f50e02" id="r_a372a178141cd4d42682ec1b5a5f50e02"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a372a178141cd4d42682ec1b5a5f50e02">game_stop_error_blink</a> (void)</td></tr>
+<tr class="memdesc:a372a178141cd4d42682ec1b5a5f50e02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop the invalid-move blink.  <br /></td></tr>
 <tr class="memitem:a2e80d005401f27a295b3f2b440d4bb88" id="r_a2e80d005401f27a295b3f2b440d4bb88"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e80d005401f27a295b3f2b440d4bb88">game_calculate_position_hash</a> (void)</td></tr>
 <tr class="memdesc:a2e80d005401f27a295b3f2b440d4bb88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate hash for current board position.  <br /></td></tr>
 <tr class="memitem:a009d7069912fb2689b7443575d3def38" id="r_a009d7069912fb2689b7443575d3def38"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a009d7069912fb2689b7443575d3def38">game_is_position_repeated</a> (void)</td></tr>
@@ -432,8 +444,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a3a95cafd87eecdde1d1ce72599b5d796" id="r_a3a95cafd87eecdde1d1ce72599b5d796"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a95cafd87eecdde1d1ce72599b5d796">game_event_publish_lift_hints</a> (uint8_t lift_sq)</td></tr>
 <tr class="memdesc:a3a95cafd87eecdde1d1ce72599b5d796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Built in game_task from <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> and movegen.  <br /></td></tr>
 <tr class="memitem:a6e5f0e6f61004c63b6da0114e626c68b" id="r_a6e5f0e6f61004c63b6da0114e626c68b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e5f0e6f61004c63b6da0114e626c68b">game_show_move_suggestions</a> (uint8_t row, uint8_t col)</td></tr>
-<tr class="memdesc:a6e5f0e6f61004c63b6da0114e626c68b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display suggested moves for the figure.  <br /></td></tr>
+<tr class="memdesc:a6e5f0e6f61004c63b6da0114e626c68b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show suggested destinations for the piece.  <br /></td></tr>
 <tr class="memitem:aeffb42617e102d6b13272bcfce0324dd" id="r_aeffb42617e102d6b13272bcfce0324dd"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeffb42617e102d6b13272bcfce0324dd">suggestion_gives_check</a> (uint8_t from_row, uint8_t from_col, uint8_t to_row, uint8_t to_col, <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece)</td></tr>
+<tr class="memdesc:aeffb42617e102d6b13272bcfce0324dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when the move leaves the opponent in check.  <br /></td></tr>
 <tr class="memitem:a7feffd0ac688b65213940c59e6414b5a" id="r_a7feffd0ac688b65213940c59e6414b5a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7feffd0ac688b65213940c59e6414b5a">game_get_available_moves</a> (uint8_t row, uint8_t col, <a class="el" href="structmove__suggestion__t.html">move_suggestion_t</a> *suggestions, uint32_t max_suggestions)</td></tr>
 <tr class="memdesc:a7feffd0ac688b65213940c59e6414b5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get all available moves for a piece at given position.  <br /></td></tr>
 <tr class="memitem:ac8bfd19bdb7f1bbe6986c0f007713f73" id="r_ac8bfd19bdb7f1bbe6986c0f007713f73"><td class="memItemLeft" align="right" valign="top"><a class="el" href="chess__types_8h.html#a4edce1ca040716922b6e4a79be4e414d">game_state_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8bfd19bdb7f1bbe6986c0f007713f73">game_get_state</a> (void)</td></tr>
@@ -447,12 +460,13 @@ Functions</h2></td></tr>
 <tr class="memitem:aeeddb4e7b4a00488fe52a1d96ab50a1d" id="r_aeeddb4e7b4a00488fe52a1d96ab50a1d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeeddb4e7b4a00488fe52a1d96ab50a1d">game_squares_allow_second_sequential_lift</a> (void)</td></tr>
 <tr class="memdesc:aeeddb4e7b4a00488fe52a1d96ab50a1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matrix: enable second UP in a row (victim in hand + attacker, or 3-step take).  <br /></td></tr>
 <tr class="memitem:adcbaa448d68b122f9f3af07246edfeee" id="r_adcbaa448d68b122f9f3af07246edfeee"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcbaa448d68b122f9f3af07246edfeee">game_get_led_guidance_level</a> (void)</td></tr>
+<tr class="memdesc:adcbaa448d68b122f9f3af07246edfeee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the in-game LED help level (1..5).  <br /></td></tr>
 <tr class="memitem:ab9ae8a1e70135d765bf21a60519f6231" id="r_ab9ae8a1e70135d765bf21a60519f6231"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9ae8a1e70135d765bf21a60519f6231">game_set_led_guidance_level</a> (uint8_t level)</td></tr>
 <tr class="memdesc:ab9ae8a1e70135d765bf21a60519f6231"><td class="mdescLeft">&#160;</td><td class="mdescRight">Level of LED help while playing (1 = minimum … 5 = full).  <br /></td></tr>
 <tr class="memitem:a4350528e7a915e6facc7f0d8a392573c" id="r_a4350528e7a915e6facc7f0d8a392573c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4350528e7a915e6facc7f0d8a392573c">game_is_resync_required_after_restore</a> (void)</td></tr>
 <tr class="memdesc:a4350528e7a915e6facc7f0d8a392573c"><td class="mdescLeft">&#160;</td><td class="mdescRight">After restoring from NVS: the physical board does not fit the saved position (prompt to resync).  <br /></td></tr>
 <tr class="memitem:ad7894f48d6e00cfe140b99026be38b71" id="r_ad7894f48d6e00cfe140b99026be38b71"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7894f48d6e00cfe140b99026be38b71">game_print_board</a> (void)</td></tr>
-<tr class="memdesc:ad7894f48d6e00cfe140b99026be38b71"><td class="mdescLeft">&#160;</td><td class="mdescRight">List the current position of the inbox.  <br /></td></tr>
+<tr class="memdesc:ad7894f48d6e00cfe140b99026be38b71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the board in ASCII.  <br /></td></tr>
 <tr class="memitem:a44aa19ae9e93be2f6a399cd92b31b7ad" id="r_a44aa19ae9e93be2f6a399cd92b31b7ad"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44aa19ae9e93be2f6a399cd92b31b7ad">game_move_history_count</a> (void)</td></tr>
 <tr class="memdesc:a44aa19ae9e93be2f6a399cd92b31b7ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of plies stored in the engine move history.  <br /></td></tr>
 <tr class="memitem:a9f612cd5ba4af52d4557b7bfe827b6f6" id="r_a9f612cd5ba4af52d4557b7bfe827b6f6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f612cd5ba4af52d4557b7bfe827b6f6">game_format_move_history_line</a> (uint32_t index, char *buf, size_t cap)</td></tr>
@@ -462,7 +476,9 @@ Functions</h2></td></tr>
 <tr class="memitem:abd8e7459d121ab0221dc2dc8ce6ac8de" id="r_abd8e7459d121ab0221dc2dc8ce6ac8de"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd8e7459d121ab0221dc2dc8ce6ac8de">game_cmd_reply</a> (const char *message, bool is_error, QueueHandle_t response_queue)</td></tr>
 <tr class="memdesc:abd8e7459d121ab0221dc2dc8ce6ac8de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send response to UART task via queue.  <br /></td></tr>
 <tr class="memitem:af7b65295ecea654f763645d0fcc72c3e" id="r_af7b65295ecea654f763645d0fcc72c3e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7b65295ecea654f763645d0fcc72c3e">game_task_squares_guard_mode_conflict_active</a> (void)</td></tr>
+<tr class="memdesc:af7b65295ecea654f763645d0fcc72c3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when a session mode must not sit under the matrix guard.  <br /></td></tr>
 <tr class="memitem:afcf13b4f109c355b0c83c5b661f7f2bb" id="r_afcf13b4f109c355b0c83c5b661f7f2bb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcf13b4f109c355b0c83c5b661f7f2bb">game_task_squares_guard_freeze_move_flow</a> (void)</td></tr>
+<tr class="memdesc:afcf13b4f109c355b0c83c5b661f7f2bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop accepting moves while the matrix guard is paused.  <br /></td></tr>
 <tr class="memitem:a907213fbd2400f88f96bd2a5bb4ff98d" id="r_a907213fbd2400f88f96bd2a5bb4ff98d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a907213fbd2400f88f96bd2a5bb4ff98d">game_show_invalid_move_error_with_blink</a> (uint8_t error_row, uint8_t error_col)</td></tr>
 <tr class="memdesc:a907213fbd2400f88f96bd2a5bb4ff98d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Short red pulse on an illegal square.  <br /></td></tr>
 <tr class="memitem:a8ffc3e4b7385ec855b4098504e6637f6" id="r_a8ffc3e4b7385ec855b4098504e6637f6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ffc3e4b7385ec855b4098504e6637f6">game_trigger_victory_animation</a> (<a class="el" href="chess__types_8h.html#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> winner)</td></tr>
@@ -476,6 +492,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a92c446eef9cfeb30bdcdbf87546c561b" id="r_a92c446eef9cfeb30bdcdbf87546c561b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92c446eef9cfeb30bdcdbf87546c561b">game_toggle_timer</a> (bool enabled)</td></tr>
 <tr class="memdesc:a92c446eef9cfeb30bdcdbf87546c561b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggle game timer on/off.  <br /></td></tr>
 <tr class="memitem:ada0fc6212c453865afbde260b98aecd0" id="r_ada0fc6212c453865afbde260b98aecd0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada0fc6212c453865afbde260b98aecd0">game_timer_is_enabled</a> (void)</td></tr>
+<tr class="memdesc:ada0fc6212c453865afbde260b98aecd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when a chess clock is running for this session.  <br /></td></tr>
 <tr class="memitem:a6710818895e93c8a7b6852ab80ad59bb" id="r_a6710818895e93c8a7b6852ab80ad59bb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6710818895e93c8a7b6852ab80ad59bb">game_save_game</a> (const char *game_name)</td></tr>
 <tr class="memdesc:a6710818895e93c8a7b6852ab80ad59bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Named save is not a product path.  <br /></td></tr>
 <tr class="memitem:a6d7435b0a21ea4d6d2791e2a7cb665b5" id="r_a6d7435b0a21ea4d6d2791e2a7cb665b5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d7435b0a21ea4d6d2791e2a7cb665b5">game_load_game</a> (const char *game_name)</td></tr>
@@ -508,7 +525,7 @@ Variables</h2></td></tr>
 <tr class="memitem:ab1c2b7c98d1841dac3f144aed15721f4" id="r_ab1c2b7c98d1841dac3f144aed15721f4"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1c2b7c98d1841dac3f144aed15721f4">s_starting_position_check_enabled</a> = false</td></tr>
 <tr class="memdesc:ab1c2b7c98d1841dac3f144aed15721f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start position watch - on/off.  <br /></td></tr>
 <tr class="memitem:aacd4de9dfd40491ca20038a933dfdda4" id="r_aacd4de9dfd40491ca20038a933dfdda4"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aacd4de9dfd40491ca20038a933dfdda4">position_history</a> [100]</td></tr>
-<tr class="memdesc:aacd4de9dfd40491ca20038a933dfdda4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2" title="Chess figure types.">piece_t</a> to character representation.  <br /></td></tr>
+<tr class="memdesc:aacd4de9dfd40491ca20038a933dfdda4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2" title="Piece types.">piece_t</a> to character representation.  <br /></td></tr>
 <tr class="memitem:a9f577310be55e50d099f72849f597a25" id="r_a9f577310be55e50d099f72849f597a25"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f577310be55e50d099f72849f597a25">timer_enabled</a> = true</td></tr>
 <tr class="memitem:a53e9e83a9003c07651e45d0f0c7cc594" id="r_a53e9e83a9003c07651e45d0f0c7cc594"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53e9e83a9003c07651e45d0f0c7cc594">tutorial_mode_active</a> = false</td></tr>
 <tr class="memdesc:a53e9e83a9003c07651e45d0f0c7cc594"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate material balance.  <br /></td></tr>
@@ -564,10 +581,10 @@ HOW IT WORKS</h1>
 COMMUNICATION (FIFOS &amp; MUTEXES)</h1>
 <p>QUEUES - Receiving commands:</p><ul>
 <li>game_command_queue -&gt; Commands from <a class="el" href="game__dispatch_8c.html#aad72af0371b11489c0dd92fdd2128e3b" title="Process game commands from the queue.">game_submit()</a> (web, BLE, squares, main)</li>
-<li>squares_event_queue -&gt; UP/DN events from physical board</li>
 </ul>
 <p>QUEUES - Sending responses:</p><ul>
-<li>response_queue -&gt; Replies to commands (status, board...)</li>
+<li>response_queue -&gt; Replies to commands (status, board...). Text is copied into <span class="tt"><a class="el" href="structgame__response__t.html#a1b9907db84187372f7e5df9135e8d522" title="Response data (reduced from 3584 to 64 bytes for memory optimization).">game_response_t.data</a></span> (63 bytes); longer stack buffers are truncated. <dl class="section warning"><dt>Warning</dt><dd><span class="tt"><a class="el" href="#aeffb42617e102d6b13272bcfce0324dd" title="Return true when the move leaves the opponent in check.">suggestion_gives_check</a></span> applies a promotion with <span class="tt"><a class="el" href="position_8h.html#a5cf55a544e022c7d8d14b8facf276657a41bb248a6f3c868971ec377d5a994348">POS_PROMO_NONE</a></span>, so the side does not change and a promotion that gives check is missed.</dd></dl>
+</li>
 <li>game_event_queue -&gt; LED scenes for led_task (game_task does not write the strip)</li>
 </ul>
 <p>MUTEXES - Protecting shared resources:</p><ul>
@@ -576,7 +593,7 @@ COMMUNICATION (FIFOS &amp; MUTEXES)</h1>
 <p>ACCESS: </p><div class="fragment"><div class="line">xSemaphoreTake(<a class="code hl_variable" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0">game_mutex</a>, portMAX_DELAY);  <span class="comment">// Lock</span></div>
 <div class="line"><span class="comment">// Work with game state</span></div>
 <div class="line">xSemaphoreGive(<a class="code hl_variable" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0">game_mutex</a>);                  <span class="comment">// Unlock</span></div>
-<div class="ttc" id="afreertos__chess_8c_html_af5298ceb88597b4b25328ac7e1af7ff0"><div class="ttname"><a href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0">game_mutex</a></div><div class="ttdeci">SemaphoreHandle_t game_mutex</div><div class="ttdoc">Mutex for game operations (protect game state).</div><div class="ttdef"><b>Definition</b> <a href="freertos__chess_8c_source.html#l00121">freertos_chess.c:121</a></div></div>
+<div class="ttc" id="afreertos__chess_8c_html_af5298ceb88597b4b25328ac7e1af7ff0"><div class="ttname"><a href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0">game_mutex</a></div><div class="ttdeci">SemaphoreHandle_t game_mutex</div><div class="ttdoc">Mutex for game operations (protect game state).</div><div class="ttdef"><b>Definition</b> <a href="freertos__chess_8c_source.html#l00117">freertos_chess.c:117</a></div></div>
 </div><!-- fragment --><hr  />
  <h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
 CHESS RULES IMPLEMENTED</h1>
@@ -652,7 +669,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00268">268</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00269">269</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -668,7 +685,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00394">394</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00395">395</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -684,7 +701,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00384">384</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00385">385</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -700,7 +717,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00388">388</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00389">389</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -716,7 +733,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00392">392</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00393">393</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -886,7 +903,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00263">263</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00264">264</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -902,7 +919,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00256">256</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00257">257</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -918,7 +935,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00684">684</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00685">685</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -947,7 +964,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">ESP_LOGI(tag, <span class="stringliteral">&quot;[STAGING] &quot;</span> fmt, ##__VA_ARGS__)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00220">220</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00221">221</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -963,7 +980,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00433">433</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00434">434</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -979,7 +996,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00433">433</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00434">434</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1034,7 +1051,7 @@ CRITICAL RULES</h1>
 <dl class="section return"><dt>Returns</dt><dd>New position after adding</dd></dl>
 <p>The function automatically adds a check mark if the buffer already contains data. It is used for building the CSV sheet of the move. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00958">958</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00959">959</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1056,7 +1073,7 @@ CRITICAL RULES</h1>
 <p>Add current position to history. </p>
 <p>Add position to history for repeat detection. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00605">605</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00606">606</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1079,7 +1096,7 @@ CRITICAL RULES</h1>
 <p>Compute hash positions for repetition detection.</p>
 <dl class="section return"><dt>Returns</dt><dd>32-bit position hash </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00536">536</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00537">537</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1098,10 +1115,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p>Pesce graduation status. </p>
-<p>Monitors whether graduation is possible and where the graduation dog is located. It is used for controlling the LED indication of the buttons and processing the button event. Set in game_process_chess_move before game_execute_move; is consumed on start of game_execute_move (immediate promotion from API instead of promotion pending). </p>
+<p>Promotion status. </p>
+<p>Return true when the command came from the matrix, not from UART or HTTP.</p>
+<p>Monitors whether a promotion is waiting and which square holds the pawn. It is used for controlling the LED indication of the buttons and processing the button event. Set in game_process_chess_move before game_execute_move; is consumed on start of game_execute_move (immediate promotion from API instead of promotion pending). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01646">1646</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01656">1656</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1131,7 +1149,7 @@ CRITICAL RULES</h1>
 
 <p>Send response to UART task via queue. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01611">1611</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01621">1621</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1171,7 +1189,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if conversion successful, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01793">1793</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01818">1818</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1217,7 +1235,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01861">1861</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01886">1886</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1260,7 +1278,7 @@ CRITICAL RULES</h1>
 <li>Explains why the dog cannot move forward </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00743">743</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00744">744</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1281,7 +1299,7 @@ CRITICAL RULES</h1>
 
 <p>Built in game_task from <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> and movegen. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00983">983</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00984">984</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1320,7 +1338,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>false if buf is unusable or index is past the current history. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01580">1580</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01590">1590</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1354,7 +1372,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Get all available moves for a piece at given position. </p>
-<p>Get available moves for a figure.</p>
+<p>List legal destinations for the piece on a square.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">row</td><td>Row coordinate </td></tr>
@@ -1366,7 +1384,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Number of available moves found </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01148">1148</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01158">1158</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1388,7 +1406,7 @@ CRITICAL RULES</h1>
 <p>Get the current player on a turn. </p>
 <dl class="section return"><dt>Returns</dt><dd>The current player (PLAYER_WHITE or PLAYER_BLACK) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01344">1344</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01354">1354</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1409,7 +1427,7 @@ CRITICAL RULES</h1>
 
 <p>Returns the state of the guided capture help LED. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01356">1356</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01366">1366</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1428,7 +1446,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01396">1396</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return the in-game LED help level (1..5). </p>
+<dl class="section return"><dt>Returns</dt><dd>Guidance level stored for the session. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01406">1406</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1448,7 +1470,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Get piece name as string. </p>
-<p>Get the figure name as a string.</p>
+<p>Return the English piece name.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">piece</td><td>Piece type </td></tr>
@@ -1457,7 +1479,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Piece name string </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00908">908</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00909">909</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1479,7 +1501,7 @@ CRITICAL RULES</h1>
 <p>Returns the initial position guard status. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if watchdog is on, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00449">449</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00450">450</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1501,7 +1523,7 @@ CRITICAL RULES</h1>
 <p>Get the current state of the game. </p>
 <dl class="section return"><dt>Returns</dt><dd>The current state of the game (GAME_STATE_IDLE, GAME_STATE_PLAYING, etc.) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01342">1342</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01352">1352</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1524,7 +1546,7 @@ CRITICAL RULES</h1>
 <p>Verify if the position has been repeated.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if position is repeated 3+ times (draw by repetition) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00585">585</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00586">586</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1545,7 +1567,7 @@ CRITICAL RULES</h1>
 
 <p>After restoring from NVS: the physical board does not fit the saved position (prompt to resync). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01412">1412</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01422">1422</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1564,7 +1586,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00366">366</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return true when a check may play the check animation. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the guidance level allows it. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00367">367</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1583,7 +1609,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00358">358</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return true when a lift may light legal destinations. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the guidance level allows destinations. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00359">359</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1602,7 +1632,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00362">362</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return true when movable pieces may be shown in yellow. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the guidance level allows it. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00363">363</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1629,7 +1663,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01842">1842</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01867">1867</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1662,7 +1696,19 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00332">332</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Call the active mode's drop hook. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pos</td><td>Position to read. Not modified by a mode hook. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">from</td><td>Source square 0..63. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">to</td><td>Destination square 0..63. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">has_from</td><td>true when the drop names a source square. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00333">333</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1681,7 +1727,16 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00346">346</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Call the active mode's LED hook. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pos</td><td>Position to read. Not modified by a mode hook. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00347">347</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1704,7 +1759,17 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00326">326</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Call the active mode's lift hook. </p>
+<p>NULL hooks are skipped. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pos</td><td>Position to read. Not modified by a mode hook. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">square</td><td>Square 0..63, a1 = 0, rank-major. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00327">327</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1727,7 +1792,17 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00340">340</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Call the active mode after a move was applied. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pos</td><td>Position to read. Not modified by a mode hook. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mv</td><td>Move under test. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00341">341</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1748,7 +1823,7 @@ CRITICAL RULES</h1>
 
 <p>Drop <span class="tt">mode</span> if it is active or waiting under the guard. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00290">290</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00291">291</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1767,7 +1842,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00288">288</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return the active mode vtable. </p>
+<dl class="section return"><dt>Returns</dt><dd>NULL when no mode is installed. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00289">289</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1788,7 +1867,7 @@ CRITICAL RULES</h1>
 
 <p>on_drop asks the board machine to reject this drop. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00318">318</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00319">319</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1807,7 +1886,16 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00310">310</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Restore the mode that was saved under the matrix guard. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>Mode vtable. Not copied; the caller keeps it alive. NULL clears. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00311">311</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1826,7 +1914,16 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00282">282</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Install the active session mode. </p>
+<p>NULL restores ordinary play. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>Mode vtable. Not copied; the caller keeps it alive. NULL clears. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00283">283</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1847,7 +1944,7 @@ CRITICAL RULES</h1>
 
 <p>Guard becomes the only active mode and keeps the previous one. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00302">302</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00303">303</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1866,7 +1963,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00320">320</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return and clear the mode's request to reject this drop. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the mode asked for a reject. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00321">321</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1888,7 +1989,7 @@ CRITICAL RULES</h1>
 <p>Number of plies stored in the engine move history. </p>
 <dl class="section return"><dt>Returns</dt><dd>history_index. Zero means no moves yet. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01578">1578</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01588">1588</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1909,7 +2010,7 @@ CRITICAL RULES</h1>
 
 <p>Scratch move list for game_task hot paths (single-threaded, 64 entries). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00979">979</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00980">980</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1949,7 +2050,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if conversion successful, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01765">1765</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01790">1790</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1968,10 +2069,10 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p>List the current position of the inbox. </p>
-<p>Displays the inbox in ASCII format with labels. </p>
+<p>Print the board in ASCII. </p>
+<p>ASCII board with file and rank labels. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01416">1416</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01426">1426</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -1992,7 +2093,7 @@ CRITICAL RULES</h1>
 
 <p>Log the engine move list with ESP_LOGI. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01591">1591</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01601">1601</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2014,7 +2115,7 @@ CRITICAL RULES</h1>
 <p>List the state of the game. </p>
 <p>Displays detailed information about the state of the game (player on turn, number of turns, etc.). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01874">1874</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01899">1899</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2036,7 +2137,7 @@ CRITICAL RULES</h1>
 <p>Reset error recovery state completely. </p>
 <p>Resets the error recovery state (returning pieces to the flashing field). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01737">1737</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01747">1747</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2063,7 +2164,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01828">1828</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01853">1853</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2084,7 +2185,7 @@ CRITICAL RULES</h1>
 
 <p>Turns guided capture LED on/off (game logic remains active). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01346">1346</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01356">1356</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2106,7 +2207,7 @@ CRITICAL RULES</h1>
 <p>Level of LED help while playing (1 = minimum … 5 = full). </p>
 <p>Controls move highlighting, LED chess, guided capture, etc. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01398">1398</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01408">1408</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2133,7 +2234,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00439">439</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00440">440</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2160,7 +2261,7 @@ CRITICAL RULES</h1>
 <p>Display a flashing red LED for an invalid move error.</p>
 <p>The rest of the board stays. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01676">1676</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01686">1686</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2183,16 +2284,16 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p>Display suggested moves for the figure. </p>
+<p>Show suggested destinations for the piece. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">row</td><td>Row of figurines (0-7) </td></tr>
-    <tr><td class="paramname">col</td><td>Column of the figure (0-7) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index (0-7) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index (0-7) </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01047">1047</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01052">1052</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2214,7 +2315,7 @@ CRITICAL RULES</h1>
 <p>Matrix: enable second UP in a row (victim in hand + attacker, or 3-step take). </p>
 <p>Without it, <a class="el" href="squares__task_8h.html#a39c4044ffafdb6061394be4d439c848f" title="Detect moves from a matrix.">squares_detect_moves()</a> evaluates the status as ambiguous and turns on the guard. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01360">1360</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01370">1370</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2233,7 +2334,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00267">267</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00268">268</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2252,7 +2353,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00383">383</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00384">384</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2271,7 +2372,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00387">387</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00388">388</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2290,7 +2391,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00391">391</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00392">392</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2309,7 +2410,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00262">262</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00263">263</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2328,7 +2429,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00683">683</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00684">684</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2347,7 +2448,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00432">432</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00433">433</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2366,7 +2467,10 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01696">1696</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Stop the invalid-move blink. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01706">1706</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2385,7 +2489,10 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01663">1663</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Stop accepting moves while the matrix guard is paused. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01673">1673</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2404,7 +2511,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01654">1654</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return true when a session mode must not sit under the matrix guard. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the guard should abort instead of pausing. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01664">1664</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2424,7 +2535,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Start game task. </p>
-<p>The main functions of the game task. Initializes the inbox and runs indefinitely command and event processing loops.</p>
+<p>The main functions of the game task. Initializes the board and runs indefinitely command and event processing loops.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pvParameters</td><td>Task parameters (not used) </td></tr>
@@ -2432,7 +2543,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01891">1891</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01916">1916</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2452,11 +2563,12 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Safe WDT reset with WARNING instead of ERROR logging for ESP_ERR_NOT_FOUND. </p>
+<p>Reset the task watchdog for <span class="tt">game_task</span> when it is already subscribed.</p>
 <p>This function safely resets the Task Watchdog Timer. If the task is not yet registered (which is normal during startup), WARNING is logged instead of ERROR.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK if successful, ESP_ERR_NOT_FOUND if the task is not registered (WARNING only)</dd></dl>
 <p>The function is used to safely reset the watchdog timer during game operation. Prevents startup errors when the task is not yet registered. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00243">243</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00244">244</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2475,7 +2587,11 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01818">1818</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return true when a chess clock is running for this session. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the timer system is active. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01843">1843</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2502,7 +2618,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01814">1814</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01839">1839</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2522,6 +2638,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Trigger unified victory animation (Wave from Winner King - Green/Red/Blue). </p>
+<p>Ask <span class="tt">led_task</span> to play the end-of-game animation.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">winner</td><td>The player who WON the game</td></tr>
@@ -2535,7 +2652,7 @@ CRITICAL RULES</h1>
 <li>Blue for empty squares </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01713">1713</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01723">1723</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2582,7 +2699,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>This function ensures consistent formatting of all error messages. Dumps a variadic function with printf-style arguments. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00702">702</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00703">703</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2628,7 +2745,11 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01116">1116</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p>Return true when the move leaves the opponent in check. </p>
+<p>A promoting pawn is applied with POS_PROMO_NONE, so the side does not change and a promotion check is missed. </p><dl class="section warning"><dt>Warning</dt><dd>Promotion uses <span class="tt"><a class="el" href="position_8h.html#a5cf55a544e022c7d8d14b8facf276657a41bb248a6f3c868971ec377d5a994348">POS_PROMO_NONE</a></span>, so a check is not detected. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Called from <span class="tt">game_task</span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l01126">1126</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2653,7 +2774,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00354">354</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00355">355</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2680,7 +2801,7 @@ CRITICAL RULES</h1>
 <p>1 = lift source only … 5 = full help incl. </p>
 <p>guided capture on LED </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00356">356</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00357">357</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2704,12 +2825,12 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p>Convert <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2" title="Chess figure types.">piece_t</a> to character representation. </p>
+<p>Convert <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2" title="Piece types.">piece_t</a> to character representation. </p>
 <p>Calculate the current material yield on the board </p><dl class="section return"><dt>Returns</dt><dd>Material's advantage (positive = White leads, negative = Black leads)</dd></dl>
 <p>Save the current material output to history</p>
 <p>Add captured piece to tracking </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00509">509</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00510">510</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2733,7 +2854,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00278">278</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00279">279</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2757,7 +2878,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00265">265</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00266">266</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2784,7 +2905,7 @@ CRITICAL RULES</h1>
 <p>Auto new game detection state. </p>
 <p>Detects when all pieces are in the starting position for 2 seconds and automatically start a new game. Prevents infinite reset. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00381">381</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00382">382</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2808,7 +2929,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00385">385</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00386">386</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2832,7 +2953,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00389">389</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00390">390</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2856,7 +2977,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00280">280</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00281">281</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2882,7 +3003,7 @@ CRITICAL RULES</h1>
 
 <p>Monotonic version of state for clients (ETag / If-None-Match, delta). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00260">260</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00261">261</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2906,7 +3027,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00977">977</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00978">978</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2939,7 +3060,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00976">976</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00977">977</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -2980,7 +3101,7 @@ CRITICAL RULES</h1>
 </div><!-- fragment -->
 <p>"baseline" web: empty logic, matrix guard suppressed. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00667">667</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00668">668</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -3007,7 +3128,7 @@ CRITICAL RULES</h1>
 <p>Start position watch - on/off. </p>
 <p>If it is turned on, the system monitors whether the figures are placed correctly before the start of the game. Disabled by default (false). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00430">430</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00431">431</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -3031,7 +3152,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00279">279</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00280">280</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -3055,7 +3176,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00655">655</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00656">656</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -3079,7 +3200,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00217">217</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00218">218</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -3106,7 +3227,7 @@ CRITICAL RULES</h1>
 <p>Demo mode state variables. </p>
 <p>Demo mode automatically plays random legal moves. Includes special handling for castling (2-phase moves) and promotion. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00414">414</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00415">415</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -3130,7 +3251,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00512">512</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00513">513</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>
@@ -3172,7 +3293,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>Print comprehensive game statistics </p>
 
-<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00654">654</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__task_8c_source.html#l00655">655</a> of file <a class="el" href="game__task_8c_source.html">game_task.c</a>.</p>
 
 </div>
 </div>

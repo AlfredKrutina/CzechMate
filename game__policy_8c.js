@@ -5,6 +5,7 @@ var game__policy_8c =
     [ "game_policy_error_recovery_led_red_blink", "game__policy_8c.html#a7e2a92dc6fecc8aed794a5834a23b9cd", null ],
     [ "game_policy_error_recovery_led_red_persist", "game__policy_8c.html#ad8303d75e8a29d42f82732194069bfc2", null ],
     [ "game_policy_error_recovery_led_valid_blue", "game__policy_8c.html#a6a1fd85933ca3dadc67ac6c6f9c33270", null ],
+    [ "game_policy_error_recovery_release_lock", "game__policy_8c.html#ad2069a637a7889aaa164d2bebc23678b", null ],
     [ "game_policy_error_recovery_should_lock", "game__policy_8c.html#a212a5488e0ccae5db1b1d021fc196f7f", null ],
     [ "game_policy_error_recovery_should_mutate_board", "game__policy_8c.html#a2816fffbd7ba972da488e8f15d3407d6", null ],
     [ "game_policy_highlight_movable_if_enabled", "game__policy_8c.html#a21bde009052b6e178bda774a0ae9107e", null ],

@@ -1,10 +1,10 @@
 <map id="config_manager" name="config_manager">
 <area shape="rect" id="node1" href="dir_5c6c08d104c204cc3ac851f4559ad479.html" title="freertos_chess" alt="" coords="42,216,158,244"/>
 <area shape="rect" id="node3" href="dir_0d86bd69b7bd52e460c6d68e5d6c8d5e.html" title="include" alt="" coords="66,141,134,168"/>
-<area shape="poly" id="edge1" href="dir_000004_000013.html" alt="" coords="101,90,103,126,97,124,99,95"/>
-<area shape="rect" id="edge1-headlabel" href="dir_000004_000013.html" title="1" alt="" coords="104,114,112,131"/>
-<area shape="poly" id="edge2" href="dir_000013_000005.html" alt="" coords="102,167,103,201,97,200,98,171"/>
-<area shape="rect" id="edge2-headlabel" href="dir_000013_000005.html" title="1" alt="" coords="104,189,112,206"/>
+<area shape="poly" id="edge1" href="dir_000004_000014.html" alt="" coords="101,90,103,126,97,124,99,95"/>
+<area shape="rect" id="edge1-headlabel" href="dir_000004_000014.html" title="1" alt="" coords="104,114,112,131"/>
+<area shape="poly" id="edge2" href="dir_000014_000006.html" alt="" coords="102,167,103,201,97,200,98,171"/>
+<area shape="rect" id="edge2-headlabel" href="dir_000014_000006.html" title="1" alt="" coords="104,189,112,206"/>
 <area shape="rect" id="clust2" href="dir_8da852bb64bdd94ab698cdb4daee3f25.html" alt="" coords="27,54,173,179"/>
 <area shape="rect" id="clust1" href="dir_409f97388efe006bc3438b95e9edef48.html" title="components" alt="" coords="16,16,184,255"/>
 </map>

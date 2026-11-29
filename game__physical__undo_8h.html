@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -103,26 +103,27 @@ Include dependency graph for game_physical_undo.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__physical__undo_8h__incl.png" border="0" usemap="#agame__physical__undo_8h" loading="lazy" alt=""/></div>
 <map name="agame__physical__undo_8h" id="agame__physical__undo_8h">
-<area shape="rect" title="Physical takeback: lift the last mover, restore the piece, then rewind." alt="" coords="415,5,585,33"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="288,81,401,109"/>
-<area shape="poly" title=" " alt="" coords="470,35,387,76,385,72,475,32"/>
-<area shape="rect" title=" " alt="" coords="386,232,457,260"/>
-<area shape="poly" title=" " alt="" coords="512,31,535,61,556,100,563,121,567,143,565,165,556,186,539,205,518,220,472,238,471,233,516,215,535,201,551,183,559,164,561,144,558,123,551,102,530,64,511,36"/>
-<area shape="rect" title=" " alt="" coords="460,157,541,184"/>
-<area shape="poly" title=" " alt="" coords="502,31,503,142,498,140,498,35"/>
-<area shape="rect" title=" " alt="" coords="304,157,384,184"/>
-<area shape="poly" title=" " alt="" coords="346,107,346,142,342,140,343,111"/>
-<area shape="rect" title=" " alt="" coords="158,232,309,260"/>
-<area shape="poly" title=" " alt="" coords="284,99,254,107,220,117,189,134,164,158,159,175,165,191,180,207,199,224,194,223,176,211,161,194,154,175,159,155,186,130,218,112,253,101,289,97"/>
-<area shape="rect" title=" " alt="" coords="5,232,134,260"/>
-<area shape="poly" title=" " alt="" coords="285,107,220,127,185,141,152,159,117,189,89,222,85,218,113,185,149,154,183,136,219,122,289,105"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="174,157,280,184"/>
-<area shape="poly" title=" " alt="" coords="326,108,261,151,259,146,321,110"/>
-<area shape="poly" title=" " alt="" coords="359,107,380,129,399,155,411,187,419,219,415,216,406,188,394,158,376,132,358,112"/>
-<area shape="poly" title=" " alt="" coords="372,107,461,150,456,150,372,112"/>
-<area shape="poly" title=" " alt="" coords="230,183,233,218,229,215,226,187"/>
-<area shape="poly" title=" " alt="" coords="201,185,112,228,110,223,196,185"/>
-<area shape="poly" title=" " alt="" coords="262,182,376,226,370,227,261,188"/>
+<area shape="rect" title="Physical takeback: lift the last mover, restore the piece, then rewind." alt="" coords="198,5,368,33"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="227,81,340,109"/>
+<area shape="poly" title=" " alt="" coords="285,31,286,66,281,64,282,36"/>
+<area shape="rect" title=" " alt="" coords="5,232,87,260"/>
+<area shape="poly" title=" " alt="" coords="263,35,199,87,119,159,66,222,62,218,115,155,196,83,267,32"/>
+<area shape="rect" title=" " alt="" coords="448,232,518,260"/>
+<area shape="poly" title=" " alt="" coords="322,31,364,49,410,76,453,111,472,132,487,156,495,187,492,219,488,215,490,187,482,158,468,135,450,115,407,80,362,54,322,36"/>
+<area shape="rect" title=" " alt="" coords="366,157,446,184"/>
+<area shape="poly" title=" " alt="" coords="306,107,374,148,369,149,305,112"/>
+<area shape="rect" title=" " alt="" coords="111,232,261,260"/>
+<area shape="poly" title=" " alt="" coords="235,111,204,130,188,143,176,158,171,172,170,187,176,219,171,217,165,188,166,171,172,155,185,139,201,125,240,108"/>
+<area shape="rect" title=" " alt="" coords="286,232,414,260"/>
+<area shape="poly" title=" " alt="" coords="291,107,340,218,335,217,287,111"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="185,157,291,184"/>
+<area shape="poly" title=" " alt="" coords="277,108,256,145,252,141,273,111"/>
+<area shape="poly" title=" " alt="" coords="251,110,211,133,163,159,115,192,74,225,71,220,112,188,161,154,208,128,256,108"/>
+<area shape="poly" title=" " alt="" coords="341,100,403,118,434,133,460,155,477,185,484,219,480,216,472,187,456,158,431,138,401,123,341,105"/>
+<area shape="poly" title=" " alt="" coords="231,184,206,222,202,218,226,186"/>
+<area shape="poly" title=" " alt="" coords="259,182,320,224,315,224,257,187"/>
+<area shape="poly" title=" " alt="" coords="205,187,95,229,93,224,203,182"/>
+<area shape="poly" title=" " alt="" coords="282,182,436,229,431,231,281,188"/>
 </map>
 </div>
 </div>
@@ -167,7 +168,8 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Physical takeback: lift the last mover, restore the piece, then rewind. </p>
-<p>Engine rewind of the last history entry is <a class="el" href="#a56f1df9f1b25d301842d42aabeb54aed" title="Rewind the engine by one history entry (UART undo and the end of a takeback).">game_undo_rewind_last_move()</a>. The physical phase machine does not replace that function. </p>
+<p>Engine rewind of the last history entry is <a class="el" href="#a56f1df9f1b25d301842d42aabeb54aed" title="Rewind the engine by one history entry (UART undo and the end of a takeback).">game_undo_rewind_last_move()</a>. The physical phase machine does not replace that function.</p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Physical takeback: lift the last mover, restore the piece, then rewind. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__physical__undo_8h_source.html">game_physical_undo.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -183,7 +185,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8h_source.html#l00092">92</a> of file <a class="el" href="game__physical__undo_8h_source.html">game_physical_undo.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8h_source.html#l00094">94</a> of file <a class="el" href="game__physical__undo_8h_source.html">game_physical_undo.h</a>.</p>
 
 </div>
 </div>
@@ -222,7 +224,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00092">92</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00095">95</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -249,7 +251,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00138">138</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00141">141</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -271,7 +273,7 @@ Variables</h2></td></tr>
 <p>Copy the position before the last history ply into dest. </p>
 <dl class="section return"><dt>Returns</dt><dd>false when history is empty or dest is NULL. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00303">303</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00313">313</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -293,7 +295,7 @@ Variables</h2></td></tr>
 <p>Whether the physical-takeback preference is on. </p>
 <dl class="section return"><dt>Returns</dt><dd>true when <a class="el" href="config__manager_8c.html#aa4b3c9a341d63bf470ac2f0213fe9cc0" title="Physical takeback on board (default true when key missing).">config_ui_prefs_get_chess_physical_takeback()</a> is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00145">145</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00148">148</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -332,7 +334,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the drop was fully handled and the caller should return. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00609">609</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00625">625</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -377,7 +379,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if this pickup was consumed by the undo flow. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00597">597</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00613">613</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -403,7 +405,7 @@ Variables</h2></td></tr>
 <p>Continue a takeback when the last mover was set down off the return square. </p>
 <dl class="section return"><dt>Returns</dt><dd>true when this pickup belongs to the active takeback and the caller should stop. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00527">527</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00541">541</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -425,7 +427,7 @@ Variables</h2></td></tr>
 <p>Whether a physical takeback phase is in progress. </p>
 <dl class="section return"><dt>Returns</dt><dd>true when the phase is not idle. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00153">153</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00156">156</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -447,7 +449,7 @@ Variables</h2></td></tr>
 <p>Clear the in-progress physical takeback. </p>
 <p>Does not rewind the engine. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00149">149</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00152">152</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -469,7 +471,7 @@ Variables</h2></td></tr>
 <p>Refresh pending-takeback LEDs. </p>
 <p>Called from the game command cycle. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00520">520</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00534">534</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -491,7 +493,7 @@ Variables</h2></td></tr>
 <p>Rewind the engine by one history entry (UART undo and the end of a takeback). </p>
 <dl class="section return"><dt>Returns</dt><dd>false when history is empty; true after the position is restored. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00383">383</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00397">397</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>
@@ -516,7 +518,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00037">37</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical__undo_8c_source.html#l00039">39</a> of file <a class="el" href="game__physical__undo_8c_source.html">game_physical_undo.c</a>.</p>
 
 </div>
 </div>

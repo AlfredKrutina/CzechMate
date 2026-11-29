@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -115,12 +115,17 @@ Include dependency graph for game_required_step.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:abff4d85dcefa56ae2587b09fe186e658" id="r_abff4d85dcefa56ae2587b09fe186e658"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abff4d85dcefa56ae2587b09fe186e658">game_required_step_clear</a> (void)</td></tr>
+<tr class="memdesc:abff4d85dcefa56ae2587b09fe186e658"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the mandatory physical step and its LEDs.  <br /></td></tr>
 <tr class="memitem:a641f2a5bd1084bd332d64c7e6ccd4329" id="r_a641f2a5bd1084bd332d64c7e6ccd4329"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a641f2a5bd1084bd332d64c7e6ccd4329">game_required_step_refresh</a> (void)</td></tr>
+<tr class="memdesc:a641f2a5bd1084bd332d64c7e6ccd4329"><td class="mdescLeft">&#160;</td><td class="mdescRight">Repaint the mandatory step if one is active.  <br /></td></tr>
 <tr class="memitem:aa6d67f2e70714d8ec5490d24f050ef52" id="r_aa6d67f2e70714d8ec5490d24f050ef52"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6d67f2e70714d8ec5490d24f050ef52">game_required_step_service</a> (void)</td></tr>
+<tr class="memdesc:aa6d67f2e70714d8ec5490d24f050ef52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expire a mandatory step that has been idle too long.  <br /></td></tr>
 <tr class="memitem:a16230210d88ac5713bcdd5ea342bc64b" id="r_a16230210d88ac5713bcdd5ea342bc64b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16230210d88ac5713bcdd5ea342bc64b">game_required_step_blocks_restore</a> (void)</td></tr>
+<tr class="memdesc:a16230210d88ac5713bcdd5ea342bc64b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when a mandatory step owns the LEDs and restore must wait.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Mandatory physical steps: persistent LEDs and idle timeout. </p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Mandatory physical steps: persistent LEDs and idle timeout. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__required__step_8h_source.html">game_required_step.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -139,7 +144,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__required__step_8c_source.html#l00113">113</a> of file <a class="el" href="game__required__step_8c_source.html">game_required_step.c</a>.</p>
+<p>Return true when a mandatory step owns the LEDs and restore must wait. </p>
+<dl class="section return"><dt>Returns</dt><dd>true while that step is showing. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__required__step_8c_source.html#l00118">118</a> of file <a class="el" href="game__required__step_8c_source.html">game_required_step.c</a>.</p>
 
 </div>
 </div>
@@ -158,7 +167,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__required__step_8c_source.html#l00119">119</a> of file <a class="el" href="game__required__step_8c_source.html">game_required_step.c</a>.</p>
+<p>Drop the mandatory physical step and its LEDs. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__required__step_8c_source.html#l00124">124</a> of file <a class="el" href="game__required__step_8c_source.html">game_required_step.c</a>.</p>
 
 </div>
 </div>
@@ -177,7 +189,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__required__step_8c_source.html#l00133">133</a> of file <a class="el" href="game__required__step_8c_source.html">game_required_step.c</a>.</p>
+<p>Repaint the mandatory step if one is active. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__required__step_8c_source.html#l00139">139</a> of file <a class="el" href="game__required__step_8c_source.html">game_required_step.c</a>.</p>
 
 </div>
 </div>
@@ -196,7 +211,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__required__step_8c_source.html#l00171">171</a> of file <a class="el" href="game__required__step_8c_source.html">game_required_step.c</a>.</p>
+<p>Expire a mandatory step that has been idle too long. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__required__step_8c_source.html#l00178">178</a> of file <a class="el" href="game__required__step_8c_source.html">game_required_step.c</a>.</p>
 
 </div>
 </div>

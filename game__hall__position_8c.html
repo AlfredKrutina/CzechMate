@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -101,37 +101,39 @@ Include dependency graph for game_hall_position.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__hall__position_8c__incl.png" border="0" usemap="#agame__hall__position_8c" loading="lazy" alt=""/></div>
 <map name="agame__hall__position_8c" id="agame__hall__position_8c">
-<area shape="rect" title="Diff the Hall occupancy snapshot against the last legal position." alt="" coords="342,5,501,33"/>
-<area shape="rect" href="game__hall__position_8h.html" title="Last legal position compared with the live Hall snapshot." alt="" coords="341,81,502,109"/>
-<area shape="poly" title=" " alt="" coords="423,31,424,66,419,64,420,36"/>
-<area shape="rect" title=" " alt="" coords="183,157,278,184"/>
-<area shape="poly" title=" " alt="" coords="385,111,280,153,278,148,390,108"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="302,157,416,184"/>
-<area shape="poly" title=" " alt="" coords="412,108,381,147,378,143,408,111"/>
-<area shape="rect" title=" " alt="" coords="386,308,457,336"/>
-<area shape="poly" title=" " alt="" coords="447,107,491,133,534,170,552,192,562,214,565,238,556,261,539,281,518,295,472,314,471,309,516,291,535,277,551,259,559,237,557,216,547,194,531,174,487,138,446,112"/>
-<area shape="rect" title=" " alt="" coords="460,232,541,260"/>
-<area shape="poly" title=" " alt="" coords="430,107,489,219,483,218,427,111"/>
-<area shape="rect" title=" " alt="" coords="304,232,384,260"/>
-<area shape="poly" title=" " alt="" coords="358,183,352,219,348,215,354,187"/>
-<area shape="rect" title=" " alt="" coords="158,308,309,336"/>
-<area shape="poly" title=" " alt="" coords="302,186,216,212,181,224,164,234,159,250,165,267,180,283,199,300,194,299,176,287,161,269,153,250,159,231,179,219,215,207,307,184"/>
-<area shape="rect" title=" " alt="" coords="5,308,134,336"/>
-<area shape="poly" title=" " alt="" coords="299,186,217,210,179,223,152,235,116,264,89,297,85,293,113,261,149,230,177,218,215,205,304,184"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="174,232,280,260"/>
-<area shape="poly" title=" " alt="" coords="338,184,265,227,262,222,333,186"/>
-<area shape="poly" title=" " alt="" coords="369,182,399,231,418,294,413,292,394,233,367,187"/>
-<area shape="poly" title=" " alt="" coords="385,182,464,225,459,225,384,188"/>
-<area shape="poly" title=" " alt="" coords="230,259,233,294,229,291,226,263"/>
-<area shape="poly" title=" " alt="" coords="201,260,112,304,110,299,196,261"/>
-<area shape="poly" title=" " alt="" coords="262,258,376,302,370,303,261,263"/>
+<area shape="rect" title="Diff the Hall occupancy snapshot against the last legal position." alt="" coords="155,5,314,33"/>
+<area shape="rect" href="game__hall__position_8h.html" title="Last legal position compared with the live Hall snapshot." alt="" coords="154,81,314,109"/>
+<area shape="poly" title=" " alt="" coords="235,31,237,66,232,65,233,36"/>
+<area shape="rect" title=" " alt="" coords="5,157,101,184"/>
+<area shape="poly" title=" " alt="" coords="200,111,101,153,98,148,203,107"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="274,157,387,184"/>
+<area shape="poly" title=" " alt="" coords="252,107,304,147,299,147,251,112"/>
+<area shape="rect" title=" " alt="" coords="98,308,179,336"/>
+<area shape="poly" title=" " alt="" coords="232,109,152,295,148,292,226,109"/>
+<area shape="rect" title=" " alt="" coords="540,308,611,336"/>
+<area shape="poly" title=" " alt="" coords="315,100,383,113,456,137,492,154,525,175,555,200,579,231,586,246,589,262,586,295,582,292,583,263,581,248,575,234,551,204,522,179,489,158,454,142,382,118,315,105"/>
+<area shape="rect" title=" " alt="" coords="458,232,538,260"/>
+<area shape="poly" title=" " alt="" coords="361,182,457,226,452,226,360,188"/>
+<area shape="rect" title=" " alt="" coords="203,308,354,336"/>
+<area shape="poly" title=" " alt="" coords="312,183,287,207,269,233,265,248,264,263,270,295,265,292,259,264,260,247,264,231,283,203,307,186"/>
+<area shape="rect" title=" " alt="" coords="378,308,506,336"/>
+<area shape="poly" title=" " alt="" coords="348,182,373,204,398,231,418,262,434,295,429,293,413,265,394,234,370,208,347,188"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="278,232,383,260"/>
+<area shape="poly" title=" " alt="" coords="332,183,333,218,328,215,329,187"/>
+<area shape="poly" title=" " alt="" coords="316,186,169,300,166,296,311,184"/>
+<area shape="poly" title=" " alt="" coords="387,170,428,175,472,185,515,203,552,230,563,244,570,260,577,294,572,291,565,262,558,247,548,234,512,208,471,190,427,180,388,175"/>
+<area shape="poly" title=" " alt="" coords="323,259,298,298,295,293,319,262"/>
+<area shape="poly" title=" " alt="" coords="351,258,413,300,407,299,350,263"/>
+<area shape="poly" title=" " alt="" coords="299,260,188,305,186,300,293,261"/>
+<area shape="poly" title=" " alt="" coords="375,258,529,305,523,306,374,263"/>
 </map>
 </div>
 </div>
 <p><a href="game__hall__position_8c_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Diff the Hall occupancy snapshot against the last legal position. </p>
-<p>Pickup and drop commands only wake this and leave an identity hint. They do not commit, reject, or rewrite board[][]. </p>
+<p>Pickup and drop commands only wake this and leave an identity hint. They do not commit, reject, or rewrite board[][].</p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Diff the Hall occupancy snapshot against the last legal position. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__hall__position_8c_source.html">game_hall_position.c</a>.</p>
 </div></div><!-- contents -->

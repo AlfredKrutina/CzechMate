@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -112,11 +112,11 @@ Include dependency graph for led_mapping.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a6f6c321f16b2494986ebfb82fa9bf5df" id="r_a6f6c321f16b2494986ebfb82fa9bf5df"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a> (uint8_t row, uint8_t col)</td></tr>
-<tr class="memdesc:a6f6c321f16b2494986ebfb82fa9bf5df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the box position to an LED index.  <br /></td></tr>
+<tr class="memdesc:a6f6c321f16b2494986ebfb82fa9bf5df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Square to LED index.  <br /></td></tr>
 <tr class="memitem:afa2f63d0405f6da06cdeceee60aaa9d7" id="r_afa2f63d0405f6da06cdeceee60aaa9d7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a> (uint8_t led_index, uint8_t *row, uint8_t *col)</td></tr>
-<tr class="memdesc:afa2f63d0405f6da06cdeceee60aaa9d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the LED index to the box position.  <br /></td></tr>
+<tr class="memdesc:afa2f63d0405f6da06cdeceee60aaa9d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED index to square.  <br /></td></tr>
 <tr class="memitem:ac190470b2f78837d3df987b0951264dd" id="r_ac190470b2f78837d3df987b0951264dd"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a> (const char *notation)</td></tr>
-<tr class="memdesc:ac190470b2f78837d3df987b0951264dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts Sach notation to LED index.  <br /></td></tr>
+<tr class="memdesc:ac190470b2f78837d3df987b0951264dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Algebraic square to LED index.  <br /></td></tr>
 <tr class="memitem:a8fdf823e1e4db3abca2c962afc09f826" id="r_a8fdf823e1e4db3abca2c962afc09f826"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a> (void)</td></tr>
 <tr class="memdesc:a8fdf823e1e4db3abca2c962afc09f826"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests the correctness of the LED mapping.  <br /></td></tr>
 </table>
@@ -127,8 +127,9 @@ Functions</h2></td></tr>
 <li>LEDs 0-15: e1 e2 e3 e4 f4 f3 f2 f1 g1 g2 g3 g4 h4 h3 h2 h1</li>
 <li>LEDs 16-31: h5 g5 f5 e5 e6 f6 g6 h6 h7 g7 f7 e7 e8 f8 g8 h8</li>
 <li>LEDs 32-47: d8 d7 d6 d5 c5 c6 c7 c8 b8 b7 b6 b5 a5 a6 a7 a8</li>
-<li>LEDs 48-63: a4 b4 c4 d4 d3 c3 b3 a3 a2 b2 c2 d2 d1 c1 b1 a1 </li>
+<li>LEDs 48-63: a4 b4 c4 d4 d3 c3 b3 a3 a2 b2 c2 d2 d1 c1 b1 a1</li>
 </ul>
+<p>Maps ranks and files onto the quadrant LED chain. Index 0 is e1. </p><dl class="section warning"><dt>Warning</dt><dd><span class="tt"><a class="el" href="#a6f6c321f16b2494986ebfb82fa9bf5df" title="Square to LED index.">chess_pos_to_led_index</a></span> and <span class="tt"><a class="el" href="#ac190470b2f78837d3df987b0951264dd" title="Algebraic square to LED index.">chess_notation_to_led_index</a></span> return 0 when the input is invalid, which is also the LED for e1. Callers cannot tell an error from e1. <span class="tt"><a class="el" href="#afa2f63d0405f6da06cdeceee60aaa9d7" title="LED index to square.">led_index_to_chess_pos</a></span> writes a1 (0,0) on a bad index. </dd></dl>
 
 <p class="definition">Definition in file <a class="el" href="led__mapping_8h_source.html">led_mapping.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -147,30 +148,30 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Converts Sach notation to LED index. </p>
-<p>This function converts Sachian notation (eg "e2", "a8") to an LED index I will use the serpentine layout.</p>
+<p>Algebraic square to LED index. </p>
+<p>This function converts algebraic notation ("e2", "a8") to an LED index Uses the quadrant serpentine.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">notation</td><td>Sacha notation in "e2" format (letter a-h, numbers 1-8) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">notation</td><td>Algebraic square. Not retained. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>LED index (0-63) for the given notation, or 0 on error</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>The function automatically handles invalid inputs and logs the error</dd></dl>
 <dl class="section user"><dt>Example to use:</dt><dd><div class="fragment"><div class="line">uint8_t led = <a class="code hl_function" href="#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a>(<span class="stringliteral">&quot;e4&quot;</span>);  <span class="comment">// LED for field e4</span></div>
-<div class="ttc" id="aled__mapping_8h_html_ac190470b2f78837d3df987b0951264dd"><div class="ttname"><a href="#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a></div><div class="ttdeci">uint8_t chess_notation_to_led_index(const char *notation)</div><div class="ttdoc">Converts Sach notation to LED index.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00092">led_mapping.c:92</a></div></div>
+<div class="ttc" id="aled__mapping_8h_html_ac190470b2f78837d3df987b0951264dd"><div class="ttname"><a href="#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a></div><div class="ttdeci">uint8_t chess_notation_to_led_index(const char *notation)</div><div class="ttdoc">Algebraic square to LED index.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00094">led_mapping.c:94</a></div></div>
 </div><!-- fragment --></dd></dl>
-<p>Converts Sach notation to LED index.</p>
-<p>Translates Sacha notation (e.g. "e2", "a1") to LED index. Notation must be in [a-h][1-8] format.</p>
+<p>Maps "e2" style text onto the quadrant chain. Notation must be in [a-h][1-8] format.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">notation</td><td>Sach's notation (eg "e2") </td></tr>
+    <tr><td class="paramname">notation</td><td>Algebraic square, for example "e2" </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>LED index (0-63) or 0 on error </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>LED index 0-63. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>0 is also e1, so an invalid square is indistinguishable. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__mapping_8c_source.html#l00092">92</a> of file <a class="el" href="led__mapping_8c_source.html">led_mapping.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__mapping_8c_source.html#l00094">94</a> of file <a class="el" href="led__mapping_8c_source.html">led_mapping.c</a>.</p>
 
 </div>
 </div>
@@ -193,18 +194,19 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Converts the box position to an LED index. </p>
-<p>This function converts the coordinates of the box (row, column) to an LED index in serpentine layout.</p>
+<p>Square to LED index. </p>
+<p>This function converts the rank and file to an LED index in serpentine layout.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">row</td><td>Drawer row (0-7, where 0 = rank 1, 7 = rank 8) </td></tr>
-    <tr><td class="paramname">col</td><td>Inbox column (0-7, where 0 = file a, 7 = file h) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index (0 = rank 1) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index (0 = file a) </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>LED index (0-63) for the position on the box</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>LED index 0-63. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Invalid input returns 0, which is e1.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>The function automatically handles invalid inputs and logs the error</dd></dl>
-<p>Converts the box position to an LED index.</p>
+<p>Square to LED index.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">row</td><td>Rank index (0 = rank 1, 7 = rank 8) </td></tr>
@@ -214,7 +216,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>LED index 0-63 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__mapping_8c_source.html#l00053">53</a> of file <a class="el" href="led__mapping_8c_source.html">led_mapping.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__mapping_8c_source.html#l00055">55</a> of file <a class="el" href="led__mapping_8c_source.html">led_mapping.c</a>.</p>
 
 </div>
 </div>
@@ -242,8 +244,8 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Converts the LED index to the box position. </p>
-<p>This function converts the LED index to the coordinates of the box (row, column) in serpentine layout.</p>
+<p>LED index to square. </p>
+<p>This function converts the LED index to the rank and file in serpentine layout.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir"></td><td class="paramname">led_index</td><td>LED index (0-63) </td></tr>
@@ -253,7 +255,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>The function automatically handles invalid inputs and logs the error</dd></dl>
-<p>Converts the LED index to the box position.</p>
+<p>LED index to square.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir"></td><td class="paramname">led_index</td><td>LED index (0-63) </td></tr>
@@ -263,7 +265,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__mapping_8c_source.html#l00070">70</a> of file <a class="el" href="led__mapping_8c_source.html">led_mapping.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__mapping_8c_source.html#l00072">72</a> of file <a class="el" href="led__mapping_8c_source.html">led_mapping.c</a>.</p>
 
 </div>
 </div>
@@ -288,7 +290,7 @@ Functions</h2></td></tr>
 <p>Tests the correctness of the LED mapping.</p>
 <p>Tests the LED mapping functionality at known positions. Checks notation-&gt;LED and LED-&gt;position conversions. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__mapping_8c_source.html#l00119">119</a> of file <a class="el" href="led__mapping_8c_source.html">led_mapping.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__mapping_8c_source.html#l00121">121</a> of file <a class="el" href="led__mapping_8c_source.html">led_mapping.c</a>.</p>
 
 </div>
 </div>

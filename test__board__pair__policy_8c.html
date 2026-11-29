@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -124,8 +124,11 @@ Include dependency graph for test_board_pair_policy.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a7ad8a7225af09f00d1ea6459566cddfd" id="r_a7ad8a7225af09f00d1ea6459566cddfd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ad8a7225af09f00d1ea6459566cddfd">expect_int</a> (const char *name, int got, int want)</td></tr>
+<tr class="memdesc:a7ad8a7225af09f00d1ea6459566cddfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expect int.  <br /></td></tr>
 <tr class="memitem:a5f1bc2116486860f281870760d2b6467" id="r_a5f1bc2116486860f281870760d2b6467"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f1bc2116486860f281870760d2b6467">expect_true</a> (const char *name, bool ok)</td></tr>
+<tr class="memdesc:a5f1bc2116486860f281870760d2b6467"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expect true.  <br /></td></tr>
 <tr class="memitem:a025241c764593dbc64471190726db8b8" id="r_a025241c764593dbc64471190726db8b8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a025241c764593dbc64471190726db8b8">fill_token</a> (uint8_t token[<a class="el" href="board__pair__policy_8h.html#a530a6b9e8f5ad2c4e2c7499583dac907">BOARD_PAIR_TOKEN_LEN</a>], uint8_t tag)</td></tr>
+<tr class="memdesc:a025241c764593dbc64471190726db8b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill token.  <br /></td></tr>
 <tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
@@ -134,7 +137,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Host test for the pairing window, token slots, and the busy seat. </p>
-<p>Not part of the ESP-IDF image. </p>
+<p>Host-side test, not linked into the ESP-IDF image. No hardware. Not part of the ESP-IDF image. </p>
 
 <p class="definition">Definition in file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -170,7 +173,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00013">13</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
+<p>Expect int. </p>
+
+<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00015">15</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -201,7 +206,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00020">20</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
+<p>Expect true. </p>
+
+<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00023">23</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -232,7 +239,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00027">27</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
+<p>Fill token. </p>
+
+<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00031">31</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -251,7 +260,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00033">33</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00037">37</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
 
 </div>
 </div>
@@ -276,7 +285,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00011">11</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="test__board__pair__policy_8c_source.html#l00012">12</a> of file <a class="el" href="test__board__pair__policy_8c_source.html">test_board_pair_policy.c</a>.</p>
 
 </div>
 </div>

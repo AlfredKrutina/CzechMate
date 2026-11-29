@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -127,108 +127,109 @@ Include dependency graph for freertos_chess.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="freertos__chess_8c__incl.png" border="0" usemap="#afreertos__chess_8c" loading="lazy" alt=""/></div>
 <map name="afreertos__chess_8c" id="afreertos__chess_8c">
-<area shape="rect" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Implementation of the FreeRTOS Chess component." alt="" coords="1494,5,1621,33"/>
-<area shape="rect" title=" " alt="" coords="144,232,240,260"/>
-<area shape="poly" title=" " alt="" coords="1491,23,1047,42,796,59,692,71,614,84,503,115,395,154,301,194,232,227,229,223,299,190,393,149,501,110,613,78,692,65,796,54,1047,37,1496,21"/>
-<area shape="rect" href="freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="842,157,971,184"/>
-<area shape="poly" title=" " alt="" coords="1491,23,1374,30,1230,41,1094,58,1039,70,998,83,977,96,957,112,926,147,923,142,954,108,974,92,996,79,1038,64,1093,53,1230,35,1374,25,1496,22"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="654,232,767,260"/>
-<area shape="poly" title=" " alt="" coords="1491,22,1318,30,1096,41,897,58,827,70,788,83,759,112,739,148,725,185,717,219,713,215,720,184,734,146,755,109,785,79,826,65,896,53,1096,35,1318,25,1496,21"/>
-<area shape="rect" title=" " alt="" coords="968,308,1048,336"/>
-<area shape="poly" title=" " alt="" coords="1491,24,1210,44,1060,61,999,72,953,84,913,96,882,108,856,126,833,158,826,181,829,202,840,222,858,242,907,275,960,302,955,302,904,279,855,246,836,226,824,204,820,180,828,155,852,122,879,103,911,91,951,78,998,66,1059,56,1209,39,1496,23"/>
-<area shape="rect" title=" " alt="" coords="433,384,562,411"/>
-<area shape="poly" title=" " alt="" coords="1491,20,1137,23,894,29,640,39,399,57,292,69,197,84,118,101,58,121,21,144,11,157,8,169,8,247,11,262,19,276,52,301,100,323,160,342,295,369,420,388,415,389,294,375,158,347,98,328,49,306,15,279,6,264,3,248,3,169,6,154,17,140,56,117,117,96,196,79,291,64,399,52,639,34,894,23,1137,18,1496,19"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="561,308,666,336"/>
-<area shape="poly" title=" " alt="" coords="1491,22,1284,30,1001,40,720,58,603,70,515,84,458,99,415,116,318,159,261,175,213,182,192,187,172,196,153,211,134,234,129,247,134,258,153,268,191,278,302,294,547,315,543,318,301,300,190,283,151,273,130,262,124,247,130,231,149,207,169,192,190,182,212,176,260,169,316,154,413,111,457,94,514,78,602,64,719,53,1001,35,1284,24,1496,21"/>
-<area shape="rect" title=" " alt="" coords="1482,384,1552,411"/>
-<area shape="poly" title=" " alt="" coords="1621,19,1799,25,2023,36,2225,54,2297,65,2339,79,2363,97,2379,116,2388,139,2391,169,2391,248,2383,265,2362,280,2329,293,2287,306,2178,330,2048,350,1775,379,1568,396,1568,390,1775,374,2048,344,2177,324,2285,301,2327,288,2359,275,2379,261,2385,247,2385,169,2383,140,2375,119,2360,101,2336,83,2296,70,2224,59,2022,42,1799,31,1621,25"/>
-<area shape="rect" title=" " alt="" coords="1821,308,1902,336"/>
-<area shape="poly" title=" " alt="" coords="1621,20,1760,26,1925,37,2069,54,2119,65,2146,79,2163,105,2167,131,2161,158,2146,186,2125,214,2099,238,2070,258,2038,275,1975,299,1918,314,1917,309,1973,294,2036,270,2067,253,2095,233,2121,210,2142,183,2156,156,2162,131,2158,107,2142,83,2117,70,2068,59,1924,42,1759,31,1622,25"/>
-<area shape="rect" title=" " alt="" coords="315,232,418,260"/>
-<area shape="poly" title=" " alt="" coords="1491,22,1316,29,1084,40,857,57,763,69,693,84,606,114,524,153,453,193,400,226,397,221,450,188,522,148,604,109,691,78,762,64,856,52,1084,35,1316,24,1496,21"/>
-<area shape="rect" title=" " alt="" coords="442,232,579,260"/>
-<area shape="poly" title=" " alt="" coords="1490,22,1327,28,1113,37,904,55,819,68,756,84,689,113,628,151,576,191,536,224,534,220,572,187,625,147,687,109,754,78,818,62,904,49,1113,32,1327,22,1496,21"/>
-<area shape="rect" title=" " alt="" coords="1046,232,1162,260"/>
-<area shape="poly" title=" " alt="" coords="1507,33,1439,56,1369,83,1301,118,1236,157,1135,225,1133,221,1233,153,1299,114,1367,79,1438,51,1502,34"/>
-<area shape="rect" title=" " alt="" coords="1187,232,1317,260"/>
-<area shape="poly" title=" " alt="" coords="1511,33,1458,55,1407,83,1377,108,1358,131,1339,156,1314,186,1277,224,1274,219,1310,183,1335,153,1353,127,1373,104,1404,79,1456,50,1506,34"/>
-<area shape="rect" href="game__events_8h.html" title="Session&#45;to&#45;LED events (no WS2812 in game_task)." alt="" coords="2207,232,2329,260"/>
-<area shape="poly" title=" " alt="" coords="1621,18,1796,21,2015,30,2119,38,2209,48,2277,61,2300,70,2314,79,2325,96,2329,114,2329,133,2325,153,2309,190,2289,222,2286,218,2304,187,2320,151,2324,132,2324,114,2320,98,2310,83,2297,74,2275,67,2209,53,2119,43,2014,35,1796,26,1622,23"/>
-<area shape="rect" href="uart__queue__message_8h.html" title="Common message type for UART output queue (one true for sizeof)." alt="" coords="1959,157,2132,184"/>
-<area shape="poly" title=" " alt="" coords="1565,31,1593,70,1612,90,1634,106,1750,127,1946,156,1941,156,1749,132,1632,111,1609,94,1589,73,1563,36"/>
-<area shape="rect" href="button__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Button Task Header." alt="" coords="1009,81,1119,109"/>
-<area shape="poly" title=" " alt="" coords="1491,31,1135,86,1134,80,1496,29"/>
-<area shape="rect" title=" " alt="" coords="1645,81,1728,109"/>
-<area shape="poly" title=" " alt="" coords="1581,31,1653,73,1648,73,1580,36"/>
-<area shape="rect" title=" " alt="" coords="1752,81,1864,109"/>
-<area shape="poly" title=" " alt="" coords="1602,31,1751,76,1746,76,1602,36"/>
-<area shape="rect" title=" " alt="" coords="1888,81,2010,109"/>
-<area shape="poly" title=" " alt="" coords="1622,30,1875,79,1870,79,1622,35"/>
-<area shape="rect" title=" " alt="" coords="2034,81,2131,109"/>
-<area shape="poly" title=" " alt="" coords="1621,25,1797,46,2021,80,2016,81,1796,51,1622,30"/>
-<area shape="rect" href="led__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; LED Task Header." alt="" coords="1432,81,1520,109"/>
-<area shape="poly" title=" " alt="" coords="1545,32,1503,73,1500,68,1540,35"/>
-<area shape="rect" title=" " alt="" coords="2206,81,2300,109"/>
-<area shape="poly" title=" " alt="" coords="1621,22,1871,42,2029,58,2188,78,2193,81,2188,81,2188,84,2028,63,1870,47,1622,27"/>
-<area shape="rect" href="shared__buffer__pool_8h.html" title="ESP32&#45;C6 Chess System &#45; Shared Buffer Pool header." alt="" coords="1616,232,1773,260"/>
-<area shape="poly" title=" " alt="" coords="1563,31,1578,67,1598,107,1638,168,1677,221,1672,219,1634,171,1594,110,1574,69,1561,36"/>
-<area shape="rect" href="streaming__output_8h.html" title="ESP32&#45;C6 Chess System &#45; Streaming Output System header." alt="" coords="1443,232,1592,260"/>
-<area shape="poly" title=" " alt="" coords="1496,32,1454,53,1436,66,1422,82,1415,101,1414,119,1419,138,1429,157,1458,192,1490,223,1485,222,1454,196,1425,160,1414,140,1409,120,1409,99,1418,80,1433,62,1451,48,1491,33"/>
-<area shape="rect" title=" " alt="" coords="2426,81,2500,109"/>
-<area shape="poly" title=" " alt="" coords="1621,19,1763,24,1958,34,2181,52,2407,78,2413,82,2407,81,2406,84,2181,57,1958,39,1763,29,1622,24"/>
-<area shape="rect" title=" " alt="" coords="2524,81,2610,109"/>
-<area shape="poly" title=" " alt="" coords="1621,18,1776,22,1994,31,2247,49,2511,81,2505,81,2247,54,1994,36,1776,27,1622,24"/>
-<area shape="rect" title=" " alt="" coords="2634,81,2699,109"/>
-<area shape="poly" title=" " alt="" coords="1621,20,2111,39,2398,56,2522,67,2622,81,2616,81,2521,72,2398,62,2111,44,1622,25"/>
-<area shape="rect" title=" " alt="" coords="2724,81,2794,109"/>
-<area shape="poly" title=" " alt="" coords="1621,19,2153,38,2467,55,2602,66,2711,81,2705,81,2601,71,2467,61,2153,43,1622,25"/>
-<area shape="poly" title=" " alt="" coords="841,181,303,235,256,240,254,235,302,230,842,175"/>
-<area shape="poly" title=" " alt="" coords="874,184,760,229,759,224,869,186"/>
-<area shape="poly" title=" " alt="" coords="917,182,993,296,988,294,914,187"/>
-<area shape="rect" title=" " alt="" coords="654,384,804,411"/>
-<area shape="poly" title=" " alt="" coords="899,184,751,373,748,369,894,185"/>
-<area shape="poly" title=" " alt="" coords="839,181,747,202,694,217,644,235,581,270,522,310,508,339,501,370,497,366,503,337,518,306,578,265,642,230,693,212,746,197,845,180"/>
-<area shape="poly" title=" " alt="" coords="908,183,910,216,916,257,931,299,943,318,958,333,985,345,1034,355,1177,372,1469,394,1464,394,1177,377,1033,360,983,350,954,338,938,321,926,301,911,258,905,216,905,187"/>
-<area shape="poly" title=" " alt="" coords="971,171,1169,177,1423,189,1655,206,1738,217,1786,230,1806,243,1823,259,1849,296,1844,293,1819,262,1803,247,1784,235,1737,222,1654,211,1422,194,1169,182,971,176"/>
-<area shape="poly" title=" " alt="" coords="840,179,663,202,434,235,433,229,662,197,845,178"/>
-<area shape="poly" title=" " alt="" coords="840,184,595,232,594,227,845,183"/>
-<area shape="poly" title=" " alt="" coords="942,182,1057,227,1052,227,942,188"/>
-<area shape="poly" title=" " alt="" coords="969,182,1178,228,1172,229,969,188"/>
-<area shape="poly" title=" " alt="" coords="764,258,955,307,950,307,764,263"/>
-<area shape="poly" title=" " alt="" coords="715,258,725,308,730,370,726,367,720,308,712,263"/>
-<area shape="poly" title=" " alt="" coords="656,258,600,280,574,293,550,310,525,339,508,372,505,367,521,336,546,306,571,289,598,275,651,259"/>
-<area shape="poly" title=" " alt="" coords="696,260,644,301,641,296,691,262"/>
-<area shape="poly" title=" " alt="" coords="731,258,800,297,843,317,889,333,939,344,1006,354,1170,371,1469,394,1464,394,1169,376,1006,360,938,349,887,338,841,322,797,301,730,263"/>
-<area shape="poly" title=" " alt="" coords="768,248,1807,314,1805,319,768,254"/>
-<area shape="poly" title=" " alt="" coords="635,334,698,376,693,375,633,339"/>
-<area shape="poly" title=" " alt="" coords="595,335,532,378,530,373,590,337"/>
-<area shape="poly" title=" " alt="" coords="667,325,1468,390,1466,394,666,330"/>
-<area shape="poly" title=" " alt="" coords="2242,260,2149,301,2092,321,2033,338,1903,364,1772,381,1568,397,1568,392,1772,376,1902,359,2031,333,2090,316,2148,296,2237,261"/>
-<area shape="poly" title=" " alt="" coords="2209,258,1917,313,1917,308,2204,259"/>
-<area shape="poly" title=" " alt="" coords="2032,184,1890,301,1888,296,2027,185"/>
-<area shape="poly" title=" " alt="" coords="1038,108,949,152,947,147,1033,110"/>
-<area shape="poly" title=" " alt="" coords="1063,107,1017,295,1013,291,1059,110"/>
-<area shape="poly" title=" " alt="" coords="1006,98,844,108,739,116,630,129,524,146,429,169,354,198,325,215,305,234,299,246,305,258,317,268,333,276,375,285,428,288,485,288,598,287,645,293,680,306,695,319,707,335,723,370,719,368,703,338,691,322,677,310,644,298,598,292,485,293,428,293,375,290,331,281,314,273,301,262,294,246,300,231,322,211,351,193,428,164,523,141,629,123,739,111,843,102,1011,97"/>
-<area shape="poly" title=" " alt="" coords="1006,98,893,104,735,113,557,131,376,159,301,168,238,171,210,177,184,187,159,206,134,234,123,252,119,269,121,284,128,298,156,323,198,343,251,359,308,372,420,390,415,390,307,377,249,365,196,348,153,327,124,301,116,286,114,269,119,250,130,231,155,202,182,183,209,171,237,166,300,162,376,154,556,126,735,108,893,98,1011,97"/>
-<area shape="poly" title=" " alt="" coords="1096,107,1203,156,1268,191,1331,230,1379,266,1425,304,1496,373,1491,372,1421,308,1376,270,1328,235,1265,196,1200,161,1095,112"/>
-<area shape="poly" title=" " alt="" coords="1119,97,1280,110,1488,135,1592,153,1688,174,1767,200,1798,214,1823,230,1836,243,1846,259,1858,294,1854,291,1841,262,1832,247,1820,234,1796,219,1765,205,1686,179,1591,158,1487,140,1279,115,1120,102"/>
-<area shape="poly" title=" " alt="" coords="1010,110,831,159,573,230,571,225,830,154,1015,109"/>
-<area shape="poly" title=" " alt="" coords="1069,107,1099,219,1094,216,1066,111"/>
-<area shape="poly" title=" " alt="" coords="1081,106,1226,223,1221,222,1079,111"/>
-<area shape="poly" title=" " alt="" coords="1429,103,987,162,986,156,1434,101"/>
-<area shape="poly" title=" " alt="" coords="1471,108,1451,142,1420,184,1379,227,1331,262,1294,280,1261,291,1201,299,1140,301,1064,309,1063,304,1139,295,1201,294,1260,286,1292,275,1328,258,1375,223,1416,180,1446,139,1467,110"/>
-<area shape="poly" title=" " alt="" coords="1520,100,1665,124,1738,139,1790,154,1856,182,1881,200,1905,231,1914,251,1917,268,1917,308,1921,323,1921,330,1917,337,1892,355,1856,369,1812,380,1761,388,1657,396,1568,399,1568,394,1657,391,1761,382,1811,375,1855,364,1890,351,1913,334,1916,329,1915,323,1912,308,1912,268,1909,252,1900,234,1877,204,1853,186,1788,159,1737,144,1664,129,1520,105"/>
-<area shape="poly" title=" " alt="" coords="1521,102,1612,121,1721,151,1774,168,1820,187,1858,208,1882,231,1889,246,1889,263,1879,296,1875,292,1884,263,1884,248,1878,234,1855,213,1818,192,1772,173,1720,156,1611,127,1521,107"/>
-<area shape="poly" title=" " alt="" coords="1618,258,1604,263,1299,296,1064,318,1063,313,1299,290,1604,257,1613,259"/>
-<area shape="poly" title=" " alt="" coords="1694,259,1682,298,1671,319,1657,338,1637,354,1614,367,1568,386,1567,381,1612,363,1633,350,1653,334,1667,316,1677,296,1690,262"/>
-<area shape="poly" title=" " alt="" coords="1725,258,1820,302,1815,301,1724,263"/>
-<area shape="rect" title=" " alt="" coords="1569,308,1642,336"/>
-<area shape="poly" title=" " alt="" coords="1681,260,1634,300,1632,296,1676,262"/>
-<area shape="poly" title=" " alt="" coords="1445,258,1064,315,1063,310,1440,258"/>
-<area shape="poly" title=" " alt="" coords="1460,260,1281,300,1060,338,834,365,577,391,577,386,834,360,1060,333,1280,295,1455,261"/>
-<area shape="poly" title=" " alt="" coords="1519,258,1519,369,1515,366,1515,262"/>
-<area shape="poly" title=" " alt="" coords="1579,258,1808,309,1803,309,1579,263"/>
-<area shape="poly" title=" " alt="" coords="1534,258,1581,299,1576,297,1532,263"/>
+<area shape="rect" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Implementation of the FreeRTOS Chess component." alt="" coords="1464,5,1591,33"/>
+<area shape="rect" title=" " alt="" coords="141,232,237,260"/>
+<area shape="poly" title=" " alt="" coords="1461,23,1030,43,787,60,687,71,611,84,500,115,392,154,299,195,229,228,226,223,296,190,390,149,498,110,610,78,686,66,787,55,1030,37,1466,21"/>
+<area shape="rect" href="freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="762,157,891,184"/>
+<area shape="poly" title=" " alt="" coords="1461,21,1370,26,1252,35,1122,53,1057,66,994,84,920,115,859,150,857,145,918,110,992,78,1056,61,1121,48,1251,29,1370,20,1466,20"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="388,232,502,260"/>
+<area shape="poly" title=" " alt="" coords="1461,23,1114,44,923,61,845,71,786,84,696,114,610,153,535,193,479,226,477,222,533,188,607,149,694,109,784,78,844,66,922,55,1113,38,1466,22"/>
+<area shape="rect" title=" " alt="" coords="1385,308,1465,336"/>
+<area shape="poly" title=" " alt="" coords="1514,32,1492,56,1474,82,1452,138,1439,196,1431,250,1428,294,1424,291,1426,249,1433,195,1447,136,1469,80,1488,53,1509,35"/>
+<area shape="rect" title=" " alt="" coords="481,384,609,411"/>
+<area shape="poly" title=" " alt="" coords="1461,21,1151,22,714,28,496,35,303,46,155,62,104,72,72,83,50,98,36,113,26,132,17,157,12,188,17,212,32,234,55,258,90,288,122,306,203,333,308,354,468,383,463,384,308,359,202,338,120,311,87,293,51,262,28,237,12,214,6,188,12,156,21,130,31,110,46,93,69,79,103,67,155,57,303,41,496,30,714,22,1151,17,1466,19"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="506,308,611,336"/>
+<area shape="poly" title=" " alt="" coords="1461,20,1199,22,827,29,634,36,453,47,298,63,182,84,132,94,93,104,60,122,45,137,30,158,23,177,25,195,34,210,48,223,84,245,113,258,143,268,184,278,285,294,493,315,488,317,285,299,183,283,142,273,111,262,82,249,45,228,30,213,20,196,17,177,25,155,41,134,57,118,91,99,131,89,181,78,297,57,453,42,634,31,827,23,1199,17,1466,19"/>
+<area shape="rect" title=" " alt="" coords="1231,384,1312,411"/>
+<area shape="poly" title=" " alt="" coords="1511,32,1483,56,1456,83,1399,160,1350,241,1312,315,1285,371,1282,367,1307,312,1346,238,1395,157,1452,79,1480,52,1506,34"/>
+<area shape="rect" title=" " alt="" coords="1619,384,1690,411"/>
+<area shape="poly" title=" " alt="" coords="1591,19,1776,24,2011,35,2223,53,2299,64,2342,79,2366,97,2381,116,2389,139,2392,169,2392,248,2386,273,2368,296,2341,316,2306,332,2217,359,2109,377,1994,389,1882,396,1705,399,1705,394,1881,391,1994,384,2109,372,2216,354,2304,327,2339,311,2365,292,2381,271,2386,247,2386,169,2384,141,2377,119,2362,101,2340,83,2298,70,2223,58,2011,40,1776,30,1592,24"/>
+<area shape="rect" title=" " alt="" coords="261,232,365,260"/>
+<area shape="poly" title=" " alt="" coords="1461,23,1075,44,859,61,770,71,703,84,600,115,501,154,415,194,351,227,349,222,413,189,499,149,599,110,702,78,769,66,858,55,1074,38,1466,22"/>
+<area shape="rect" title=" " alt="" coords="526,232,663,260"/>
+<area shape="poly" title=" " alt="" coords="1461,23,1224,41,1073,58,922,84,799,109,749,127,688,159,648,190,616,223,613,218,644,186,685,154,747,122,798,104,921,78,1072,53,1224,35,1466,22"/>
+<area shape="rect" title=" " alt="" coords="940,232,1057,260"/>
+<area shape="poly" title=" " alt="" coords="1461,21,1359,26,1237,34,1178,42,1125,53,1082,66,1052,83,1028,113,1013,149,1004,185,1001,219,997,216,999,185,1007,147,1023,110,1049,79,1080,61,1124,47,1177,37,1237,29,1359,20,1466,20"/>
+<area shape="rect" title=" " alt="" coords="1081,232,1212,260"/>
+<area shape="poly" title=" " alt="" coords="1491,33,1436,56,1378,83,1319,119,1263,157,1174,225,1172,220,1260,153,1316,114,1376,79,1433,51,1486,34"/>
+<area shape="rect" href="game__events_8h.html" title="Session&#45;to&#45;LED events (no WS2812 in game_task)." alt="" coords="1842,308,1963,336"/>
+<area shape="poly" title=" " alt="" coords="1592,19,1737,25,1911,35,2065,53,2118,65,2147,79,2159,96,2165,113,2166,130,2162,147,2143,180,2111,211,2072,239,2029,265,1949,304,1948,299,2027,260,2069,235,2108,207,2139,177,2157,145,2161,130,2160,114,2154,98,2143,83,2116,70,2064,58,1911,41,1737,30,1592,25"/>
+<area shape="rect" href="uart__queue__message_8h.html" title="Common message type for UART output queue (one true for sizeof)." alt="" coords="40,157,213,184"/>
+<area shape="poly" title=" " alt="" coords="1461,22,1184,28,799,38,438,56,308,68,233,84,208,96,185,112,148,147,144,144,182,108,205,91,231,78,307,63,438,50,799,33,1184,23,1466,21"/>
+<area shape="rect" href="button__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Button Task Header." alt="" coords="1062,81,1172,109"/>
+<area shape="poly" title=" " alt="" coords="1461,33,1188,84,1187,78,1466,31"/>
+<area shape="rect" title=" " alt="" coords="1646,81,1729,109"/>
+<area shape="poly" title=" " alt="" coords="1557,31,1648,74,1643,74,1556,36"/>
+<area shape="rect" title=" " alt="" coords="1753,81,1865,109"/>
+<area shape="poly" title=" " alt="" coords="1578,31,1747,77,1742,77,1578,36"/>
+<area shape="rect" title=" " alt="" coords="1889,81,2012,109"/>
+<area shape="poly" title=" " alt="" coords="1592,29,1876,80,1871,80,1592,34"/>
+<area shape="rect" title=" " alt="" coords="2035,81,2132,109"/>
+<area shape="poly" title=" " alt="" coords="1592,24,1780,45,2022,80,2017,81,1779,50,1592,29"/>
+<area shape="rect" href="led__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; LED Task Header." alt="" coords="1484,81,1572,109"/>
+<area shape="poly" title=" " alt="" coords="1529,31,1530,67,1526,64,1526,36"/>
+<area shape="rect" title=" " alt="" coords="2207,81,2302,109"/>
+<area shape="poly" title=" " alt="" coords="1592,22,1853,41,2021,58,2189,78,2194,81,2189,81,2189,84,2020,63,1853,47,1592,27"/>
+<area shape="rect" href="shared__buffer__pool_8h.html" title="ESP32&#45;C6 Chess System &#45; Shared Buffer Pool header." alt="" coords="1764,232,1921,260"/>
+<area shape="poly" title=" " alt="" coords="1592,18,1773,20,2001,29,2111,36,2205,47,2276,61,2300,69,2315,79,2332,102,2339,122,2337,141,2327,158,2311,173,2289,186,2231,207,2159,222,2082,233,1937,245,1936,239,2082,228,2159,217,2229,202,2287,181,2308,169,2323,155,2332,140,2334,123,2327,104,2311,83,2298,74,2275,66,2205,52,2110,42,2001,34,1773,26,1592,23"/>
+<area shape="rect" href="streaming__output_8h.html" title="ESP32&#45;C6 Chess System &#45; Streaming Output System header." alt="" coords="1591,232,1739,260"/>
+<area shape="poly" title=" " alt="" coords="1543,31,1586,79,1628,152,1657,219,1652,217,1623,155,1582,83,1541,36"/>
+<area shape="rect" title=" " alt="" coords="2427,81,2501,109"/>
+<area shape="poly" title=" " alt="" coords="1591,19,1738,23,1941,33,2173,51,2408,78,2414,82,2408,81,2407,84,2172,56,1940,39,1738,29,1592,24"/>
+<area shape="rect" title=" " alt="" coords="2525,81,2611,109"/>
+<area shape="poly" title=" " alt="" coords="1591,18,1751,21,1976,30,2239,48,2512,81,2506,81,2238,53,1976,35,1751,27,1592,23"/>
+<area shape="rect" title=" " alt="" coords="2635,81,2700,109"/>
+<area shape="poly" title=" " alt="" coords="1592,20,2096,38,2392,56,2519,66,2622,81,2617,81,2519,72,2392,61,2096,44,1592,25"/>
+<area shape="rect" title=" " alt="" coords="2725,81,2795,109"/>
+<area shape="poly" title=" " alt="" coords="1592,19,2138,38,2461,55,2600,66,2712,81,2706,81,2599,71,2461,60,2138,43,1592,25"/>
+<area shape="poly" title=" " alt="" coords="759,177,540,199,399,215,253,235,251,230,398,209,540,194,764,176"/>
+<area shape="poly" title=" " alt="" coords="759,185,517,234,516,228,764,183"/>
+<area shape="poly" title=" " alt="" coords="837,182,876,221,901,241,929,258,965,270,1014,280,1136,297,1372,318,1367,318,1135,302,1013,285,964,275,927,262,898,246,872,225,836,187"/>
+<area shape="rect" title=" " alt="" coords="299,384,450,411"/>
+<area shape="poly" title=" " alt="" coords="805,184,720,235,698,249,675,262,625,279,584,286,544,293,496,310,444,342,401,375,399,371,441,337,493,306,543,287,583,280,624,274,673,258,695,245,717,230,800,186"/>
+<area shape="poly" title=" " alt="" coords="813,184,625,338,575,377,573,372,622,334,808,185"/>
+<area shape="poly" title=" " alt="" coords="827,183,828,219,836,259,853,303,865,318,885,333,911,345,946,356,1035,372,1132,384,1218,393,1213,393,1131,389,1034,377,945,361,909,350,882,338,861,322,848,305,830,261,823,220,824,187"/>
+<area shape="poly" title=" " alt="" coords="831,182,850,221,863,241,881,258,907,272,940,286,1022,311,1121,332,1230,350,1443,376,1606,393,1601,393,1443,381,1229,355,1120,338,1021,316,938,291,905,277,878,262,859,245,845,224,829,187"/>
+<area shape="poly" title=" " alt="" coords="759,180,593,203,381,234,380,229,593,198,764,178"/>
+<area shape="poly" title=" " alt="" coords="787,184,651,230,650,225,782,186"/>
+<area shape="poly" title=" " alt="" coords="857,182,956,226,951,226,857,188"/>
+<area shape="poly" title=" " alt="" coords="884,182,1077,228,1071,228,884,188"/>
+<area shape="poly" title=" " alt="" coords="502,256,515,257,764,283,1010,300,1372,319,1367,319,1009,305,764,288,514,263,502,261"/>
+<area shape="poly" title=" " alt="" coords="435,259,417,283,401,309,389,340,381,370,377,367,384,338,396,307,413,280,430,262"/>
+<area shape="poly" title=" " alt="" coords="453,258,497,334,525,373,520,371,492,337,450,263"/>
+<area shape="poly" title=" " alt="" coords="466,258,528,300,523,299,465,263"/>
+<area shape="poly" title=" " alt="" coords="502,256,622,281,719,305,751,320,783,333,902,359,1023,377,1131,387,1219,394,1213,394,1131,392,1022,382,901,365,782,338,749,325,717,311,620,286,502,262"/>
+<area shape="poly" title=" " alt="" coords="502,255,770,305,827,320,884,333,1093,360,1298,377,1606,395,1601,395,1298,383,1092,365,883,338,826,325,768,311,502,260"/>
+<area shape="poly" title=" " alt="" coords="528,336,422,380,420,375,523,337"/>
+<area shape="poly" title=" " alt="" coords="558,334,552,370,548,366,554,338"/>
+<area shape="poly" title=" " alt="" coords="612,326,1218,389,1214,392,611,331"/>
+<area shape="poly" title=" " alt="" coords="612,324,1604,390,1603,395,611,329"/>
+<area shape="poly" title=" " alt="" coords="1844,333,1823,338,1545,371,1328,394,1328,388,1545,366,1822,333,1839,333"/>
+<area shape="poly" title=" " alt="" coords="1861,336,1705,384,1704,379,1855,337"/>
+<area shape="poly" title=" " alt="" coords="123,182,119,222,122,241,131,258,147,271,168,282,223,296,290,302,364,304,511,300,575,301,624,305,672,319,719,333,858,356,997,373,1218,393,1213,393,996,378,857,362,718,338,670,324,623,311,574,306,511,306,364,309,290,308,222,301,167,287,144,276,127,262,117,243,114,222,121,187"/>
+<area shape="poly" title=" " alt="" coords="1062,110,894,155,893,150,1067,109"/>
+<area shape="poly" title=" " alt="" coords="1164,107,1216,126,1269,154,1312,188,1351,226,1409,297,1404,295,1347,230,1309,192,1266,159,1214,131,1163,112"/>
+<area shape="poly" title=" " alt="" coords="1059,98,813,106,477,117,174,135,74,146,44,152,29,159,16,177,9,195,9,212,15,229,26,245,41,261,84,291,138,318,197,342,309,378,304,380,195,347,136,323,82,296,38,265,22,249,10,231,4,213,4,194,11,175,26,155,42,147,73,141,174,129,476,112,813,100,1064,96"/>
+<area shape="poly" title=" " alt="" coords="1059,100,840,119,544,147,399,165,273,186,179,209,149,222,131,234,126,243,127,253,133,262,144,273,180,293,230,314,350,350,468,380,463,380,349,355,228,319,178,298,141,277,129,266,122,254,121,242,127,231,146,217,178,204,272,181,398,160,543,142,840,113,1064,99"/>
+<area shape="poly" title=" " alt="" coords="1131,107,1178,159,1204,194,1226,231,1242,267,1254,304,1269,370,1265,367,1249,305,1237,269,1221,234,1199,197,1174,162,1129,112"/>
+<area shape="poly" title=" " alt="" coords="1138,107,1203,155,1252,206,1284,252,1319,293,1343,313,1374,333,1433,359,1494,376,1553,386,1606,394,1601,394,1553,392,1493,381,1431,364,1372,338,1340,318,1315,297,1280,255,1247,209,1199,159,1137,112"/>
+<area shape="poly" title=" " alt="" coords="1059,100,919,119,834,135,751,159,683,191,626,225,624,221,681,186,749,154,833,130,918,113,1064,99"/>
+<area shape="poly" title=" " alt="" coords="1109,108,1020,222,1017,218,1105,110"/>
+<area shape="poly" title=" " alt="" coords="1121,107,1143,218,1139,216,1118,111"/>
+<area shape="poly" title=" " alt="" coords="1481,102,906,164,905,158,1486,100"/>
+<area shape="poly" title=" " alt="" coords="1527,107,1508,176,1492,219,1473,261,1448,298,1445,294,1468,259,1487,217,1503,174,1523,111"/>
+<area shape="poly" title=" " alt="" coords="1531,107,1535,152,1532,214,1526,247,1516,280,1500,311,1479,338,1445,363,1405,380,1365,391,1328,396,1327,391,1364,385,1404,375,1442,358,1475,334,1496,308,1511,278,1521,246,1527,213,1530,152,1528,111"/>
+<area shape="poly" title=" " alt="" coords="1573,101,1646,116,1739,141,1840,179,1889,203,1935,230,1976,262,1989,281,2001,307,2006,323,2001,337,1980,353,1950,366,1871,383,1782,393,1705,398,1705,392,1782,388,1870,378,1948,360,1977,348,1996,334,2000,323,1996,309,1985,283,1972,266,1932,235,1886,207,1838,184,1738,146,1645,121,1572,106"/>
+<area shape="poly" title=" " alt="" coords="1770,260,1481,313,1480,308,1765,261"/>
+<area shape="poly" title=" " alt="" coords="1839,259,1818,301,1801,321,1780,338,1743,353,1693,366,1569,383,1437,393,1328,398,1328,392,1436,388,1568,378,1692,361,1741,348,1777,333,1797,317,1813,298,1835,262"/>
+<area shape="poly" title=" " alt="" coords="1896,258,1933,271,1966,288,1978,299,1985,311,1985,324,1978,337,1959,352,1931,364,1859,381,1777,392,1705,397,1705,392,1777,386,1858,376,1930,359,1956,347,1974,334,1980,323,1979,312,1974,302,1963,293,1931,276,1895,263"/>
+<area shape="rect" title=" " alt="" coords="1692,308,1766,336"/>
+<area shape="poly" title=" " alt="" coords="1825,260,1763,302,1761,297,1820,261"/>
+<area shape="poly" title=" " alt="" coords="1625,260,1481,306,1480,301,1620,261"/>
+<area shape="poly" title=" " alt="" coords="1647,260,1573,302,1526,322,1478,338,1403,353,1304,364,1064,382,818,392,625,397,625,392,818,387,1064,377,1304,359,1402,347,1476,333,1525,317,1571,297,1641,261"/>
+<area shape="poly" title=" " alt="" coords="1658,260,1623,300,1599,321,1573,338,1510,364,1445,381,1382,391,1328,397,1328,391,1381,386,1443,376,1509,359,1570,333,1596,317,1619,297,1653,262"/>
+<area shape="poly" title=" " alt="" coords="1666,258,1658,370,1654,366,1662,262"/>
+<area shape="poly" title=" " alt="" coords="1678,258,1710,297,1705,295,1675,263"/>
 </map>
 </div>
 </div>
@@ -269,12 +270,12 @@ Functions</h2></td></tr>
 <tr class="memitem:aadded4ebb2b88babdb6319afda065872" id="r_aadded4ebb2b88babdb6319afda065872"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadded4ebb2b88babdb6319afda065872">chess_freertos_init</a> (void)</td></tr>
 <tr class="memitem:a8d34f1ba2358585af189badda7f0d051" id="r_a8d34f1ba2358585af189badda7f0d051"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d34f1ba2358585af189badda7f0d051">chess_nvs_init</a> (void)</td></tr>
 <tr class="memitem:ae3398aa451de52fedd3ac9e5830fca76" id="r_ae3398aa451de52fedd3ac9e5830fca76"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3398aa451de52fedd3ac9e5830fca76">chess_system_init</a> (void)</td></tr>
-<tr class="memdesc:ae3398aa451de52fedd3ac9e5830fca76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the sach system.  <br /></td></tr>
+<tr class="memdesc:ae3398aa451de52fedd3ac9e5830fca76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize queues, mutexes, and GPIO.  <br /></td></tr>
 <tr class="memitem:a1fc97de08523b766a876d7688a3bdae3" id="r_a1fc97de08523b766a876d7688a3bdae3"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fc97de08523b766a876d7688a3bdae3">chess_check_memory_health</a> (void)</td></tr>
 <tr class="memitem:a0321f7ecdafb014dbfb05309bf810493" id="r_a0321f7ecdafb014dbfb05309bf810493"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0321f7ecdafb014dbfb05309bf810493">chess_monitor_tasks</a> (void)</td></tr>
 <tr class="memdesc:a0321f7ecdafb014dbfb05309bf810493"><td class="mdescLeft">&#160;</td><td class="mdescRight">Monitors system tasks.  <br /></td></tr>
 <tr class="memitem:acc6c5ec2b59b331d0d27ef56a9f0c462" id="r_acc6c5ec2b59b331d0d27ef56a9f0c462"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc6c5ec2b59b331d0d27ef56a9f0c462">chess_print_system_info</a> (void)</td></tr>
-<tr class="memdesc:acc6c5ec2b59b331d0d27ef56a9f0c462"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vypise systemove informace.  <br /></td></tr>
+<tr class="memdesc:acc6c5ec2b59b331d0d27ef56a9f0c462"><td class="mdescLeft">&#160;</td><td class="mdescRight">Log version, GPIO, queue depths, and task priorities.  <br /></td></tr>
 <tr class="memitem:a7fb9ad5c97d8450a447d81ae4c6199fe" id="r_a7fb9ad5c97d8450a447d81ae4c6199fe"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7fb9ad5c97d8450a447d81ae4c6199fe">chess_uart_send_string</a> (const char *str)</td></tr>
 <tr class="memdesc:a7fb9ad5c97d8450a447d81ae4c6199fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send chain via UART.  <br /></td></tr>
 <tr class="memitem:af0a70e7b77c14224b0efc66be5c59396" id="r_af0a70e7b77c14224b0efc66be5c59396"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0a70e7b77c14224b0efc66be5c59396">chess_uart_printf</a> (const char *format,...)</td></tr>
@@ -301,12 +302,8 @@ Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a5a85b9c772bbeb480b209a3e6ea92b4c" id="r_a5a85b9c772bbeb480b209a3e6ea92b4c"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = &quot;FREERTOS_CHESS&quot;</td></tr>
-<tr class="memitem:a7e07130323450a1fa79ce839eea40ed3" id="r_a7e07130323450a1fa79ce839eea40ed3"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e07130323450a1fa79ce839eea40ed3">squares_event_queue</a> = NULL</td></tr>
-<tr class="memdesc:a7e07130323450a1fa79ce839eea40ed3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for event matrix (piece lifted/placed).  <br /></td></tr>
 <tr class="memitem:a729177f0568ddbfdb44c003d51acbd60" id="r_a729177f0568ddbfdb44c003d51acbd60"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a729177f0568ddbfdb44c003d51acbd60">squares_command_queue</a> = NULL</td></tr>
 <tr class="memdesc:a729177f0568ddbfdb44c003d51acbd60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for matrix commands (scan, reset, test).  <br /></td></tr>
-<tr class="memitem:a89521897c88408bceeb1b2fded6d6e66" id="r_a89521897c88408bceeb1b2fded6d6e66"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89521897c88408bceeb1b2fded6d6e66">squares_response_queue</a> = NULL</td></tr>
-<tr class="memdesc:a89521897c88408bceeb1b2fded6d6e66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for the response matrix (responses from the system).  <br /></td></tr>
 <tr class="memitem:a05107bbe85fd87a92dad9efd71dbd653" id="r_a05107bbe85fd87a92dad9efd71dbd653"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05107bbe85fd87a92dad9efd71dbd653">button_event_queue</a> = NULL</td></tr>
 <tr class="memdesc:a05107bbe85fd87a92dad9efd71dbd653"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for button events (press, release, long press).  <br /></td></tr>
 <tr class="memitem:a5f1958b9037083cf953f250fe1f364a5" id="r_a5f1958b9037083cf953f250fe1f364a5"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f1958b9037083cf953f250fe1f364a5">button_command_queue</a> = NULL</td></tr>
@@ -317,16 +314,10 @@ Variables</h2></td></tr>
 <tr class="memdesc:a02a776b41d5e50969e5cf68dcbbc2c69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for UART responses (system responses).  <br /></td></tr>
 <tr class="memitem:a4ed770cbe46604586e494bae84b62304" id="r_a4ed770cbe46604586e494bae84b62304"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ed770cbe46604586e494bae84b62304">game_command_queue</a> = NULL</td></tr>
 <tr class="memdesc:a4ed770cbe46604586e494bae84b62304"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for game commands (new game, move, status).  <br /></td></tr>
-<tr class="memitem:a6fa8af7d1c0b048b9f2c363a9fb2b288" id="r_a6fa8af7d1c0b048b9f2c363a9fb2b288"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fa8af7d1c0b048b9f2c363a9fb2b288">animation_command_queue</a> = NULL</td></tr>
-<tr class="memdesc:a6fa8af7d1c0b048b9f2c363a9fb2b288"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for animation commands (start, stop, pause).  <br /></td></tr>
-<tr class="memitem:ad2c6aca6dc859def2315ed1c26f11aad" id="r_ad2c6aca6dc859def2315ed1c26f11aad"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2c6aca6dc859def2315ed1c26f11aad">animation_status_queue</a> = NULL</td></tr>
-<tr class="memdesc:ad2c6aca6dc859def2315ed1c26f11aad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fronta pro animation status (stav animaci).  <br /></td></tr>
 <tr class="memitem:ad6e2650c9733357ca904426081ccee72" id="r_ad6e2650c9733357ca904426081ccee72"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6e2650c9733357ca904426081ccee72">screen_saver_command_queue</a> = NULL</td></tr>
 <tr class="memdesc:ad6e2650c9733357ca904426081ccee72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for screen saver commands (activate, deactivate).  <br /></td></tr>
 <tr class="memitem:a494d670fc3ed5c9bf7fc74a908a92712" id="r_a494d670fc3ed5c9bf7fc74a908a92712"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a494d670fc3ed5c9bf7fc74a908a92712">screen_saver_status_queue</a> = NULL</td></tr>
-<tr class="memdesc:a494d670fc3ed5c9bf7fc74a908a92712"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fronta pro screen saver status (stav screen saveru).  <br /></td></tr>
-<tr class="memitem:a642abc1652d446215a18d55b0517edba" id="r_a642abc1652d446215a18d55b0517edba"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a642abc1652d446215a18d55b0517edba">web_command_queue</a> = NULL</td></tr>
-<tr class="memdesc:a642abc1652d446215a18d55b0517edba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue for web commands (start, stop, config).  <br /></td></tr>
+<tr class="memdesc:a494d670fc3ed5c9bf7fc74a908a92712"><td class="mdescLeft">&#160;</td><td class="mdescRight">Screen-saver status queue.  <br /></td></tr>
 <tr class="memitem:aaed4d7c5bc3e8140853498b965ec94e2" id="r_aaed4d7c5bc3e8140853498b965ec94e2"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaed4d7c5bc3e8140853498b965ec94e2">web_server_command_queue</a></td></tr>
 <tr class="memitem:aa17b405ee779d94d3b6954dd83712591" id="r_aa17b405ee779d94d3b6954dd83712591"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa17b405ee779d94d3b6954dd83712591">web_server_status_queue</a></td></tr>
 <tr class="memitem:a849df7d33a2eeeb8383dab84223a7813" id="r_a849df7d33a2eeeb8383dab84223a7813"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a849df7d33a2eeeb8383dab84223a7813">test_command_queue</a> = NULL</td></tr>
@@ -347,7 +338,7 @@ Variables</h2></td></tr>
 <tr class="memdesc:af58f98e02d7d24dcc49a348ea1f22e77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer for periodic button scanning.  <br /></td></tr>
 <tr class="memitem:a9bd4853603c685d45ba49977256c7567" id="r_a9bd4853603c685d45ba49977256c7567"><td class="memItemLeft" align="right" valign="top">TimerHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bd4853603c685d45ba49977256c7567">led_update_timer</a> = NULL</td></tr>
 <tr class="memitem:a2d90fd6adb05ddb54ae494a47e311309" id="r_a2d90fd6adb05ddb54ae494a47e311309"><td class="memItemLeft" align="right" valign="top">TimerHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d90fd6adb05ddb54ae494a47e311309">system_health_timer</a> = NULL</td></tr>
-<tr class="memdesc:a2d90fd6adb05ddb54ae494a47e311309"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer pro periodicke kontroly zdravi systemu.  <br /></td></tr>
+<tr class="memdesc:a2d90fd6adb05ddb54ae494a47e311309"><td class="mdescLeft">&#160;</td><td class="mdescRight">Periodic health-check timer.  <br /></td></tr>
 <tr class="memitem:a0042f9cdb2f225fa940e25e47b2610ec" id="r_a0042f9cdb2f225fa940e25e47b2610ec"><td class="memItemLeft" align="right" valign="top">static TimerHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0042f9cdb2f225fa940e25e47b2610ec">coordinated_multiplex_timer</a> = NULL</td></tr>
 <tr class="memitem:a5a10fe5e0bb7faf063f64958f1f7304b" id="r_a5a10fe5e0bb7faf063f64958f1f7304b"><td class="memItemLeft" align="right" valign="top">static TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a10fe5e0bb7faf063f64958f1f7304b">coordinated_multiplex_task_handle</a> = NULL</td></tr>
 <tr class="memitem:ab2336e816f0a31f0e3e85fba396e4340" id="r_ab2336e816f0a31f0e3e85fba396e4340"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2336e816f0a31f0e3e85fba396e4340">system_initialized</a> = false</td></tr>
@@ -365,7 +356,7 @@ Variables</h2></td></tr>
 <dl class="section author"><dt>Author</dt><dd>Alfred Krutina </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.8.0 </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2025-08-24</dd></dl>
-<p>This component is the heart of the FreeRTOS infrastructure of the sach system. Contains initialization of all hardware components, creation of queues and mutex, and provides utility functions for the entire system.</p>
+<p>This component is the heart of the FreeRTOS objects: queues, mutexes, and GPIO. Contains initialization of all hardware components, creation of queues and mutex, and provides utility functions for the entire system.</p>
 <p>Hardware features:</p><ul>
 <li>WS2812B LED strip (73 LEDs: 64 boxes + 9 buttons)</li>
 <li>8x8 Reed Switch matrix for figure detection</li>
@@ -402,7 +393,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00139">139</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00135">135</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -449,7 +440,7 @@ Variables</h2></td></tr>
 <li>After button scan: <a class="el" href="squares__task_8h.html#a09a383a9c8cf181f9ab7bf72bb64e9a9" title="Re-enable matrix row pins for matrix scanning.">squares_acquire_pins()</a> (prepare for next cycle) </li>
 </ol>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00637">637</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00608">608</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -477,7 +468,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00706">706</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00677">677</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -496,7 +487,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01232">1232</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01182">1182</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -515,7 +506,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00309">309</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00305">305</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -534,7 +525,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01206">1206</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01156">1156</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -553,7 +544,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00977">977</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00948">948</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -576,7 +567,7 @@ Variables</h2></td></tr>
 <p>Create all necessary mutexes for thread-safe access to datum.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00596">596</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00567">567</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -599,7 +590,7 @@ Variables</h2></td></tr>
 <p>Create all necessary queues for communication between tasks.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00386">386</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00382">382</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -622,7 +613,7 @@ Variables</h2></td></tr>
 <p>Create periodic timers for matrix, button and system scans.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00740">740</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00711">711</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -641,7 +632,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00863">863</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00834">834</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -660,7 +651,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01256">1256</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01206">1206</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -679,7 +670,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01246">1246</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01196">1196</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -698,7 +689,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01251">1251</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01201">1201</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -728,7 +719,7 @@ Variables</h2></td></tr>
 <p>Initializes all GPIO pins for matrix, buttons and LEDs. Validates pin safety and sets pull-up/pull-down resistors.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00196">196</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00192">192</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -751,7 +742,7 @@ Variables</h2></td></tr>
 <p>Initializes GPIO pins, LED strip and other hardware components.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00329">329</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00325">325</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -774,7 +765,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01138">1138</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01109">1109</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -793,7 +784,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01111">1111</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01082">1082</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -812,7 +803,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00271">271</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00267">267</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -851,7 +842,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01102">1102</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01073">1073</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -896,7 +887,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01085">1085</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01056">1056</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -915,7 +906,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01120">1120</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01091">1091</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -938,7 +929,7 @@ Variables</h2></td></tr>
 <p>Initializes the buffer pool and streaming output for efficient memory usage.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01265">1265</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01215">1215</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -961,7 +952,7 @@ Variables</h2></td></tr>
 <p>Checks whether all tasks are running correctly and whether they are not blocked.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK if all tasks run correctly, error code for problem </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00996">996</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00967">967</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -980,7 +971,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00910">910</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00881">881</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -999,10 +990,10 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Vypise systemove informace. </p>
-<p>Vypise informace o verzi systemu, konfiguraci GPIO pinu, velikostech front a priority tasku. </p>
+<p>Log version, GPIO, queue depths, and task priorities. </p>
+<p>Log-only. Safe after <span class="tt"><a class="el" href="freertos__chess_8h.html#ae3398aa451de52fedd3ac9e5830fca76" title="Initialize queues, mutexes, and GPIO.">chess_system_init</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01009">1009</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00980">980</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1030,7 +1021,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01192">1192</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01142">1142</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1049,7 +1040,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00293">293</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00289">289</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1068,7 +1059,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01187">1187</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01137">1137</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1087,7 +1078,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01160">1160</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01131">1131</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1110,7 +1101,7 @@ Variables</h2></td></tr>
 <p>Spusti periodicke timery vytvorene funkci <a class="el" href="freertos__chess_8h.html#ad4a9b6f60cb5280918a47885121ea229" title="Create all FreeRTOS timers.">chess_create_timers()</a>.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00795">795</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00766">766</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1129,11 +1120,11 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initializes the sach system. </p>
-<p>This function initializes the entire sach system including hardware, queue, mutex and timer. It calls all necessary initialization functions.</p>
+<p>Initialize queues, mutexes, and GPIO. </p>
+<p>This function initializes the queues, mutexes, and GPIO, mutex and timer. It calls all necessary initialization functions.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00926">926</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00897">897</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1167,7 +1158,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01061">1061</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01032">1032</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1195,7 +1186,7 @@ Variables</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01048">1048</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l01019">1019</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1225,7 +1216,7 @@ Variables</h2></td></tr>
 <p>Coordinated time-multiplexing task (25ms cycle). </p>
 <p>Runs OUTSIDE of "Tmr Svc" with sufficient stack, so scanning can safely call into game/HA/logging paths. </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00654">654</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00625">625</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1252,7 +1243,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00731">731</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00702">702</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1280,7 +1271,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00717">717</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00688">688</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1311,47 +1302,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00154">154</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00150">150</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="a6fa8af7d1c0b048b9f2c363a9fb2b288" name="a6fa8af7d1c0b048b9f2c363a9fb2b288"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6fa8af7d1c0b048b9f2c363a9fb2b288">&#9670;&#160;</a></span>animation_command_queue</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">QueueHandle_t animation_command_queue = NULL</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Queue for animation commands (start, stop, pause). </p>
-
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00098">98</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
-
-</div>
-</div>
-<a id="ad2c6aca6dc859def2315ed1c26f11aad" name="ad2c6aca6dc859def2315ed1c26f11aad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad2c6aca6dc859def2315ed1c26f11aad">&#9670;&#160;</a></span>animation_status_queue</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">QueueHandle_t animation_status_queue = NULL</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Fronta pro animation status (stav animaci). </p>
-
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00099">99</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
-
-</div>
-</div>
 <a id="a5f1958b9037083cf953f250fe1f364a5" name="a5f1958b9037083cf953f250fe1f364a5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5f1958b9037083cf953f250fe1f364a5">&#9670;&#160;</a></span>button_command_queue</h2>
 
@@ -1402,7 +1357,7 @@ Variables</h2></td></tr>
 
 <p>Mutex for button operations (protect button state). </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00120">120</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00116">116</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1422,7 +1377,7 @@ Variables</h2></td></tr>
 </div><!-- fragment -->
 <p>Timer for periodic button scanning. </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00127">127</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00123">123</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1446,7 +1401,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00138">138</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00134">134</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1470,7 +1425,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00133">133</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00129">129</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1494,7 +1449,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00144">144</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00140">140</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1530,7 +1485,7 @@ Variables</h2></td></tr>
 
 <p>Mutex for game operations (protect game state). </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00121">121</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00117">117</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1554,7 +1509,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00143">143</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00139">139</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1572,7 +1527,7 @@ Variables</h2></td></tr>
 
 <p>Mutex for LED operations (protect LED state). </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00118">118</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00114">114</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1588,7 +1543,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00129">129</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00125">125</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1606,7 +1561,7 @@ Variables</h2></td></tr>
 
 <p>Queue for screen saver commands (activate, deactivate). </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00102">102</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00098">98</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1622,9 +1577,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Fronta pro screen saver status (stav screen saveru). </p>
+<p>Screen-saver status queue. </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00103">103</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00099">99</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1642,25 +1597,7 @@ Variables</h2></td></tr>
 
 <p>Queue for matrix commands (scan, reset, test). </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00083">83</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
-
-</div>
-</div>
-<a id="a7e07130323450a1fa79ce839eea40ed3" name="a7e07130323450a1fa79ce839eea40ed3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e07130323450a1fa79ce839eea40ed3">&#9670;&#160;</a></span>squares_event_queue</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">QueueHandle_t squares_event_queue = NULL</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Queue for event matrix (piece lifted/placed). </p>
-
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00082">82</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00084">84</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1678,25 +1615,7 @@ Variables</h2></td></tr>
 
 <p>Mutex for matrix operations (protect matrix state). </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00119">119</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
-
-</div>
-</div>
-<a id="a89521897c88408bceeb1b2fded6d6e66" name="a89521897c88408bceeb1b2fded6d6e66"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a89521897c88408bceeb1b2fded6d6e66">&#9670;&#160;</a></span>squares_response_queue</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">QueueHandle_t squares_response_queue = NULL</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Queue for the response matrix (responses from the system). </p>
-
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00084">84</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00115">115</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1716,7 +1635,7 @@ Variables</h2></td></tr>
 </div><!-- fragment -->
 <p>Timer for periodic matrix scanning. </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00125">125</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00121">121</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1732,9 +1651,9 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Timer pro periodicke kontroly zdravi systemu. </p>
+<p>Periodic health-check timer. </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00130">130</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00126">126</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1758,7 +1677,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00142">142</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00138">138</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1776,7 +1695,7 @@ Variables</h2></td></tr>
 
 <p>Mutex for system operations (global system protection). </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00122">122</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00118">118</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1819,7 +1738,7 @@ Variables</h2></td></tr>
 <p>Queue for test commands (run, status, reset). </p>
 <p>Test command queue handle. </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00115">115</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00111">111</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>
@@ -1859,24 +1778,6 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a642abc1652d446215a18d55b0517edba" name="a642abc1652d446215a18d55b0517edba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a642abc1652d446215a18d55b0517edba">&#9670;&#160;</a></span>web_command_queue</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">QueueHandle_t web_command_queue = NULL</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Queue for web commands (start, stop, config). </p>
-
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00110">110</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
-
-</div>
-</div>
 <a id="aaed4d7c5bc3e8140853498b965ec94e2" name="aaed4d7c5bc3e8140853498b965ec94e2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaed4d7c5bc3e8140853498b965ec94e2">&#9670;&#160;</a></span>web_server_command_queue</h2>
 
@@ -1897,7 +1798,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00280">280</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00282">282</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -1921,7 +1822,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00279">279</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00281">281</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>

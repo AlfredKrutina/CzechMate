@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -126,23 +126,41 @@ Functions</h2></td></tr>
 <tr class="memitem:a49b6fb61f54bd94764a7f5b838756e12" id="r_a49b6fb61f54bd94764a7f5b838756e12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49b6fb61f54bd94764a7f5b838756e12">position_core_trial</a> (void)</td></tr>
 <tr class="memitem:ab37506945d3846f8f7faa74b49194184" id="r_ab37506945d3846f8f7faa74b49194184"><td class="memItemLeft" align="right" valign="top"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab37506945d3846f8f7faa74b49194184">position_core_apply</a> (void)</td></tr>
 <tr class="memitem:a50601f963dc63925ff6ae9542ada9711" id="r_a50601f963dc63925ff6ae9542ada9711"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50601f963dc63925ff6ae9542ada9711">position_reset</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a50601f963dc63925ff6ae9542ada9711"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the standard start position and clear history.  <br /></td></tr>
 <tr class="memitem:ad47d896e0e0a8a0bf2cbaab3609bb0f9" id="r_ad47d896e0e0a8a0bf2cbaab3609bb0f9"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad47d896e0e0a8a0bf2cbaab3609bb0f9">on_board</a> (int row, int col)</td></tr>
+<tr class="memdesc:ad47d896e0e0a8a0bf2cbaab3609bb0f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when row and column are inside 0..7.  <br /></td></tr>
 <tr class="memitem:a9e5b5afb1661a7e8024a03942304ec35" id="r_a9e5b5afb1661a7e8024a03942304ec35"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e5b5afb1661a7e8024a03942304ec35">white_piece</a> (uint8_t piece)</td></tr>
+<tr class="memdesc:a9e5b5afb1661a7e8024a03942304ec35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true for a white piece byte.  <br /></td></tr>
 <tr class="memitem:a74a6af2f68d463dbcc5a70c381041c07" id="r_a74a6af2f68d463dbcc5a70c381041c07"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74a6af2f68d463dbcc5a70c381041c07">black_piece</a> (uint8_t piece)</td></tr>
+<tr class="memdesc:a74a6af2f68d463dbcc5a70c381041c07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true for a black piece byte.  <br /></td></tr>
 <tr class="memitem:a6397b79c36019c0fe3142decc4634005" id="r_a6397b79c36019c0fe3142decc4634005"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6397b79c36019c0fe3142decc4634005">same_side</a> (uint8_t piece, uint8_t side)</td></tr>
+<tr class="memdesc:a6397b79c36019c0fe3142decc4634005"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when the piece belongs to the side to move.  <br /></td></tr>
 <tr class="memitem:abf16bc39c47dd71a056f61f75706b756" id="r_abf16bc39c47dd71a056f61f75706b756"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf16bc39c47dd71a056f61f75706b756">promo_piece</a> (uint8_t pawn, <a class="el" href="position_8h.html#a5cf55a544e022c7d8d14b8facf276657">position_promo_t</a> promo)</td></tr>
+<tr class="memdesc:abf16bc39c47dd71a056f61f75706b756"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map a promotion choice onto the concrete white or black piece.  <br /></td></tr>
 <tr class="memitem:ac631c9f2c986af7f19834d067a449da9" id="r_ac631c9f2c986af7f19834d067a449da9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac631c9f2c986af7f19834d067a449da9">push_hist</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, <a class="el" href="structposition__move__t.html">position_move_t</a> mv, uint8_t captured)</td></tr>
+<tr class="memdesc:ac631c9f2c986af7f19834d067a449da9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append one history record.  <br /></td></tr>
 <tr class="memitem:a7ae99d396479bfc6fc5d134cc2927a1a" id="r_a7ae99d396479bfc6fc5d134cc2927a1a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ae99d396479bfc6fc5d134cc2927a1a">clear_right_on_square</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, int row, int col)</td></tr>
+<tr class="memdesc:a7ae99d396479bfc6fc5d134cc2927a1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the castling right that belongs to this corner.  <br /></td></tr>
 <tr class="memitem:a02576027d6d7a4018aad3dd056f5cfa4" id="r_a02576027d6d7a4018aad3dd056f5cfa4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02576027d6d7a4018aad3dd056f5cfa4">switch_side</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a02576027d6d7a4018aad3dd056f5cfa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flip the side to move.  <br /></td></tr>
 <tr class="memitem:a0d7ac036c455e293949ad0fbee79e1bd" id="r_a0d7ac036c455e293949ad0fbee79e1bd"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d7ac036c455e293949ad0fbee79e1bd">try_castle</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, int fr, int fc, int tr, int tc)</td></tr>
+<tr class="memdesc:a0d7ac036c455e293949ad0fbee79e1bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the king and rook when the path and rights allow it.  <br /></td></tr>
 <tr class="memitem:a894ace73ed7ccd55a8eb9aaa6f6354e8" id="r_a894ace73ed7ccd55a8eb9aaa6f6354e8"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a894ace73ed7ccd55a8eb9aaa6f6354e8">slider_ok</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, int fr, int fc, int tr, int tc, int bishop, int rook)</td></tr>
+<tr class="memdesc:a894ace73ed7ccd55a8eb9aaa6f6354e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when a sliding piece can travel to the target.  <br /></td></tr>
 <tr class="memitem:a6cb28779d1ef1d7207bd8c3b0f93dcab" id="r_a6cb28779d1ef1d7207bd8c3b0f93dcab"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cb28779d1ef1d7207bd8c3b0f93dcab">apply_on</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, <a class="el" href="structposition__move__t.html">position_move_t</a> mv)</td></tr>
+<tr class="memdesc:a6cb28779d1ef1d7207bd8c3b0f93dcab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a move in place.  <br /></td></tr>
 <tr class="memitem:a9e19c6bea6cf3b4858890c630456ef48" id="r_a9e19c6bea6cf3b4858890c630456ef48"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e19c6bea6cf3b4858890c630456ef48">position_apply</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, <a class="el" href="structposition__move__t.html">position_move_t</a> mv)</td></tr>
+<tr class="memdesc:a9e19c6bea6cf3b4858890c630456ef48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a move.  <br /></td></tr>
 <tr class="memitem:a8c25baec884822d42eb63c4a66291f60" id="r_a8c25baec884822d42eb63c4a66291f60"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c25baec884822d42eb63c4a66291f60">position_undo</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a8c25baec884822d42eb63c4a66291f60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reverse one ply from history.  <br /></td></tr>
 <tr class="memitem:a43e046defde34da92cc1a06f7f2ffbcd" id="r_a43e046defde34da92cc1a06f7f2ffbcd"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43e046defde34da92cc1a06f7f2ffbcd">insufficient</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a43e046defde34da92cc1a06f7f2ffbcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when neither side has enough material to mate.  <br /></td></tr>
 <tr class="memitem:a140d647545bef09d237aecf34e56f87f" id="r_a140d647545bef09d237aecf34e56f87f"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a140d647545bef09d237aecf34e56f87f">pos_hash</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a140d647545bef09d237aecf34e56f87f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hash pieces, side, castling, and the en-passant square.  <br /></td></tr>
 <tr class="memitem:a6cf561017ffecf805a1dcd9bf7e54f3c" id="r_a6cf561017ffecf805a1dcd9bf7e54f3c"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cf561017ffecf805a1dcd9bf7e54f3c">repeated</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a6cf561017ffecf805a1dcd9bf7e54f3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count the current position inside the retained history.  <br /></td></tr>
 <tr class="memitem:a45a51b6cdf3eb99a0e8fb14977544d6c" id="r_a45a51b6cdf3eb99a0e8fb14977544d6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structposition__status__t.html">position_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45a51b6cdf3eb99a0e8fb14977544d6c">position_status</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a45a51b6cdf3eb99a0e8fb14977544d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check, mate, stalemate, fifty-move, repetition, and insufficient material.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -151,7 +169,8 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Reset, apply, undo, and status. </p>
-<p>Check trials use a static copy. </p>
+<p>Check trials use a static copy.</p>
+<p>Apply, undo, and status. Check trials copy into <span class="tt"><a class="el" href="#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span> and write back only on success. Do not pass <span class="tt"><a class="el" href="#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span> itself as <span class="tt">p</span>: a failed in-check test would already have mutated the only copy. Repetition replay reuses <span class="tt"><a class="el" href="#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>. </p>
 
 <p class="definition">Definition in file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -182,7 +201,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00222">222</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Apply a move in place. </p>
+<p>A last-rank pawn with no piece stays a pawn and does not switch side. </p><dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00235">235</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -209,7 +231,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00061">61</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Return true for a black piece byte. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00066">66</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -245,7 +270,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00106">106</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Clear the castling right that belongs to this corner. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00115">115</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -272,7 +300,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00459">459</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Return true when neither side has enough material to mate. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00473">473</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -303,7 +334,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00053">53</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Return true when row and column are inside 0..7. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00056">56</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -330,7 +364,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00535">535</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Hash pieces, side, castling, and the en-passant square. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00553">553</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -353,7 +390,18 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00385">385</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Apply a move. </p>
+<p>On failure <span class="tt">p</span> is unchanged, unless <span class="tt">p</span> aliases <span class="tt"><a class="el" href="#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mv</td><td>Move under test. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when the move is illegal or leaves the mover in check. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="position_8h.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. A last-rank pawn with <span class="tt"><a class="el" href="position_8h.html#a5cf55a544e022c7d8d14b8facf276657a41bb248a6f3c868971ec377d5a994348">POS_PROMO_NONE</a></span> stays a pawn and the side does not change. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00398">398</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -372,7 +420,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00016">16</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00018">18</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -391,7 +439,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00014">14</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00016">16</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -410,7 +458,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00018">18</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Load the standard start position and clear history. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="position_8h.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00020">20</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -429,7 +486,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00578">578</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Check, mate, stalemate, fifty-move, repetition, and insufficient material. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Zeroed status when <span class="tt">p</span> is NULL. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="position_8h.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. Repetition only sees history still inside the 200-ply cap. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00597">597</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -448,7 +515,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00404">404</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Reverse one ply from history. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when <span class="tt">p</span> is NULL or history is empty. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="position_8h.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00417">417</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -479,7 +556,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00072">72</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Map a promotion choice onto the concrete white or black piece. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00079">79</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -515,7 +595,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00088">88</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Append one history record. </p>
+<p>At 200 plies the oldest record is dropped. </p><dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00096">96</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -542,7 +625,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00557">557</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Count the current position inside the retained history. </p>
+<p>Uses s_core_trial. </p><dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00576">576</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -573,7 +659,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00065">65</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Return true when the piece belongs to the side to move. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00071">71</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -629,7 +718,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00184">184</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Return true when a sliding piece can travel to the target. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00196">196</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -656,7 +748,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00118">118</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Flip the side to move. </p>
+<p>After Black, increment the fullmove number. </p><dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00128">128</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -702,7 +797,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00127">127</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Move the king and rook when the path and rights allow it. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00138">138</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -729,7 +827,10 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00057">57</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p>Return true for a white piece byte. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00061">61</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -754,7 +855,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00012">12</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00014">14</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -778,7 +879,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00011">11</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00013">13</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>

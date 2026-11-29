@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,20 +93,20 @@ $(function(){initNavTree('web__routes_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="web__routes_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef WEB_ROUTES_H</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define WEB_ROUTES_H</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;esp_err.h&quot;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;esp_http_server.h&quot;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="web__routes_8h.html#a55349e2882eca697bede570472d6489f">   12</a></span><span class="preprocessor">#define WEB_HTTP_SERVER_PORT 80</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>esp_err_t <a class="code hl_function" href="web__routes_8h.html#a2a8a0a46976a19b28adac2ba68368806">web_routes_register</a>(<a class="code hl_typedef" href="web__server__internal_8h.html#a660bc64ded0fb1c7ad498180fc22a7a7">httpd_handle_t</a> handle);</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#endif </span><span class="comment">/* WEB_ROUTES_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="aweb__routes_8h_html_a2a8a0a46976a19b28adac2ba68368806"><div class="ttname"><a href="web__routes_8h.html#a2a8a0a46976a19b28adac2ba68368806">web_routes_register</a></div><div class="ttdeci">esp_err_t web_routes_register(httpd_handle_t handle)</div><div class="ttdef"><b>Definition</b> <a href="web__routes_8c_source.html#l00019">web_routes.c:19</a></div></div>
-<div class="ttc" id="aweb__server__internal_8h_html_a660bc64ded0fb1c7ad498180fc22a7a7"><div class="ttname"><a href="web__server__internal_8h.html#a660bc64ded0fb1c7ad498180fc22a7a7">httpd_handle_t</a></div><div class="ttdeci">void * httpd_handle_t</div><div class="ttdef"><b>Definition</b> <a href="web__server__internal_8h_source.html#l00021">web_server_internal.h:21</a></div></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#ifndef WEB_ROUTES_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define WEB_ROUTES_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;esp_err.h&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;esp_http_server.h&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="web__routes_8h.html#a55349e2882eca697bede570472d6489f">   13</a></span><span class="preprocessor">#define WEB_HTTP_SERVER_PORT 80</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>esp_err_t <a class="code hl_function" href="web__routes_8h.html#a2a8a0a46976a19b28adac2ba68368806">web_routes_register</a>(<a class="code hl_typedef" href="web__server__internal_8h.html#a660bc64ded0fb1c7ad498180fc22a7a7">httpd_handle_t</a> handle);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#endif </span><span class="comment">/* WEB_ROUTES_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="aweb__routes_8h_html_a2a8a0a46976a19b28adac2ba68368806"><div class="ttname"><a href="web__routes_8h.html#a2a8a0a46976a19b28adac2ba68368806">web_routes_register</a></div><div class="ttdeci">esp_err_t web_routes_register(httpd_handle_t handle)</div><div class="ttdef"><b>Definition</b> <a href="web__routes_8c_source.html#l00020">web_routes.c:20</a></div></div>
+<div class="ttc" id="aweb__server__internal_8h_html_a660bc64ded0fb1c7ad498180fc22a7a7"><div class="ttname"><a href="web__server__internal_8h.html#a660bc64ded0fb1c7ad498180fc22a7a7">httpd_handle_t</a></div><div class="ttdeci">void * httpd_handle_t</div><div class="ttdef"><b>Definition</b> <a href="web__server__internal_8h_source.html#l00022">web_server_internal.h:22</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

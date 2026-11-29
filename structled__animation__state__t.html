@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,7 +93,7 @@ $(function(){initNavTree('structled__animation__state__t.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Stav animace pro LED efekty.  
+<p>One LED animation.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="chess__types_8h_source.html">chess_types.h</a>&gt;</code></p>
@@ -103,29 +103,29 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a87fea1e33aa73c51d4a62b16e317ce7c" id="r_a87fea1e33aa73c51d4a62b16e317ce7c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87fea1e33aa73c51d4a62b16e317ce7c">is_active</a></td></tr>
 <tr class="memdesc:a87fea1e33aa73c51d4a62b16e317ce7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is the animation active?  <br /></td></tr>
 <tr class="memitem:a0f6462d7758bbbe06d2ce2f2e9afabc8" id="r_a0f6462d7758bbbe06d2ce2f2e9afabc8"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f6462d7758bbbe06d2ce2f2e9afabc8">animation_type</a></td></tr>
-<tr class="memdesc:a0f6462d7758bbbe06d2ce2f2e9afabc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typ animace.  <br /></td></tr>
+<tr class="memdesc:a0f6462d7758bbbe06d2ce2f2e9afabc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Animation id.  <br /></td></tr>
 <tr class="memitem:ae0449ec5d8c12b23b647aabd6abac77a" id="r_ae0449ec5d8c12b23b647aabd6abac77a"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0449ec5d8c12b23b647aabd6abac77a">current_frame</a></td></tr>
 <tr class="memdesc:ae0449ec5d8c12b23b647aabd6abac77a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current animation frame.  <br /></td></tr>
 <tr class="memitem:ae1e66294a9876ce015ec1c03e9aa7ddc" id="r_ae1e66294a9876ce015ec1c03e9aa7ddc"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1e66294a9876ce015ec1c03e9aa7ddc">total_frames</a></td></tr>
-<tr class="memdesc:ae1e66294a9876ce015ec1c03e9aa7ddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Celkovy pocet snimku.  <br /></td></tr>
+<tr class="memdesc:ae1e66294a9876ce015ec1c03e9aa7ddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frame count.  <br /></td></tr>
 <tr class="memitem:a10114c4e3964d053486143e4d1b848dc" id="r_a10114c4e3964d053486143e4d1b848dc"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10114c4e3964d053486143e4d1b848dc">frame_duration_ms</a></td></tr>
-<tr class="memdesc:a10114c4e3964d053486143e4d1b848dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Doba trvani jednoho snimku v ms.  <br /></td></tr>
+<tr class="memdesc:a10114c4e3964d053486143e4d1b848dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frame time in milliseconds.  <br /></td></tr>
 <tr class="memitem:af2a9ad7a9d458c2c3cbb5c17c2bed39d" id="r_af2a9ad7a9d458c2c3cbb5c17c2bed39d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2a9ad7a9d458c2c3cbb5c17c2bed39d">last_update_time</a></td></tr>
 <tr class="memdesc:af2a9ad7a9d458c2c3cbb5c17c2bed39d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timestamp of last update.  <br /></td></tr>
 <tr class="memitem:adec8168c3173a7ed92dc6a00aa9211d7" id="r_adec8168c3173a7ed92dc6a00aa9211d7"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adec8168c3173a7ed92dc6a00aa9211d7">source_square</a></td></tr>
-<tr class="memdesc:adec8168c3173a7ed92dc6a00aa9211d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zdrojove pole (0-63).  <br /></td></tr>
+<tr class="memdesc:adec8168c3173a7ed92dc6a00aa9211d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source square (0-63).  <br /></td></tr>
 <tr class="memitem:ac88657853a4666cd6bc861a4ae2b8a75" id="r_ac88657853a4666cd6bc861a4ae2b8a75"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac88657853a4666cd6bc861a4ae2b8a75">target_square</a></td></tr>
-<tr class="memdesc:ac88657853a4666cd6bc861a4ae2b8a75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cilove pole (0-63).  <br /></td></tr>
+<tr class="memdesc:ac88657853a4666cd6bc861a4ae2b8a75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destination square (0-63).  <br /></td></tr>
 <tr class="memitem:aecd9be7048baa443db3554414befd371" id="r_aecd9be7048baa443db3554414befd371"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aecd9be7048baa443db3554414befd371">color_r</a></td></tr>
 <tr class="memitem:a28829e2c6bb0831613cf5075e845e3e1" id="r_a28829e2c6bb0831613cf5075e845e3e1"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28829e2c6bb0831613cf5075e845e3e1">color_g</a></td></tr>
 <tr class="memitem:ae70ab943e9cd6f98a372be2bcd18404c" id="r_ae70ab943e9cd6f98a372be2bcd18404c"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae70ab943e9cd6f98a372be2bcd18404c">color_b</a></td></tr>
-<tr class="memdesc:ae70ab943e9cd6f98a372be2bcd18404c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barvy animace (RGB).  <br /></td></tr>
+<tr class="memdesc:ae70ab943e9cd6f98a372be2bcd18404c"><td class="mdescLeft">&#160;</td><td class="mdescRight">RGB color.  <br /></td></tr>
 <tr class="memitem:a2e62ade81888805e7bc4e2262e1f2336" id="r_a2e62ade81888805e7bc4e2262e1f2336"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e62ade81888805e7bc4e2262e1f2336">interrupt_on_placement</a></td></tr>
-<tr class="memdesc:a2e62ade81888805e7bc4e2262e1f2336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop animation when placing figure?  <br /></td></tr>
+<tr class="memdesc:a2e62ade81888805e7bc4e2262e1f2336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop when a piece is placed.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Stav animace pro LED efekty. </p>
-<p>Obsahuje informace o probiha jici LED animaci (typ, snimky, barvy, atd.). </p>
+<div class="textblock"><p>One LED animation. </p>
+<p>Frame index, colors, and the squares the animation runs between. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00579">579</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
@@ -141,7 +141,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Typ animace. </p>
+<p>Animation id. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00581">581</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -159,7 +159,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Barvy animace (RGB). </p>
+<p>RGB color. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00588">588</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -227,7 +227,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Doba trvani jednoho snimku v ms. </p>
+<p>Frame time in milliseconds. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00584">584</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -245,7 +245,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Stop animation when placing figure? </p>
+<p>Stop when a piece is placed. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00589">589</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -299,7 +299,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Zdrojove pole (0-63). </p>
+<p>Source square (0-63). </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00586">586</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -317,7 +317,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Cilove pole (0-63). </p>
+<p>Destination square (0-63). </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00587">587</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -335,7 +335,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Celkovy pocet snimku. </p>
+<p>Frame count. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00583">583</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 

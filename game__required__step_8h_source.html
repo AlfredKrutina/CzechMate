@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,23 +93,23 @@ $(function(){initNavTree('game__required__step_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="game__required__step_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef GAME_REQUIRED_STEP_H</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define GAME_REQUIRED_STEP_H</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__required__step_8h.html#abff4d85dcefa56ae2587b09fe186e658">game_required_step_clear</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__required__step_8h.html#a641f2a5bd1084bd332d64c7e6ccd4329">game_required_step_refresh</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__required__step_8h.html#aa6d67f2e70714d8ec5490d24f050ef52">game_required_step_service</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__required__step_8h.html#a16230210d88ac5713bcdd5ea342bc64b">game_required_step_blocks_restore</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#endif </span><span class="comment">/* GAME_REQUIRED_STEP_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="agame__required__step_8h_html_a16230210d88ac5713bcdd5ea342bc64b"><div class="ttname"><a href="game__required__step_8h.html#a16230210d88ac5713bcdd5ea342bc64b">game_required_step_blocks_restore</a></div><div class="ttdeci">bool game_required_step_blocks_restore(void)</div><div class="ttdef"><b>Definition</b> <a href="game__required__step_8c_source.html#l00113">game_required_step.c:113</a></div></div>
-<div class="ttc" id="agame__required__step_8h_html_a641f2a5bd1084bd332d64c7e6ccd4329"><div class="ttname"><a href="game__required__step_8h.html#a641f2a5bd1084bd332d64c7e6ccd4329">game_required_step_refresh</a></div><div class="ttdeci">void game_required_step_refresh(void)</div><div class="ttdef"><b>Definition</b> <a href="game__required__step_8c_source.html#l00133">game_required_step.c:133</a></div></div>
-<div class="ttc" id="agame__required__step_8h_html_aa6d67f2e70714d8ec5490d24f050ef52"><div class="ttname"><a href="game__required__step_8h.html#aa6d67f2e70714d8ec5490d24f050ef52">game_required_step_service</a></div><div class="ttdeci">void game_required_step_service(void)</div><div class="ttdef"><b>Definition</b> <a href="game__required__step_8c_source.html#l00171">game_required_step.c:171</a></div></div>
-<div class="ttc" id="agame__required__step_8h_html_abff4d85dcefa56ae2587b09fe186e658"><div class="ttname"><a href="game__required__step_8h.html#abff4d85dcefa56ae2587b09fe186e658">game_required_step_clear</a></div><div class="ttdeci">void game_required_step_clear(void)</div><div class="ttdef"><b>Definition</b> <a href="game__required__step_8c_source.html#l00119">game_required_step.c:119</a></div></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef GAME_REQUIRED_STEP_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define GAME_REQUIRED_STEP_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__required__step_8h.html#abff4d85dcefa56ae2587b09fe186e658">game_required_step_clear</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__required__step_8h.html#a641f2a5bd1084bd332d64c7e6ccd4329">game_required_step_refresh</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__required__step_8h.html#aa6d67f2e70714d8ec5490d24f050ef52">game_required_step_service</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__required__step_8h.html#a16230210d88ac5713bcdd5ea342bc64b">game_required_step_blocks_restore</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#endif </span><span class="comment">/* GAME_REQUIRED_STEP_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="agame__required__step_8h_html_a16230210d88ac5713bcdd5ea342bc64b"><div class="ttname"><a href="game__required__step_8h.html#a16230210d88ac5713bcdd5ea342bc64b">game_required_step_blocks_restore</a></div><div class="ttdeci">bool game_required_step_blocks_restore(void)</div><div class="ttdoc">Return true when a mandatory step owns the LEDs and restore must wait.</div><div class="ttdef"><b>Definition</b> <a href="game__required__step_8c_source.html#l00118">game_required_step.c:118</a></div></div>
+<div class="ttc" id="agame__required__step_8h_html_a641f2a5bd1084bd332d64c7e6ccd4329"><div class="ttname"><a href="game__required__step_8h.html#a641f2a5bd1084bd332d64c7e6ccd4329">game_required_step_refresh</a></div><div class="ttdeci">void game_required_step_refresh(void)</div><div class="ttdoc">Repaint the mandatory step if one is active.</div><div class="ttdef"><b>Definition</b> <a href="game__required__step_8c_source.html#l00139">game_required_step.c:139</a></div></div>
+<div class="ttc" id="agame__required__step_8h_html_aa6d67f2e70714d8ec5490d24f050ef52"><div class="ttname"><a href="game__required__step_8h.html#aa6d67f2e70714d8ec5490d24f050ef52">game_required_step_service</a></div><div class="ttdeci">void game_required_step_service(void)</div><div class="ttdoc">Expire a mandatory step that has been idle too long.</div><div class="ttdef"><b>Definition</b> <a href="game__required__step_8c_source.html#l00178">game_required_step.c:178</a></div></div>
+<div class="ttc" id="agame__required__step_8h_html_abff4d85dcefa56ae2587b09fe186e658"><div class="ttname"><a href="game__required__step_8h.html#abff4d85dcefa56ae2587b09fe186e658">game_required_step_clear</a></div><div class="ttdeci">void game_required_step_clear(void)</div><div class="ttdoc">Drop the mandatory physical step and its LEDs.</div><div class="ttdef"><b>Definition</b> <a href="game__required__step_8c_source.html#l00124">game_required_step.c:124</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

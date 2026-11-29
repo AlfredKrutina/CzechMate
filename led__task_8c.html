@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -154,7 +154,7 @@ Include dependency graph for led_task.c:</div>
 <area shape="poly" title=" " alt="" coords="2272,21,1928,27,1398,37,885,56,696,68,630,76,586,84,527,102,468,126,358,182,265,239,199,285,196,280,262,235,355,178,466,121,525,97,585,78,629,70,696,63,884,50,1398,32,1927,22,2278,21"/>
 <area shape="rect" title=" " alt="" coords="751,292,881,320"/>
 <area shape="poly" title=" " alt="" coords="2272,20,2121,23,1890,30,1619,49,1480,64,1343,84,1229,102,1141,118,1055,145,952,193,920,213,889,237,840,283,837,278,886,233,916,209,950,188,1054,140,1139,113,1228,96,1342,78,1479,58,1619,43,1890,25,2121,18,2277,20"/>
-<area shape="rect" href="power__guard_8h.html" title=" " alt="" coords="2407,98,2524,126"/>
+<area shape="rect" href="power__guard_8h.html" title="Brownout streak that can cap LED brightness at half." alt="" coords="2407,98,2524,126"/>
 <area shape="poly" title=" " alt="" coords="2340,31,2434,90,2429,89,2339,36"/>
 <area shape="rect" title=" " alt="" coords="2842,199,2953,227"/>
 <area shape="poly" title=" " alt="" coords="2363,23,2447,41,2494,57,2538,79,2556,94,2567,111,2577,126,2595,140,2626,156,2654,166,2705,174,2757,177,2823,188,2841,195,2836,194,2822,193,2757,183,2704,179,2653,171,2624,161,2592,145,2573,130,2562,114,2552,98,2535,83,2492,62,2446,46,2363,28"/>
@@ -326,14 +326,21 @@ Functions</h2></td></tr>
 <tr class="memitem:af39bda75c597894d99ae8a5a35542fe9" id="r_af39bda75c597894d99ae8a5a35542fe9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af39bda75c597894d99ae8a5a35542fe9">led_commit_pending_changes</a> (void)</td></tr>
 <tr class="memdesc:af39bda75c597894d99ae8a5a35542fe9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit all pending LED changes atomically with watchdog safety This function ensures all LED updates are sent to hardware in one critical section.  <br /></td></tr>
 <tr class="memitem:a7704722df4c4c2f48cfd0c96664d65fc" id="r_a7704722df4c4c2f48cfd0c96664d65fc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7704722df4c4c2f48cfd0c96664d65fc">led_frame_begin</a> (void)</td></tr>
+<tr class="memdesc:a7704722df4c4c2f48cfd0c96664d65fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led frame begin.  <br /></td></tr>
 <tr class="memitem:a28eb3150d1b1d72dc2ee363380d88509" id="r_a28eb3150d1b1d72dc2ee363380d88509"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28eb3150d1b1d72dc2ee363380d88509">led_frame_end</a> (void)</td></tr>
+<tr class="memdesc:a28eb3150d1b1d72dc2ee363380d88509"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led frame end.  <br /></td></tr>
 <tr class="memitem:a905190f648be075239cc6e8549b858d8" id="r_a905190f648be075239cc6e8549b858d8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a905190f648be075239cc6e8549b858d8">led_release_held_picture</a> (bool force)</td></tr>
+<tr class="memdesc:a905190f648be075239cc6e8549b858d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led release held picture.  <br /></td></tr>
 <tr class="memitem:a35ed753e036a2372ea57df822d92f154" id="r_a35ed753e036a2372ea57df822d92f154"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35ed753e036a2372ea57df822d92f154">led_force_immediate_update</a> (void)</td></tr>
 <tr class="memdesc:a35ed753e036a2372ea57df822d92f154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Force immediate LED update for critical operations Use this only for startup tests or critical visual feedback.  <br /></td></tr>
 <tr class="memitem:aec926993bbb0b624462704e37829a5ab" id="r_aec926993bbb0b624462704e37829a5ab"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec926993bbb0b624462704e37829a5ab">led_privileged_batch_commit</a> (void)</td></tr>
+<tr class="memdesc:aec926993bbb0b624462704e37829a5ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led privileged batch commit.  <br /></td></tr>
 <tr class="memitem:a23abd1d493dc82005e7d059f9b0e60cf" id="r_a23abd1d493dc82005e7d059f9b0e60cf"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23abd1d493dc82005e7d059f9b0e60cf">led_render_targets</a> (void)</td></tr>
+<tr class="memdesc:a23abd1d493dc82005e7d059f9b0e60cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led render targets.  <br /></td></tr>
 <tr class="memitem:a97a652d3f1d95e8e5273301b27259897" id="r_a97a652d3f1d95e8e5273301b27259897"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97a652d3f1d95e8e5273301b27259897">led_target_kick</a> (void)</td></tr>
+<tr class="memdesc:a97a652d3f1d95e8e5273301b27259897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led target kick.  <br /></td></tr>
 <tr class="memitem:a9b09f6836688b560e8d3d30033abe482" id="r_a9b09f6836688b560e8d3d30033abe482"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b09f6836688b560e8d3d30033abe482">led_visual_busy</a> (void)</td></tr>
+<tr class="memdesc:a9b09f6836688b560e8d3d30033abe482"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led visual busy.  <br /></td></tr>
 <tr class="memitem:ab245ceabb580934b6117f59343c6d9a2" id="r_ab245ceabb580934b6117f59343c6d9a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab245ceabb580934b6117f59343c6d9a2">led_clear_board_only</a> (void)</td></tr>
 <tr class="memdesc:ab245ceabb580934b6117f59343c6d9a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear only the drawer LEDs (0-63), keep the buttons.  <br /></td></tr>
 <tr class="memitem:a4f7ff7068535f3818fb37654f5bffdad" id="r_a4f7ff7068535f3818fb37654f5bffdad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f7ff7068535f3818fb37654f5bffdad">led_clear_buttons_only</a> (void)</td></tr>
@@ -357,8 +364,11 @@ Functions</h2></td></tr>
 <tr class="memitem:a60700301927298625a435c793041005e" id="r_a60700301927298625a435c793041005e"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60700301927298625a435c793041005e">led_breathe_gain_now</a> (void)</td></tr>
 <tr class="memitem:afbe66cbb67b5c7a6bccc2e51c472d02e" id="r_afbe66cbb67b5c7a6bccc2e51c472d02e"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbe66cbb67b5c7a6bccc2e51c472d02e">led_breathe_sq_gain</a> (uint16_t period, uint16_t phase, uint8_t floor)</td></tr>
 <tr class="memitem:a88483e5dbf347e903f467e55bc5203a5" id="r_a88483e5dbf347e903f467e55bc5203a5"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88483e5dbf347e903f467e55bc5203a5">led_smoothstep</a> (uint16_t elapsed, uint16_t dur)</td></tr>
+<tr class="memdesc:a88483e5dbf347e903f467e55bc5203a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led smoothstep.  <br /></td></tr>
 <tr class="memitem:a3e3d21232eb79d5008176980cb425e0f" id="r_a3e3d21232eb79d5008176980cb425e0f"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e3d21232eb79d5008176980cb425e0f">led_lerp_u8</a> (uint8_t a, uint8_t <a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>, uint8_t t)</td></tr>
+<tr class="memdesc:a3e3d21232eb79d5008176980cb425e0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led lerp u8.  <br /></td></tr>
 <tr class="memitem:ae02ef565b18183f9f090c686e37624f4" id="r_ae02ef565b18183f9f090c686e37624f4"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae02ef565b18183f9f090c686e37624f4">led_scale_u8</a> (uint8_t c, uint8_t gain)</td></tr>
+<tr class="memdesc:ae02ef565b18183f9f090c686e37624f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led scale u8.  <br /></td></tr>
 <tr class="memitem:aba7d182926787e311733fb41353c196e" id="r_aba7d182926787e311733fb41353c196e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba7d182926787e311733fb41353c196e">led_set_brightness_global</a> (uint8_t <a class="el" href="ha__light__task_8c.html#a837c871f200f8c3d19d0c7f2e031ffc4">brightness</a>)</td></tr>
 <tr class="memdesc:aba7d182926787e311733fb41353c196e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set global LED brightness.  <br /></td></tr>
 <tr class="memitem:abd19bd00f68dac2956a019c2981912e3" id="r_abd19bd00f68dac2956a019c2981912e3"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd19bd00f68dac2956a019c2981912e3">led_get_button_led_index</a> (uint8_t button_id)</td></tr>
@@ -420,7 +430,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a419b696d044d30102e185f17071d5594" id="r_a419b696d044d30102e185f17071d5594"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a419b696d044d30102e185f17071d5594">led_enhanced_castling_clear</a> (void)</td></tr>
 <tr class="memdesc:a419b696d044d30102e185f17071d5594"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear enhanced castling indications.  <br /></td></tr>
 <tr class="memitem:a3b38e78f899fef05ceeb57bbeaf1f381" id="r_a3b38e78f899fef05ceeb57bbeaf1f381"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b38e78f899fef05ceeb57bbeaf1f381">led_show_begin</a> (void)</td></tr>
+<tr class="memdesc:a3b38e78f899fef05ceeb57bbeaf1f381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led show begin.  <br /></td></tr>
 <tr class="memitem:ac074f63b52428e6c2809a774cc893054" id="r_ac074f63b52428e6c2809a774cc893054"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac074f63b52428e6c2809a774cc893054">led_show_end</a> (void)</td></tr>
+<tr class="memdesc:ac074f63b52428e6c2809a774cc893054"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led show end.  <br /></td></tr>
 <tr class="memitem:ae35498b645fad1892ac45a425bf78cce" id="r_ae35498b645fad1892ac45a425bf78cce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae35498b645fad1892ac45a425bf78cce">led_update_hardware</a> (void)</td></tr>
 <tr class="memdesc:ae35498b645fad1892ac45a425bf78cce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the LED hardware.  <br /></td></tr>
 <tr class="memitem:a44d83bc10edfd5ea26219455ee937489" id="r_a44d83bc10edfd5ea26219455ee937489"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44d83bc10edfd5ea26219455ee937489">led_update_animation</a> (void)</td></tr>
@@ -450,6 +462,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a1b8832f461610c80ab53ba9e417328e1" id="r_a1b8832f461610c80ab53ba9e417328e1"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b8832f461610c80ab53ba9e417328e1">led_blend_add</a> (uint16_t acc[64][3], float row, float col, float red, float green, float blue)</td></tr>
 <tr class="memdesc:a1b8832f461610c80ab53ba9e417328e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slide a color across the four squares around a fractional board point.  <br /></td></tr>
 <tr class="memitem:ae9da62217ed7a63eeddd0018d67af914" id="r_ae9da62217ed7a63eeddd0018d67af914"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9da62217ed7a63eeddd0018d67af914">led_blend_flush</a> (uint16_t acc[64][3])</td></tr>
+<tr class="memdesc:ae9da62217ed7a63eeddd0018d67af914"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led blend flush.  <br /></td></tr>
 <tr class="memitem:a533dfd80b93f0821af12a5f929dcc40b" id="r_a533dfd80b93f0821af12a5f929dcc40b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a533dfd80b93f0821af12a5f929dcc40b">led_booting_animation</a> (void)</td></tr>
 <tr class="memdesc:a533dfd80b93f0821af12a5f929dcc40b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Booting animation - progressive LED illumination.  <br /></td></tr>
 <tr class="memitem:a815e3ff3e9df5e01c258ba51ea6a062e" id="r_a815e3ff3e9df5e01c258ba51ea6a062e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a815e3ff3e9df5e01c258ba51ea6a062e">led_board_show_active</a> (void)</td></tr>
@@ -459,6 +472,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a25492c83058ecdbb369d7242a08f6e02" id="r_a25492c83058ecdbb369d7242a08f6e02"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25492c83058ecdbb369d7242a08f6e02">endgame_ring</a> (float dist, float radius)</td></tr>
 <tr class="memdesc:a25492c83058ecdbb369d7242a08f6e02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update enhanced wave endgame animation with improved colors, faster animation and perfect piece highlighting (according to the old project).  <br /></td></tr>
 <tr class="memitem:a441f4c807d0678b3c2a46030e0f3abd8" id="r_a441f4c807d0678b3c2a46030e0f3abd8"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a441f4c807d0678b3c2a46030e0f3abd8">endgame_amp</a> (float radius)</td></tr>
+<tr class="memdesc:a441f4c807d0678b3c2a46030e0f3abd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Endgame amp.  <br /></td></tr>
 <tr class="memitem:a081382ca7f7a773156291851fdbe6f5f" id="r_a081382ca7f7a773156291851fdbe6f5f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a081382ca7f7a773156291851fdbe6f5f">led_stop_endgame_animation</a> (void)</td></tr>
 <tr class="memdesc:a081382ca7f7a773156291851fdbe6f5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop endless endgame animation.  <br /></td></tr>
 <tr class="memitem:a38353130f2210565c3c71c96f05ecf04" id="r_a38353130f2210565c3c71c96f05ecf04"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38353130f2210565c3c71c96f05ecf04">led_setup_animation_after_endgame</a> (void)</td></tr>
@@ -467,8 +481,13 @@ Functions</h2></td></tr>
 <tr class="memdesc:a8ce5feb2c1b5a96c8e46f1f24ce63a05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set LED pixel (thread-safe with mutex).  <br /></td></tr>
 <tr class="memitem:a830202fcbe65edefa48fced5e3d2ed2f" id="r_a830202fcbe65edefa48fced5e3d2ed2f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a830202fcbe65edefa48fced5e3d2ed2f">led_lamp_board_held</a> (void)</td></tr>
 <tr class="memitem:ad57f9f4e0845797fee0ce2308c4506c0" id="r_ad57f9f4e0845797fee0ce2308c4506c0"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad57f9f4e0845797fee0ce2308c4506c0">led_game_pixels_blocked</a> (void)</td></tr>
+<tr class="memdesc:ad57f9f4e0845797fee0ce2308c4506c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led game pixels blocked.  <br /></td></tr>
 <tr class="memitem:a8ce09a73eee83c74bd9015421114041c" id="r_a8ce09a73eee83c74bd9015421114041c"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ce09a73eee83c74bd9015421114041c">led_tgt_lock</a> (void)</td></tr>
+<tr class="memdesc:a8ce09a73eee83c74bd9015421114041c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led tgt lock.  <br /></td></tr>
 <tr class="memitem:a29d4e6b2f0bfbfb94ed1b6b5ea7a2367" id="r_a29d4e6b2f0bfbfb94ed1b6b5ea7a2367"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29d4e6b2f0bfbfb94ed1b6b5ea7a2367">led_tgt_unlock</a> (void)</td></tr>
+<tr class="memdesc:a29d4e6b2f0bfbfb94ed1b6b5ea7a2367"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led tgt unlock.  <br /></td></tr>
+<tr class="memitem:a8c452c2f522527c2f08eac41fdb544ff" id="r_a8c452c2f522527c2f08eac41fdb544ff"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c452c2f522527c2f08eac41fdb544ff">led_note_fade_busy</a> (uint16_t <a class="el" href="game__events_8c.html#a5cfe2ea4f5c5ba465c7956abfab039c9">fade_ms</a>)</td></tr>
+<tr class="memdesc:a8c452c2f522527c2f08eac41fdb544ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hold the 16 ms loop until this crossfade has reached the strip.  <br /></td></tr>
 <tr class="memitem:aff344971262344c32285e4bcbffa76b1" id="r_aff344971262344c32285e4bcbffa76b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff344971262344c32285e4bcbffa76b1">led_move_collapse_capture</a> (void)</td></tr>
 <tr class="memdesc:aff344971262344c32285e4bcbffa76b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remember the lit pickup squares.  <br /></td></tr>
 <tr class="memitem:a751aade7dc8eb285ceb631196647d21f" id="r_a751aade7dc8eb285ceb631196647d21f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a751aade7dc8eb285ceb631196647d21f">led_move_trail_cancel</a> (void)</td></tr>
@@ -478,6 +497,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a35fc3e6d232a6955753dc5f352b43a6d" id="r_a35fc3e6d232a6955753dc5f352b43a6d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35fc3e6d232a6955753dc5f352b43a6d">led_board_picture_gen</a> (void)</td></tr>
 <tr class="memdesc:a35fc3e6d232a6955753dc5f352b43a6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bumps when something other than the target renderer paints the board.  <br /></td></tr>
 <tr class="memitem:a268ad5a2bdd41415d2540d30a5e492d8" id="r_a268ad5a2bdd41415d2540d30a5e492d8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a268ad5a2bdd41415d2540d30a5e492d8">led_pic_note_if_idle</a> (void)</td></tr>
+<tr class="memdesc:a268ad5a2bdd41415d2540d30a5e492d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led pic note if idle.  <br /></td></tr>
 <tr class="memitem:af9bef572a677f50e14c39bc3dce20470" id="r_af9bef572a677f50e14c39bc3dce20470"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9bef572a677f50e14c39bc3dce20470">led_target_begin</a> (void)</td></tr>
 <tr class="memitem:a3fa8489270f931d7b7b45464bec91713" id="r_a3fa8489270f931d7b7b45464bec91713"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fa8489270f931d7b7b45464bec91713">led_target_begin_fade</a> (uint16_t <a class="el" href="game__events_8c.html#a5cfe2ea4f5c5ba465c7956abfab039c9">fade_ms</a>)</td></tr>
 <tr class="memdesc:a3fa8489270f931d7b7b45464bec91713"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like begin, but squares ease from the colour on the strip.  <br /></td></tr>
@@ -511,22 +531,28 @@ Functions</h2></td></tr>
 <tr class="memitem:a31b820a4bfe33d0cf54a107c339d6d07" id="r_a31b820a4bfe33d0cf54a107c339d6d07"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31b820a4bfe33d0cf54a107c339d6d07">led_update_button_availability_from_game</a> (void)</td></tr>
 <tr class="memdesc:a31b820a4bfe33d0cf54a107c339d6d07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update button availability based on game state.  <br /></td></tr>
 <tr class="memitem:a9820a03c79a1215964ffd27e952287c3" id="r_a9820a03c79a1215964ffd27e952287c3"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9820a03c79a1215964ffd27e952287c3">led_smoothstep_u8</a> (uint8_t x)</td></tr>
+<tr class="memdesc:a9820a03c79a1215964ffd27e952287c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led smoothstep u8.  <br /></td></tr>
 <tr class="memitem:a0471f2c64237e5ddac6b45230cbeef5e" id="r_a0471f2c64237e5ddac6b45230cbeef5e"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0471f2c64237e5ddac6b45230cbeef5e">led_logical_color</a> (int index)</td></tr>
+<tr class="memdesc:a0471f2c64237e5ddac6b45230cbeef5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led logical color.  <br /></td></tr>
 <tr class="memitem:a46647bc76c78e7ae7b68fe5ef1089465" id="r_a46647bc76c78e7ae7b68fe5ef1089465"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46647bc76c78e7ae7b68fe5ef1089465">led_move_neutral_white</a> (uint8_t *red, uint8_t *green, uint8_t *blue, uint8_t *white)</td></tr>
 <tr class="memdesc:a46647bc76c78e7ae7b68fe5ef1089465"><td class="mdescLeft">&#160;</td><td class="mdescRight">Neutral RGB uses the white die.  <br /></td></tr>
 <tr class="memitem:aa13ddb4ec3491074b6365a0c43aa4165" id="r_aa13ddb4ec3491074b6365a0c43aa4165"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa13ddb4ec3491074b6365a0c43aa4165">led_decode_output</a> (uint32_t color, uint8_t *red, uint8_t *green, uint8_t *blue, uint8_t *white)</td></tr>
 <tr class="memitem:ae96aadac89c25a7e10c56ed0e07cd83d" id="r_ae96aadac89c25a7e10c56ed0e07cd83d"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae96aadac89c25a7e10c56ed0e07cd83d">led_frame_busy</a> (void)</td></tr>
+<tr class="memdesc:ae96aadac89c25a7e10c56ed0e07cd83d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led frame busy.  <br /></td></tr>
 <tr class="memitem:a29a322088a8d21740ce74cc348f41b6e" id="r_a29a322088a8d21740ce74cc348f41b6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29a322088a8d21740ce74cc348f41b6e">led_takeback_arm</a> (const uint8_t *led_index, uint8_t <a class="el" href="game__events_8c.html#a20302e2c99a60d3f612dba57e3f6333b">count</a>)</td></tr>
 <tr class="memdesc:a29a322088a8d21740ce74cc348f41b6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cyan takeback squares.  <br /></td></tr>
 <tr class="memitem:a54b1f60faa2433dc368194510ae49985" id="r_a54b1f60faa2433dc368194510ae49985"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54b1f60faa2433dc368194510ae49985">led_takeback_clear</a> (void)</td></tr>
 <tr class="memitem:a87decefb0c5af888ecdcf7e5a7a0caa9" id="r_a87decefb0c5af888ecdcf7e5a7a0caa9"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87decefb0c5af888ecdcf7e5a7a0caa9">led_takeback_gain</a> (uint32_t now)</td></tr>
+<tr class="memdesc:a87decefb0c5af888ecdcf7e5a7a0caa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led takeback gain.  <br /></td></tr>
 <tr class="memitem:aa9a24539fd07869b356f7e4909460a91" id="r_aa9a24539fd07869b356f7e4909460a91"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9a24539fd07869b356f7e4909460a91">led_takeback_has</a> (uint8_t led)</td></tr>
+<tr class="memdesc:aa9a24539fd07869b356f7e4909460a91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led takeback has.  <br /></td></tr>
 <tr class="memitem:acc38fc13754cdaa94cbd39efd30b5ff1" id="r_acc38fc13754cdaa94cbd39efd30b5ff1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc38fc13754cdaa94cbd39efd30b5ff1">led_resign_ring_start</a> (uint8_t king_row, uint8_t king_col, bool white_side)</td></tr>
 <tr class="memdesc:acc38fc13754cdaa94cbd39efd30b5ff1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resignation ring on the resigning side.  <br /></td></tr>
 <tr class="memitem:a1085a88822633f4c15903fb78a815897" id="r_a1085a88822633f4c15903fb78a815897"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1085a88822633f4c15903fb78a815897">led_resign_ring_cancel</a> (void)</td></tr>
 <tr class="memitem:a46a2d64799c09cc9a7e7c2dd2a040ad9" id="r_a46a2d64799c09cc9a7e7c2dd2a040ad9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46a2d64799c09cc9a7e7c2dd2a040ad9">led_resign_ring_stop</a> (void)</td></tr>
 <tr class="memitem:a38cbd73c72612a91ef54869c4b1280d8" id="r_a38cbd73c72612a91ef54869c4b1280d8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38cbd73c72612a91ef54869c4b1280d8">led_resign_ring_busy</a> (void)</td></tr>
 <tr class="memitem:a4ca27b6c4dc325b21ae3ed4613e9ee8a" id="r_a4ca27b6c4dc325b21ae3ed4613e9ee8a"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ca27b6c4dc325b21ae3ed4613e9ee8a">led_ring_slot</a> (uint8_t led)</td></tr>
+<tr class="memdesc:a4ca27b6c4dc325b21ae3ed4613e9ee8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Led ring slot.  <br /></td></tr>
 <tr class="memitem:aee3ac653e3921579df14ad247fdebd7b" id="r_aee3ac653e3921579df14ad247fdebd7b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee3ac653e3921579df14ad247fdebd7b">led_overlay_square</a> (uint8_t led, uint8_t tb_gain, uint32_t elapsed, uint32_t radius, uint8_t fade, uint8_t breathe, uint8_t *<a class="el" href="ha__light__task_8c.html#a4c5c6ceb8ed33456261fa907136e0c3a">r</a>, uint8_t *<a class="el" href="ha__light__task_8c.html#a1673907d4d89d763bb7b94ec1eeb7b60">g</a>, uint8_t *<a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>)</td></tr>
 <tr class="memitem:aa5435340f9408540a59be08d724157b8" id="r_aa5435340f9408540a59be08d724157b8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5435340f9408540a59be08d724157b8">led_render_one</a> (const <a class="el" href="structled__tgt__t.html">led_tgt_t</a> *t, uint16_t now16, uint8_t gain, uint8_t *<a class="el" href="ha__light__task_8c.html#a4c5c6ceb8ed33456261fa907136e0c3a">r</a>, uint8_t *<a class="el" href="ha__light__task_8c.html#a1673907d4d89d763bb7b94ec1eeb7b60">g</a>, uint8_t *<a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>)</td></tr>
 <tr class="memitem:afbf4a51f516267053afb50aa2ddbac5a" id="r_afbf4a51f516267053afb50aa2ddbac5a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbf4a51f516267053afb50aa2ddbac5a">led_ota_progress_ui</a> (uint8_t progress_percent)</td></tr>
@@ -534,7 +560,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ae8169ab78113c9acb2a4ba031e1d42c5" id="r_ae8169ab78113c9acb2a4ba031e1d42c5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8169ab78113c9acb2a4ba031e1d42c5">led_ota_restore_board_after_update_abort</a> (void)</td></tr>
 <tr class="memdesc:ae8169ab78113c9acb2a4ba031e1d42c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore checkerboard after OTA abort / error (eg BLE abort).  <br /></td></tr>
 <tr class="memitem:aae7a6693047c32697f56134f897e39f4" id="r_aae7a6693047c32697f56134f897e39f4"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae7a6693047c32697f56134f897e39f4">boot_center_dist</a> (uint8_t row, uint8_t col)</td></tr>
+<tr class="memdesc:aae7a6693047c32697f56134f897e39f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Boot center dist.  <br /></td></tr>
 <tr class="memitem:acf542ae7c1f014b31cd9ebadfd76eab2" id="r_acf542ae7c1f014b31cd9ebadfd76eab2"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf542ae7c1f014b31cd9ebadfd76eab2">boot_scale</a> (uint8_t channel, uint8_t amount, uint8_t gain)</td></tr>
+<tr class="memdesc:acf542ae7c1f014b31cd9ebadfd76eab2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Boot scale.  <br /></td></tr>
 <tr class="memitem:a351d7fa9692fe008d8918c1c9dec075f" id="r_a351d7fa9692fe008d8918c1c9dec075f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a351d7fa9692fe008d8918c1c9dec075f">boot_paint_board</a> (uint16_t clock, uint8_t gain)</td></tr>
 <tr class="memdesc:a351d7fa9692fe008d8918c1c9dec075f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Warm light squares, quiet dark squares, brightness blooming from the center.  <br /></td></tr>
 <tr class="memitem:ac65f2b5f10eac7da883a053583c52117" id="r_ac65f2b5f10eac7da883a053583c52117"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac65f2b5f10eac7da883a053583c52117">led_boot_animation_step</a> (uint8_t progress_percent)</td></tr>
@@ -571,6 +599,7 @@ Variables</h2></td></tr>
 <tr class="memitem:aca476780a0298edecd0a74b0ee9bd077" id="r_aca476780a0298edecd0a74b0ee9bd077"><td class="memItemLeft" align="right" valign="top">static const uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca476780a0298edecd0a74b0ee9bd077">k_breathe_gain</a> [16]</td></tr>
 <tr class="memitem:a65cda1f10cc6eac2927f5aa9aec9f7ae" id="r_a65cda1f10cc6eac2927f5aa9aec9f7ae"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structled__tgt__t.html">led_tgt_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65cda1f10cc6eac2927f5aa9aec9f7ae">s_tgt</a> [64]</td></tr>
 <tr class="memitem:af1578ac12286fdd3e0b3d9a089566030" id="r_af1578ac12286fdd3e0b3d9a089566030"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1578ac12286fdd3e0b3d9a089566030">s_frame_fade</a></td></tr>
+<tr class="memitem:a22e67d2a898b439468fee4d179e57f6c" id="r_a22e67d2a898b439468fee4d179e57f6c"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22e67d2a898b439468fee4d179e57f6c">s_fade_busy_until_ms</a></td></tr>
 <tr class="memitem:a6731253fc015966a9ba46090c2ee8cd0" id="r_a6731253fc015966a9ba46090c2ee8cd0"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6731253fc015966a9ba46090c2ee8cd0">s_hold_direct</a></td></tr>
 <tr class="memitem:a70c1d01c8182bf4cdbba3856284ee83c" id="r_a70c1d01c8182bf4cdbba3856284ee83c"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70c1d01c8182bf4cdbba3856284ee83c">s_picture_open</a></td></tr>
 <tr class="memitem:af79a928be7fdb42a5ee4a1575d17c2b8" id="r_af79a928be7fdb42a5ee4a1575d17c2b8"><td class="memItemLeft" align="right" valign="top">static volatile uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af79a928be7fdb42a5ee4a1575d17c2b8">s_hw_resync</a></td></tr>
@@ -725,15 +754,15 @@ BUTTON LED LOGIC</h1>
  <h1 class="doxsection"><a class="anchor" id="autotoc_md38"></a>
 TABLE OF CONTENTS (NAVIGATION)</h1>
 <p>Section 1: Hardware Init &amp; WDT ..................... line 70 Section 2: Global Variables ........................ radek 183 Sekce 3: LED Control Functions ................... radek 292 Sekce 4: Batch Update System ..................... radek 600 Sekce 5: Button LED Logic ........................ radek 1200 Sekce 6: Animation Functions ..................... radek 1500 Sekce 7: Main LED Task Loop ...................... radek 2800</p>
-<p>TIP: Ctrl+G pro skok na radek</p>
+<p>TIP: Ctrl+G jumps to a line in the editor.</p>
 <hr  />
  <h1 class="doxsection"><a class="anchor" id="autotoc_md40"></a>
 DEPENDENCIES</h1>
 <ul>
 <li>ESP-IDF led_strip driver: WS2812B control</li>
-<li>game_task: Informace o stavu hry</li>
+<li>game_task: Game-state updates</li>
 <li>button_task: Button press/release eventy</li>
-<li>unified_animation_manager: Koordinace animaci</li>
+<li>unified_animation_manager: Animation coordination</li>
 </ul>
 <hr  />
  <h1 class="doxsection"><a class="anchor" id="autotoc_md42"></a>
@@ -778,7 +807,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04662">4662</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04717">4717</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -803,7 +832,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>Bloom a warm checkerboard out from the center. The percent is unused; the picture advances one smooth step per call (about 25 ms). </p><dl class="section note"><dt>Note</dt><dd>The function is safe - it checks initialization and simulation mode </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04658">4658</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04713">4713</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -819,7 +848,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04659">4659</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04714">4714</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -835,7 +864,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04660">4660</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04715">4715</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -851,7 +880,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04661">4661</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04716">4716</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -867,7 +896,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02751">2751</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02768">2768</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -883,7 +912,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02752">2752</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02769">2769</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1123,7 +1152,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03939">3939</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03984">3984</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1139,7 +1168,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03938">3938</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03983">3983</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1157,7 +1186,7 @@ CRITICAL RULES</h1>
 
 <p>Optimized batch commit with privileged mutex synchronization This function provides maximum stability for LED updates. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03937">3937</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03982">3982</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1244,7 +1273,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 <b>Value:</b><div class="fragment"><div class="line">((a) &lt; (<a class="code hl_variable" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>) ? (a) : (<a class="code hl_variable" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>))</div>
-<div class="ttc" id="aha__light__task_8c_html_a4313c9563516f94387762ab05763456b"><div class="ttname"><a href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a></div><div class="ttdeci">uint8_t b</div><div class="ttdef"><b>Definition</b> <a href="ha__light__task_8c_source.html#l00152">ha_light_task.c:152</a></div></div>
+<div class="ttc" id="aha__light__task_8c_html_a4313c9563516f94387762ab05763456b"><div class="ttname"><a href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a></div><div class="ttdeci">uint8_t b</div><div class="ttdef"><b>Definition</b> <a href="ha__light__task_8c_source.html#l00160">ha_light_task.c:160</a></div></div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00190">190</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
@@ -1310,7 +1339,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04669">4669</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Boot center dist. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04725">4725</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1343,7 +1374,7 @@ CRITICAL RULES</h1>
 
 <p>Warm light squares, quiet dark squares, brightness blooming from the center. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04686">4686</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04743">4743</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1379,7 +1410,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04681">4681</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Boot scale. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04738">4738</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1406,7 +1439,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02737">2737</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Endgame amp. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02754">2754</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1435,7 +1470,7 @@ CRITICAL RULES</h1>
 
 <p>Initialize AVR-style wave endgame animation (according to old project). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02669">2669</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02685">2685</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1468,7 +1503,7 @@ CRITICAL RULES</h1>
 
 <p>Update enhanced wave endgame animation with improved colors, faster animation and perfect piece highlighting (according to the old project). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02732">2732</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02748">2748</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1515,7 +1550,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ANSI color escape sequence </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03606">3606</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03645">3645</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1534,7 +1569,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02420">2420</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02436">2436</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1553,7 +1588,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02987">2987</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03004">3004</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1572,7 +1607,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02997">2997</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03014">3014</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1599,7 +1634,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02674">2674</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02690">2690</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1618,7 +1653,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02399">2399</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02415">2415</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1637,7 +1672,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02513">2513</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02529">2529</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1658,7 +1693,7 @@ CRITICAL RULES</h1>
 
 <p>Freeze targets to the direct-pixel picture so the next fade starts there. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03269">3269</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03308">3308</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1711,7 +1746,7 @@ CRITICAL RULES</h1>
 
 <p>Slide a color across the four squares around a fractional board point. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02350">2350</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02365">2365</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1738,7 +1773,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02385">2385</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led blend flush. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02401">2401</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1759,7 +1796,7 @@ CRITICAL RULES</h1>
 
 <p>Bumps when something other than the target renderer paints the board. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03239">3239</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03277">3277</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1780,7 +1817,7 @@ CRITICAL RULES</h1>
 
 <p>True while a wave, mate flash, or move animation owns the board. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02662">2662</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02678">2678</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1802,7 +1839,7 @@ CRITICAL RULES</h1>
 <p>LED boot animation fade out - gradually fade all LEDs to 0. </p>
 <p>Ease the finished checkerboard down to black. </p><dl class="section note"><dt>Note</dt><dd>The function is safe - it checks initialization and simulation mode </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04740">4740</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04797">4797</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1830,7 +1867,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>Light up the LED according to the progress of the boot process. Used for display system initialization procedure. Turn on the LED light green. </p><dl class="section return"><dt>Returns</dt><dd>true once the snake has covered the board (caller should fade out) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04705">4705</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04762">4762</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1852,7 +1889,7 @@ CRITICAL RULES</h1>
 <p>Booting animation - progressive LED illumination. </p>
 <p>Start boot animation (progressive light up). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02548">2548</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02564">2564</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1879,7 +1916,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00452">452</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00454">454</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1915,7 +1952,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00473">473</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00475">475</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1937,7 +1974,7 @@ CRITICAL RULES</h1>
 <p>Clear all board highlights and return to chess board pattern. </p>
 <p>Clear all highlights. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01966">1966</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01973">1973</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1958,7 +1995,7 @@ CRITICAL RULES</h1>
 
 <p>Clear all LEDs (internal function without mutex). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00762">762</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00767">767</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -1980,7 +2017,7 @@ CRITICAL RULES</h1>
 <p>Clear all LEDs (thread-safe with mutex). </p>
 <p>Safely clear all LEDs from multiple fibers. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03420">3420</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03459">3459</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2001,7 +2038,7 @@ CRITICAL RULES</h1>
 
 <p>Clear only the drawer LEDs (0-63), keep the buttons. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03436">3436</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03475">3475</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2022,7 +2059,7 @@ CRITICAL RULES</h1>
 
 <p>Clear only the button LEDs (64-72), keep the case. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03479">3479</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03518">3518</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2051,7 +2088,7 @@ CRITICAL RULES</h1>
 
 <p>Commit all pending LED changes atomically with watchdog safety This function ensures all LED updates are sent to hardware in one critical section. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03813">3813</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03858">3858</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2102,7 +2139,7 @@ CRITICAL RULES</h1>
 <p>Map an sRGB lamp color onto OPSCO SK6812MINI RGBW dice. </p>
 <p>PWM is linear; green at 530 nm is much brighter than red, so uncorrected orange comes out yellow. White die is not mixed in (its CCT bin is not recorded, and it repaints near-whites). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00892">892</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00897">897</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2148,7 +2185,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03755">3755</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03796">3796</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2169,7 +2206,7 @@ CRITICAL RULES</h1>
 
 <p>Enhanced castling celebration LED function. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04491">4491</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04546">4546</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2190,7 +2227,7 @@ CRITICAL RULES</h1>
 
 <p>Clear enhanced castling indications. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04558">4558</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04613">4613</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2211,7 +2248,7 @@ CRITICAL RULES</h1>
 
 <p>Enhanced castling error LED function. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04470">4470</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04525">4525</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2232,7 +2269,7 @@ CRITICAL RULES</h1>
 
 <p>Enhanced castling guidance LED function. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04446">4446</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04501">4501</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2253,7 +2290,7 @@ CRITICAL RULES</h1>
 
 <p>Enhanced castling tutorial LED function. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04524">4524</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04579">4579</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2280,7 +2317,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03505">3505</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03544">3544</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2307,7 +2344,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03541">3541</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03580">3580</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2334,7 +2371,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03523">3523</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03562">3562</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2361,7 +2398,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01240">1240</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01247">1247</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2381,9 +2418,9 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Force immediate LED update for critical operations Use this only for startup tests or critical visual feedback. </p>
-<p>Vynuceni okamzita LED aktualizace pro kriticke operace. </p>
+<p>Force an immediate LED update for a critical frame. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03907">3907</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03952">3952</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2410,7 +2447,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03774">3774</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led frame begin. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03816">3816</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2437,7 +2476,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03801">3801</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led frame busy. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03846">3846</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2464,7 +2505,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03782">3782</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led frame end. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03825">3825</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2483,7 +2526,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__game__events_8c_source.html#l00282">282</a> of file <a class="el" href="led__game__events_8c_source.html">led_game_events.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__game__events_8c_source.html#l00290">290</a> of file <a class="el" href="led__game__events_8c_source.html">led_game_events.c</a>.</p>
 
 </div>
 </div>
@@ -2502,7 +2545,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__game__events_8c_source.html#l00317">317</a> of file <a class="el" href="led__game__events_8c_source.html">led_game_events.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__game__events_8c_source.html#l00325">325</a> of file <a class="el" href="led__game__events_8c_source.html">led_game_events.c</a>.</p>
 
 </div>
 </div>
@@ -2529,7 +2572,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03041">3041</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led game pixels blocked. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03059">3059</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2561,7 +2606,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01095">1095</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01100">1100</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2589,7 +2634,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Color as uint32_t RGB </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01049">1049</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01054">1054</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2625,7 +2670,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>LED index (64-72) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00627">627</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00632">632</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2645,7 +2690,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Get LED state for a specific LED index. </p>
-<p>Ziskej stav LED.</p>
+<p>Read the current LED color.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">led_index</td><td>LED index (0-72) </td></tr>
@@ -2654,7 +2699,7 @@ CRITICAL RULES</h1>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>RGB color value (0xRRGGBB) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01066">1066</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01071">1071</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2684,7 +2729,7 @@ CRITICAL RULES</h1>
 <p>OBSOLETE: Hardware update function no longer needed All LED updates now happen immediately via <a class="el" href="#a7cb7bb0774dead39c3607d19de9f9d34" title="Set LED pixel (internal functions without mutex).">led_set_pixel_internal()</a> This function kept only for compatibility - does nothing useful. </p>
 <p>Cleanup hardware resources </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02069">2069</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02076">2076</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2714,7 +2759,7 @@ CRITICAL RULES</h1>
 <p>Initialize the SK6812 strip on SPI DMA. </p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01985">1985</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01992">1992</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2736,7 +2781,7 @@ CRITICAL RULES</h1>
 <p>Check if LED states have changed significantly. </p>
 <p>Check if the LED has changed. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02146">2146</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02153">2153</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2758,7 +2803,7 @@ CRITICAL RULES</h1>
 <p>Highlight pieces that can move for current player. </p>
 <p>Highlight figures that can move. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01908">1908</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01915">1915</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2786,7 +2831,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01933">1933</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01940">1940</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2815,7 +2860,7 @@ CRITICAL RULES</h1>
 
 <p>Initialize duration management system. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04428">4428</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04483">4483</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2837,7 +2882,7 @@ CRITICAL RULES</h1>
 <p>Find out if the boot animation is running. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if the boot animation is in progress </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02543">2543</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02559">2559</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2857,7 +2902,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true while the lamp owns the board squares. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03039">3039</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03056">3056</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2893,7 +2938,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00507">507</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led lerp u8. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00511">511</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2920,7 +2967,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03711">3711</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led logical color. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03752">3752</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2942,7 +2991,7 @@ CRITICAL RULES</h1>
 <p>Remember the lit pickup squares. </p>
 <p>Call after the lift picture is set. led_move_trail_start then collapses them toward the post-move hints. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03069">3069</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03104">3104</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -2986,7 +3035,7 @@ CRITICAL RULES</h1>
 <p>Neutral RGB uses the white die. </p>
 <p>(200,180,180) spreads 20 counts, which is within 20% of the peak, so W = 180 and RGB becomes (20,0,0). A saturated color has a zero channel, or a wider spread (yellow, orange, pink), and keeps W = 0. A caller that already stored W (lamp) is left alone. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03724">3724</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03765">3765</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3005,7 +3054,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03085">3085</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03120">3120</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3041,7 +3090,36 @@ CRITICAL RULES</h1>
 <p>After the next hint picture is set: pickup squares fade into it, farthest from the destination first. </p>
 <p>No capture → hints already crossfade. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03087">3087</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03122">3122</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+
+</div>
+</div>
+<a id="a8c452c2f522527c2f08eac41fdb544ff" name="a8c452c2f522527c2f08eac41fdb544ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c452c2f522527c2f08eac41fdb544ff">&#9670;&#160;</a></span>led_note_fade_busy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void led_note_fade_busy </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>fade_ms</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hold the 16 ms loop until this crossfade has reached the strip. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03080">3080</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3069,7 +3147,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04567">4567</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04622">4622</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3090,7 +3168,7 @@ CRITICAL RULES</h1>
 
 <p>Restore checkerboard after OTA abort / error (eg BLE abort). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04638">4638</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04693">4693</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3156,7 +3234,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04085">4085</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04133">4133</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3183,7 +3261,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03241">3241</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led pic note if idle. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03280">3280</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3204,7 +3284,7 @@ CRITICAL RULES</h1>
 
 <p>Preserve button states during operation. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03488">3488</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03527">3527</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3226,7 +3306,7 @@ CRITICAL RULES</h1>
 <p>Print only LED changes since last status. </p>
 <p>List only LED changes. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02083">2083</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02090">2090</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3246,9 +3326,9 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Print compact LED status showing only lit LEDs. </p>
-<p>Vypis kompaktni status LED. </p>
+<p>Print a compact LED status line. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01597">1597</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01604">1604</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3268,9 +3348,9 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Print detailed LED status showing all LED states. </p>
-<p>Vypis detailni status LED. </p>
+<p>Print a detailed LED status. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01723">1723</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01730">1730</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3297,7 +3377,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04311">4311</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led privileged batch commit. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04366">4366</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3326,7 +3408,7 @@ CRITICAL RULES</h1>
 
 <p>Process button blink timers (call from main loop). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03703">3703</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03743">3743</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3347,7 +3429,7 @@ CRITICAL RULES</h1>
 
 <p>Process LED commands from the queue. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01200">1200</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01205">1205</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3380,7 +3462,7 @@ CRITICAL RULES</h1>
 <li>We process expirations in the main LED task loop (33ms), then commit via the existing batch system. </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04373">4373</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04428">4428</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3402,7 +3484,7 @@ CRITICAL RULES</h1>
 <p>Resets the display of all buttons according to the current state (available/pressed) Called after returning from HA mode so that the buttons display the correct colors. </p>
 <p>Reset the LED display of all buttons according to the current state (availability/press) Call after returning from HA mode. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00982">982</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00987">987</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3421,7 +3503,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03296">3296</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03335">3335</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3448,7 +3530,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03790">3790</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led release held picture. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03834">3834</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3499,7 +3583,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04132">4132</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04180">4180</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3526,7 +3610,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04210">4210</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led render targets. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04264">4264</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3545,7 +3631,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04073">4073</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04120">4120</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3564,7 +3650,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04057">4057</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04104">4104</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3595,7 +3681,7 @@ CRITICAL RULES</h1>
 <p>Resignation ring on the resigning side. </p>
 <p>Spreads for 6 s (the hold's 4–10 s). Cancel fades it out over 400 ms. Stop drops it so the endgame wave can own the strip. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04014">4014</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04061">4061</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3614,7 +3700,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04068">4068</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04115">4115</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3637,7 +3723,7 @@ CRITICAL RULES</h1>
 <p>Restore inbox after HA mod.</p>
 <p>This function restores the normal display of the chessboard (black/white squares). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00973">973</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00978">978</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3664,7 +3750,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04075">4075</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led ring slot. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04123">4123</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3695,7 +3783,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00511">511</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led scale u8. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00516">516</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3724,7 +3814,7 @@ CRITICAL RULES</h1>
 
 <p>Send LED status to UART task immediately without delays (for real-time response). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01768">1768</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01775">1775</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3762,7 +3852,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00725">725</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00730">730</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3801,7 +3891,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03428">3428</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03467">3467</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3828,7 +3918,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00593">593</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00598">598</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3860,7 +3950,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00989">989</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00994">994</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3887,7 +3977,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01008">1008</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01013">1013</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3927,7 +4017,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03679">3679</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03719">3719</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3959,7 +4049,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03559">3559</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03598">3598</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -3986,7 +4076,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01027">1027</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01032">1032</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4008,7 +4098,7 @@ CRITICAL RULES</h1>
 <p>Keep every LED off. </p>
 <p>The LED task clears the frame before each commit. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02168">2168</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02175">2175</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4052,7 +4142,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00931">931</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00936">936</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4084,7 +4174,7 @@ CRITICAL RULES</h1>
 <p>While set, game pixel writes must not cover the lamp.</p>
 <p>The gesture wave still paints. Cleared when the board returns to the game. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03028">3028</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03045">3045</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4130,7 +4220,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00637">637</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00642">642</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4174,7 +4264,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00715">715</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00720">720</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4215,7 +4305,7 @@ CRITICAL RULES</h1>
 <p>Set one LED including the white die. </p>
 <p>RGB callers keep using <a class="el" href="led__task_8h.html#a7cb7bb0774dead39c3607d19de9f9d34" title="Set LED pixel (internal functions without mutex).">led_set_pixel_internal()</a>. Pass white when the lamp (or another caller) must drive the white die itself. The writer does not scale the frame. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00720">720</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00725">725</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4259,10 +4349,10 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure</dd></dl>
-<p>Set the color of a single LED pixel. The feature will update instantly without tax system. It uses mutex for multi-fiber security and is optimized for ESP32-C6 RMT.</p>
+<p>Set the color of a single LED pixel. The feature will update instantly without tax system. It uses mutex for safety across tasks and is optimized for ESP32-C6 RMT.</p>
 <dl class="section note"><dt>Note</dt><dd>This function is thread-safe and can be called from any task </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03399">3399</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03438">3438</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4320,7 +4410,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04325">4325</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04380">4380</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4342,7 +4432,7 @@ CRITICAL RULES</h1>
 <p>Setup animation after endgame - reset pieces to starting positions. </p>
 <p>Set animation after endgame. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02927">2927</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02944">2944</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4369,7 +4459,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01226">1226</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led show begin. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01232">1232</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4390,7 +4482,7 @@ CRITICAL RULES</h1>
 
 <p>Show the box on the LED. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00794">794</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00799">799</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4417,7 +4509,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01234">1234</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led show end. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01241">1241</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4444,7 +4538,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03493">3493</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03532">3532</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4475,7 +4569,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00498">498</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led smoothstep. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00501">501</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4502,7 +4598,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03627">3627</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led smoothstep u8. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03667">3667</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4529,7 +4627,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02339">2339</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02354">2354</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4556,7 +4654,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01120">1120</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01125">1125</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4578,7 +4676,7 @@ CRITICAL RULES</h1>
 <p>Start quiet period (suppress LED status reports). </p>
 <p>Start a quiet exit period. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02136">2136</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02143">2143</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4598,9 +4696,9 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Stop endless endgame animation. </p>
-<p>Zastav endgame animaci. </p>
+<p>Stop the endgame animation. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02911">2911</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02928">2928</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4626,7 +4724,7 @@ CRITICAL RULES</h1>
 <p>Cyan takeback squares. </p>
 <p>The LED task speeds the shared breathe over 600 ms. Confirm is a 240 ms pulse back to whatever picture is set afterwards. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03958">3958</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04003">4003</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4645,7 +4743,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03978">3978</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04023">4023</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4672,7 +4770,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03983">3983</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led takeback gain. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04029">4029</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4699,7 +4799,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04004">4004</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led takeback has. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04051">4051</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4718,7 +4820,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03248">3248</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03287">3287</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4740,7 +4842,7 @@ CRITICAL RULES</h1>
 <p>Like begin, but squares ease from the colour on the strip. </p>
 <p>Pickup stays on begin. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03264">3264</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03303">3303</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4759,7 +4861,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03327">3327</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03366">3366</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4778,7 +4880,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03359">3359</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03398">3398</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4805,7 +4907,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03059">3059</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led target kick. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03094">3094</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4841,7 +4945,7 @@ CRITICAL RULES</h1>
 <p>One-shot ease to rgb and back to the square's target. </p>
 <p>Does not clear the board. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03361">3361</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03400">3400</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4860,7 +4964,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03387">3387</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03426">3426</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4898,7 +5002,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03298">3298</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03337">3337</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4954,7 +5058,7 @@ CRITICAL RULES</h1>
 <p>Guide breathe. </p>
 <p>period 0 is the shared phase. fade_ms crossfades from out_*. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03312">3312</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03351">3351</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -4982,7 +5086,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02170">2170</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02177">2177</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5031,7 +5135,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01149">1149</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01154">1154</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5052,7 +5156,7 @@ CRITICAL RULES</h1>
 
 <p>Show the test pattern. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01131">1131</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01136">1136</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5079,7 +5183,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03045">3045</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led tgt lock. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03064">3064</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5150,7 +5256,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03175">3175</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03211">3211</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5177,7 +5283,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03053">3053</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led tgt unlock. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03073">3073</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5196,7 +5304,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01516">1516</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01523">1523</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5217,7 +5325,7 @@ CRITICAL RULES</h1>
 
 <p>Update button availability based on game state. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03569">3569</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03608">3608</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5252,7 +5360,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03637">3637</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03677">3677</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5271,7 +5379,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02754">2754</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02771">2771</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5293,7 +5401,7 @@ CRITICAL RULES</h1>
 <p>Update LEDs based on current game state. </p>
 <p>Update LED based on game state. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01893">1893</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01900">1900</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5315,7 +5423,7 @@ CRITICAL RULES</h1>
 <p>Update the LED hardware. </p>
 <p>Send current LED data to WS2812B LED strip. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01503">1503</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01510">1510</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5342,7 +5450,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04200">4200</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p>Led visual busy. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04249">4249</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5519,7 +5629,7 @@ CRITICAL RULES</h1>
 <div class="line">                       </div>
 <div class="line">}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00583">583</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00588">588</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5605,7 +5715,7 @@ CRITICAL RULES</h1>
 <div class="line">    0x000000, 0xFFFFFF, 0x000000, 0xFFFFFF, 0x000000, 0xFFFFFF, 0x000000,</div>
 <div class="line">    0xFFFFFF}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00525">525</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00530">530</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5631,7 +5741,7 @@ CRITICAL RULES</h1>
 <b>Initial value:</b><div class="fragment"><div class="line">= {<span class="stringliteral">&quot;Black&quot;</span>, <span class="stringliteral">&quot;Blue&quot;</span>,    <span class="stringliteral">&quot;Green&quot;</span>,  <span class="stringliteral">&quot;Cyan&quot;</span>,</div>
 <div class="line">                                    <span class="stringliteral">&quot;Red&quot;</span>,   <span class="stringliteral">&quot;Magenta&quot;</span>, <span class="stringliteral">&quot;Yellow&quot;</span>, <span class="stringliteral">&quot;White&quot;</span>}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00579">579</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00584">584</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5655,7 +5765,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02334">2334</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02349">2349</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5679,7 +5789,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02660">2660</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02676">2676</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5703,7 +5813,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00520">520</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00525">525</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5774,7 +5884,7 @@ CRITICAL RULES</h1>
 <div class="line">    222, 224, 226, 229, 231, 233, 235, 237, 239, 242, 244, 246, 248, 250, 253,</div>
 <div class="line">    255}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00864">864</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00869">869</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5798,7 +5908,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00571">571</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00576">576</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5824,7 +5934,7 @@ CRITICAL RULES</h1>
 
 <p>Booting animation - progressive LED illumination. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02541">2541</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02557">2557</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5872,7 +5982,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00572">572</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00577">577</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5944,7 +6054,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00517">517</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00522">522</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -5968,7 +6078,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00516">516</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00521">521</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6066,7 +6176,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00570">570</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00575">575</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6162,7 +6272,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00569">569</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00574">574</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6186,7 +6296,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00573">573</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00578">578</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6212,7 +6322,7 @@ CRITICAL RULES</h1>
 <b>Initial value:</b><div class="fragment"><div class="line">=</div>
 <div class="line">    5000</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00575">575</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00580">580</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6236,7 +6346,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00574">574</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00579">579</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6262,7 +6372,7 @@ CRITICAL RULES</h1>
 
 <p>Execute LED command with full command structure. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01224">1224</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l01229">1229</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6286,7 +6396,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04664">4664</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04719">4719</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6310,7 +6420,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04667">4667</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04722">4722</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6334,7 +6444,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04665">4665</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04720">4720</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6358,7 +6468,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04666">4666</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04721">4721</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6382,7 +6492,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03066">3066</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03101">3101</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6406,7 +6516,31 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03067">3067</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03102">3102</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+
+</div>
+</div>
+<a id="a22e67d2a898b439468fee4d179e57f6c" name="a22e67d2a898b439468fee4d179e57f6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22e67d2a898b439468fee4d179e57f6c">&#9670;&#160;</a></span>s_fade_busy_until_ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t s_fade_busy_until_ms</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00441">441</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6430,7 +6564,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00449">449</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00451">451</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6454,7 +6588,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02166">2166</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l02173">2173</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6478,7 +6612,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00448">448</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00450">450</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6550,7 +6684,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00440">440</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00442">442</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6574,7 +6708,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00444">444</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00446">446</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6598,7 +6732,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03026">3026</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03043">3043</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6670,7 +6804,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00446">446</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00448">448</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6694,7 +6828,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00441">441</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00443">443</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6742,7 +6876,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03953">3953</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03998">3998</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6766,7 +6900,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03949">3949</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03994">3994</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6790,7 +6924,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03956">3956</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04001">4001</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6814,7 +6948,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03950">3950</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03995">3995</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6838,7 +6972,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03952">3952</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03997">3997</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6862,7 +6996,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03954">3954</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03999">3999</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6886,7 +7020,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03951">3951</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03996">3996</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6910,7 +7044,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03948">3948</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03993">3993</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6934,7 +7068,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03955">3955</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l04000">4000</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6958,7 +7092,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00445">445</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00447">447</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -6982,7 +7116,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03944">3944</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03989">3989</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -7006,7 +7140,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03941">3941</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03986">3986</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -7030,7 +7164,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03942">3942</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03987">3987</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -7054,7 +7188,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03946">3946</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03991">3991</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -7078,7 +7212,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03945">3945</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03990">3990</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -7102,7 +7236,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03943">3943</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l03988">3988</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>
@@ -7234,7 +7368,7 @@ CRITICAL RULES</h1>
 <div class="line">    0xFF8000  </div>
 <div class="line">}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00552">552</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__task_8c_source.html#l00557">557</a> of file <a class="el" href="led__task_8c_source.html">led_task.c</a>.</p>
 
 </div>
 </div>

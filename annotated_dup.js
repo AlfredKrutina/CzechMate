@@ -38,6 +38,8 @@ var annotated_dup =
     [ "game_evt_breathe_t", "structgame__evt__breathe__t.html", "structgame__evt__breathe__t" ],
     [ "game_evt_hint_pixel_t", "structgame__evt__hint__pixel__t.html", "structgame__evt__hint__pixel__t" ],
     [ "game_fen_position_t", "structgame__fen__position__t.html", "structgame__fen__position__t" ],
+    [ "game_led_guide_info_t", "structgame__led__guide__info__t.html", "structgame__led__guide__info__t" ],
+    [ "game_led_guide_sq_t", "structgame__led__guide__sq__t.html", "structgame__led__guide__sq__t" ],
     [ "game_mode", "structgame__mode.html", "structgame__mode" ],
     [ "game_puzzle_definition_t", "structgame__puzzle__definition__t.html", "structgame__puzzle__definition__t" ],
     [ "game_response_t", "structgame__response__t.html", "structgame__response__t" ],

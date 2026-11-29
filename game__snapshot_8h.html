@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -105,37 +105,38 @@ Include dependency graph for game_snapshot.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__snapshot_8h__incl.png" border="0" usemap="#agame__snapshot_8h" loading="lazy" alt=""/></div>
 <map name="agame__snapshot_8h" id="agame__snapshot_8h">
-<area shape="rect" title="NVS game snapshot save/load and boot restore logic." alt="" coords="196,5,333,33"/>
-<area shape="rect" title=" " alt="" coords="311,232,392,260"/>
-<area shape="poly" title=" " alt="" coords="303,31,337,50,352,64,364,80,376,115,378,153,372,189,364,219,360,216,367,187,372,153,371,116,360,82,349,67,334,55,303,36"/>
-<area shape="rect" href="position_8h.html" title="Standalone chess position." alt="" coords="19,157,105,184"/>
-<area shape="poly" title=" " alt="" coords="215,35,171,55,125,83,98,113,77,144,73,142,93,109,122,79,168,50,219,32"/>
-<area shape="rect" title=" " alt="" coords="155,232,236,260"/>
-<area shape="poly" title=" " alt="" coords="224,35,195,55,181,67,170,82,163,99,160,116,161,153,171,188,184,219,178,218,166,190,156,154,154,116,158,97,165,80,177,64,192,50,228,32"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="423,157,536,184"/>
-<area shape="poly" title=" " alt="" coords="309,31,359,51,408,79,440,110,466,144,460,143,436,113,404,83,357,55,310,36"/>
-<area shape="rect" href="game__physical__undo_8h.html" title="Physical takeback: lift the last mover, restore the piece, then rewind." alt="" coords="180,81,350,109"/>
-<area shape="poly" title=" " alt="" coords="266,31,267,66,262,64,264,36"/>
-<area shape="poly" title=" " alt="" coords="86,182,161,224,157,226,86,188"/>
-<area shape="rect" title=" " alt="" coords="5,232,79,260"/>
-<area shape="poly" title=" " alt="" coords="59,182,52,218,47,217,58,187"/>
-<area shape="rect" title=" " alt="" coords="279,308,349,336"/>
-<area shape="poly" title=" " alt="" coords="71,182,101,220,121,240,143,258,173,275,204,288,266,310,261,310,202,293,170,279,141,262,118,244,97,223,70,187"/>
-<area shape="poly" title=" " alt="" coords="459,184,388,227,386,222,454,186"/>
-<area shape="poly" title=" " alt="" coords="426,186,252,233,250,228,431,184"/>
-<area shape="poly" title=" " alt="" coords="472,183,444,222,405,262,351,302,349,297,402,258,440,218,468,186"/>
-<area shape="rect" title=" " alt="" coords="408,308,558,336"/>
-<area shape="poly" title=" " alt="" coords="482,183,485,293,480,291,478,186"/>
-<area shape="rect" title=" " alt="" coords="591,308,720,336"/>
-<area shape="poly" title=" " alt="" coords="537,178,590,196,616,211,637,231,653,261,658,294,653,291,648,262,633,234,612,215,588,201,536,183"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="517,232,623,260"/>
-<area shape="poly" title=" " alt="" coords="496,182,545,223,539,222,495,187"/>
-<area shape="poly" title=" " alt="" coords="527,260,364,309,363,304,522,261"/>
-<area shape="poly" title=" " alt="" coords="557,260,511,300,509,296,552,261"/>
-<area shape="poly" title=" " alt="" coords="586,258,631,298,626,297,584,263"/>
-<area shape="poly" title=" " alt="" coords="261,107,210,220,206,217,257,110"/>
-<area shape="poly" title=" " alt="" coords="269,107,302,259,309,294,305,292,297,261,265,111"/>
-<area shape="poly" title=" " alt="" coords="303,107,429,150,424,152,303,112"/>
+<area shape="rect" title="NVS game snapshot save/load and boot restore logic." alt="" coords="327,5,463,33"/>
+<area shape="rect" title=" " alt="" coords="5,232,86,260"/>
+<area shape="poly" title=" " alt="" coords="376,36,80,226,77,222,373,31"/>
+<area shape="rect" href="position_8h.html" title="Standalone chess position." alt="" coords="595,232,680,260"/>
+<area shape="poly" title=" " alt="" coords="463,28,554,49,592,63,617,79,636,112,645,149,647,186,644,219,640,215,642,186,640,150,631,114,613,83,590,67,552,54,464,34"/>
+<area shape="rect" title=" " alt="" coords="365,308,446,336"/>
+<area shape="poly" title=" " alt="" coords="398,32,407,293,402,292,393,35"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="225,157,338,184"/>
+<area shape="poly" title=" " alt="" coords="387,32,302,146,299,142,383,35"/>
+<area shape="rect" href="game__physical__undo_8h.html" title="Physical takeback: lift the last mover, restore the piece, then rewind." alt="" coords="432,81,603,109"/>
+<area shape="poly" title=" " alt="" coords="417,31,485,72,480,73,417,36"/>
+<area shape="poly" title=" " alt="" coords="599,260,462,306,461,300,593,261"/>
+<area shape="rect" title=" " alt="" coords="601,308,674,336"/>
+<area shape="poly" title=" " alt="" coords="639,259,640,294,635,291,636,262"/>
+<area shape="rect" title=" " alt="" coords="489,308,559,336"/>
+<area shape="poly" title=" " alt="" coords="620,260,558,302,556,297,615,261"/>
+<area shape="poly" title=" " alt="" coords="238,187,101,230,99,225,240,182"/>
+<area shape="poly" title=" " alt="" coords="293,182,388,296,382,296,291,187"/>
+<area shape="poly" title=" " alt="" coords="303,182,493,299,488,301,302,187"/>
+<area shape="rect" title=" " alt="" coords="30,308,181,336"/>
+<area shape="poly" title=" " alt="" coords="261,184,227,208,191,234,157,266,128,298,124,294,153,263,188,230,224,204,256,186"/>
+<area shape="rect" title=" " alt="" coords="205,308,334,336"/>
+<area shape="poly" title=" " alt="" coords="254,183,224,206,211,219,201,233,198,251,205,267,218,283,236,299,231,298,214,287,200,270,193,251,196,231,207,215,221,202,249,186"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="212,232,317,260"/>
+<area shape="poly" title=" " alt="" coords="280,183,273,219,269,215,277,187"/>
+<area shape="poly" title=" " alt="" coords="290,258,369,300,364,301,289,263"/>
+<area shape="poly" title=" " alt="" coords="311,258,477,306,471,307,310,263"/>
+<area shape="poly" title=" " alt="" coords="238,260,148,304,146,299,233,261"/>
+<area shape="poly" title=" " alt="" coords="267,259,270,294,265,291,263,263"/>
+<area shape="poly" title=" " alt="" coords="514,108,421,296,417,292,509,110"/>
+<area shape="poly" title=" " alt="" coords="521,107,528,156,530,230,528,294,524,291,525,230,523,157,518,111"/>
+<area shape="poly" title=" " alt="" coords="473,110,339,154,337,149,478,108"/>
 </map>
 </div>
 </div>
@@ -159,7 +160,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ac5c681881513775c9740b76192fe65f7" id="r_ac5c681881513775c9740b76192fe65f7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5c681881513775c9740b76192fe65f7">game_snapshot_nvs_has_valid</a> (void)</td></tr>
 <tr class="memdesc:ac5c681881513775c9740b76192fe65f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether NVS holds a full or minimal snapshot with a valid CRC.  <br /></td></tr>
 <tr class="memitem:a4085ff4f5f25ebced628153d9306585f" id="r_a4085ff4f5f25ebced628153d9306585f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4085ff4f5f25ebced628153d9306585f">game_snapshot_restore_on_boot</a> (void)</td></tr>
-<tr class="memdesc:a4085ff4f5f25ebced628153d9306585f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Boot path after <a class="el" href="game__board__core_8c.html#a9b4b4ef6ba4260c09a59192fc68be834" title="Initialize the inbox to the default position.">game_initialize_board()</a>: boot tracker, load NVS or force new game.  <br /></td></tr>
+<tr class="memdesc:a4085ff4f5f25ebced628153d9306585f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Boot path after <a class="el" href="game__board__core_8c.html#a9b4b4ef6ba4260c09a59192fc68be834" title="Initialize the board to the start position.">game_initialize_board()</a>: boot tracker, load NVS or force new game.  <br /></td></tr>
 <tr class="memitem:a85b407ec50bb621c3830bec5292e8459" id="r_a85b407ec50bb621c3830bec5292e8459"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85b407ec50bb621c3830bec5292e8459">game_snapshot_persist_after_valid_move</a> (void)</td></tr>
 <tr class="memdesc:a85b407ec50bb621c3830bec5292e8459"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save snapshot to NVS and update boot tracker after a valid move.  <br /></td></tr>
 <tr class="memitem:a9184164562ea92a033760a65a704560c" id="r_a9184164562ea92a033760a65a704560c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9184164562ea92a033760a65a704560c">game_snapshot_service_after_boot</a> (void)</td></tr>
@@ -198,6 +199,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>NVS game snapshot save/load and boot restore logic. </p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. NVS game snapshot save/load and boot restore logic. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__snapshot_8h_source.html">game_snapshot.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -217,7 +219,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true if the last restore attempt failed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00357">357</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00364">364</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -237,7 +239,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true if the last snapshot save failed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00359">359</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00366">366</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -259,7 +261,7 @@ Variables</h2></td></tr>
 <p>Whether the last save or restore used the minimal snapshot. </p>
 <p>Set when the full blob cannot be written or is not the blob that was loaded. </p><dl class="section return"><dt>Returns</dt><dd>true if the minimal snapshot was the one used. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00355">355</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00362">362</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -280,7 +282,7 @@ Variables</h2></td></tr>
 
 <p>Hold s_session_snap_mutex; pair with <a class="el" href="#adcfda89cd1a2ffbf7bd276837d5a133c" title="Release after game_session_snap_acquire().">game_session_snap_release()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00273">273</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00277">277</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -301,7 +303,7 @@ Variables</h2></td></tr>
 
 <p>Thread-safe copy of the last committed session snapshot. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00289">289</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00293">293</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -322,7 +324,7 @@ Variables</h2></td></tr>
 
 <p>Rebuild session snapshot from live game state (game task thread). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00234">234</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00238">238</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -343,7 +345,7 @@ Variables</h2></td></tr>
 
 <p>Release after <a class="el" href="#a8a1db1fc1d8a9f162456a73319f50733" title="Hold s_session_snap_mutex; pair with game_session_snap_release().">game_session_snap_acquire()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00283">283</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00287">287</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -364,7 +366,7 @@ Variables</h2></td></tr>
 
 <p>Erase snapshot and boot-tracker NVS keys (new game). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00363">363</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00370">370</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -386,7 +388,7 @@ Variables</h2></td></tr>
 <p>Whether NVS holds a full or minimal snapshot with a valid CRC. </p>
 <dl class="section return"><dt>Returns</dt><dd>true when at least one snapshot blob checks out. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00668">668</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00684">684</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -407,7 +409,7 @@ Variables</h2></td></tr>
 
 <p>Save snapshot to NVS and update boot tracker after a valid move. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00864">864</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00883">883</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -428,7 +430,7 @@ Variables</h2></td></tr>
 
 <p>Push the live board's empty map and piece types into the Hall driver. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00381">381</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00389">389</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -449,7 +451,7 @@ Variables</h2></td></tr>
 
 <p>Clear save/restore failure flags after starting a fresh game. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00370">370</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00377">377</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -468,10 +470,10 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Boot path after <a class="el" href="game__board__core_8c.html#a9b4b4ef6ba4260c09a59192fc68be834" title="Initialize the inbox to the default position.">game_initialize_board()</a>: boot tracker, load NVS or force new game. </p>
+<p>Boot path after <a class="el" href="game__board__core_8c.html#a9b4b4ef6ba4260c09a59192fc68be834" title="Initialize the board to the start position.">game_initialize_board()</a>: boot tracker, load NVS or force new game. </p>
 <p>May call <a class="el" href="game__init_8c.html#a57e990b9360540c1ba82ea3d5a32cf44" title="Start a new game.">game_start_new_game()</a>, <a class="el" href="game__squares__guard_8c.html#a50afe72176873627b6d0fc68fdc0fa13" title="After an NVS restore, pause if sensors still disagree with logic.">game_squares_guard_check_resync_after_restore()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00929">929</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00948">948</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -493,7 +495,7 @@ Variables</h2></td></tr>
 <p>Whether sensors are ready to compare with a restored board. </p>
 <dl class="section return"><dt>Returns</dt><dd>false while Hall has no trustworthy baseline. Reed builds return true. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00880">880</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00899">899</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -514,7 +516,7 @@ Variables</h2></td></tr>
 
 <p>After boot animation: once Hall (or reed) readings are usable, compare them to the restored board and, if they match, start the paused clock. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00886">886</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00905">905</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -536,7 +538,7 @@ Variables</h2></td></tr>
 <p>Whether the boot tracker forced a new game (two boots, no move). </p>
 <dl class="section return"><dt>Returns</dt><dd>true when that rule fired and a valid snapshot was not present. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00361">361</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00368">368</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -558,7 +560,7 @@ Variables</h2></td></tr>
 <p>Whether this boot applied an NVS snapshot to the live game. </p>
 <dl class="section return"><dt>Returns</dt><dd>true after a successful full or minimal restore. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00353">353</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00360">360</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -583,7 +585,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00040">40</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00042">42</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -607,7 +609,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00039">39</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00041">41</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -631,7 +633,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00034">34</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00036">36</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -655,7 +657,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00036">36</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00038">38</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -679,7 +681,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00035">35</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00037">37</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -703,7 +705,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00038">38</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00040">40</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -727,7 +729,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00037">37</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00039">39</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -751,7 +753,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00032">32</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00034">34</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -775,7 +777,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00033">33</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00035">35</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>
@@ -799,7 +801,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00041">41</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__snapshot_8c_source.html#l00043">43</a> of file <a class="el" href="game__snapshot_8c_source.html">game_snapshot.c</a>.</p>
 
 </div>
 </div>

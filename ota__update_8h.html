@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -121,16 +121,17 @@ Include dependency graph for ota_update.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a57e750c4543449d8c7a301dc489cc1b9" id="r_a57e750c4543449d8c7a301dc489cc1b9"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57e750c4543449d8c7a301dc489cc1b9">ota_update_register_http_handlers</a> (<a class="el" href="web__server__internal_8h.html#a660bc64ded0fb1c7ad498180fc22a7a7">httpd_handle_t</a> hd)</td></tr>
+<tr class="memdesc:a57e750c4543449d8c7a301dc489cc1b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the OTA HTTP handlers on a running server.  <br /></td></tr>
 <tr class="memitem:a061bf2fb7f3c766384c5042f5ad04c9f" id="r_a061bf2fb7f3c766384c5042f5ad04c9f"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a061bf2fb7f3c766384c5042f5ad04c9f">ota_update_ble_try_dispatch</a> (const char *json_buf)</td></tr>
 <tr class="memdesc:a061bf2fb7f3c766384c5042f5ad04c9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLE JSON {"cmd":"ota_start","url":"https://…"}.  <br /></td></tr>
 <tr class="memitem:a5f68796df481b20829e433516341e4b0" id="r_a5f68796df481b20829e433516341e4b0"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f68796df481b20829e433516341e4b0">ota_update_ble_begin_from_json</a> (const char *json_buf)</td></tr>
-<tr class="memdesc:a5f68796df481b20829e433516341e4b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLE JSON {"cmd":"ota_ble_begin","size":&lt;bytes&gt;} before <span class="tt">OB…</span> chunks.  <br /></td></tr>
+<tr class="memdesc:a5f68796df481b20829e433516341e4b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLE JSON {"cmd":"ota_ble_begin","size":&lt;bytes&gt;,"crc":true?  <br /></td></tr>
 <tr class="memitem:acdba341fb3ab9c197c9028fff932df08" id="r_acdba341fb3ab9c197c9028fff932df08"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acdba341fb3ab9c197c9028fff932df08">ota_update_ble_abort</a> (void)</td></tr>
 <tr class="memdesc:acdba341fb3ab9c197c9028fff932df08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the ongoing BLE OTA stream (releases the semaphore).  <br /></td></tr>
 <tr class="memitem:a1b4ddbc4d8e6b9aad5a3cd91214669a9" id="r_a1b4ddbc4d8e6b9aad5a3cd91214669a9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b4ddbc4d8e6b9aad5a3cd91214669a9">ota_update_ble_on_disconnect</a> (void)</td></tr>
 <tr class="memdesc:a1b4ddbc4d8e6b9aad5a3cd91214669a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call from GAP disconnect (NimBLE).  <br /></td></tr>
 <tr class="memitem:a845dc9970f3f614fe724b60e07824266" id="r_a845dc9970f3f614fe724b60e07824266"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a845dc9970f3f614fe724b60e07824266">ota_update_ble_feed_chunk</a> (const uint8_t *data, size_t len)</td></tr>
-<tr class="memdesc:a845dc9970f3f614fe724b60e07824266"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLE CMD write with <span class="tt">OB</span> header + uint16 LE chunk_idx + uint16 LE chunk_total + raw payload.  <br /></td></tr>
+<tr class="memdesc:a845dc9970f3f614fe724b60e07824266"><td class="mdescLeft">&#160;</td><td class="mdescRight">BLE CMD write with <span class="tt">OB</span> header + uint16 LE chunk_idx + uint16 LE chunk_total + raw payload (+ optional 4-byte LE CRC32 when ota_ble_begin set <span class="tt">"crc":true</span>).  <br /></td></tr>
 <tr class="memitem:a25ffe8652ff554377d42ac9accc28fa4" id="r_a25ffe8652ff554377d42ac9accc28fa4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25ffe8652ff554377d42ac9accc28fa4">ota_update_ble_is_rx_active</a> (void)</td></tr>
 <tr class="memdesc:a25ffe8652ff554377d42ac9accc28fa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actively receiving BLE OTA chunks (not paused).  <br /></td></tr>
 <tr class="memitem:a721fd49eb5ae6c7257aefaf112602b93" id="r_a721fd49eb5ae6c7257aefaf112602b93"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a721fd49eb5ae6c7257aefaf112602b93">ota_update_ble_build_status_ack_json</a> (char *buf, size_t cap)</td></tr>
@@ -140,6 +141,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>OTA: HTTPS/HTTP from URL, or stream via BLE (chunks on CMD char). </p>
+<p>HTTPS needs STA. Plain HTTP is limited to a private LAN. BLE chunks are ATT writes with an OB header. Flash erase runs on the OTA worker, not on the NimBLE host; ESP_ERR_TIMEOUT means the same chunk must be retried. </p>
 
 <p class="definition">Definition in file <a class="el" href="ota__update_8h_source.html">ota_update.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -160,7 +162,7 @@ Functions</h2></td></tr>
 
 <p>Cancels the ongoing BLE OTA stream (releases the semaphore). </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00886">886</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01186">1186</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>
@@ -179,9 +181,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>BLE JSON {"cmd":"ota_ble_begin","size":&lt;bytes&gt;} before <span class="tt">OB…</span> chunks. </p>
+<p>BLE JSON {"cmd":"ota_ble_begin","size":&lt;bytes&gt;,"crc":true? </p>
+<p>} before <span class="tt">OB…</span> chunks. <span class="tt">"crc":true</span> requires a 4-byte little-endian CRC32 trailer after each chunk payload (<span class="tt">esp_crc32_le(0, payload)</span>). </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00797">797</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01084">1084</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>
@@ -207,7 +210,7 @@ Functions</h2></td></tr>
 <p>JSON for cmd_ack notify (≤ ~380 B): channel/cmd_ack + ota_ble_status field. </p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK or ESP_ERR_INVALID_STATE if the buffer is small. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00912">912</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01218">1218</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>
@@ -230,10 +233,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>BLE CMD write with <span class="tt">OB</span> header + uint16 LE chunk_idx + uint16 LE chunk_total + raw payload. </p>
-<p>After the last byte according to <span class="tt">size</span> from begin, esp_ota_end and restart. </p>
+<p>BLE CMD write with <span class="tt">OB</span> header + uint16 LE chunk_idx + uint16 LE chunk_total + raw payload (+ optional 4-byte LE CRC32 when ota_ble_begin set <span class="tt">"crc":true</span>). </p>
+<p>After the last byte according to <span class="tt">size</span> from begin, esp_ota_end and restart. Flash erase/write runs on the OTA worker. ESP_ERR_TIMEOUT means the chunk is not committed yet (retry the same ATT write). A repeat of chunk_idx == next-1 returns ESP_OK only after that chunk was fully written. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00942">942</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01248">1248</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>
@@ -255,7 +258,7 @@ Functions</h2></td></tr>
 <p>Actively receiving BLE OTA chunks (not paused). </p>
 <p>To suppress snapshot notify / secondary load during transfer. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00908">908</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01214">1214</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>
@@ -277,7 +280,7 @@ Functions</h2></td></tr>
 <p>Call from GAP disconnect (NimBLE). </p>
 <p>After a line failure after <span class="tt">ota_ble_begin</span> otherwise the RX status + held semaphore will remain and another <span class="tt">ota_ble_begin</span> ends with ESP_ERR_INVALID_STATE ("busy"). </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00895">895</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01201">1201</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>
@@ -299,7 +302,7 @@ Functions</h2></td></tr>
 <p>BLE JSON {"cmd":"ota_start","url":"https://…"}. </p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK if the command has been received and scheduled (or is already running), otherwise error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01012">1012</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01347">1347</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>
@@ -318,7 +321,17 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00761">761</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p>Register the OTA HTTP handlers on a running server. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">hd</td><td>Server returned by httpd_start. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>ESP_OK when the URIs are registered. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Call once from the web server task during startup. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00898">898</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>
@@ -339,7 +352,7 @@ Functions</h2></td></tr>
 
 <p>Same as HTTP POST /api/system/ota — from UART to STA and https URL. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l00795">795</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__update_8c_source.html#l01082">1082</a> of file <a class="el" href="ota__update_8c_source.html">ota_update.c</a>.</p>
 
 </div>
 </div>

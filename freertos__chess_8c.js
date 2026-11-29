@@ -38,8 +38,6 @@ var freertos__chess_8c =
     [ "led_update_timer_callback", "freertos__chess_8c.html#ae46cffe2b1cbbb95b41ce73ada4e7ecd", null ],
     [ "squares_scan_timer_callback", "freertos__chess_8c.html#a209a8a05869bac2d5f27d8e9037a9d3c", null ],
     [ "validate_gpio_pin", "freertos__chess_8c.html#a1ceecb2e00128b59e0224f35608eaf6c", null ],
-    [ "animation_command_queue", "freertos__chess_8c.html#a6fa8af7d1c0b048b9f2c363a9fb2b288", null ],
-    [ "animation_status_queue", "freertos__chess_8c.html#ad2c6aca6dc859def2315ed1c26f11aad", null ],
     [ "button_command_queue", "freertos__chess_8c.html#a5f1958b9037083cf953f250fe1f364a5", null ],
     [ "button_event_queue", "freertos__chess_8c.html#a05107bbe85fd87a92dad9efd71dbd653", null ],
     [ "button_mutex", "freertos__chess_8c.html#a17744dc0b4a21889e7e9527835edc068", null ],
@@ -55,9 +53,7 @@ var freertos__chess_8c =
     [ "screen_saver_command_queue", "freertos__chess_8c.html#ad6e2650c9733357ca904426081ccee72", null ],
     [ "screen_saver_status_queue", "freertos__chess_8c.html#a494d670fc3ed5c9bf7fc74a908a92712", null ],
     [ "squares_command_queue", "freertos__chess_8c.html#a729177f0568ddbfdb44c003d51acbd60", null ],
-    [ "squares_event_queue", "freertos__chess_8c.html#a7e07130323450a1fa79ce839eea40ed3", null ],
     [ "squares_mutex", "freertos__chess_8c.html#a4c8ef595129f599a15b075154a772971", null ],
-    [ "squares_response_queue", "freertos__chess_8c.html#a89521897c88408bceeb1b2fded6d6e66", null ],
     [ "squares_scan_timer", "freertos__chess_8c.html#a368899a9a334c86fc89df5aadb4c2af8", null ],
     [ "system_health_timer", "freertos__chess_8c.html#a2d90fd6adb05ddb54ae494a47e311309", null ],
     [ "system_initialized", "freertos__chess_8c.html#ab2336e816f0a31f0e3e85fba396e4340", null ],
@@ -66,7 +62,6 @@ var freertos__chess_8c =
     [ "test_command_queue", "freertos__chess_8c.html#a849df7d33a2eeeb8383dab84223a7813", null ],
     [ "uart_command_queue", "freertos__chess_8c.html#a7e436e9dcca9a044bb9264755b4caa9e", null ],
     [ "uart_response_queue", "freertos__chess_8c.html#a02a776b41d5e50969e5cf68dcbbc2c69", null ],
-    [ "web_command_queue", "freertos__chess_8c.html#a642abc1652d446215a18d55b0517edba", null ],
     [ "web_server_command_queue", "freertos__chess_8c.html#aaed4d7c5bc3e8140853498b965ec94e2", null ],
     [ "web_server_status_queue", "freertos__chess_8c.html#aa17b405ee779d94d3b6954dd83712591", null ]
 ];

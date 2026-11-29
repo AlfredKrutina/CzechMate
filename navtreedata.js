@@ -25,15 +25,78 @@
 var NAVTREE =
 [
   [ "CZECHMATE", "index.html", [
-    [ "About", "index.html#autotoc_md91", null ],
-    [ "Features", "index.html#autotoc_md93", null ],
-    [ "Hardware", "index.html#autotoc_md95", [
-      [ "V1 pin map (archived, not initialized)", "index.html#autotoc_md96", null ]
+    [ "Repository map", "index.html#autotoc_md154", null ],
+    [ "Features", "index.html#autotoc_md155", null ],
+    [ "Toolchain", "index.html#autotoc_md156", null ],
+    [ "Runtime sketch", "index.html#autotoc_md157", null ],
+    [ "Channels", "index.html#autotoc_md158", null ],
+    [ "Documentation", "index.html#autotoc_md159", null ],
+    [ "CzechMate wire protocol", "md_docs_2PROTOCOL.html", [
+      [ "BLE GATT", "md_docs_2PROTOCOL.html#autotoc_md90", null ],
+      [ "<span class=\"tt\">CM</span> snapshot notify", "md_docs_2PROTOCOL.html#autotoc_md91", null ],
+      [ "<span class=\"tt\">OB</span> OTA write", "md_docs_2PROTOCOL.html#autotoc_md92", null ],
+      [ "Command JSON and <span class=\"tt\">cmd_ack</span>", "md_docs_2PROTOCOL.html#autotoc_md93", null ],
+      [ "Snapshot JSON", "md_docs_2PROTOCOL.html#autotoc_md94", null ],
+      [ "Heartbeat", "md_docs_2PROTOCOL.html#autotoc_md95", null ],
+      [ "Network telemetry", "md_docs_2PROTOCOL.html#autotoc_md96", null ],
+      [ "BLE vs <span class=\"tt\">/ws</span>", "md_docs_2PROTOCOL.html#autotoc_md97", null ],
+      [ "ConnectionOrchestrator and coexistence", "md_docs_2PROTOCOL.html#autotoc_md98", null ],
+      [ "OTA rules (summary)", "md_docs_2PROTOCOL.html#autotoc_md99", null ]
     ] ],
-    [ "Architecture", "index.html#autotoc_md98", null ],
-    [ "Build &amp; flash", "index.html#autotoc_md100", null ],
-    [ "Usage", "index.html#autotoc_md102", null ],
-    [ "Documentation", "index.html#autotoc_md104", null ],
+    [ "Firmware architecture", "md_docs_2FIRMWARE__ARCHITECTURE.html", [
+      [ "Tasks", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md101", null ],
+      [ "Queues", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md102", null ],
+      [ "Mutexes", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md103", null ],
+      [ "Memory", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md104", null ],
+      [ "<span class=\"tt\">board_state</span>", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md105", null ],
+      [ "Hall sensors", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md106", null ],
+      [ "LED guide and wake", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md107", null ],
+      [ "Home Assistant MQTT", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md108", null ],
+      [ "Boot order", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md109", null ],
+      [ "Where to read next", "md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md110", null ]
+    ] ],
+    [ "Flutter architecture", "md_docs_2FLUTTER__ARCHITECTURE.html", [
+      [ "Riverpod graph", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md112", null ],
+      [ "<span class=\"tt\">BoardUiState</span>", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md113", null ],
+      [ "<span class=\"tt\">ConnectionOrchestrator</span>", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md114", null ],
+      [ "Engine", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md115", null ],
+      [ "AI coach", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md116", null ],
+      [ "<span class=\"tt\">TabletopClockScreen</span>", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md117", null ],
+      [ "<span class=\"tt\">ShareStudio</span>", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md118", null ],
+      [ "Snapshot decode", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md119", null ],
+      [ "Commands", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md120", null ],
+      [ "Layout", "md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md121", null ]
+    ] ],
+    [ "Code audit — open defects", "md_docs_2CODE__AUDIT__BUGS.html", [
+      [ "Rechecked earlier reports", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md123", null ],
+      [ "Open counts", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md124", null ],
+      [ "CRITICAL", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md126", [
+        [ "C-1 — <span class=\"tt\">factory_reset</span> confirm is a substring search", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md127", null ]
+      ] ],
+      [ "HIGH", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md129", [
+        [ "H-1 — 768-byte buffer on the NimBLE host stack", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md130", null ],
+        [ "H-2 — <span class=\"tt\">char error_msg[1024]</span> on the 6 KiB <span class=\"tt\">game_task</span> stack", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md131", null ],
+        [ "H-3 — <span class=\"tt\">LED_CMD_DISABLE</span> and <span class=\"tt\">LED_CMD_ANIM_CHECKMATE</span> are both 25", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md132", null ],
+        [ "H-4 — UART “WDT recovery” starts on any <span class=\"tt\">error_count &gt; 0</span>", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md133", null ],
+        [ "H-5 — <span class=\"tt\">s_core_trial</span> is process-global and not reentrant", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md134", null ],
+        [ "H-6 — Board orientation flips whenever the white king’s row index is smaller", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md135", null ]
+      ] ],
+      [ "MEDIUM", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md137", [
+        [ "M-1 — Promotion hints never report check", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md138", null ],
+        [ "M-2 — <span class=\"tt\">OpeningEco.titleForFen</span> lowercases the FEN", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md139", null ],
+        [ "M-3 — End-game think time assigns Black’s gaps to White", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md140", null ],
+        [ "M-4 — <span class=\"tt\">effectiveConnectionMode</span> ignores the saved mode", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md141", null ],
+        [ "M-5 — <span class=\"tt\">wifiBlockedThirdOctets</span> is hard-wired empty", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md142", null ],
+        [ "M-6 — <span class=\"tt\">power_guard_on_boot</span> sets <span class=\"tt\">s_noted</span> before NVS is usable", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md143", null ]
+      ] ],
+      [ "LOW", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md145", [
+        [ "L-1 — Command <span class=\"tt\">Completer</span>s are abandoned on timeout", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md146", null ],
+        [ "L-2 — <span class=\"tt\">beginEpoch()</span> resets <span class=\"tt\">_nextId</span> to 1", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md147", null ],
+        [ "L-3 — <span class=\"tt\">dispose</span> leaves the BLE ack callback installed", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md148", null ]
+      ] ],
+      [ "LED index note (not a separate finding)", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md150", null ],
+      [ "Not reproduced", "md_docs_2CODE__AUDIT__BUGS.html#autotoc_md151", null ]
+    ] ],
     [ "Data Structures", "annotated.html", [
       [ "Data Structures", "annotated.html", "annotated_dup" ],
       [ "Data Structure Index", "classes.html", null ],
@@ -60,30 +123,31 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"chess__types_8h.html#a4b9c35d83af38787d5601d9c2443a66da6f598eb95d085991a9c7210c7d9f4fbe",
-"dir_409f97388efe006bc3438b95e9edef48.html",
-"functions_c.html",
-"game__castling_8c.html#af26d73c4a9e269473827e4d4497b21b3",
-"game__events_8h.html#a0a1ff8ec3d1de014922977e1f9a9a369",
-"game__led__animations_8h.html#a657e1bb5d40ff05278f1fd817295a34b",
-"game__opening__trainer_8c.html#ae93334dd3666e28c65325bfda7942712",
-"game__puzzle_8c.html#acf826ca4ea1225da1fd85055b68b64fd",
-"game__task_8c.html#a6e5f0e6f61004c63b6da0114e626c68b",
-"game__task_8h.html#a95ff59f2de485d9219690ece40566f80",
-"globals_t.html",
-"hall__i2c__squares_8h.html#a485b2def4f44f801fd014941452c2a44",
-"led__gesture__anim_8h.html#a7c75c2a15c202dac7af9072f0baa5b0d",
-"led__task_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c",
-"led__task__simple_8h_source.html",
-"position_8c.html#a9e5b5afb1661a7e8024a03942304ec35",
-"streaming__output_8c.html#a951feaae516472ce834f088013ea4bc4",
-"structgame__cmd__hint__fields__t.html",
-"structgame__snapshot__v2__t.html#a4e889be03bb23d60f530d8df14f5f775",
-"structmove__undo__meta__t.html#a8132b7c3cdccfd49d3f315d1c6b74029",
-"test__task_8c.html#a6ed118a5cdded2581063d5bb25cf5d82",
-"uart__task_8c.html#a32a6bf40775a17b1dfe974dc0048ef51",
-"unified__animation__manager_8h.html#a7e703c09ba390bb0306ced9d307690df",
-"web__server__task_8c.html#a0dd2f78dc29e5c5cd031dcdf59d587e6"
+"chess__types_8h.html#a4b9c35d83af38787d5601d9c2443a66da279bafa5fec225b86ef70ef4ecdd2970",
+"config__manager_8h.html#ae2b5da40b2f1c4930562a5d61ce8b408",
+"freertos__chess_8h.html#ae3e3d6a0dd0a4eeee1c0959976e26e4e",
+"game__board__transition_8h.html#a949e48b3b57832ddcf89f12aea18b9f8",
+"game__events_8c.html#a870d68b469bbe052e61b003d22b66a37",
+"game__led__animations_8c.html#a4f47ddefd68242ce100d748cc7493aff",
+"game__opening__trainer_8c.html#a0508d47a416ebb2b26b92c908ec946e4",
+"game__puzzle_8c.html#a37ac081a45e862482cb8fe3582ebb191",
+"game__squares__guard_8h.html#a4cefc77ab59f5441880eedf1784edd9d",
+"game__task_8h.html#a5c653c95107d02420f46ba00eda941ae",
+"game__timer_8c.html#a95937d38b6f9490371d95bd51ec8460c",
+"ha__light__task_8c.html#ad56c453c955333ca1f41d89353226217",
+"led__game__events_8c.html#ac8b931173141c35472da6b1fb6b21357",
+"led__state__manager_8h.html#a6a4d0daaae2ff091dbdca1b728b3bed5",
+"led__task_8c.html#ad7200d35f2087aa4d23aa18fb79e87a5",
+"md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md119",
+"position_8h.html#a6d5083b3e62bbd258a0b2a3eb77a9a6a",
+"streaming__output_8h.html#aad4c641177bba008c8ec5c0a0265ac7c",
+"structgame__cmd__t.html#ac3f2212c13daa1fadac46a049cf9eaf4",
+"structgame__snapshot__v2__t.html#a9047dec2a7935d338640c562f791801f",
+"structmove__undo__meta__t.html#aff46dae271312092d4398a90ba8b855b",
+"test__task_8c.html#a771b98f001ed3e41e779472ee7cedc33a2ba728ab76fb4ef3eda879710a964f5f",
+"uart__task_8c.html#a415daeebd03dc489051a6019ab57d86c",
+"unified__animation__manager_8h.html#a7e703c09ba390bb0306ced9d307690dfa3a438bd15e4237a413b3a45dfbee4675",
+"web__server__task_8c.html#a0e726733246359d1abdcf0ac63e887a0"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -160,10 +160,13 @@ Functions</h2></td></tr>
 <tr class="memitem:a7f839d29533325d76c5148c78694031d" id="r_a7f839d29533325d76c5148c78694031d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f839d29533325d76c5148c78694031d">setup_tutorial_finish_in_cooldown</a> (void)</td></tr>
 <tr class="memitem:a5ccbc748aeeb55810f7eefc980b0d8f1" id="r_a5ccbc748aeeb55810f7eefc980b0d8f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ccbc748aeeb55810f7eefc980b0d8f1">setup_tutorial_note_finish_conflict</a> (void)</td></tr>
 <tr class="memitem:a16250fed4400f3db7fb72db41e0fac22" id="r_a16250fed4400f3db7fb72db41e0fac22"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16250fed4400f3db7fb72db41e0fac22">json_body_has_factory_confirm</a> (const char *json)</td></tr>
+<tr class="memdesc:a16250fed4400f3db7fb72db41e0fac22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the body contains the factory-reset confirm phrase.  <br /></td></tr>
 <tr class="memitem:ab95692cae58f6eb06039c9bc4bc772d8" id="r_ab95692cae58f6eb06039c9bc4bc772d8"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab95692cae58f6eb06039c9bc4bc772d8">factory_reset_schedule</a> (void)</td></tr>
+<tr class="memdesc:ab95692cae58f6eb06039c9bc4bc772d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a worker that erases NVS and restarts.  <br /></td></tr>
 <tr class="memitem:a79931a21b5e20ece42b9b17b28d94e8b" id="r_a79931a21b5e20ece42b9b17b28d94e8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a660bc64ded0fb1c7ad498180fc22a7a7">httpd_handle_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79931a21b5e20ece42b9b17b28d94e8b">web_server_get_httpd_handle</a> (void)</td></tr>
+<tr class="memdesc:a79931a21b5e20ece42b9b17b28d94e8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Running HTTP server, or NULL before start.  <br /></td></tr>
 <tr class="memitem:a98a54dbb11377534d4aae37a3259ac33" id="r_a98a54dbb11377534d4aae37a3259ac33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98a54dbb11377534d4aae37a3259ac33">czechmate_ensure_snapshot_notify_queue</a> (void)</td></tr>
-<tr class="memdesc:a98a54dbb11377534d4aae37a3259ac33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ping queue from game_task — WS + BLE snapshot in web_server_task (does not block game_task at httpd_ws_send_data / malloc).  <br /></td></tr>
+<tr class="memdesc:a98a54dbb11377534d4aae37a3259ac33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create the snapshot-notify queue if it does not exist yet.  <br /></td></tr>
 <tr class="memitem:abe3fd9f4abc134a2e04a1281aa685fab" id="r_abe3fd9f4abc134a2e04a1281aa685fab"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe3fd9f4abc134a2e04a1281aa685fab">wifi_get_sta_status_json</a> (char *buffer, size_t buffer_size)</td></tr>
 <tr class="memdesc:abe3fd9f4abc134a2e04a1281aa685fab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create JSON with WiFi status (AP and STA).  <br /></td></tr>
 </table><table class="memberdecls">
@@ -179,6 +182,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Internal API between <a class="el" href="web__server__task_8c.html" title="HTTP server (port 80), Wi‑Fi STA/AP according to NVS, REST API and WebSocket for mobile application.">web_server_task.c</a> sibling files. </p>
+<p>Private to the web_server_task component. snapshot_buffer is a shared-pool slab; release it with <a class="el" href="#a3b3459a9d81f9d62490b22675214d278">web_snapshot_buffer_release()</a>. httpd workers have about 8 KiB of stack: do not put JSON_BUFFER_SIZE on that stack. </p>
 
 <p class="definition">Definition in file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -194,7 +198,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00024">24</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00025">25</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
 
 </div>
 </div>
@@ -210,7 +214,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00025">25</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00026">26</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
 
 </div>
 </div>
@@ -226,7 +230,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00026">26</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00027">27</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
 
 </div>
 </div>
@@ -242,7 +246,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00027">27</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00028">28</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
 
 </div>
 </div>
@@ -259,7 +263,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00021">21</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__internal_8h_source.html#l00022">22</a> of file <a class="el" href="web__server__internal_8h_source.html">web_server_internal.h</a>.</p>
 
 </div>
 </div>
@@ -279,7 +283,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00306">306</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00331">331</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -298,10 +302,12 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Ping queue from game_task — WS + BLE snapshot in web_server_task (does not block game_task at httpd_ws_send_data / malloc). </p>
+<p>Create the snapshot-notify queue if it does not exist yet. </p>
+<dl class="section note"><dt>Note</dt><dd>Safe to call more than once. Does not block for long.</dd></dl>
+<p>Create the snapshot-notify queue if it does not exist yet.</p>
 <p>Must be outside #if WS — BLE always. </p>
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l02653">2653</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l02805">2805</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -320,7 +326,11 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__system_8c_source.html#l00776">776</a> of file <a class="el" href="web__handlers__system_8c_source.html">web_handlers_system.c</a>.</p>
+<p>Start a worker that erases NVS and restarts. </p>
+<dl class="section return"><dt>Returns</dt><dd>ESP_OK when the worker task was created. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The worker delays 500 ms, then erases the data NVS partition. Irreversible. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="web__handlers__system_8c_source.html#l00829">829</a> of file <a class="el" href="web__handlers__system_8c_source.html">web_handlers_system.c</a>.</p>
 
 </div>
 </div>
@@ -345,7 +355,7 @@ Variables</h2></td></tr>
 
 <p>Supplementing GET /api/status with web lock, WiFi, brightness, matrix guard, lamp (shared with snapshot). </p>
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00091">91</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00116">116</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -364,7 +374,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__system_8c_source.html#l00744">744</a> of file <a class="el" href="web__handlers__system_8c_source.html">web_handlers_system.c</a>.</p>
+<p>Whether the body contains the factory-reset confirm phrase. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">json</td><td>NUL-terminated body. NULL returns false. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when both "confirm" and erase_all_nvs occur anywhere in the text. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>This is a substring test, not a JSON parse of the confirm field. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="web__handlers__system_8c_source.html#l00796">796</a> of file <a class="el" href="web__handlers__system_8c_source.html">web_handlers_system.c</a>.</p>
 
 </div>
 </div>
@@ -383,7 +403,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00079">79</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00104">104</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -402,7 +422,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00086">86</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00111">111</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -421,7 +441,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00075">75</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00100">100</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -440,7 +460,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00350">350</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00375">375</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -470,7 +490,7 @@ Variables</h2></td></tr>
 
 <p>True only when body is one finished JSON object and was not cut short. </p>
 <p>True only when body is one finished JSON object and was not cut short.</p>
-<p>This function will start an HTTP server with REST API endpoints for the sach system. Registers all necessary handlers for the web interface.</p>
+<p>This function will start an HTTP server with REST API endpoints for the chess system. Registers all necessary handlers for the web interface.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure</dd></dl>
 <p>The function creates an HTTP server with configuration and registers handlers for:</p><ul>
 <li>Main page (/)</li>
@@ -480,7 +500,7 @@ Variables</h2></td></tr>
 <li>Captured figures (/captured) </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l01931">1931</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l02043">2043</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -499,7 +519,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__opening__dispatch_8c_source.html#l00023">23</a> of file <a class="el" href="web__opening__dispatch_8c_source.html">web_opening_dispatch.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__opening__dispatch_8c_source.html#l00025">25</a> of file <a class="el" href="web__opening__dispatch_8c_source.html">web_opening_dispatch.c</a>.</p>
 
 </div>
 </div>
@@ -520,7 +540,7 @@ Variables</h2></td></tr>
 
 <p>Common logic of POST /api/game/hint_highlight and hint_highlight BLE command. </p>
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00377">377</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00403">403</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -539,7 +559,10 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l03222">3222</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p>Running HTTP server, or NULL before start. </p>
+<dl class="section return"><dt>Returns</dt><dd>httpd handle owned by the web server task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l03489">3489</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -561,7 +584,7 @@ Variables</h2></td></tr>
 <p>Dispatch opening trainer command from JSON body (HTTP or BLE). </p>
 <p>Expects <span class="tt">action</span> field; start also requires line payload fields. </p>
 
-<p class="definition">Definition at line <a class="el" href="web__opening__dispatch_8c_source.html#l00150">150</a> of file <a class="el" href="web__opening__dispatch_8c_source.html">web_opening_dispatch.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__opening__dispatch_8c_source.html#l00161">161</a> of file <a class="el" href="web__opening__dispatch_8c_source.html">web_opening_dispatch.c</a>.</p>
 
 </div>
 </div>
@@ -580,7 +603,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__opening__dispatch_8c_source.html#l00163">163</a> of file <a class="el" href="web__opening__dispatch_8c_source.html">web_opening_dispatch.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__opening__dispatch_8c_source.html#l00174">174</a> of file <a class="el" href="web__opening__dispatch_8c_source.html">web_opening_dispatch.c</a>.</p>
 
 </div>
 </div>
@@ -629,7 +652,7 @@ Variables</h2></td></tr>
 <p><span class="tt"><a class="el" href="#a364f56a5832a9dc6c43e823dcef0cdc7">build_snapshot_json</a></span> and mutex waits are also called from <span class="tt">httpd</span> workers (GET snapshot) – these are not in TWDT; <span class="tt">esp_task_wdt_reset()</span> then returns ESP_ERR_NOT_FOUND and the task_wdt component spams the serial number ERROR lines.</p>
 <p>Returns ESP_OK even when skipped (foreign task or NULL handle). </p>
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00174">174</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00176">176</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -648,7 +671,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00058">58</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00082">82</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -683,7 +706,7 @@ Variables</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure</dd></dl>
 <p>Function to create JSON with AP information (SSID, IP, clients) and STA (SSID, IP, connected status). </p>
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l01679">1679</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l01777">1777</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -708,7 +731,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00275">275</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00277">277</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -732,7 +755,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00276">276</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00278">278</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>
@@ -758,7 +781,7 @@ Variables</h2></td></tr>
 
 <p>Large snapshot JSON; valid until <a class="el" href="#a3b3459a9d81f9d62490b22675214d278">web_snapshot_buffer_release()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00055">55</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00079">79</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -782,7 +805,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00056">56</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__handlers__game_8c_source.html#l00080">80</a> of file <a class="el" href="web__handlers__game_8c_source.html">web_handlers_game.c</a>.</p>
 
 </div>
 </div>
@@ -808,7 +831,7 @@ Variables</h2></td></tr>
 
 <p>Ping queue — build snapshot only in web_server_task (not in esp_timer: small stack). </p>
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00288">288</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l00290">290</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>

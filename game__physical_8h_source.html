@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,23 +93,23 @@ $(function(){initNavTree('game__physical_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="game__physical_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef GAME_PHYSICAL_H</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define GAME_PHYSICAL_H</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="chess__types_8h.html">chess_types.h</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__physical_8h.html#ad6d2137a795d4969c7697408452bc25c">game_process_pickup_command</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structgame__cmd__t.html">game_cmd_t</a> *cmd);</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__physical_8h.html#aa506bc891d24dd3647a1a16aaac996e6">game_process_castle_command</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structgame__cmd__t.html">game_cmd_t</a> *cmd);</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__physical_8h.html#a9588842961b7989d2140f61dfbc554ba">game_process_promote_command</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structgame__cmd__t.html">game_cmd_t</a> *cmd);</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#endif </span><span class="comment">/* GAME_PHYSICAL_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#ifndef GAME_PHYSICAL_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#define GAME_PHYSICAL_H</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="chess__types_8h.html">chess_types.h</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__physical_8h.html#ad6d2137a795d4969c7697408452bc25c">game_process_pickup_command</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structgame__cmd__t.html">game_cmd_t</a> *cmd);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__physical_8h.html#aa506bc891d24dd3647a1a16aaac996e6">game_process_castle_command</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structgame__cmd__t.html">game_cmd_t</a> *cmd);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__physical_8h.html#a9588842961b7989d2140f61dfbc554ba">game_process_promote_command</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structgame__cmd__t.html">game_cmd_t</a> *cmd);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#endif </span><span class="comment">/* GAME_PHYSICAL_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="achess__types_8h_html"><div class="ttname"><a href="chess__types_8h.html">chess_types.h</a></div><div class="ttdoc">ESP32-C6 Chess System v1.8.0 - Common type definition.</div></div>
-<div class="ttc" id="agame__physical_8h_html_a9588842961b7989d2140f61dfbc554ba"><div class="ttname"><a href="game__physical_8h.html#a9588842961b7989d2140f61dfbc554ba">game_process_promote_command</a></div><div class="ttdeci">void game_process_promote_command(const game_cmd_t *cmd)</div><div class="ttdoc">Handle a UART PROMOTE command (square and piece choice).</div><div class="ttdef"><b>Definition</b> <a href="game__physical_8c_source.html#l02912">game_physical.c:2912</a></div></div>
-<div class="ttc" id="agame__physical_8h_html_aa506bc891d24dd3647a1a16aaac996e6"><div class="ttname"><a href="game__physical_8h.html#aa506bc891d24dd3647a1a16aaac996e6">game_process_castle_command</a></div><div class="ttdeci">void game_process_castle_command(const game_cmd_t *cmd)</div><div class="ttdoc">Handle a UART CASTLE command.</div><div class="ttdef"><b>Definition</b> <a href="game__physical_8c_source.html#l02776">game_physical.c:2776</a></div></div>
-<div class="ttc" id="agame__physical_8h_html_ad6d2137a795d4969c7697408452bc25c"><div class="ttname"><a href="game__physical_8h.html#ad6d2137a795d4969c7697408452bc25c">game_process_pickup_command</a></div><div class="ttdeci">void game_process_pickup_command(const game_cmd_t *cmd)</div><div class="ttdoc">Handle a piece lift (board UP or UART pickup).</div><div class="ttdef"><b>Definition</b> <a href="game__physical_8c_source.html#l00552">game_physical.c:552</a></div></div>
-<div class="ttc" id="astructgame__cmd__t_html"><div class="ttname"><a href="structgame__cmd__t.html">game_cmd_t</a></div><div class="ttdoc">Queued command.</div><div class="ttdef"><b>Definition</b> <a href="game__cmd_8h_source.html#l00121">game_cmd.h:121</a></div></div>
+<div class="ttc" id="agame__physical_8h_html_a9588842961b7989d2140f61dfbc554ba"><div class="ttname"><a href="game__physical_8h.html#a9588842961b7989d2140f61dfbc554ba">game_process_promote_command</a></div><div class="ttdeci">void game_process_promote_command(const game_cmd_t *cmd)</div><div class="ttdoc">Handle a UART PROMOTE command (square and piece choice).</div><div class="ttdef"><b>Definition</b> <a href="game__physical_8c_source.html#l02928">game_physical.c:2928</a></div></div>
+<div class="ttc" id="agame__physical_8h_html_aa506bc891d24dd3647a1a16aaac996e6"><div class="ttname"><a href="game__physical_8h.html#aa506bc891d24dd3647a1a16aaac996e6">game_process_castle_command</a></div><div class="ttdeci">void game_process_castle_command(const game_cmd_t *cmd)</div><div class="ttdoc">Handle a UART CASTLE command.</div><div class="ttdef"><b>Definition</b> <a href="game__physical_8c_source.html#l02792">game_physical.c:2792</a></div></div>
+<div class="ttc" id="agame__physical_8h_html_ad6d2137a795d4969c7697408452bc25c"><div class="ttname"><a href="game__physical_8h.html#ad6d2137a795d4969c7697408452bc25c">game_process_pickup_command</a></div><div class="ttdeci">void game_process_pickup_command(const game_cmd_t *cmd)</div><div class="ttdoc">Handle a piece lift (board UP or UART pickup).</div><div class="ttdef"><b>Definition</b> <a href="game__physical_8c_source.html#l00566">game_physical.c:566</a></div></div>
+<div class="ttc" id="astructgame__cmd__t_html"><div class="ttname"><a href="structgame__cmd__t.html">game_cmd_t</a></div><div class="ttdoc">Queued command.</div><div class="ttdef"><b>Definition</b> <a href="game__cmd_8h_source.html#l00129">game_cmd.h:129</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

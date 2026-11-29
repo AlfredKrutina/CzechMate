@@ -19,6 +19,7 @@ var web__handlers__system_8c =
     [ "web_post_light_game_mode_handler", "web__handlers__system_8c.html#a0a6424e9869ed18617dfd6187aab4adc", null ],
     [ "web_post_mqtt_config_handler", "web__handlers__system_8c.html#a99211d5555c5a61880ab057bf5f9a4d2", null ],
     [ "web_post_settings_auto_lamp_timeout_handler", "web__handlers__system_8c.html#ae7d450aa1a3683ce3edf05920c7a9d13", null ],
+    [ "web_post_settings_board_new_game_handler", "web__handlers__system_8c.html#a65cac8842769dfcf443e03f72ce302cd", null ],
     [ "web_post_settings_brightness_handler", "web__handlers__system_8c.html#a85df6bc60a6912b9ddfa950db8218ba8", null ],
     [ "web_post_settings_guided_hints_handler", "web__handlers__system_8c.html#af11c378146e8eb479c07b1542a32a67f", null ],
     [ "web_post_settings_hall_rest_handler", "web__handlers__system_8c.html#a0fbfe01c0d678c7af68edf8a47232873", null ],

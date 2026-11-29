@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -99,17 +99,17 @@ Directory dependency graph for include:</div>
 <map name="adir__33cc7e91f7e0627bade559bf776868f5__dep" id="adir__33cc7e91f7e0627bade559bf776868f5__dep">
 <area shape="rect" href="dir_33cc7e91f7e0627bade559bf776868f5.html" title="include" alt="" coords="228,54,296,82"/>
 <area shape="rect" href="dir_37ff961cb22580004e48f495a430ad7c.html" title="timer_system" alt="" coords="5,130,117,158"/>
-<area shape="poly" href="dir_000017_000038.html" alt="" coords="229,84,112,127,111,122,226,80"/>
-<area shape="rect" href="dir_000017_000038.html" title="1" alt="" coords="113,123,121,140"/>
+<area shape="poly" href="dir_000018_000039.html" alt="" coords="229,84,112,127,111,122,226,80"/>
+<area shape="rect" href="dir_000018_000039.html" title="1" alt="" coords="113,123,121,140"/>
 <area shape="rect" href="dir_5c6c08d104c204cc3ac851f4559ad479.html" title="freertos_chess" alt="" coords="140,130,256,158"/>
-<area shape="poly" href="dir_000017_000005.html" alt="" coords="253,81,221,120,218,116,248,84"/>
-<area shape="rect" href="dir_000017_000005.html" title="15" alt="" coords="220,113,236,130"/>
+<area shape="poly" href="dir_000018_000006.html" alt="" coords="253,81,221,120,218,116,248,84"/>
+<area shape="rect" href="dir_000018_000006.html" title="15" alt="" coords="220,113,236,130"/>
 <area shape="rect" href="dir_6dfcda40586a169b8ba53860854af1f7.html" title="chess_core" alt="" coords="281,130,374,158"/>
-<area shape="poly" href="dir_000017_000002.html" alt="" coords="275,80,309,119,304,118,273,85"/>
-<area shape="rect" href="dir_000017_000002.html" title="3" alt="" coords="306,102,314,119"/>
+<area shape="poly" href="dir_000018_000002.html" alt="" coords="275,80,309,119,304,118,273,85"/>
+<area shape="rect" href="dir_000018_000002.html" title="3" alt="" coords="306,102,314,119"/>
 <area shape="rect" href="dir_a4da139e10a09a042e536ba0093f7567.html" title="squares_task" alt="" coords="398,130,505,158"/>
-<area shape="poly" href="dir_000017_000035.html" alt="" coords="297,80,407,124,401,124,296,85"/>
-<area shape="rect" href="dir_000017_000035.html" title="1" alt="" coords="400,107,408,124"/>
+<area shape="poly" href="dir_000018_000036.html" alt="" coords="297,80,407,124,401,124,296,85"/>
+<area shape="rect" href="dir_000018_000036.html" title="1" alt="" coords="400,107,408,124"/>
 <area shape="rect" href="dir_7acbcb872a2ebcf5753943ec89f39513.html" title="game_task" alt="" coords="216,16,309,93"/>
 </map>
 </div>
@@ -127,10 +127,11 @@ Files</h2></td></tr>
 <tr class="memitem:game_5Fgesture_2Eh" id="r_game_5Fgesture_2Eh"><td class="memItemLeft" align="right" valign="top"><a href="game__gesture_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="game__gesture_8h.html">game_gesture.h</a></td></tr>
 <tr class="memdesc:game__gesture_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Game-task side of the V2 button: mode commit, new game, pairing, sleep. <br /></td></tr>
 <tr class="memitem:game_5Fhall_5Fhand_2Eh" id="r_game_5Fhall_5Fhand_2Eh"><td class="memItemLeft" align="right" valign="top"><a href="game__hall__hand_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="game__hall__hand_8h.html">game_hall_hand.h</a></td></tr>
+<tr class="memdesc:game__hall__hand_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lift list for reed switches and UART up/dn. <br /></td></tr>
 <tr class="memitem:game_5Fhall_5Fled_2Eh" id="r_game_5Fhall_5Fled_2Eh"><td class="memItemLeft" align="right" valign="top"><a href="game__hall__led_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="game__hall__led_8h.html">game_hall_led.h</a></td></tr>
 <tr class="memdesc:game__hall__led_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">One-shot Hall overlays that are not move hints or the restore guide. <br /></td></tr>
 <tr class="memitem:game_5Fhall_5Fmatch_2Eh" id="r_game_5Fhall_5Fmatch_2Eh"><td class="memItemLeft" align="right" valign="top"><a href="game__hall__match_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="game__hall__match_8h.html">game_hall_match.h</a></td></tr>
-<tr class="memdesc:game__hall__match_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare engine <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2" title="Chess figure types.">piece_t</a> with the uncalibrated Hall type/color POC. <br /></td></tr>
+<tr class="memdesc:game__hall__match_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare engine <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2" title="Piece types.">piece_t</a> with the uncalibrated Hall type/color POC. <br /></td></tr>
 <tr class="memitem:game_5Fhall_5Fposition_2Eh" id="r_game_5Fhall_5Fposition_2Eh"><td class="memItemLeft" align="right" valign="top"><a href="game__hall__position_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="game__hall__position_8h.html">game_hall_position.h</a></td></tr>
 <tr class="memdesc:game__hall__position_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last legal position compared with the live Hall snapshot. <br /></td></tr>
 <tr class="memitem:game_5Fhall_5Frestore_5Fguide_2Eh" id="r_game_5Fhall_5Frestore_5Fguide_2Eh"><td class="memItemLeft" align="right" valign="top"><a href="game__hall__restore__guide_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="game__hall__restore__guide_8h.html">game_hall_restore_guide.h</a></td></tr>

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -101,24 +101,25 @@ Include dependency graph for game_physical.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__physical_8h__incl.png" border="0" usemap="#agame__physical_8h" loading="lazy" alt=""/></div>
 <map name="agame__physical_8h" id="agame__physical_8h">
-<area shape="rect" title="Physical move commands." alt="" coords="193,5,324,33"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="202,81,316,109"/>
-<area shape="poly" title=" " alt="" coords="260,31,261,66,256,64,258,36"/>
-<area shape="rect" title=" " alt="" coords="5,157,86,184"/>
-<area shape="poly" title=" " alt="" coords="220,112,99,154,97,149,222,107"/>
-<area shape="rect" title=" " alt="" coords="20,232,170,260"/>
-<area shape="poly" title=" " alt="" coords="223,111,188,131,151,159,127,189,109,220,105,217,123,186,148,155,186,127,228,108"/>
-<area shape="rect" title=" " alt="" coords="195,232,323,260"/>
-<area shape="poly" title=" " alt="" coords="266,107,281,156,281,185,272,219,268,216,276,184,276,157,263,112"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="161,157,266,184"/>
-<area shape="poly" title=" " alt="" coords="253,107,232,145,228,141,249,111"/>
-<area shape="rect" title=" " alt="" coords="348,232,418,260"/>
-<area shape="poly" title=" " alt="" coords="271,107,365,220,360,221,268,111"/>
-<area shape="rect" title=" " alt="" coords="393,157,474,184"/>
-<area shape="poly" title=" " alt="" coords="290,107,391,150,386,151,290,112"/>
-<area shape="poly" title=" " alt="" coords="195,184,130,226,127,222,190,186"/>
-<area shape="poly" title=" " alt="" coords="223,183,245,220,240,218,220,187"/>
-<area shape="poly" title=" " alt="" coords="244,182,342,226,336,226,243,187"/>
+<area shape="rect" title="Physical move commands." alt="" coords="184,5,316,33"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="193,81,306,109"/>
+<area shape="poly" title=" " alt="" coords="251,31,252,66,247,64,249,36"/>
+<area shape="rect" title=" " alt="" coords="36,157,117,184"/>
+<area shape="poly" title=" " alt="" coords="217,111,122,153,120,148,221,107"/>
+<area shape="rect" title=" " alt="" coords="5,232,156,260"/>
+<area shape="poly" title=" " alt="" coords="238,110,108,224,105,220,233,107"/>
+<area shape="rect" title=" " alt="" coords="180,232,309,260"/>
+<area shape="poly" title=" " alt="" coords="247,107,234,157,234,188,238,218,234,216,228,188,229,156,243,111"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="242,157,348,184"/>
+<area shape="poly" title=" " alt="" coords="259,107,282,144,276,143,257,112"/>
+<area shape="rect" title=" " alt="" coords="333,232,414,260"/>
+<area shape="poly" title=" " alt="" coords="293,107,331,126,348,139,363,155,375,186,378,218,374,215,370,187,358,158,345,143,328,130,293,112"/>
+<area shape="rect" title=" " alt="" coords="439,232,509,260"/>
+<area shape="poly" title=" " alt="" coords="288,107,337,127,386,154,424,186,456,221,451,220,421,190,383,159,334,132,288,112"/>
+<area shape="poly" title=" " alt="" coords="259,186,134,229,133,224,254,184"/>
+<area shape="poly" title=" " alt="" coords="288,184,264,221,261,217,284,186"/>
+<area shape="poly" title=" " alt="" coords="310,182,351,222,346,221,308,187"/>
+<area shape="poly" title=" " alt="" coords="328,182,431,226,425,226,327,187"/>
 </map>
 </div>
 </div>
@@ -136,7 +137,8 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Physical move commands. </p>
 <p>Implementation stays in <a class="el" href="game__physical_8c.html" title="Physical pickup/drop/castle/promote command processing.">game_physical.c</a>.</p>
-<p>Pickup, castling, and promotion rules are not re-split here. LED writes from that file go through led_task. </p>
+<p>Pickup, castling, and promotion rules are not re-split here. LED writes from that file go through led_task.</p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Physical move commands. Implementation stays in <a class="el" href="game__physical_8c.html" title="Physical pickup/drop/castle/promote command processing.">game_physical.c</a>. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__physical_8h_source.html">game_physical.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -163,7 +165,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical_8c_source.html#l02776">2776</a> of file <a class="el" href="game__physical_8c_source.html">game_physical.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical_8c_source.html#l02792">2792</a> of file <a class="el" href="game__physical_8c_source.html">game_physical.c</a>.</p>
 
 </div>
 </div>
@@ -191,7 +193,7 @@ Functions</h2></td></tr>
 </dl>
 <p>Handle a piece lift (board UP or UART pickup). </p>
 
-<p class="definition">Definition at line <a class="el" href="game__physical_8c_source.html#l00552">552</a> of file <a class="el" href="game__physical_8c_source.html">game_physical.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical_8c_source.html#l00566">566</a> of file <a class="el" href="game__physical_8c_source.html">game_physical.c</a>.</p>
 
 </div>
 </div>
@@ -218,7 +220,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__physical_8c_source.html#l02912">2912</a> of file <a class="el" href="game__physical_8c_source.html">game_physical.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__physical_8c_source.html#l02928">2928</a> of file <a class="el" href="game__physical_8c_source.html">game_physical.c</a>.</p>
 
 </div>
 </div>

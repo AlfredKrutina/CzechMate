@@ -1,5 +1,5 @@
 <map id="power_guard.h" name="power_guard.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="122,5,240,33"/>
+<area shape="rect" id="Node000001" title="Brownout streak that can cap LED brightness at half." alt="" coords="122,5,240,33"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,81,117,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,33,96,75,94,70,157,34"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="140,81,222,109"/>

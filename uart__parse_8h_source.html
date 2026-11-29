@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,20 +93,20 @@ $(function(){initNavTree('uart__parse_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="uart__parse_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef UART_PARSE_H</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define UART_PARSE_H</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="uart__task_8h.html">uart_task.h</a>&quot;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">const</span> <a class="code hl_struct" href="structuart__command__t.html">uart_command_t</a> *<a class="code hl_function" href="uart__parse_8h.html#a35d6750b6e64838fc7397da5f65c0056">find_command</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *command);</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><a class="code hl_enumeration" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a> <a class="code hl_function" href="uart__parse_8h.html#a015b3be04ff0b73780f9c39e0197a98f">execute_command</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *command, <span class="keyword">const</span> <span class="keywordtype">char</span> *args);</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keywordtype">void</span> <a class="code hl_function" href="uart__parse_8h.html#abd86b6f2266678ad987dbac5f16f055d">uart_parse_command</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *input);</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#endif </span><span class="comment">/* UART_PARSE_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef UART_PARSE_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define UART_PARSE_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="uart__task_8h.html">uart_task.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">const</span> <a class="code hl_struct" href="structuart__command__t.html">uart_command_t</a> *<a class="code hl_function" href="uart__parse_8h.html#a35d6750b6e64838fc7397da5f65c0056">find_command</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *command);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><a class="code hl_enumeration" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a> <a class="code hl_function" href="uart__parse_8h.html#a015b3be04ff0b73780f9c39e0197a98f">execute_command</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *command, <span class="keyword">const</span> <span class="keywordtype">char</span> *args);</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keywordtype">void</span> <a class="code hl_function" href="uart__parse_8h.html#abd86b6f2266678ad987dbac5f16f055d">uart_parse_command</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *input);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#endif </span><span class="comment">/* UART_PARSE_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="astructuart__command__t_html"><div class="ttname"><a href="structuart__command__t.html">uart_command_t</a></div><div class="ttdoc">UART command structure.</div><div class="ttdef"><b>Definition</b> <a href="uart__task_8h_source.html#l00071">uart_task.h:71</a></div></div>
-<div class="ttc" id="auart__parse_8h_html_a015b3be04ff0b73780f9c39e0197a98f"><div class="ttname"><a href="uart__parse_8h.html#a015b3be04ff0b73780f9c39e0197a98f">execute_command</a></div><div class="ttdeci">command_result_t execute_command(const char *command, const char *args)</div><div class="ttdef"><b>Definition</b> <a href="uart__parse_8c_source.html#l00043">uart_parse.c:43</a></div></div>
-<div class="ttc" id="auart__parse_8h_html_a35d6750b6e64838fc7397da5f65c0056"><div class="ttname"><a href="uart__parse_8h.html#a35d6750b6e64838fc7397da5f65c0056">find_command</a></div><div class="ttdeci">const uart_command_t * find_command(const char *command)</div><div class="ttdef"><b>Definition</b> <a href="uart__parse_8c_source.html#l00018">uart_parse.c:18</a></div></div>
-<div class="ttc" id="auart__parse_8h_html_abd86b6f2266678ad987dbac5f16f055d"><div class="ttname"><a href="uart__parse_8h.html#abd86b6f2266678ad987dbac5f16f055d">uart_parse_command</a></div><div class="ttdeci">void uart_parse_command(const char *input)</div><div class="ttdef"><b>Definition</b> <a href="uart__parse_8c_source.html#l00074">uart_parse.c:74</a></div></div>
+<div class="ttc" id="auart__parse_8h_html_a015b3be04ff0b73780f9c39e0197a98f"><div class="ttname"><a href="uart__parse_8h.html#a015b3be04ff0b73780f9c39e0197a98f">execute_command</a></div><div class="ttdeci">command_result_t execute_command(const char *command, const char *args)</div><div class="ttdef"><b>Definition</b> <a href="uart__parse_8c_source.html#l00044">uart_parse.c:44</a></div></div>
+<div class="ttc" id="auart__parse_8h_html_a35d6750b6e64838fc7397da5f65c0056"><div class="ttname"><a href="uart__parse_8h.html#a35d6750b6e64838fc7397da5f65c0056">find_command</a></div><div class="ttdeci">const uart_command_t * find_command(const char *command)</div><div class="ttdef"><b>Definition</b> <a href="uart__parse_8c_source.html#l00019">uart_parse.c:19</a></div></div>
+<div class="ttc" id="auart__parse_8h_html_abd86b6f2266678ad987dbac5f16f055d"><div class="ttname"><a href="uart__parse_8h.html#abd86b6f2266678ad987dbac5f16f055d">uart_parse_command</a></div><div class="ttdeci">void uart_parse_command(const char *input)</div><div class="ttdef"><b>Definition</b> <a href="uart__parse_8c_source.html#l00075">uart_parse.c:75</a></div></div>
 <div class="ttc" id="auart__task_8h_html"><div class="ttname"><a href="uart__task_8h.html">uart_task.h</a></div><div class="ttdoc">ESP32-C6 Chess System v1.8.0 - UART Task Header.</div></div>
 <div class="ttc" id="auart__task_8h_html_ad67e3977ebd069018cc01fb52b551c63"><div class="ttname"><a href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a></div><div class="ttdeci">command_result_t</div><div class="ttdoc">The result types of the command.</div><div class="ttdef"><b>Definition</b> <a href="uart__task_8h_source.html#l00051">uart_task.h:51</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

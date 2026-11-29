@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -92,6 +92,7 @@ $(function(){initNavTree('globals_func_w.html','',''); });
 <div class="textblock">Here is a list of all functions with links to the files they belong to:</div>
 
 <h3 class="doxsection"><a id="index_w" name="index_w"></a>- w -</h3><ul>
+<li>web_build_heartbeat_json()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a1eda2711b1f74d048e16e744d6226ec1">web_server_task.c</a></li>
 <li>web_game_on_client_drop()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a886c507d8dbc724f36c79de306cf7fb5">web_server_task.h</a>, <a class="el" href="web__handlers__game_8c.html#a886c507d8dbc724f36c79de306cf7fb5">web_handlers_game.c</a></li>
 <li>web_game_submit_hint_clear()&#160;:&#160;<a class="el" href="web__server__internal_8h.html#a82a101aac46f356853d6d8c317bd007f">web_server_internal.h</a>, <a class="el" href="web__handlers__game_8c.html#a82a101aac46f356853d6d8c317bd007f">web_handlers_game.c</a></li>
 <li>web_game_submit_hint_pixels()&#160;:&#160;<a class="el" href="web__handlers__game_8c.html#a54f2c02e90128beb2a8a6a538211568f">web_handlers_game.c</a></li>
@@ -107,6 +108,7 @@ $(function(){initNavTree('globals_func_w.html','',''); });
 <li>web_get_timer_handler()&#160;:&#160;<a class="el" href="web__server__task_8c.html#af68160ce193bb53269d4456cee106cb3">web_server_task.c</a></li>
 <li>web_get_web_lock_status_handler()&#160;:&#160;<a class="el" href="web__handlers__system_8c.html#a88c510cd0febc98ea778fc6e39715048">web_handlers_system.c</a></li>
 <li>web_get_wifi_status_handler()&#160;:&#160;<a class="el" href="web__handlers__wifi_8c.html#add5ed25462830d80d6bee9a88b8f5f1a">web_handlers_wifi.c</a></li>
+<li>web_heartbeat_board_state()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a9712e0e89eb53ff691a9d082ab9eecb9">web_server_task.c</a></li>
 <li>web_http_heap_backoff()&#160;:&#160;<a class="el" href="web__server__task_8c.html#aeafe9135826463b371111f83085a2dfe">web_server_task.c</a></li>
 <li>web_http_heap_critical()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a5feb95f8525a3daf7f2a8be3fd200aa8">web_server_task.c</a></li>
 <li>web_is_locked()&#160;:&#160;<a class="el" href="web__server__task_8h.html#add53c7f34376bb856c868cab6321070b">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#add53c7f34376bb856c868cab6321070b">web_server_task.c</a></li>
@@ -126,6 +128,7 @@ $(function(){initNavTree('globals_func_w.html','',''); });
 <li>web_post_mqtt_config_handler()&#160;:&#160;<a class="el" href="web__handlers__system_8c.html#a99211d5555c5a61880ab057bf5f9a4d2">web_handlers_system.c</a></li>
 <li>web_post_ota()&#160;:&#160;<a class="el" href="ota__update_8c.html#a8e495ca2d35355ad1710a9aeb65393e8">ota_update.c</a></li>
 <li>web_post_settings_auto_lamp_timeout_handler()&#160;:&#160;<a class="el" href="web__handlers__system_8c.html#ae7d450aa1a3683ce3edf05920c7a9d13">web_handlers_system.c</a></li>
+<li>web_post_settings_board_new_game_handler()&#160;:&#160;<a class="el" href="web__handlers__system_8c.html#a65cac8842769dfcf443e03f72ce302cd">web_handlers_system.c</a></li>
 <li>web_post_settings_brightness_handler()&#160;:&#160;<a class="el" href="web__handlers__system_8c.html#a85df6bc60a6912b9ddfa950db8218ba8">web_handlers_system.c</a></li>
 <li>web_post_settings_guided_hints_handler()&#160;:&#160;<a class="el" href="web__handlers__system_8c.html#af11c378146e8eb479c07b1542a32a67f">web_handlers_system.c</a></li>
 <li>web_post_settings_hall_rest_handler()&#160;:&#160;<a class="el" href="web__handlers__system_8c.html#a0fbfe01c0d678c7af68edf8a47232873">web_handlers_system.c</a></li>
@@ -141,6 +144,7 @@ $(function(){initNavTree('globals_func_w.html','',''); });
 <li>web_post_wifi_connect_handler()&#160;:&#160;<a class="el" href="web__handlers__wifi_8c.html#a65fb4ecd530c2291f7bf2474a98795eb">web_handlers_wifi.c</a></li>
 <li>web_post_wifi_disconnect_handler()&#160;:&#160;<a class="el" href="web__handlers__wifi_8c.html#a2d9af7598aadb575261bc24cb18b1bbc">web_handlers_wifi.c</a></li>
 <li>web_routes_register()&#160;:&#160;<a class="el" href="web__routes_8h.html#a2a8a0a46976a19b28adac2ba68368806">web_routes.h</a>, <a class="el" href="web__routes_8c.html#a2a8a0a46976a19b28adac2ba68368806">web_routes.c</a></li>
+<li>web_send_heartbeat()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a118ddd4cb4d6d1a41fdde5e7e33108cf">web_server_task.c</a></li>
 <li>web_server_apply_hint_highlight_json_body()&#160;:&#160;<a class="el" href="web__server__internal_8h.html#ae2ee8d0febaa6efbb435ca1a93784fa2">web_server_internal.h</a>, <a class="el" href="web__handlers__game_8c.html#ae2ee8d0febaa6efbb435ca1a93784fa2">web_handlers_game.c</a></li>
 <li>web_server_ble_command_dispatch()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a6b5c0a5132afd9ba97895efb309daf2e">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#a6b5c0a5132afd9ba97895efb309daf2e">web_server_task.c</a></li>
 <li>web_server_ble_dispatch_custom_ack_was_sent()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a58d5a2d96673c5a9255d3f2ac489ba91">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#a58d5a2d96673c5a9255d3f2ac489ba91">web_server_task.c</a></li>
@@ -149,6 +153,8 @@ $(function(){initNavTree('globals_func_w.html','',''); });
 <li>web_server_ble_system_command_dispatch()&#160;:&#160;<a class="el" href="web__handlers__system_8c.html#aa9c0cbab1a2f5060010316a8b4374a87">web_handlers_system.c</a></li>
 <li>web_server_build_game_snapshot_json()&#160;:&#160;<a class="el" href="web__server__task_8h.html#af5b5cad95519a4822754d8caed31e3c9">web_server_task.h</a>, <a class="el" href="web__handlers__game_8c.html#af5b5cad95519a4822754d8caed31e3c9">web_handlers_game.c</a></li>
 <li>web_server_build_game_snapshot_json_shared()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a3595c3ff5038a64f10d58b22aa7961ee">web_server_task.h</a>, <a class="el" href="web__handlers__game_8c.html#a3595c3ff5038a64f10d58b22aa7961ee">web_handlers_game.c</a></li>
+<li>web_server_command_dispatch_impl()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a93c73d5543e3c17f47777ca31711990f">web_server_task.c</a></li>
+<li>web_server_command_dispatch_locked()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a830f2e17a510204591e6e711ea3a48e0">web_server_task.c</a></li>
 <li>web_server_draw_dispatch()&#160;:&#160;<a class="el" href="web__resign__dispatch_8c.html#afeddc20c4cd2cf640969991fc609f5ce">web_resign_dispatch.c</a></li>
 <li>web_server_enable_ssl()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a74937acaf240abcaaac7d9260e412beb">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#a74937acaf240abcaaac7d9260e412beb">web_server_task.c</a></li>
 <li>web_server_enqueue_command()&#160;:&#160;<a class="el" href="web__server__task_8h.html#aebdebfe626c7614323276405e1550a0f">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#aebdebfe626c7614323276405e1550a0f">web_server_task.c</a></li>
@@ -167,6 +173,8 @@ $(function(){initNavTree('globals_func_w.html','',''); });
 <li>web_server_is_task_running()&#160;:&#160;<a class="el" href="web__server__task_8h.html#aa8fab275f60059ceb3bc58df7650bf0b">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#aa8fab275f60059ceb3bc58df7650bf0b">web_server_task.c</a></li>
 <li>web_server_log_error()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a81f3502fd237eb59ce2ebfc3999b9d36">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#a81f3502fd237eb59ce2ebfc3999b9d36">web_server_task.c</a></li>
 <li>web_server_log_request()&#160;:&#160;<a class="el" href="web__server__task_8h.html#af8feae54c5bb7a79bc36e947985c7e9f">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#af8feae54c5bb7a79bc36e947985c7e9f">web_server_task.c</a></li>
+<li>web_server_note_ble_link()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a20e6857b03a4ad18b5739b1e4cef1670">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#a20e6857b03a4ad18b5739b1e4cef1670">web_server_task.c</a></li>
+<li>web_server_note_full_snapshot_needed()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a5c73a99b3c7a2ed0a65d1af711b829e1">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#a5c73a99b3c7a2ed0a65d1af711b829e1">web_server_task.c</a></li>
 <li>web_server_opening_dispatch_body()&#160;:&#160;<a class="el" href="web__server__internal_8h.html#a4abd7470fc1b949d24303feda00f7739">web_server_internal.h</a>, <a class="el" href="web__opening__dispatch_8c.html#a4abd7470fc1b949d24303feda00f7739">web_opening_dispatch.c</a></li>
 <li>web_server_opening_dispatch_json()&#160;:&#160;<a class="el" href="web__server__internal_8h.html#a591cdaf22423bbfdb1e7b5c1b8502fba">web_server_internal.h</a>, <a class="el" href="web__opening__dispatch_8c.html#adaab72659208b39be2d1b1480b6baa64">web_opening_dispatch.c</a></li>
 <li>web_server_process_commands()&#160;:&#160;<a class="el" href="web__server__task_8h.html#aee13c30e5ba3aacbdb4adf76ac429f08">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#aee13c30e5ba3aacbdb4adf76ac429f08">web_server_task.c</a></li>
@@ -185,7 +193,10 @@ $(function(){initNavTree('globals_func_w.html','',''); });
 <li>web_server_update_state()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a64790e5afc3435f96af702391bf6a24d">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#a64790e5afc3435f96af702391bf6a24d">web_server_task.c</a></li>
 <li>web_server_websocket_init()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a362473905ca28dd32196ec327d9ccaee">web_server_task.h</a>, <a class="el" href="web__ws_8c.html#a362473905ca28dd32196ec327d9ccaee">web_ws.c</a></li>
 <li>web_server_websocket_send_update()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a2cb5b9ee72f8acc55f6cb8f8b45f8bec">web_server_task.h</a>, <a class="el" href="web__ws_8c.html#a2cb5b9ee72f8acc55f6cb8f8b45f8bec">web_ws.c</a></li>
+<li>web_server_ws_command_dispatch()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a9039e18d9f4f975b9615453e282a8e54">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#a9039e18d9f4f975b9615453e282a8e54">web_server_task.c</a></li>
 <li>web_snapshot_buffer_release()&#160;:&#160;<a class="el" href="web__server__internal_8h.html#a3b3459a9d81f9d62490b22675214d278">web_server_internal.h</a>, <a class="el" href="web__handlers__game_8c.html#a3b3459a9d81f9d62490b22675214d278">web_handlers_game.c</a></li>
+<li>web_ws_drop_count()&#160;:&#160;<a class="el" href="web__server__task_8h.html#a4a8ec2de9e1fe1ea4c55ab006daba95b">web_server_task.h</a>, <a class="el" href="web__ws_8c.html#a4a8ec2de9e1fe1ea4c55ab006daba95b">web_ws.c</a></li>
+<li>web_ws_send_text_fd()&#160;:&#160;<a class="el" href="web__server__task_8h.html#afb41b5391b91120ccbc8f2daae26f67f">web_server_task.h</a>, <a class="el" href="web__ws_8c.html#afb41b5391b91120ccbc8f2daae26f67f">web_ws.c</a></li>
 <li>web_ws_shutdown()&#160;:&#160;<a class="el" href="web__ws_8c.html#a3c4e8e9abc40aa43d1b1154ec813d475">web_ws.c</a></li>
 <li>white_piece()&#160;:&#160;<a class="el" href="position_8c.html#a9e5b5afb1661a7e8024a03942304ec35">position.c</a></li>
 <li>wifi_ap_effective_ssid()&#160;:&#160;<a class="el" href="web__server__task_8h.html#ab28dd1595e0c8a2083ee176a771ab90e">web_server_task.h</a>, <a class="el" href="web__server__task_8c.html#ab28dd1595e0c8a2083ee176a771ab90e">web_server_task.c</a></li>
@@ -214,6 +225,7 @@ $(function(){initNavTree('globals_func_w.html','',''); });
 <li>wifi_sta_refresh_blocked_octets_from_nvs()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a81d6b5242f9ab01bd0e2ffda90456cb5">web_server_task.c</a></li>
 <li>wifi_sta_save_blocked_octets_csv()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a9e36fd4edb70535ec4aef57d01bcce91">web_server_task.c</a></li>
 <li>wifi_sta_third_octet_is_blocked()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a2edf87f5c78682fcaf51f80a61ab4af1">web_server_task.c</a></li>
+<li>ws_note_drop()&#160;:&#160;<a class="el" href="web__ws_8c.html#ac3c5eeb6337279ddb8fd59e72b19b57f">web_ws.c</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

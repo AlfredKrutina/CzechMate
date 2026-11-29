@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -153,6 +153,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>STM32 ROM I2C bootloader for the four Hall segments (AN4221). </p>
+<p>ROM bootloader client for the companion STM32. The I2C bus is shared with the Hall scan; the caller must not start a flash while a scan owns the bus.</p>
 <p>One segment is out of reset at a time. When the bus is shared with Hall, <a class="el" href="hall__i2c__squares_8h.html#aa1ae9fbcaaf040215255993d4352d05c" title="Install the Hall I2C master and clear per-square POC state.">hall_i2c_squares_init()</a> must run first. Builds with the bootloader Kconfig off return ESP_ERR_NOT_SUPPORTED from the esp_err_t entry points. </p>
 
 <p class="definition">Definition in file <a class="el" href="stm32__i2c__bl_8h_source.html">stm32_i2c_bl.h</a>.</p>
@@ -184,7 +185,7 @@ Functions</h2></td></tr>
 <p>Shared ESP-IDF i2c_master bus (driver/i2c_master.h). </p>
 <p>Idempotent. Hall calls this first; the bootloader reuses the same bus. </p>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00041">41</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00050">50</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -227,7 +228,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00152">152</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00164">164</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -270,7 +271,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00140">140</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00152">152</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -323,7 +324,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00164">164</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00176">176</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -345,7 +346,7 @@ Functions</h2></td></tr>
 <p>Create the binary semaphore main waits on before squares_task starts. </p>
 <p>No-op when auto-flash-on-boot is compiled out, or if the semaphore exists. </p>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01277">1277</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01307">1307</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -372,7 +373,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01279">1279</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01309">1309</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -411,7 +412,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK and writes *pid_out, ESP_ERR_INVALID_ARG if pid_out is NULL, ESP_ERR_NOT_SUPPORTED when compiled out, otherwise the transaction error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00998">998</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01024">1024</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -444,7 +445,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK, a bootloader NACK/timeout, or ESP_ERR_NOT_SUPPORTED. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01006">1006</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01032">1032</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -495,7 +496,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK, ESP_ERR_INVALID_ARG, ESP_ERR_INVALID_SIZE, ESP_ERR_NOT_SUPPORTED, or the erase/write error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01031">1031</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01057">1057</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -534,7 +535,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK if the MCU accepted GO, otherwise the transaction error or ESP_ERR_NOT_SUPPORTED. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01023">1023</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01049">1049</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -556,7 +557,7 @@ Functions</h2></td></tr>
 <p>Configure NRST/BOOT0 and, if the bus is not shared, the I2C driver. </p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK if already inited or GPIO/I2C setup succeeded, ESP_ERR_NOT_SUPPORTED when the bootloader is compiled out, otherwise the I2C error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00985">985</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01011">1011</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -578,7 +579,7 @@ Functions</h2></td></tr>
 <p>If auto-flash-on-boot is enabled, program each STM from its partition. </p>
 <p>Call after shared I2C init (for example right after hall_i2c_squares_init). No-op when that Kconfig is off. Does not return a status; result is logged. </p>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01284">1284</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01314">1314</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -600,7 +601,7 @@ Functions</h2></td></tr>
 <p>BOOT0 low (if connected) and NRST high so every segment runs its app. </p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK, or ESP_ERR_NOT_SUPPORTED when the bootloader is compiled out. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00994">994</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01020">1020</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -633,7 +634,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK, ESP_ERR_INVALID_ARG if the segment is not 0…3, ESP_ERR_NOT_SUPPORTED when compiled out, or an error from init. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l00987">987</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01013">1013</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>
@@ -684,7 +685,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK, ESP_ERR_INVALID_ARG, ESP_ERR_NOT_SUPPORTED, or the transaction error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01012">1012</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="stm32__i2c__bl_8c_source.html#l01038">1038</a> of file <a class="el" href="stm32__i2c__bl_8c_source.html">stm32_i2c_bl.c</a>.</p>
 
 </div>
 </div>

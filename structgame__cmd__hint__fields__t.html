@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -100,10 +100,13 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a9fdebcfeeeacbf5c6ff3bde020f970a5" id="r_a9fdebcfeeeacbf5c6ff3bde020f970a5"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fdebcfeeeacbf5c6ff3bde020f970a5">clear</a></td></tr>
 <tr class="memitem:ac8ea437d25b5e34803dd8decd09b9089" id="r_ac8ea437d25b5e34803dd8decd09b9089"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8ea437d25b5e34803dd8decd09b9089">from_sq</a></td></tr>
 <tr class="memitem:aadead84c76d768b8aabb5b4126905477" id="r_aadead84c76d768b8aabb5b4126905477"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadead84c76d768b8aabb5b4126905477">to_sq</a></td></tr>
+<tr class="memitem:af31dd45ca2265690b22c9d0d5a3992d9" id="r_af31dd45ca2265690b22c9d0d5a3992d9"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af31dd45ca2265690b22c9d0d5a3992d9">zone</a> [8]</td></tr>
+<tr class="memitem:adb97acead7b0595e0dca6ab75dda4a92" id="r_adb97acead7b0595e0dca6ab75dda4a92"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb97acead7b0595e0dca6ab75dda4a92">zone_n</a></td></tr>
+<tr class="memitem:a38214114c3b3fb6a1b21da226473f499" id="r_a38214114c3b3fb6a1b21da226473f499"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38214114c3b3fb6a1b21da226473f499">message_key</a> [24]</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00110">110</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00115">115</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a9fdebcfeeeacbf5c6ff3bde020f970a5" name="a9fdebcfeeeacbf5c6ff3bde020f970a5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9fdebcfeeeacbf5c6ff3bde020f970a5">&#9670;&#160;</a></span>clear</h2>
@@ -117,7 +120,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00111">111</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00116">116</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -133,7 +136,23 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00112">112</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00117">117</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+
+</div>
+</div>
+<a id="a38214114c3b3fb6a1b21da226473f499" name="a38214114c3b3fb6a1b21da226473f499"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38214114c3b3fb6a1b21da226473f499">&#9670;&#160;</a></span>message_key</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char game_cmd_hint_fields_t::message_key[24]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00121">121</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -149,7 +168,39 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00113">113</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00118">118</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+
+</div>
+</div>
+<a id="af31dd45ca2265690b22c9d0d5a3992d9" name="af31dd45ca2265690b22c9d0d5a3992d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af31dd45ca2265690b22c9d0d5a3992d9">&#9670;&#160;</a></span>zone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t game_cmd_hint_fields_t::zone[8]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00119">119</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+
+</div>
+</div>
+<a id="adb97acead7b0595e0dca6ab75dda4a92" name="adb97acead7b0595e0dca6ab75dda4a92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb97acead7b0595e0dca6ab75dda4a92">&#9670;&#160;</a></span>zone_n</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t game_cmd_hint_fields_t::zone_n</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00120">120</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>

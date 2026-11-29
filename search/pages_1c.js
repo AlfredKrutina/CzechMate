@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['table_0',['COMMAND TABLE',['../uart__task_8c.html#autotoc_md64',1,'']]],
+  ['table_20of_20contents_1',['TABLE OF CONTENTS',['../button__task_8c.html#autotoc_md7',1,'TABLE OF CONTENTS'],['../game__task_8c.html#autotoc_md18',1,'TABLE OF CONTENTS'],['../squares__task_8c.html#autotoc_md55',1,'TABLE OF CONTENTS'],['../uart__task_8c.html#autotoc_md66',1,'TABLE OF CONTENTS'],['../web__server__task_8c.html#autotoc_md87',1,'TABLE OF CONTENTS']]],
+  ['table_20of_20contents_20navigation_2',['TABLE OF CONTENTS (NAVIGATION)',['../led__task_8c.html#autotoc_md38',1,'']]],
+  ['tabletopclockscreen_3',['&lt;span class=&quot;tt&quot;&gt;TabletopClockScreen&lt;/span&gt;',['../md_docs_2FLUTTER__ARCHITECTURE.html#autotoc_md117',1,'']]],
+  ['tasks_4',['Tasks',['../md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md101',1,'']]],
+  ['telemetry_5',['Network telemetry',['../md_docs_2PROTOCOL.html#autotoc_md96',1,'']]],
+  ['the_206_20kib_20game_5ftask_20stack_6',['H-2 — &lt;span class=&quot;tt&quot;&gt;char error_msg[1024]&lt;/span&gt; on the 6 KiB &lt;span class=&quot;tt&quot;&gt;game_task&lt;/span&gt; stack',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md131',1,'']]],
+  ['the_20ble_20ack_20callback_20installed_7',['L-3 — &lt;span class=&quot;tt&quot;&gt;dispose&lt;/span&gt; leaves the BLE ack callback installed',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md148',1,'']]],
+  ['the_20fen_8',['M-2 — &lt;span class=&quot;tt&quot;&gt;OpeningEco.titleForFen&lt;/span&gt; lowercases the FEN',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md139',1,'']]],
+  ['the_20nimble_20host_20stack_9',['H-1 — 768-byte buffer on the NimBLE host stack',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md130',1,'']]],
+  ['the_20saved_20mode_10',['M-4 — &lt;span class=&quot;tt&quot;&gt;effectiveConnectionMode&lt;/span&gt; ignores the saved mode',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md141',1,'']]],
+  ['the_20white_20king’s_20row_20index_20is_20smaller_11',['H-6 — Board orientation flips whenever the white king’s row index is smaller',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md135',1,'']]],
+  ['think_20time_20assigns_20black’s_20gaps_20to_20white_12',['M-3 — End-game think time assigns Black’s gaps to White',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md140',1,'']]],
+  ['this_20component_20do_13',['WHAT DID THIS COMPONENT DO?',['../ha__light__task_8h.html#autotoc_md26',1,'']]],
+  ['this_20file_20do_14',['THIS FILE DO',['../button__task_8c.html#autotoc_md1',1,'WHAT DID THIS FILE DO?'],['../ha__light__task_8c.html#autotoc_md24',1,'WHAT DID THIS FILE DO?'],['../led__task_8c.html#autotoc_md28',1,'WHAT DID THIS FILE DO?'],['../squares__task_8c.html#autotoc_md45',1,'WHAT DID THIS FILE DO?'],['../web__server__task_8c.html#autotoc_md77',1,'WHAT DID THIS FILE DO?']]],
+  ['this_20file_20does_15',['THIS FILE DOES',['../game__task_8c.html#autotoc_md10',1,'WHAT THIS FILE DOES'],['../uart__task_8c.html#autotoc_md58',1,'WHAT THIS FILE DOES']]],
+  ['time_20assigns_20black’s_20gaps_20to_20white_16',['M-3 — End-game think time assigns Black’s gaps to White',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md140',1,'']]],
+  ['timeout_17',['L-1 — Command &lt;span class=&quot;tt&quot;&gt;Completer&lt;/span&gt;s are abandoned on timeout',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md146',1,'']]],
+  ['titleforfen_20lowercases_20the_20fen_18',['M-2 — &lt;span class=&quot;tt&quot;&gt;OpeningEco.titleForFen&lt;/span&gt; lowercases the FEN',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md139',1,'']]],
+  ['to_201_19',['L-2 — &lt;span class=&quot;tt&quot;&gt;beginEpoch()&lt;/span&gt; resets &lt;span class=&quot;tt&quot;&gt;_nextId&lt;/span&gt; to 1',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md147',1,'']]],
+  ['to_20read_20next_20',['Where to read next',['../md_docs_2FIRMWARE__ARCHITECTURE.html#autotoc_md110',1,'']]],
+  ['to_20white_21',['M-3 — End-game think time assigns Black’s gaps to White',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md140',1,'']]],
+  ['token_20puzzle_20resign_22',['Command token, puzzle, resign',['../dir_17f9138bad1f9d2ff44cddc9da54d444.html#autotoc_md75',1,'']]],
+  ['toolchain_23',['Toolchain',['../index.html#autotoc_md156',1,'']]]
+];

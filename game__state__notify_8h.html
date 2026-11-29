@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -105,7 +105,8 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Thin hook from game_task — status change notification (WebSocket push, etc.). </p>
-<p>Poor implementation in <a class="el" href="game__state__notify_8c.html" title="Default weak implementation (no web_server dependency).">game_state_notify.c</a>; strong in <a class="el" href="web__server__task_8c.html" title="HTTP server (port 80), Wi‑Fi STA/AP according to NVS, REST API and WebSocket for mobile application.">web_server_task.c</a> overrides it. </p>
+<p>Call after a committed game-state change. The strong override only queues work; it must not build JSON on the caller's stack.</p>
+<p>The weak body in <a class="el" href="game__state__notify_8c.html" title="Default weak implementation (no web_server dependency).">game_state_notify.c</a> is empty. <a class="el" href="web__server__task_8c.html" title="HTTP server (port 80), Wi‑Fi STA/AP according to NVS, REST API and WebSocket for mobile application.">web_server_task.c</a> provides the strong override that queues a snapshot. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__state__notify_8h_source.html">game_state_notify.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -127,7 +128,7 @@ Functions</h2></td></tr>
 <p>Call after a stable game state change (turn, reset, new game, ...). </p>
 <p>Call after a stable game state change (turn, reset, new game, ...). </p>
 
-<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l02716">2716</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="web__server__task_8c_source.html#l02981">2981</a> of file <a class="el" href="web__server__task_8c_source.html">web_server_task.c</a>.</p>
 
 </div>
 </div>

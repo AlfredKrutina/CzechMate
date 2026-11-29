@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -118,14 +118,14 @@ Include dependency graph for led_unified_api.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:led_5Fcolor_5Ft" id="r_led_5Fcolor_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structled__color__t.html">led_color_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RGB barevna struktura.  <a href="structled__color__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">RGB color.  <a href="structled__color__t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a2b90b815358f1c78e36a5f4c56308449" id="r_a2b90b815358f1c78e36a5f4c56308449"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b90b815358f1c78e36a5f4c56308449">LED_COLOR_OFF</a>&#160;&#160;&#160;((<a class="el" href="structled__color__t.html">led_color_t</a>){0, 0, 0})</td></tr>
-<tr class="memdesc:a2b90b815358f1c78e36a5f4c56308449"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barva - vypnuto (cerna).  <br /></td></tr>
+<tr class="memdesc:a2b90b815358f1c78e36a5f4c56308449"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED off (black).  <br /></td></tr>
 <tr class="memitem:aa9bb2e0662b7efddf1e12bfaa241b8a8" id="r_aa9bb2e0662b7efddf1e12bfaa241b8a8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9bb2e0662b7efddf1e12bfaa241b8a8">LED_COLOR_WHITE</a>&#160;&#160;&#160;((<a class="el" href="structled__color__t.html">led_color_t</a>){255, 255, 255})</td></tr>
-<tr class="memdesc:aa9bb2e0662b7efddf1e12bfaa241b8a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barva - bila.  <br /></td></tr>
+<tr class="memdesc:aa9bb2e0662b7efddf1e12bfaa241b8a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">White.  <br /></td></tr>
 <tr class="memitem:a8987a69d33df1353af6077ff67dfea28" id="r_a8987a69d33df1353af6077ff67dfea28"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8987a69d33df1353af6077ff67dfea28">LED_COLOR_RED</a>&#160;&#160;&#160;((<a class="el" href="structled__color__t.html">led_color_t</a>){255, 0, 0})</td></tr>
 <tr class="memdesc:a8987a69d33df1353af6077ff67dfea28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color - red.  <br /></td></tr>
 <tr class="memitem:a913f289eb3203c4e3043b1ecb4047032" id="r_a913f289eb3203c4e3043b1ecb4047032"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a913f289eb3203c4e3043b1ecb4047032">LED_COLOR_GREEN</a>&#160;&#160;&#160;((<a class="el" href="structled__color__t.html">led_color_t</a>){0, 255, 0})</td></tr>
@@ -135,9 +135,9 @@ Macros</h2></td></tr>
 <tr class="memitem:a97348e8acf253232595a481314f8a396" id="r_a97348e8acf253232595a481314f8a396"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97348e8acf253232595a481314f8a396">LED_COLOR_YELLOW</a>&#160;&#160;&#160;((<a class="el" href="structled__color__t.html">led_color_t</a>){255, 255, 0})</td></tr>
 <tr class="memdesc:a97348e8acf253232595a481314f8a396"><td class="mdescLeft">&#160;</td><td class="mdescRight">Color - yellow.  <br /></td></tr>
 <tr class="memitem:a8985352a22885bbb847bca6e772e98bc" id="r_a8985352a22885bbb847bca6e772e98bc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8985352a22885bbb847bca6e772e98bc">LED_COLOR_CYAN</a>&#160;&#160;&#160;((<a class="el" href="structled__color__t.html">led_color_t</a>){0, 255, 255})</td></tr>
-<tr class="memdesc:a8985352a22885bbb847bca6e772e98bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barva - azurova (cyan).  <br /></td></tr>
+<tr class="memdesc:a8985352a22885bbb847bca6e772e98bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cyan.  <br /></td></tr>
 <tr class="memitem:a6518de5003bcf7e4853f4dc29e372988" id="r_a6518de5003bcf7e4853f4dc29e372988"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6518de5003bcf7e4853f4dc29e372988">LED_COLOR_MAGENTA</a>&#160;&#160;&#160;((<a class="el" href="structled__color__t.html">led_color_t</a>){255, 0, 255})</td></tr>
-<tr class="memdesc:a6518de5003bcf7e4853f4dc29e372988"><td class="mdescLeft">&#160;</td><td class="mdescRight">Barva - fialova (magenta).  <br /></td></tr>
+<tr class="memdesc:a6518de5003bcf7e4853f4dc29e372988"><td class="mdescLeft">&#160;</td><td class="mdescRight">Magenta.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -169,6 +169,7 @@ Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Unused LED prototypes. </p>
 <p>Not the live API.</p>
+<p>Dead prototypes kept so old includes still compile. No .c file and no callers. Do not add new callers.</p>
 <dl class="section note"><dt>Note</dt><dd>This header has no .c and no callers. Do not treat <a class="el" href="#a03f1c23d367a417c885fbf0b77fa8e92" title="Unused.">led_set()</a>, <a class="el" href="#a738fcd34c4727af46498fbee998f5b27" title="Clear one LED position.">led_clear()</a>, <a class="el" href="#a1c171299071c1e2c7d6c0744279ea3e7" title="Unused.">led_animate()</a>, or the other prototypes below as the product API. Live LED writes go through led_set_pixel_safe and led_execute_command_new in led_task. </dd></dl>
 
 <p class="definition">Definition in file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
@@ -187,7 +188,7 @@ Functions</h2></td></tr>
 
 <p>Color - blue. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00042">42</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00043">43</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
 
 </div>
 </div>
@@ -203,9 +204,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Barva - azurova (cyan). </p>
+<p>Cyan. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00046">46</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00047">47</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
 
 </div>
 </div>
@@ -223,7 +224,7 @@ Functions</h2></td></tr>
 
 <p>Color - green. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00040">40</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00041">41</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
 
 </div>
 </div>
@@ -239,9 +240,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Barva - fialova (magenta). </p>
+<p>Magenta. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00048">48</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00049">49</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
 
 </div>
 </div>
@@ -257,9 +258,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Barva - vypnuto (cerna). </p>
+<p>LED off (black). </p>
 
-<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00034">34</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00035">35</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
 
 </div>
 </div>
@@ -277,7 +278,7 @@ Functions</h2></td></tr>
 
 <p>Color - red. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00038">38</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00039">39</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
 
 </div>
 </div>
@@ -293,9 +294,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Barva - bila. </p>
+<p>White. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00036">36</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00037">37</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
 
 </div>
 </div>
@@ -313,7 +314,7 @@ Functions</h2></td></tr>
 
 <p>Color - yellow. </p>
 
-<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00044">44</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__unified__api_8h_source.html#l00045">45</a> of file <a class="el" href="led__unified__api_8h_source.html">led_unified_api.h</a>.</p>
 
 </div>
 </div>

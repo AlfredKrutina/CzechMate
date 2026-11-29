@@ -8,7 +8,7 @@ var dir_33cc7e91f7e0627bade559bf776868f5 =
     [ "game_hall_hand.h", "game__hall__hand_8h.html", "game__hall__hand_8h" ],
     [ "game_hall_led.h", "game__hall__led_8h.html", null ],
     [ "game_hall_match.h", "game__hall__match_8h.html", null ],
-    [ "game_hall_position.h", "game__hall__position_8h.html", null ],
+    [ "game_hall_position.h", "game__hall__position_8h.html", "game__hall__position_8h" ],
     [ "game_hall_restore_guide.h", "game__hall__restore__guide_8h.html", null ],
     [ "game_led_direct.h", "game__led__direct_8h.html", "game__led__direct_8h" ],
     [ "game_mode.h", "game__mode_8h.html", "game__mode_8h" ],

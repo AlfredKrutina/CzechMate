@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -185,6 +185,9 @@ $(function(){initNavTree('globals_c.html','',''); });
 <li>CMD_ERROR_NOT_FOUND&#160;:&#160;<a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63a8d68e7510dde3829311ed679636f0fd2">uart_task.h</a></li>
 <li>CMD_ERROR_SYSTEM_ERROR&#160;:&#160;<a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63aedd36bebd00d835aedb3b165d95687b1">uart_task.h</a></li>
 <li>CMD_SUCCESS&#160;:&#160;<a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63a0a22fcf0d061f9b1473876e43d12c33c">uart_task.h</a></li>
+<li>cmd_wire_ack_code()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#ad6000445f14146b1aab940f05d719b8a">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#ad6000445f14146b1aab940f05d719b8a">cmd_wire.h</a></li>
+<li>cmd_wire_ack_fd()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a2d3f24488af52cea485cc56604cc6f75">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a2d3f24488af52cea485cc56604cc6f75">cmd_wire.h</a></li>
+<li>cmd_wire_ble_snapshots_muted()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#abd79145495144e49d73a576c445abfed">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#abd79145495144e49d73a576c445abfed">cmd_wire.h</a></li>
 <li>cmd_wire_copy_request_id()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#ad538b78b63675acd8666717a1a781355">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#ad538b78b63675acd8666717a1a781355">cmd_wire.h</a></li>
 <li>cmd_wire_correlation_id()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#aad6d6a8d2694b5434a5c82be05c3d0e8">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#aad6d6a8d2694b5434a5c82be05c3d0e8">cmd_wire.h</a>, <a class="el" href="web__server__task_8h.html#aad6d6a8d2694b5434a5c82be05c3d0e8">web_server_task.h</a></li>
 <li>CMD_WIRE_DONE_ERR&#160;:&#160;<a class="el" href="cmd__wire_8h.html#a22c60196eb5b95a2b1766e4598120bf4a76df8270e5af4c2fd46a65c6df007193">cmd_wire.h</a></li>
@@ -199,11 +202,14 @@ $(function(){initNavTree('globals_c.html','',''); });
 <li>cmd_wire_json_string()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a7f0582f3b7a07b684b63268c114a391d">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a7f0582f3b7a07b684b63268c114a391d">cmd_wire.h</a></li>
 <li>cmd_wire_json_u32()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a072e2e55aaf25470a22bd470dfb0eadd">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a072e2e55aaf25470a22bd470dfb0eadd">cmd_wire.h</a>, <a class="el" href="web__server__task_8h.html#a072e2e55aaf25470a22bd470dfb0eadd">web_server_task.h</a></li>
 <li>cmd_wire_note_dispatch_result()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a134871ab3287ab3cce070104d0d7b125">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a134871ab3287ab3cce070104d0d7b125">cmd_wire.h</a>, <a class="el" href="web__server__task_8h.html#a134871ab3287ab3cce070104d0d7b125">web_server_task.h</a></li>
+<li>cmd_wire_note_ws_session()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a03ea379ecdf5b9ed85ab0c1139fe86b9">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a03ea379ecdf5b9ed85ab0c1139fe86b9">cmd_wire.h</a></li>
 <li>cmd_wire_notify_with_current()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a357d52f94d24c04985354ef688d6e721">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a357d52f94d24c04985354ef688d6e721">cmd_wire.h</a></li>
 <li>cmd_wire_notify_with_id()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a75eac7e4450dc1a2df0b5972d38944cd">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a75eac7e4450dc1a2df0b5972d38944cd">cmd_wire.h</a>, <a class="el" href="web__server__task_8h.html#a75eac7e4450dc1a2df0b5972d38944cd">web_server_task.h</a></li>
+<li>cmd_wire_on_ble_connect()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a61af579afd7434cd7497a3f31a3b2c35">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a61af579afd7434cd7497a3f31a3b2c35">cmd_wire.h</a></li>
 <li>cmd_wire_on_ble_disconnect()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a000623307c12ecd5f950006a589b916f">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a000623307c12ecd5f950006a589b916f">cmd_wire.h</a>, <a class="el" href="web__server__task_8h.html#a000623307c12ecd5f950006a589b916f">web_server_task.h</a></li>
 <li>cmd_wire_prefix_id()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a95b4c728d64c557b572893d54e634c07">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a95b4c728d64c557b572893d54e634c07">cmd_wire.h</a></li>
 <li>CMD_WIRE_PROCEED&#160;:&#160;<a class="el" href="cmd__wire_8h.html#a22c60196eb5b95a2b1766e4598120bf4a4488f7fb479199cef683806a6a33546f">cmd_wire.h</a></li>
+<li>cmd_wire_set_ack_fd()&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a7016f3490aa5b509cbae77a77fc98178">cmd_wire.c</a>, <a class="el" href="cmd__wire_8h.html#a7016f3490aa5b509cbae77a77fc98178">cmd_wire.h</a></li>
 <li>COLOR_BLUE&#160;:&#160;<a class="el" href="uart__task__internal_8h.html#a23c70d699a5a775bc2e1ebeb8603f630">uart_task_internal.h</a>, <a class="el" href="uart__task_8c.html#a23c70d699a5a775bc2e1ebeb8603f630">uart_task.c</a>, <a class="el" href="game__led__animations_8c.html#a061e154b37b6f87ae92477358995ba95">game_led_animations.c</a></li>
 <li>COLOR_BOLD&#160;:&#160;<a class="el" href="game__task_8c.html#a302607d6f585b7e9ba1c3eab8d2199d5">game_task.c</a>, <a class="el" href="uart__task__internal_8h.html#a302607d6f585b7e9ba1c3eab8d2199d5">uart_task_internal.h</a>, <a class="el" href="uart__task_8c.html#a302607d6f585b7e9ba1c3eab8d2199d5">uart_task.c</a></li>
 <li>COLOR_BRIGHT_BLUE&#160;:&#160;<a class="el" href="game__task_8c.html#ae2eb7ceea22b4d7a5e8833f542bd7b24">game_task.c</a></li>

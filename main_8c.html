@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -172,7 +172,7 @@ Include dependency graph for main.c:</div>
 <area shape="poly" title=" " alt="" coords="3244,20,2897,22,2341,27,2054,34,1797,45,1597,62,1528,72,1483,83,1459,96,1437,112,1402,148,1399,143,1434,108,1456,91,1481,79,1527,67,1597,56,1797,40,2054,29,2341,22,2897,17,3249,20"/>
 <area shape="rect" href="led__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; LED Task Header." alt="" coords="3023,81,3111,109"/>
 <area shape="poly" title=" " alt="" coords="3249,31,3120,78,3119,73,3244,32"/>
-<area shape="rect" href="power__guard_8h.html" title=" " alt="" coords="3418,81,3535,109"/>
+<area shape="rect" href="power__guard_8h.html" title="Brownout streak that can cap LED brightness at half." alt="" coords="3418,81,3535,109"/>
 <area shape="poly" title=" " alt="" coords="3313,30,3430,75,3424,75,3312,35"/>
 <area shape="rect" href="squares__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Matrix Task Header." alt="" coords="2880,81,2999,109"/>
 <area shape="poly" title=" " alt="" coords="3249,27,3015,80,3014,75,3243,28"/>
@@ -377,25 +377,23 @@ Variables</h2></td></tr>
 <tr class="memitem:a8eca84d3e2c7c0adf364819e74b1bd9b" id="r_a8eca84d3e2c7c0adf364819e74b1bd9b"><td class="memItemLeft" align="right" valign="top">SemaphoreHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8eca84d3e2c7c0adf364819e74b1bd9b">uart_mutex</a> = NULL</td></tr>
 <tr class="memdesc:a8eca84d3e2c7c0adf364819e74b1bd9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global UART mutex for clean output.  <br /></td></tr>
 <tr class="memitem:a6cf81c896b094e20ff5752ee1133a8f2" id="r_a6cf81c896b094e20ff5752ee1133a8f2"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cf81c896b094e20ff5752ee1133a8f2">led_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:a6cf81c896b094e20ff5752ee1133a8f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro LED task.  <br /></td></tr>
+<tr class="memdesc:a6cf81c896b094e20ff5752ee1133a8f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED task handle.  <br /></td></tr>
 <tr class="memitem:a7000afd1afa60b015faf625fc3b605c9" id="r_a7000afd1afa60b015faf625fc3b605c9"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7000afd1afa60b015faf625fc3b605c9">squares_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:a7000afd1afa60b015faf625fc3b605c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Matrix task.  <br /></td></tr>
+<tr class="memdesc:a7000afd1afa60b015faf625fc3b605c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matrix task handle.  <br /></td></tr>
 <tr class="memitem:aba5c2db71f9fa5cd9f3e506e91ffe6d3" id="r_aba5c2db71f9fa5cd9f3e506e91ffe6d3"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba5c2db71f9fa5cd9f3e506e91ffe6d3">button_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:aba5c2db71f9fa5cd9f3e506e91ffe6d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Button task.  <br /></td></tr>
+<tr class="memdesc:aba5c2db71f9fa5cd9f3e506e91ffe6d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Button task handle.  <br /></td></tr>
 <tr class="memitem:a4e4967ac70f1e8a89b2fea62027a968c" id="r_a4e4967ac70f1e8a89b2fea62027a968c"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e4967ac70f1e8a89b2fea62027a968c">uart_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:a4e4967ac70f1e8a89b2fea62027a968c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro UART task.  <br /></td></tr>
+<tr class="memdesc:a4e4967ac70f1e8a89b2fea62027a968c"><td class="mdescLeft">&#160;</td><td class="mdescRight">UART task handle.  <br /></td></tr>
 <tr class="memitem:acb49a688d90460dc48f7e0b976ace62d" id="r_acb49a688d90460dc48f7e0b976ace62d"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb49a688d90460dc48f7e0b976ace62d">game_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:acb49a688d90460dc48f7e0b976ace62d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Game task.  <br /></td></tr>
-<tr class="memitem:a2a20898222a990efbce3e4239f2d9aee" id="r_a2a20898222a990efbce3e4239f2d9aee"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a20898222a990efbce3e4239f2d9aee">animation_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:a2a20898222a990efbce3e4239f2d9aee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle for Animation task (NULL if task is disabled in create_system_tasks).  <br /></td></tr>
+<tr class="memdesc:acb49a688d90460dc48f7e0b976ace62d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Game task handle.  <br /></td></tr>
 <tr class="memitem:aeb8dd1b563b914d04c90f377454ad032" id="r_aeb8dd1b563b914d04c90f377454ad032"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb8dd1b563b914d04c90f377454ad032">reset_button_task_handle</a> = NULL</td></tr>
 <tr class="memdesc:aeb8dd1b563b914d04c90f377454ad032"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legacy orphan tasks (logic in button_task); NULL unless re-enabled.  <br /></td></tr>
 <tr class="memitem:a2cf065fd2e74d6ad91b3da384a96c60b" id="r_a2cf065fd2e74d6ad91b3da384a96c60b"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2cf065fd2e74d6ad91b3da384a96c60b">promotion_button_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:a2cf065fd2e74d6ad91b3da384a96c60b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Promotion Button task.  <br /></td></tr>
+<tr class="memdesc:a2cf065fd2e74d6ad91b3da384a96c60b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Promotion-button task handle.  <br /></td></tr>
 <tr class="memitem:abafefd1ba465b609ca39fd6fc502095b" id="r_abafefd1ba465b609ca39fd6fc502095b"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abafefd1ba465b609ca39fd6fc502095b">test_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:abafefd1ba465b609ca39fd6fc502095b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Test task.  <br /></td></tr>
+<tr class="memdesc:abafefd1ba465b609ca39fd6fc502095b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test task handle.  <br /></td></tr>
 <tr class="memitem:a36e9302901a63037025cd7970fa8adbe" id="r_a36e9302901a63037025cd7970fa8adbe"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36e9302901a63037025cd7970fa8adbe">web_server_task_handle</a> = NULL</td></tr>
-<tr class="memdesc:a36e9302901a63037025cd7970fa8adbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Web Server task.  <br /></td></tr>
+<tr class="memdesc:a36e9302901a63037025cd7970fa8adbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Web-server task handle.  <br /></td></tr>
 <tr class="memitem:a5c597bf4c3d1fff34c3ef12254f0efc4" id="r_a5c597bf4c3d1fff34c3ef12254f0efc4"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c597bf4c3d1fff34c3ef12254f0efc4">ha_light_task_handle</a> = NULL</td></tr>
 <tr class="memdesc:a5c597bf4c3d1fff34c3ef12254f0efc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro HA Light task.  <br /></td></tr>
 <tr class="memitem:af252e203098e091d068b85d637b1083d" id="r_af252e203098e091d068b85d637b1083d"><td class="memItemLeft" align="right" valign="top">static volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af252e203098e091d068b85d637b1083d">demo_mode_enabled</a> = false</td></tr>
@@ -553,7 +551,7 @@ Boot and NVS</h2>
 
 <p>The main functions of the application. </p>
 <p>This function is the main entry point of the application. Initializes the system, create tasks and start the main application loop. Contains error handling a safe mode for errors.</p>
-<p>The function is the steering wheel as the first one after starting the ESP32. Initializes Task Watchdog Timer, create all system tasks and start the main application loop. Includes error handling and safe mode for initialization errors.</p>
+<p>First function after reset. Initializes Task Watchdog Timer, create all system tasks and start the main application loop. Includes error handling and safe mode for initialization errors.</p>
 <p>Main loop:</p><ul>
 <li>Resets the watchdog timer</li>
 <li>Logs system status every 60 seconds</li>
@@ -561,7 +559,7 @@ Boot and NVS</h2>
 <li>Waits 1 second between iterations </li>
 </ul>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l01190">1190</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l01165">1165</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -712,20 +710,20 @@ Boot and NVS</h2>
 </div><div class="memdoc">
 
 <p>Create all system tasks. </p>
-<p>This function will create all FreeRTOS tasks necessary for the system to run. Each task has its own priority and stack size. After creating the bag the boot animation will be displayed and sach's game will be initialized.</p>
+<p>This function will create all FreeRTOS tasks necessary for the system to run. Each task has its own priority and stack size. After creating the bag the boot animation will be displayed and the chess game will be initialized.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, error code on failure</dd></dl>
 <p>Functions create main tasks:</p><ul>
 <li>LED task: control of the LED strip</li>
 <li>Matrix task: scan 8x8 matrix</li>
 <li>Button task: control of buttons</li>
 <li>UART task: communication via UART</li>
-<li>Game task: the logic of Sacha's game</li>
+<li>Game task: the chess rules</li>
 <li>Test task: system testing (optional menuconfig)</li>
 <li>Web server task: WiFi + HTTP API for the app (browser page is not served) (Animation task disabled — see DISABLED block in create_system_tasks.)</li>
 </ul>
 <p>After the task is created, STM32 auto-flash waits synchronously for the flash to complete in squares_task (before WiFi/web), then boot animation and game initialization. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00850">850</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00842">842</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -746,7 +744,7 @@ Boot and NVS</h2>
 
 <p>Report activity on the board (interrupt demo mode) Called from squares_task when any change is detected. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00595">595</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00587">587</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -769,7 +767,7 @@ Boot and NVS</h2>
 <p>This function will perform one move from a predefined demo move sequence. Moves are stored in the DEMO_MOVES field and are played sequentially. After all moves are completed, the sequence is reset.</p>
 <p>The function takes the current move from the DEMO_MOVES field and sends it to the game task. Moves are in "e2e4" format (from position e2 to position e4). After all moves are completed, the index is reset to 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00634">634</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00626">626</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -799,7 +797,7 @@ Boot and NVS</h2>
 <p>NVS initialization (for configuration), console and UART / USB Serial JTAG. </p>
 <p>NVS flash to save configuration; esp_console for commands; without external UART. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00792">792</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00784">784</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -826,7 +824,7 @@ Boot and NVS</h2>
 <li>Otherwise send GAME_CMD_NEW_GAME for a full reset as a drive (rear plates snapshot).</li>
 </ul>
 <p>Always call <a class="el" href="led__task_8h.html#a31b820a4bfe33d0cf54a107c339d6d07" title="Update button availability based on game state.">led_update_button_availability_from_game()</a>.</p>
-<dl class="section note"><dt>Note</dt><dd>game_active after NVS recovery sets <a class="el" href="game__snapshot_8c.html#a89d78dc8723fe9da9b6b1fa77090542f">game_load_snapshot_from_nvs()</a>; drive was doing it with the NEW_GAME command from this function.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>game_active after NVS recovery sets <a class="el" href="game__snapshot_8c.html#a89d78dc8723fe9da9b6b1fa77090542f" title="Helper game_load_snapshot_from_nvs.">game_load_snapshot_from_nvs()</a>; drive was doing it with the NEW_GAME command from this function.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="game__snapshot_8c.html#a2a5a68b3e99926a5c96f3a6eeef64c3b" title="Whether this boot applied an NVS snapshot to the live game.">game_was_snapshot_loaded_on_boot()</a> </dd>
 <dd>
 <a class="el" href="game__snapshot_8c.html#af1e09878bd4592f7f46ae5713f17fc6f" title="Whether the boot tracker forced a new game (two boots, no move).">game_was_boot_new_game_triggered()</a> </dd>
@@ -835,7 +833,7 @@ Boot and NVS</h2>
 <dd>
 <a class="el" href="game__castling_8c.html#a8b7aa3018c0775246c6fe867f3ae6af1" title="Force refresh of LED state based on current game status Called when switching back from HA mode or ot...">game_refresh_leds()</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00507">507</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00499">499</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -858,7 +856,7 @@ Boot and NVS</h2>
 <p>Checks if demo mode is currently active.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if enabled, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00607">607</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00599">599</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -907,10 +905,10 @@ Boot and NVS</h2>
 </div><div class="memdoc">
 
 <p>Initializes the main system components of the application. </p>
-<p>This function initializes all system components required for operation sach system. Creates mutexes, initializes the FreeRTOS chess component, starts timers and verifies the availability of all queues.</p>
+<p>This function initializes all system components required for operation chess system. Creates mutexes, initializes the FreeRTOS chess component, starts timers and verifies the availability of all queues.</p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK on success, ESP_FAIL on error </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00374">374</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00372">372</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -964,7 +962,7 @@ Boot and NVS</h2>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00613">613</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00605">605</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -987,7 +985,7 @@ Boot and NVS</h2>
 <p>Call after creating a task. Step <a class="el" href="led__task_8h.html#ac65f2b5f10eac7da883a053583c52117" title="LED boot animation step - light up the LED according to progress.">led_boot_animation_step()</a> until the bloom covers the board, then <a class="el" href="led__task_8h.html#a51cc23ac460421224cfaf847669ab1d9" title="LED boot animation fade out - gradually fade all LEDs to 0.">led_boot_animation_fade_out()</a> clears it and led_booting_active. This is followed by <a class="el" href="#acf3129796410e265806bde4edacf4d85" title="Complete game start after boot animation: optional GAME_CMD_NEW_GAME, LED, button.">initialize_chess_game()</a>.</p>
 <dl class="section note"><dt>Note</dt><dd>game_task during <a class="el" href="led__task_8h.html#a006a24ec8e7f302c4a6f8481675803d1" title="Find out if the boot animation is running.">led_is_booting()</a> does not process moves (see game_task_start). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l01097">1097</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l01072">1072</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1016,7 +1014,7 @@ Boot and NVS</h2>
 </dl>
 <p>Demo mod allows automatic playing of predefined moves. When enabled, the system automatically plays moves from the DEMO_MOVES field. When disabled, the user can play manually. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00560">560</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00552">552</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1043,30 +1041,11 @@ Boot and NVS</h2>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l01139">1139</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l01114">1114</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="a2a20898222a990efbce3e4239f2d9aee" name="a2a20898222a990efbce3e4239f2d9aee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2a20898222a990efbce3e4239f2d9aee">&#9670;&#160;</a></span>animation_task_handle</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">TaskHandle_t animation_task_handle = NULL</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Handle for Animation task (NULL if task is disabled in create_system_tasks). </p>
-<p>Handle pro Animation task. </p>
-
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00277">277</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
-
-</div>
-</div>
 <a id="aba5c2db71f9fa5cd9f3e506e91ffe6d3" name="aba5c2db71f9fa5cd9f3e506e91ffe6d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aba5c2db71f9fa5cd9f3e506e91ffe6d3">&#9670;&#160;</a></span>button_task_handle</h2>
 
@@ -1079,7 +1058,7 @@ Boot and NVS</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Handle pro Button task. </p>
+<p>Button task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00271">271</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -1107,7 +1086,7 @@ Boot and NVS</h2>
 
 <p>Delay between demo moves in milliseconds - dynamically changed. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00293">293</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00291">291</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1133,7 +1112,7 @@ Boot and NVS</h2>
 
 <p>Current demo game being played (0-2). </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00349">349</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00347">347</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1159,7 +1138,7 @@ Boot and NVS</h2>
 
 <p>Current game's move array (pointer to active game). </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00355">355</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00353">353</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1185,12 +1164,12 @@ Boot and NVS</h2>
 <b>Initial value:</b><div class="fragment"><div class="line">= {</div>
 <div class="line">    <span class="keyword">sizeof</span>(<a class="code hl_variable" href="#acc98f8280521aceb9893120eba837382">DEMO_GAME_WHITE_WIN</a>) / <span class="keyword">sizeof</span>(<a class="code hl_variable" href="#acc98f8280521aceb9893120eba837382">DEMO_GAME_WHITE_WIN</a>[0]),</div>
 <div class="line">    <span class="keyword">sizeof</span>(<a class="code hl_variable" href="#a22d3cef2fa6060633fc71190b5d6df3b">DEMO_GAME_OPERA</a>) / <span class="keyword">sizeof</span>(<a class="code hl_variable" href="#a22d3cef2fa6060633fc71190b5d6df3b">DEMO_GAME_OPERA</a>[0])}</div>
-<div class="ttc" id="amain_8c_html_a22d3cef2fa6060633fc71190b5d6df3b"><div class="ttname"><a href="#a22d3cef2fa6060633fc71190b5d6df3b">DEMO_GAME_OPERA</a></div><div class="ttdeci">static const char * DEMO_GAME_OPERA[]</div><div class="ttdoc">Demo game 4: Opera Game - Morphy&#39;s Masterpiece (Paris 1858, White wins).</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00313">main.c:313</a></div></div>
-<div class="ttc" id="amain_8c_html_acc98f8280521aceb9893120eba837382"><div class="ttname"><a href="#acc98f8280521aceb9893120eba837382">DEMO_GAME_WHITE_WIN</a></div><div class="ttdeci">static const char * DEMO_GAME_WHITE_WIN[]</div><div class="ttdoc">Demo game 1: Scholar&#39;s Mate - White wins in 4 moves (fast checkmate).</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00300">main.c:300</a></div></div>
+<div class="ttc" id="amain_8c_html_a22d3cef2fa6060633fc71190b5d6df3b"><div class="ttname"><a href="#a22d3cef2fa6060633fc71190b5d6df3b">DEMO_GAME_OPERA</a></div><div class="ttdeci">static const char * DEMO_GAME_OPERA[]</div><div class="ttdoc">Demo game 4: Opera Game - Morphy&#39;s Masterpiece (Paris 1858, White wins).</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00311">main.c:311</a></div></div>
+<div class="ttc" id="amain_8c_html_acc98f8280521aceb9893120eba837382"><div class="ttname"><a href="#acc98f8280521aceb9893120eba837382">DEMO_GAME_WHITE_WIN</a></div><div class="ttdeci">static const char * DEMO_GAME_WHITE_WIN[]</div><div class="ttdoc">Demo game 1: Scholar&#39;s Mate - White wins in 4 moves (fast checkmate).</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00298">main.c:298</a></div></div>
 </div><!-- fragment -->
 <p>Number of moves in each demo game. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00337">337</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00335">335</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1218,7 +1197,7 @@ Boot and NVS</h2>
 </div><!-- fragment -->
 <p>Game type names for logging. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00342">342</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00340">340</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1263,7 +1242,7 @@ Boot and NVS</h2>
 </div><!-- fragment -->
 <p>Demo game 4: Opera Game - Morphy's Masterpiece (Paris 1858, White wins). </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00313">313</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00311">311</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1295,7 +1274,7 @@ Boot and NVS</h2>
 </div><!-- fragment -->
 <p>Demo game 1: Scholar's Mate - White wins in 4 moves (fast checkmate). </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00300">300</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00298">298</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1321,7 +1300,7 @@ Boot and NVS</h2>
 
 <p>Array of all demo games. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00334">334</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00332">332</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1347,7 +1326,7 @@ Boot and NVS</h2>
 
 <p>Total number of demo games. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00346">346</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00344">344</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1374,7 +1353,7 @@ Boot and NVS</h2>
 <p>Demo mod configuration - is the demo mod enabled. </p>
 <p>Demo mod configuration - is the demo mod enabled </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00291">291</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00289">289</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1400,7 +1379,7 @@ Boot and NVS</h2>
 
 <p>Current move index within the current game. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00352">352</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00350">350</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1428,7 +1407,7 @@ Boot and NVS</h2>
 </div><!-- fragment -->
 <p>Current game's move count. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00358">358</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00356">356</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1444,7 +1423,7 @@ Boot and NVS</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Handle pro Game task. </p>
+<p>Game task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00275">275</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -1464,7 +1443,7 @@ Boot and NVS</h2>
 
 <p>Handle pro HA Light task. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00287">287</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00285">285</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1480,7 +1459,7 @@ Boot and NVS</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Handle pro LED task. </p>
+<p>LED task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00267">267</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -1498,9 +1477,9 @@ Boot and NVS</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Handle pro Promotion Button task. </p>
+<p>Promotion-button task handle. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00280">280</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00278">278</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1517,9 +1496,9 @@ Boot and NVS</h2>
 </div><div class="memdoc">
 
 <p>Legacy orphan tasks (logic in button_task); NULL unless re-enabled. </p>
-<p>Handle pro Reset Button task. </p>
+<p>Reset-button task handle. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00279">279</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00277">277</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1535,7 +1514,7 @@ Boot and NVS</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Handle pro Matrix task. </p>
+<p>Matrix task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00269">269</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -1577,9 +1556,9 @@ Boot and NVS</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Handle pro Test task. </p>
+<p>Test task handle. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00282">282</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00280">280</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -1614,7 +1593,7 @@ Boot and NVS</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Handle pro UART task. </p>
+<p>UART task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00273">273</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -1632,10 +1611,10 @@ Boot and NVS</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Handle pro Web Server task. </p>
+<p>Web-server task handle. </p>
 <p>From <a class="el" href="main_8c.html" title="ESP32-C6 Chess System: entry point, queues, tasks, boot and NVS cooperation.">main.c</a> — comparison with xTaskGetCurrentTaskHandle() for TWDT reset only in this task. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00285">285</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00283">283</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>

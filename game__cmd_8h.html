@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -97,19 +97,22 @@ $(function(){initNavTree('game__cmd_8h.html','',''); });
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;freertos/FreeRTOS.h&quot;</code><br />
 <code>#include &quot;freertos/queue.h&quot;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &lt;stdint.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for game_cmd.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__cmd_8h__incl.png" border="0" usemap="#agame__cmd_8h" loading="lazy" alt=""/></div>
 <map name="agame__cmd_8h" id="agame__cmd_8h">
-<area shape="rect" title="Tagged game command queued by game_submit." alt="" coords="192,5,297,33"/>
+<area shape="rect" title="Tagged game command queued by game_submit." alt="" coords="256,5,361,33"/>
 <area shape="rect" title=" " alt="" coords="5,81,156,109"/>
-<area shape="poly" title=" " alt="" coords="218,33,124,77,122,72,213,34"/>
+<area shape="poly" title=" " alt="" coords="270,35,136,78,135,73,266,32"/>
 <area shape="rect" title=" " alt="" coords="180,81,309,109"/>
-<area shape="poly" title=" " alt="" coords="246,32,247,67,242,64,243,35"/>
-<area shape="rect" title=" " alt="" coords="333,81,404,109"/>
-<area shape="poly" title=" " alt="" coords="267,31,336,73,331,73,266,36"/>
+<area shape="poly" title=" " alt="" coords="299,32,267,71,264,67,295,35"/>
+<area shape="rect" title=" " alt="" coords="333,81,414,109"/>
+<area shape="poly" title=" " alt="" coords="321,31,355,70,350,69,319,36"/>
+<area shape="rect" title=" " alt="" coords="439,81,509,109"/>
+<area shape="poly" title=" " alt="" coords="339,31,433,74,428,74,337,36"/>
 </map>
 </div>
 </div>
@@ -162,6 +165,7 @@ Enumerations</h2></td></tr>
 , <br />
 &#160;&#160;<a class="el" href="#aff9a1d3476ef1e2650058ea35f3359b7abe82f27f0b7a1541f0378d1437cba550">GCMD_PROMOTION_CHOICE</a>
 , <a class="el" href="#aff9a1d3476ef1e2650058ea35f3359b7aca1067943cd6094933bd4c144dad16e6">GCMD_WEB_HINT</a>
+, <a class="el" href="#aff9a1d3476ef1e2650058ea35f3359b7a70abf74ab25d2af2b6fdea45f21757e2">GCMD_TUTORIAL_STEP</a>
 <br />
  }</td></tr>
 <tr class="memitem:a710ee69324dbe30e45b6a0d8a3d09959" id="r_a710ee69324dbe30e45b6a0d8a3d09959"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a710ee69324dbe30e45b6a0d8a3d09959">puzzle_act_t</a> { <br />
@@ -190,6 +194,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Tagged game command queued by game_submit. </p>
+<p>freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Tagged game command queued by game_submit. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -205,7 +210,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00019">19</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00022">22</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -223,7 +228,7 @@ Functions</h2></td></tr>
 
 <p>Who the sender expects to be on move. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00017">17</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00020">20</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -239,7 +244,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00018">18</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00021">21</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -274,9 +279,10 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="aff9a1d3476ef1e2650058ea35f3359b7adeb8e1cd706c7bee2c399254754e2140" name="aff9a1d3476ef1e2650058ea35f3359b7adeb8e1cd706c7bee2c399254754e2140"></a>GCMD_MODE_TUTORIAL&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aff9a1d3476ef1e2650058ea35f3359b7abe82f27f0b7a1541f0378d1437cba550" name="aff9a1d3476ef1e2650058ea35f3359b7abe82f27f0b7a1541f0378d1437cba550"></a>GCMD_PROMOTION_CHOICE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="aff9a1d3476ef1e2650058ea35f3359b7aca1067943cd6094933bd4c144dad16e6" name="aff9a1d3476ef1e2650058ea35f3359b7aca1067943cd6094933bd4c144dad16e6"></a>GCMD_WEB_HINT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aff9a1d3476ef1e2650058ea35f3359b7a70abf74ab25d2af2b6fdea45f21757e2" name="aff9a1d3476ef1e2650058ea35f3359b7a70abf74ab25d2af2b6fdea45f21757e2"></a>GCMD_TUTORIAL_STEP&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00021">21</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00024">24</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -298,7 +304,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a4e263724100be13c2120d2e876a3f447a0209b383024ec3b3dc58dfcfa98dae88" name="a4e263724100be13c2120d2e876a3f447a0209b383024ec3b3dc58dfcfa98dae88"></a>OPENING_ACT_CHECKPOINT&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00088">88</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00093">93</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -321,7 +327,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a710ee69324dbe30e45b6a0d8a3d09959a8a36fd5a8674e59cf5582961555c3228" name="a710ee69324dbe30e45b6a0d8a3d09959a8a36fd5a8674e59cf5582961555c3228"></a>PUZZLE_ACT_START_STAGED&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00080">80</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00085">85</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -342,7 +348,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ad923323a2dd37e3be0497f2d70aaa741a5fff46d7f41f50318f74c615422e42d4" name="ad923323a2dd37e3be0497f2d70aaa741a5fff46d7f41f50318f74c615422e42d4"></a>TUTORIAL_ACT_FINISH&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00095">95</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00100">100</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -370,7 +376,7 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00140">140</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00151">151</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>
@@ -397,7 +403,7 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00156">156</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__cmd_8h_source.html#l00167">167</a> of file <a class="el" href="game__cmd_8h_source.html">game_cmd.h</a>.</p>
 
 </div>
 </div>

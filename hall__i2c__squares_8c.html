@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -92,6 +92,9 @@ $(function(){initNavTree('hall__i2c__squares_8c.html','',''); });
   <div class="headertitle"><div class="title">hall_i2c_squares.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>I2C Hall matrix scan for the 8x8 board.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="hall__i2c__squares_8h_source.html">hall_i2c_squares.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="hall__i2c__spec_8h_source.html">hall_i2c_spec.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="hall__presence_8h_source.html">hall_presence.h</a>&quot;</code><br />
@@ -105,60 +108,61 @@ Include dependency graph for hall_i2c_squares.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="hall__i2c__squares_8c__incl.png" border="0" usemap="#ahall__i2c__squares_8c" loading="lazy" alt=""/></div>
 <map name="ahall__i2c__squares_8c" id="ahall__i2c__squares_8c">
-<area shape="rect" title=" " alt="" coords="707,5,848,33"/>
-<area shape="rect" href="hall__i2c__squares_8h.html" title="I2C Hall occupancy for the 64 squares, plus an uncalibrated piece&#45;ID POC." alt="" coords="220,157,362,184"/>
-<area shape="poly" title=" " alt="" coords="734,36,349,154,347,149,736,31"/>
+<area shape="rect" title="I2C Hall matrix scan for the 8x8 board." alt="" coords="433,5,573,33"/>
+<area shape="rect" href="hall__i2c__squares_8h.html" title="I2C Hall occupancy for the 64 squares, plus an uncalibrated piece&#45;ID POC." alt="" coords="153,157,295,184"/>
+<area shape="poly" title=" " alt="" coords="477,35,263,151,260,147,480,32"/>
 <area shape="rect" href="hall__i2c__spec_8h.html" title="I2C standard between ESP32 (master) and 4× STM32 — 128 Hall channels → 64 fields." alt="" coords="5,232,126,260"/>
-<area shape="poly" title=" " alt="" coords="705,24,548,35,353,57,258,74,174,97,106,125,82,141,64,158,57,171,54,186,58,218,53,217,49,186,52,170,59,155,78,137,104,120,172,92,257,69,352,52,548,30,710,22"/>
-<area shape="rect" href="hall__presence_8h.html" title=" " alt="" coords="73,157,196,184"/>
-<area shape="poly" title=" " alt="" coords="708,35,486,84,200,155,198,150,485,78,712,32"/>
-<area shape="rect" href="freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="663,81,791,109"/>
-<area shape="poly" title=" " alt="" coords="771,32,746,70,743,66,766,35"/>
-<area shape="rect" title=" " alt="" coords="1360,157,1456,184"/>
-<area shape="poly" title=" " alt="" coords="785,31,814,70,833,90,856,106,898,121,954,132,1088,142,1228,147,1348,157,1343,157,1228,152,1087,148,953,137,897,127,854,111,830,95,809,74,784,36"/>
-<area shape="rect" title=" " alt="" coords="866,81,932,109"/>
-<area shape="poly" title=" " alt="" coords="800,31,867,73,862,73,799,36"/>
-<area shape="rect" title=" " alt="" coords="956,81,1026,109"/>
-<area shape="poly" title=" " alt="" coords="816,31,944,76,938,77,815,36"/>
-<area shape="rect" title=" " alt="" coords="1049,81,1119,109"/>
-<area shape="poly" title=" " alt="" coords="837,31,1037,80,1031,81,836,36"/>
-<area shape="rect" title=" " alt="" coords="481,232,562,260"/>
-<area shape="poly" title=" " alt="" coords="332,182,469,227,464,228,332,188"/>
-<area shape="rect" title=" " alt="" coords="325,232,406,260"/>
-<area shape="poly" title=" " alt="" coords="305,182,344,221,339,221,303,187"/>
-<area shape="rect" title=" " alt="" coords="330,308,401,336"/>
-<area shape="poly" title=" " alt="" coords="293,182,301,219,315,259,342,298,337,296,310,261,295,220,291,187"/>
-<area shape="poly" title=" " alt="" coords="120,258,317,306,314,310,119,263"/>
-<area shape="poly" title=" " alt="" coords="176,182,312,226,307,229,176,188"/>
-<area shape="poly" title=" " alt="" coords="156,182,335,298,331,301,154,187"/>
-<area shape="poly" title=" " alt="" coords="660,98,627,106,590,116,557,133,529,158,522,171,518,186,518,219,513,215,513,186,517,170,525,155,554,129,588,111,626,100,665,97"/>
-<area shape="poly" title=" " alt="" coords="660,97,610,103,550,113,489,131,432,159,402,188,380,221,376,217,398,184,429,154,487,126,549,108,609,98,665,96"/>
-<area shape="poly" title=" " alt="" coords="660,105,588,125,549,140,512,159,388,299,385,294,509,155,547,135,586,120,665,104"/>
-<area shape="poly" title=" " alt="" coords="791,104,810,106,959,120,1076,128,1194,136,1348,156,1343,157,1194,141,1076,133,958,126,809,111,791,109"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="538,157,652,184"/>
-<area shape="poly" title=" " alt="" coords="706,108,633,151,631,146,701,110"/>
-<area shape="rect" title=" " alt="" coords="810,308,961,336"/>
-<area shape="poly" title=" " alt="" coords="791,105,905,129,952,142,977,155,987,174,989,194,984,214,974,234,946,270,915,301,913,296,942,267,970,231,979,212,983,193,982,175,973,159,950,147,904,134,791,110"/>
-<area shape="rect" title=" " alt="" coords="657,308,786,336"/>
-<area shape="poly" title=" " alt="" coords="791,102,887,122,927,137,953,155,965,181,962,206,947,228,922,249,892,266,857,282,788,306,787,301,855,277,889,262,919,244,943,225,957,204,960,182,949,158,925,142,885,127,791,107"/>
-<area shape="rect" title=" " alt="" coords="675,157,778,184"/>
-<area shape="poly" title=" " alt="" coords="728,107,729,143,725,139,725,111"/>
-<area shape="rect" title=" " alt="" coords="803,157,939,184"/>
-<area shape="poly" title=" " alt="" coords="753,107,834,149,829,149,752,112"/>
-<area shape="rect" title=" " alt="" coords="1065,157,1181,184"/>
-<area shape="poly" title=" " alt="" coords="791,105,1052,155,1047,156,791,111"/>
-<area shape="rect" title=" " alt="" coords="1206,157,1336,184"/>
-<area shape="poly" title=" " alt="" coords="791,103,810,106,999,129,1193,156,1187,156,998,135,809,111,792,109"/>
-<area shape="poly" title=" " alt="" coords="584,184,547,223,544,219,579,186"/>
-<area shape="poly" title=" " alt="" coords="556,184,422,230,420,225,551,186"/>
-<area shape="poly" title=" " alt="" coords="597,183,595,222,588,243,575,262,540,289,498,307,456,317,416,322,416,317,455,312,496,302,537,285,572,258,583,241,589,221,594,186"/>
-<area shape="poly" title=" " alt="" coords="652,182,740,205,779,217,807,230,843,261,871,296,866,294,839,264,804,235,777,222,738,210,652,187"/>
-<area shape="poly" title=" " alt="" coords="607,182,703,297,698,296,604,187"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="688,232,793,260"/>
-<area shape="poly" title=" " alt="" coords="621,182,703,225,698,225,620,188"/>
-<area shape="poly" title=" " alt="" coords="690,258,417,313,416,308,684,258"/>
-<area shape="poly" title=" " alt="" coords="767,258,849,301,843,300,766,263"/>
-<area shape="poly" title=" " alt="" coords="739,259,730,295,727,291,735,262"/>
+<area shape="poly" title=" " alt="" coords="430,21,376,26,313,36,248,54,188,83,151,113,121,150,97,188,80,220,75,217,92,185,116,147,148,110,185,79,246,49,312,31,375,21,435,19"/>
+<area shape="rect" href="hall__presence_8h.html" title="Per&#45;square Hall occupancy debounce." alt="" coords="200,232,323,260"/>
+<area shape="poly" title=" " alt="" coords="430,25,360,38,280,60,241,78,204,99,171,126,144,158,139,168,139,178,150,196,173,211,203,226,198,227,170,216,146,199,134,179,134,167,139,155,167,122,201,95,238,73,278,55,359,32,435,23"/>
+<area shape="rect" href="freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="489,81,618,109"/>
+<area shape="poly" title=" " alt="" coords="513,31,538,68,533,68,511,36"/>
+<area shape="rect" title=" " alt="" coords="319,157,414,184"/>
+<area shape="poly" title=" " alt="" coords="494,32,391,147,387,143,489,35"/>
+<area shape="rect" title=" " alt="" coords="642,81,708,109"/>
+<area shape="poly" title=" " alt="" coords="534,31,633,74,628,75,533,36"/>
+<area shape="rect" title=" " alt="" coords="732,81,802,109"/>
+<area shape="poly" title=" " alt="" coords="550,31,720,79,715,80,550,36"/>
+<area shape="rect" title=" " alt="" coords="825,81,895,109"/>
+<area shape="poly" title=" " alt="" coords="573,30,812,79,807,81,573,35"/>
+<area shape="rect" title=" " alt="" coords="448,232,528,260"/>
+<area shape="poly" title=" " alt="" coords="272,182,435,228,430,231,271,188"/>
+<area shape="rect" title=" " alt="" coords="575,308,657,336"/>
+<area shape="poly" title=" " alt="" coords="254,182,437,258,563,303,558,303,435,262,253,188"/>
+<area shape="rect" title=" " alt="" coords="276,308,346,336"/>
+<area shape="poly" title=" " alt="" coords="214,183,202,202,191,220,186,240,191,259,204,275,222,289,263,309,258,309,219,293,201,279,186,261,180,240,186,218,197,199,210,186"/>
+<area shape="poly" title=" " alt="" coords="110,258,263,304,259,308,109,263"/>
+<area shape="poly" title=" " alt="" coords="324,258,563,308,558,310,323,263"/>
+<area shape="poly" title=" " alt="" coords="272,258,296,296,291,294,269,263"/>
+<area shape="poly" title=" " alt="" coords="550,107,502,220,498,216,546,110"/>
+<area shape="poly" title=" " alt="" coords="559,107,611,294,606,292,555,111"/>
+<area shape="poly" title=" " alt="" coords="542,109,337,300,334,295,537,109"/>
+<area shape="poly" title=" " alt="" coords="518,110,415,153,413,148,523,108"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="591,157,705,184"/>
+<area shape="poly" title=" " alt="" coords="571,107,622,147,617,147,570,112"/>
+<area shape="rect" title=" " alt="" coords="1005,308,1155,336"/>
+<area shape="poly" title=" " alt="" coords="618,104,631,106,769,109,1000,111,1120,115,1227,123,1308,136,1336,144,1353,155,1363,168,1369,182,1369,195,1366,207,1348,230,1320,250,1283,268,1242,283,1160,307,1159,301,1241,278,1281,263,1317,245,1345,226,1361,205,1364,194,1363,183,1358,171,1349,159,1333,149,1307,141,1226,128,1120,121,1000,117,769,114,631,111,618,110"/>
+<area shape="rect" title=" " alt="" coords="784,308,912,336"/>
+<area shape="poly" title=" " alt="" coords="618,104,631,106,716,110,828,111,884,114,935,122,977,135,1006,155,1018,176,1018,198,1008,219,990,240,943,275,892,303,890,298,940,271,987,236,1003,217,1012,197,1013,178,1002,158,974,139,934,127,883,120,828,116,716,115,631,111,618,109"/>
+<area shape="rect" title=" " alt="" coords="728,157,832,184"/>
+<area shape="poly" title=" " alt="" coords="594,107,728,151,723,152,594,112"/>
+<area shape="rect" title=" " alt="" coords="856,157,992,184"/>
+<area shape="poly" title=" " alt="" coords="618,106,846,153,840,154,618,112"/>
+<area shape="rect" title=" " alt="" coords="1067,157,1184,184"/>
+<area shape="poly" title=" " alt="" coords="618,104,631,106,840,130,1049,154,1055,157,1050,157,1048,159,839,135,630,111,618,109"/>
+<area shape="rect" title=" " alt="" coords="1208,157,1339,184"/>
+<area shape="poly" title=" " alt="" coords="618,104,631,106,787,122,910,130,1034,138,1195,156,1190,157,1034,143,910,135,787,127,631,111,618,110"/>
+<area shape="poly" title=" " alt="" coords="622,184,531,228,529,223,617,186"/>
+<area shape="poly" title=" " alt="" coords="649,183,637,261,627,295,624,291,632,259,645,186"/>
+<area shape="poly" title=" " alt="" coords="639,184,598,224,571,245,541,262,495,282,448,297,361,316,361,311,446,292,494,277,539,258,568,240,594,220,634,186"/>
+<area shape="poly" title=" " alt="" coords="696,182,850,230,1037,302,1031,302,849,235,695,188"/>
+<area shape="poly" title=" " alt="" coords="703,182,774,204,805,217,825,231,842,261,849,294,845,291,837,262,821,234,802,221,772,209,703,188"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="705,232,810,260"/>
+<area shape="poly" title=" " alt="" coords="668,182,728,224,723,223,667,187"/>
+<area shape="poly" title=" " alt="" coords="735,260,656,303,654,298,730,261"/>
+<area shape="poly" title=" " alt="" coords="707,257,362,315,361,310,702,255"/>
+<area shape="poly" title=" " alt="" coords="811,257,1010,304,1005,304,810,262"/>
+<area shape="poly" title=" " alt="" coords="775,258,823,299,818,297,773,263"/>
 </map>
 </div>
 </div>
@@ -181,6 +185,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ac382e41a34915bcd241bf7f5dd8ce694" id="r_ac382e41a34915bcd241bf7f5dd8ce694"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac382e41a34915bcd241bf7f5dd8ce694">hall_i2c_squares_note_confirmed</a> (uint8_t square, <a class="el" href="hall__i2c__squares_8h.html#ac07912e8ec1b98ad1512e0c85f2b8190">hall_piece_type_t</a> type, <a class="el" href="hall__i2c__squares_8h.html#acce509769d8c510e185108e8104a8766">hall_piece_color_t</a> color)</td></tr>
 <tr class="memdesc:ac382e41a34915bcd241bf7f5dd8ce694"><td class="mdescLeft">&#160;</td><td class="mdescRight">One confirmed landing.  <br /></td></tr>
 <tr class="memitem:a515d47495513bbaba4dbd9ca6cdad1e7" id="r_a515d47495513bbaba4dbd9ca6cdad1e7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a515d47495513bbaba4dbd9ca6cdad1e7">hall_mag_light_locked</a> (void)</td></tr>
+<tr class="memdesc:a515d47495513bbaba4dbd9ca6cdad1e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hall mag light locked.  <br /></td></tr>
 <tr class="memitem:a50ebc214fb7ce42f9550c192eb23e6f9" id="r_a50ebc214fb7ce42f9550c192eb23e6f9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50ebc214fb7ce42f9550c192eb23e6f9">hall_magnet_bench_start</a> (uint8_t square)</td></tr>
 <tr class="memdesc:a50ebc214fb7ce42f9550c192eb23e6f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Magnet-strength bench.  <br /></td></tr>
 <tr class="memitem:a8419b5cfa812309db0f8d5fe1deb5c02" id="r_a8419b5cfa812309db0f8d5fe1deb5c02"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8419b5cfa812309db0f8d5fe1deb5c02">hall_magnet_bench_stop</a> (void)</td></tr>
@@ -189,7 +194,12 @@ Functions</h2></td></tr>
 <tr class="memitem:aace3a75027843091440900940964e26f" id="r_aace3a75027843091440900940964e26f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aace3a75027843091440900940964e26f">hall_magnet_bench_capture</a> (void)</td></tr>
 <tr class="memdesc:aace3a75027843091440900940964e26f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Short click.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>I2C Hall matrix scan for the 8x8 board. </p>
+<p>Owns the bus while CONFIG_CHESS_MATRIX_INPUT_I2C_HALL is set. Scan and publish run on the squares task. Do not start an STM32 bootloader transfer on the same bus during a scan. The published 64-square image is what game_task reads. </p>
+
+<p class="definition">Definition in file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a485b2def4f44f801fd014941452c2a44" name="a485b2def4f44f801fd014941452c2a44"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a485b2def4f44f801fd014941452c2a44">&#9670;&#160;</a></span>hall_i2c_squares_get_piece_color()</h2>
 
@@ -214,7 +224,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Debounced color, or HALL_PIECE_COLOR_NONE. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02124">2124</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02162">2162</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -242,7 +252,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Debounced type, or HALL_PIECE_TYPE_NONE. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02098">2098</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02136">2136</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -268,7 +278,7 @@ Functions</h2></td></tr>
 <p>Last energy, both deviations, occupancy and named piece. </p>
 <dl class="section return"><dt>Returns</dt><dd>false on a reed build or a square outside 0..63. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02107">2107</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02145">2145</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -289,7 +299,7 @@ Functions</h2></td></tr>
 
 <p>True when type and color were named while the piece was still seated. </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02089">2089</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02127">2127</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -320,7 +330,7 @@ Functions</h2></td></tr>
 <p>One confirmed landing. </p>
 <p>Learns how strongly this square reads, for pawn, knight and bishop only. Classification uses that gain after four samples. </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02133">2133</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02171">2171</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -348,7 +358,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>"WHITE", "BLACK", or "----". </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02081">2081</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02119">2119</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -376,7 +386,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>"Pawn" … "King", or "None". </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02069">2069</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02107">2107</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -403,7 +413,9 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02140">2140</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p>Hall mag light locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02179">2179</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -422,7 +434,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02189">2189</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02228">2228</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -444,7 +456,7 @@ Functions</h2></td></tr>
 <p>Short click. </p>
 <p>Prints one energy integer when a sample exists. </p>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02201">2201</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02240">2240</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -464,7 +476,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>locked square, or 255 when the bench is off or not locked yet. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02195">2195</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02234">2234</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -486,7 +498,7 @@ Functions</h2></td></tr>
 <p>Magnet-strength bench. </p>
 <p>Lights one square. Each short click prints one energy integer and nothing else. square &gt;= 64 stays dark until a click locks the only occupied square. </p><dl class="section return"><dt>Returns</dt><dd>false on a reed build. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02151">2151</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02190">2190</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>
@@ -505,7 +517,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02172">2172</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="hall__i2c__squares_8c_source.html#l02211">2211</a> of file <a class="el" href="hall__i2c__squares_8c_source.html">hall_i2c_squares.c</a>.</p>
 
 </div>
 </div>

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,141 +93,141 @@ $(function(){initNavTree('led__mapping_8c_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="led__mapping_8c.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="led__mapping_8h.html">led_mapping.h</a>&quot;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;esp_log.h&quot;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;ctype.h&gt;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="led__mapping_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">   18</a></span><span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = <span class="stringliteral">&quot;LED_MAPPING&quot;</span>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="led__mapping_8h.html">led_mapping.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;esp_log.h&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;ctype.h&gt;</span></div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">/* pos_to_led[rank 0..7][file a..h] */</span></div>
-<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="led__mapping_8c.html#a79a0dce5037683f75cbfb9ae4795564e">   21</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint8_t <a class="code hl_variable" href="led__mapping_8c.html#a79a0dce5037683f75cbfb9ae4795564e">pos_to_led</a>[8][8] = {</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    {63, 62, 61, 60, 0, 7, 8, 15},</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    {56, 57, 58, 59, 1, 6, 9, 14},</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    {55, 54, 53, 52, 2, 5, 10, 13},</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    {48, 49, 50, 51, 3, 4, 11, 12},</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    {44, 43, 36, 35, 19, 18, 17, 16},</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    {45, 42, 37, 34, 20, 21, 22, 23},</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    {46, 41, 38, 33, 27, 26, 25, 24},</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    {47, 40, 39, 32, 28, 29, 30, 31},</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>};</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="led__mapping_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">   20</a></span><span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a> = <span class="stringliteral">&quot;LED_MAPPING&quot;</span>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/* pos_to_led[rank 0..7][file a..h] */</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="led__mapping_8c.html#a79a0dce5037683f75cbfb9ae4795564e">   23</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint8_t <a class="code hl_variable" href="led__mapping_8c.html#a79a0dce5037683f75cbfb9ae4795564e">pos_to_led</a>[8][8] = {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    {63, 62, 61, 60, 0, 7, 8, 15},</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    {56, 57, 58, 59, 1, 6, 9, 14},</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    {55, 54, 53, 52, 2, 5, 10, 13},</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    {48, 49, 50, 51, 3, 4, 11, 12},</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    {44, 43, 36, 35, 19, 18, 17, 16},</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    {45, 42, 37, 34, 20, 21, 22, 23},</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    {46, 41, 38, 33, 27, 26, 25, 24},</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    {47, 40, 39, 32, 28, 29, 30, 31},</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>};</div>
 </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="led__mapping_8c.html#ae1fa6af30897a53d0e375e06650bcd02">   32</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint8_t <a class="code hl_variable" href="led__mapping_8c.html#ae1fa6af30897a53d0e375e06650bcd02">led_row</a>[64] = {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    0, 1, 2, 3, 3, 2, 1, 0, 0, 1, 2, 3, 3, 2, 1, 0,</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7,</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    7, 6, 5, 4, 4, 5, 6, 7, 7, 6, 5, 4, 4, 5, 6, 7,</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0,</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="led__mapping_8c.html#ae1fa6af30897a53d0e375e06650bcd02">   34</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint8_t <a class="code hl_variable" href="led__mapping_8c.html#ae1fa6af30897a53d0e375e06650bcd02">led_row</a>[64] = {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    0, 1, 2, 3, 3, 2, 1, 0, 0, 1, 2, 3, 3, 2, 1, 0,</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7,</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    7, 6, 5, 4, 4, 5, 6, 7, 7, 6, 5, 4, 4, 5, 6, 7,</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0,</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
 </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="led__mapping_8c.html#a98afa0385c294ec5aa52c71ee352561f">   39</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint8_t <a class="code hl_variable" href="led__mapping_8c.html#a98afa0385c294ec5aa52c71ee352561f">led_col</a>[64] = {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7,</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    7, 6, 5, 4, 4, 5, 6, 7, 7, 6, 5, 4, 4, 5, 6, 7,</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0,</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    0, 1, 2, 3, 3, 2, 1, 0, 0, 1, 2, 3, 3, 2, 1, 0,</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>};</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="};">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="led__mapping_8c.html#a98afa0385c294ec5aa52c71ee352561f">   41</a></span><span class="keyword">static</span> <span class="keyword">const</span> uint8_t <a class="code hl_variable" href="led__mapping_8c.html#a98afa0385c294ec5aa52c71ee352561f">led_col</a>[64] = {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7,</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    7, 6, 5, 4, 4, 5, 6, 7, 7, 6, 5, 4, 4, 5, 6, 7,</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0,</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    0, 1, 2, 3, 3, 2, 1, 0, 0, 1, 2, 3, 3, 2, 1, 0,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>};</div>
 </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
-<div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="led__mapping_8h.html#a6f6c321f16b2494986ebfb82fa9bf5df">   53</a></span>uint8_t <a class="code hl_function" href="led__mapping_8c.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a>(uint8_t row, uint8_t col)</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>{</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">if</span> (row &gt;= 8 || col &gt;= 8) {</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        ESP_LOGE(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Invalid chess position: row=%d, col=%d&quot;</span>, row, col);</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="led__mapping_8c.html#a79a0dce5037683f75cbfb9ae4795564e">pos_to_led</a>[row][col];</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="led__mapping_8h.html#a6f6c321f16b2494986ebfb82fa9bf5df">   55</a></span>uint8_t <a class="code hl_function" href="led__mapping_8c.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a>(uint8_t row, uint8_t col)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">if</span> (row &gt;= 8 || col &gt;= 8) {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        ESP_LOGE(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Invalid chess position: row=%d, col=%d&quot;</span>, row, col);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="led__mapping_8c.html#a79a0dce5037683f75cbfb9ae4795564e">pos_to_led</a>[row][col];</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>}</div>
 </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
-<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="led__mapping_8h.html#afa2f63d0405f6da06cdeceee60aaa9d7">   70</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="led__mapping_8c.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a>(uint8_t led_index, uint8_t* row, uint8_t* col)</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>{</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">if</span> (led_index &gt;= 64 || row == NULL || col == NULL) {</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        ESP_LOGE(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Invalid LED index: %d&quot;</span>, led_index);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">if</span> (row) *row = 0;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">if</span> (col) *col = 0;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    }</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    *row = <a class="code hl_variable" href="led__mapping_8c.html#ae1fa6af30897a53d0e375e06650bcd02">led_row</a>[led_index];</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    *col = <a class="code hl_variable" href="led__mapping_8c.html#a98afa0385c294ec5aa52c71ee352561f">led_col</a>[led_index];</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="foldopen" id="foldopen00072" data-start="{" data-end="}">
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="led__mapping_8h.html#afa2f63d0405f6da06cdeceee60aaa9d7">   72</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="led__mapping_8c.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a>(uint8_t led_index, uint8_t* row, uint8_t* col)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>{</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">if</span> (led_index &gt;= 64 || row == NULL || col == NULL) {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        ESP_LOGE(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Invalid LED index: %d&quot;</span>, led_index);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="keywordflow">if</span> (row) *row = 0;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">if</span> (col) *col = 0;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    *row = <a class="code hl_variable" href="led__mapping_8c.html#ae1fa6af30897a53d0e375e06650bcd02">led_row</a>[led_index];</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    *col = <a class="code hl_variable" href="led__mapping_8c.html#a98afa0385c294ec5aa52c71ee352561f">led_col</a>[led_index];</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>}</div>
 </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
-<div class="foldopen" id="foldopen00092" data-start="{" data-end="}">
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="led__mapping_8h.html#ac190470b2f78837d3df987b0951264dd">   92</a></span>uint8_t <a class="code hl_function" href="led__mapping_8c.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* notation)</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>{</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordflow">if</span> (!notation || strlen(notation) &lt; 2) {</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        ESP_LOGE(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Invalid notation: %s&quot;</span>, notation ? notation : <span class="stringliteral">&quot;NULL&quot;</span>);</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordtype">char</span> file = tolower(notation[0]);</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordtype">char</span> rank = notation[1];</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    </div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">if</span> (file &lt; <span class="charliteral">&#39;a&#39;</span> || file &gt; <span class="charliteral">&#39;h&#39;</span> || rank &lt; <span class="charliteral">&#39;1&#39;</span> || rank &gt; <span class="charliteral">&#39;8&#39;</span>) {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        ESP_LOGE(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Invalid notation: %s&quot;</span>, notation);</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    uint8_t col = file - <span class="charliteral">&#39;a&#39;</span>;  <span class="comment">// a=0, b=1, ..., h=7</span></div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    uint8_t row = rank - <span class="charliteral">&#39;1&#39;</span>;  <span class="comment">// 1=0, 2=1, ..., 8=7</span></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="led__mapping_8c.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a>(row, col);</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>}</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="led__mapping_8h.html#ac190470b2f78837d3df987b0951264dd">   94</a></span>uint8_t <a class="code hl_function" href="led__mapping_8c.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* notation)</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>{</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">if</span> (!notation || strlen(notation) &lt; 2) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        ESP_LOGE(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Invalid notation: %s&quot;</span>, notation ? notation : <span class="stringliteral">&quot;NULL&quot;</span>);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordtype">char</span> file = tolower(notation[0]);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordtype">char</span> rank = notation[1];</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">if</span> (file &lt; <span class="charliteral">&#39;a&#39;</span> || file &gt; <span class="charliteral">&#39;h&#39;</span> || rank &lt; <span class="charliteral">&#39;1&#39;</span> || rank &gt; <span class="charliteral">&#39;8&#39;</span>) {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        ESP_LOGE(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;Invalid notation: %s&quot;</span>, notation);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    uint8_t col = file - <span class="charliteral">&#39;a&#39;</span>;  <span class="comment">// a=0, b=1, ..., h=7</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    uint8_t row = rank - <span class="charliteral">&#39;1&#39;</span>;  <span class="comment">// 1=0, 2=1, ..., 8=7</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="led__mapping_8c.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a>(row, col);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>}</div>
 </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
-<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="led__mapping_8h.html#a8fdf823e1e4db3abca2c962afc09f826">  119</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="led__mapping_8c.html#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>{</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    ESP_LOGI(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;=== LED MAPPING TEST ===&quot;</span>);</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="comment">// Test of known positions</span></div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* notation;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        uint8_t expected_row;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        uint8_t expected_col;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        uint8_t expected_led;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    } test_cases[] = {</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        {<span class="stringliteral">&quot;e1&quot;</span>, 0, 4, 0},</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        {<span class="stringliteral">&quot;e4&quot;</span>, 3, 4, 3},</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        {<span class="stringliteral">&quot;f4&quot;</span>, 3, 5, 4},</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        {<span class="stringliteral">&quot;h1&quot;</span>, 0, 7, 15},</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        {<span class="stringliteral">&quot;e5&quot;</span>, 4, 4, 19},</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        {<span class="stringliteral">&quot;e8&quot;</span>, 7, 4, 28},</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        {<span class="stringliteral">&quot;h8&quot;</span>, 7, 7, 31},</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        {<span class="stringliteral">&quot;d5&quot;</span>, 4, 3, 35},</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        {<span class="stringliteral">&quot;a5&quot;</span>, 4, 0, 44},</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        {<span class="stringliteral">&quot;a8&quot;</span>, 7, 0, 47},</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        {<span class="stringliteral">&quot;a1&quot;</span>, 0, 0, 63},</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    };</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <span class="keyword">sizeof</span>(test_cases)/<span class="keyword">sizeof</span>(test_cases[0]); i++) {</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        uint8_t led_idx = <a class="code hl_function" href="led__mapping_8c.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a>(test_cases[i].notation);</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        uint8_t row, col;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <a class="code hl_function" href="led__mapping_8c.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a>(led_idx, &amp;row, &amp;col);</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        ESP_LOGI(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;%s -&gt; LED %d (row=%d,col=%d) %s&quot;</span>, </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>                test_cases[i].notation, led_idx, row, col,</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>                (led_idx == test_cases[i].expected_led &amp;&amp; </div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                 row == test_cases[i].expected_row &amp;&amp; </div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                 col == test_cases[i].expected_col) ? <span class="stringliteral">&quot;✓&quot;</span> : <span class="stringliteral">&quot;✗&quot;</span>);</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    }</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>}</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="}">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="led__mapping_8h.html#a8fdf823e1e4db3abca2c962afc09f826">  121</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="led__mapping_8c.html#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>{</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    ESP_LOGI(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;=== LED MAPPING TEST ===&quot;</span>);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="comment">// Test of known positions</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keyword">const</span> <span class="keywordtype">char</span>* notation;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        uint8_t expected_row;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        uint8_t expected_col;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        uint8_t expected_led;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    } test_cases[] = {</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        {<span class="stringliteral">&quot;e1&quot;</span>, 0, 4, 0},</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        {<span class="stringliteral">&quot;e4&quot;</span>, 3, 4, 3},</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        {<span class="stringliteral">&quot;f4&quot;</span>, 3, 5, 4},</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        {<span class="stringliteral">&quot;h1&quot;</span>, 0, 7, 15},</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        {<span class="stringliteral">&quot;e5&quot;</span>, 4, 4, 19},</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        {<span class="stringliteral">&quot;e8&quot;</span>, 7, 4, 28},</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        {<span class="stringliteral">&quot;h8&quot;</span>, 7, 7, 31},</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        {<span class="stringliteral">&quot;d5&quot;</span>, 4, 3, 35},</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        {<span class="stringliteral">&quot;a5&quot;</span>, 4, 0, 44},</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        {<span class="stringliteral">&quot;a8&quot;</span>, 7, 0, 47},</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        {<span class="stringliteral">&quot;a1&quot;</span>, 0, 0, 63},</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    };</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    </div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; <span class="keyword">sizeof</span>(test_cases)/<span class="keyword">sizeof</span>(test_cases[0]); i++) {</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        uint8_t led_idx = <a class="code hl_function" href="led__mapping_8c.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a>(test_cases[i].notation);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        uint8_t row, col;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <a class="code hl_function" href="led__mapping_8c.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a>(led_idx, &amp;row, &amp;col);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        ESP_LOGI(<a class="code hl_variable" href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a>, <span class="stringliteral">&quot;%s -&gt; LED %d (row=%d,col=%d) %s&quot;</span>, </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                test_cases[i].notation, led_idx, row, col,</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                (led_idx == test_cases[i].expected_led &amp;&amp; </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                 row == test_cases[i].expected_row &amp;&amp; </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                 col == test_cases[i].expected_col) ? <span class="stringliteral">&quot;✓&quot;</span> : <span class="stringliteral">&quot;✗&quot;</span>);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>}</div>
 </div>
-<div class="ttc" id="aled__mapping_8c_html_a6f6c321f16b2494986ebfb82fa9bf5df"><div class="ttname"><a href="led__mapping_8c.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a></div><div class="ttdeci">uint8_t chess_pos_to_led_index(uint8_t row, uint8_t col)</div><div class="ttdoc">Square (row, col) to LED index on the quadrant chain.</div><div class="ttdef"><b>Definition</b> <a href="#l00053">led_mapping.c:53</a></div></div>
-<div class="ttc" id="aled__mapping_8c_html_a79a0dce5037683f75cbfb9ae4795564e"><div class="ttname"><a href="led__mapping_8c.html#a79a0dce5037683f75cbfb9ae4795564e">pos_to_led</a></div><div class="ttdeci">static const uint8_t pos_to_led[8][8]</div><div class="ttdef"><b>Definition</b> <a href="#l00021">led_mapping.c:21</a></div></div>
-<div class="ttc" id="aled__mapping_8c_html_a8fdf823e1e4db3abca2c962afc09f826"><div class="ttname"><a href="led__mapping_8c.html#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a></div><div class="ttdeci">void test_led_mapping(void)</div><div class="ttdoc">LED mapping test.</div><div class="ttdef"><b>Definition</b> <a href="#l00119">led_mapping.c:119</a></div></div>
-<div class="ttc" id="aled__mapping_8c_html_a98afa0385c294ec5aa52c71ee352561f"><div class="ttname"><a href="led__mapping_8c.html#a98afa0385c294ec5aa52c71ee352561f">led_col</a></div><div class="ttdeci">static const uint8_t led_col[64]</div><div class="ttdef"><b>Definition</b> <a href="#l00039">led_mapping.c:39</a></div></div>
-<div class="ttc" id="aled__mapping_8c_html_ac190470b2f78837d3df987b0951264dd"><div class="ttname"><a href="led__mapping_8c.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a></div><div class="ttdeci">uint8_t chess_notation_to_led_index(const char *notation)</div><div class="ttdoc">Conversion of Sacha notation to LED index.</div><div class="ttdef"><b>Definition</b> <a href="#l00092">led_mapping.c:92</a></div></div>
-<div class="ttc" id="aled__mapping_8c_html_ae1fa6af30897a53d0e375e06650bcd02"><div class="ttname"><a href="led__mapping_8c.html#ae1fa6af30897a53d0e375e06650bcd02">led_row</a></div><div class="ttdeci">static const uint8_t led_row[64]</div><div class="ttdef"><b>Definition</b> <a href="#l00032">led_mapping.c:32</a></div></div>
-<div class="ttc" id="aled__mapping_8c_html_afa2f63d0405f6da06cdeceee60aaa9d7"><div class="ttname"><a href="led__mapping_8c.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a></div><div class="ttdeci">void led_index_to_chess_pos(uint8_t led_index, uint8_t *row, uint8_t *col)</div><div class="ttdoc">LED index to square (row, col).</div><div class="ttdef"><b>Definition</b> <a href="#l00070">led_mapping.c:70</a></div></div>
+<div class="ttc" id="aled__mapping_8c_html_a6f6c321f16b2494986ebfb82fa9bf5df"><div class="ttname"><a href="led__mapping_8c.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a></div><div class="ttdeci">uint8_t chess_pos_to_led_index(uint8_t row, uint8_t col)</div><div class="ttdoc">Square (row, col) to LED index on the quadrant chain.</div><div class="ttdef"><b>Definition</b> <a href="#l00055">led_mapping.c:55</a></div></div>
+<div class="ttc" id="aled__mapping_8c_html_a79a0dce5037683f75cbfb9ae4795564e"><div class="ttname"><a href="led__mapping_8c.html#a79a0dce5037683f75cbfb9ae4795564e">pos_to_led</a></div><div class="ttdeci">static const uint8_t pos_to_led[8][8]</div><div class="ttdef"><b>Definition</b> <a href="#l00023">led_mapping.c:23</a></div></div>
+<div class="ttc" id="aled__mapping_8c_html_a8fdf823e1e4db3abca2c962afc09f826"><div class="ttname"><a href="led__mapping_8c.html#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a></div><div class="ttdeci">void test_led_mapping(void)</div><div class="ttdoc">LED mapping test.</div><div class="ttdef"><b>Definition</b> <a href="#l00121">led_mapping.c:121</a></div></div>
+<div class="ttc" id="aled__mapping_8c_html_a98afa0385c294ec5aa52c71ee352561f"><div class="ttname"><a href="led__mapping_8c.html#a98afa0385c294ec5aa52c71ee352561f">led_col</a></div><div class="ttdeci">static const uint8_t led_col[64]</div><div class="ttdef"><b>Definition</b> <a href="#l00041">led_mapping.c:41</a></div></div>
+<div class="ttc" id="aled__mapping_8c_html_ac190470b2f78837d3df987b0951264dd"><div class="ttname"><a href="led__mapping_8c.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a></div><div class="ttdeci">uint8_t chess_notation_to_led_index(const char *notation)</div><div class="ttdoc">Algebraic square to LED index.</div><div class="ttdef"><b>Definition</b> <a href="#l00094">led_mapping.c:94</a></div></div>
+<div class="ttc" id="aled__mapping_8c_html_ae1fa6af30897a53d0e375e06650bcd02"><div class="ttname"><a href="led__mapping_8c.html#ae1fa6af30897a53d0e375e06650bcd02">led_row</a></div><div class="ttdeci">static const uint8_t led_row[64]</div><div class="ttdef"><b>Definition</b> <a href="#l00034">led_mapping.c:34</a></div></div>
+<div class="ttc" id="aled__mapping_8c_html_afa2f63d0405f6da06cdeceee60aaa9d7"><div class="ttname"><a href="led__mapping_8c.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a></div><div class="ttdeci">void led_index_to_chess_pos(uint8_t led_index, uint8_t *row, uint8_t *col)</div><div class="ttdoc">LED index to square (row, col).</div><div class="ttdef"><b>Definition</b> <a href="#l00072">led_mapping.c:72</a></div></div>
 <div class="ttc" id="aled__mapping_8h_html"><div class="ttname"><a href="led__mapping_8h.html">led_mapping.h</a></div><div class="ttdoc">ESP32-C6 Chess System - LED Mapping function.</div></div>
 <div class="ttc" id="amain_8c_html_a5a85b9c772bbeb480b209a3e6ea92b4c"><div class="ttname"><a href="main_8c.html#a5a85b9c772bbeb480b209a3e6ea92b4c">TAG</a></div><div class="ttdeci">static const char * TAG</div><div class="ttdef"><b>Definition</b> <a href="main_8c_source.html#l00114">main.c:114</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

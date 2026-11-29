@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,7 +93,7 @@ $(function(){initNavTree('structmove__suggestion__t.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Structure of draft draft for parsing.  
+<p>One suggested move.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="chess__types_8h_source.html">chess_types.h</a>&gt;</code></p>
@@ -101,29 +101,29 @@ $(function(){initNavTree('structmove__suggestion__t.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a940eca031248f8df49031c483af30f13" id="r_a940eca031248f8df49031c483af30f13"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a940eca031248f8df49031c483af30f13">from_row</a></td></tr>
-<tr class="memdesc:a940eca031248f8df49031c483af30f13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zdrojovy radek (0-7).  <br /></td></tr>
+<tr class="memdesc:a940eca031248f8df49031c483af30f13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source rank (0-7).  <br /></td></tr>
 <tr class="memitem:a5805172608c1e85601ee674644b69fe7" id="r_a5805172608c1e85601ee674644b69fe7"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5805172608c1e85601ee674644b69fe7">from_col</a></td></tr>
-<tr class="memdesc:a5805172608c1e85601ee674644b69fe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zdrojovy sloupec (0-7).  <br /></td></tr>
+<tr class="memdesc:a5805172608c1e85601ee674644b69fe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source file (0-7).  <br /></td></tr>
 <tr class="memitem:a81af2edcc02d5fef8b48fb1c8fe22134" id="r_a81af2edcc02d5fef8b48fb1c8fe22134"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81af2edcc02d5fef8b48fb1c8fe22134">to_row</a></td></tr>
-<tr class="memdesc:a81af2edcc02d5fef8b48fb1c8fe22134"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cilovy radek (0-7).  <br /></td></tr>
+<tr class="memdesc:a81af2edcc02d5fef8b48fb1c8fe22134"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destination rank (0-7).  <br /></td></tr>
 <tr class="memitem:a68a17ae426e3f81008e87b1f92090935" id="r_a68a17ae426e3f81008e87b1f92090935"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68a17ae426e3f81008e87b1f92090935">to_col</a></td></tr>
-<tr class="memdesc:a68a17ae426e3f81008e87b1f92090935"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cilovy sloupec (0-7).  <br /></td></tr>
+<tr class="memdesc:a68a17ae426e3f81008e87b1f92090935"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destination file (0-7).  <br /></td></tr>
 <tr class="memitem:a95bfdc4963cc77122f941663554a8a67" id="r_a95bfdc4963cc77122f941663554a8a67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95bfdc4963cc77122f941663554a8a67">piece</a></td></tr>
-<tr class="memdesc:a95bfdc4963cc77122f941663554a8a67"><td class="mdescLeft">&#160;</td><td class="mdescRight">A figure that moves.  <br /></td></tr>
+<tr class="memdesc:a95bfdc4963cc77122f941663554a8a67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Piece that moves.  <br /></td></tr>
 <tr class="memitem:a58f2cd5416633410aebfa8f80320e3aa" id="r_a58f2cd5416633410aebfa8f80320e3aa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58f2cd5416633410aebfa8f80320e3aa">is_capture</a></td></tr>
-<tr class="memdesc:a58f2cd5416633410aebfa8f80320e3aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Je to sebrani?  <br /></td></tr>
+<tr class="memdesc:a58f2cd5416633410aebfa8f80320e3aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture.  <br /></td></tr>
 <tr class="memitem:a39763b8b278db010f5dfff7a4beb264a" id="r_a39763b8b278db010f5dfff7a4beb264a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39763b8b278db010f5dfff7a4beb264a">is_check</a></td></tr>
-<tr class="memdesc:a39763b8b278db010f5dfff7a4beb264a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vyvola to sach?  <br /></td></tr>
+<tr class="memdesc:a39763b8b278db010f5dfff7a4beb264a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives check.  <br /></td></tr>
 <tr class="memitem:aa9a5da748efa93feb7e3f7c4f06e7839" id="r_aa9a5da748efa93feb7e3f7c4f06e7839"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9a5da748efa93feb7e3f7c4f06e7839">is_castling</a></td></tr>
-<tr class="memdesc:aa9a5da748efa93feb7e3f7c4f06e7839"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is it dew?  <br /></td></tr>
+<tr class="memdesc:aa9a5da748efa93feb7e3f7c4f06e7839"><td class="mdescLeft">&#160;</td><td class="mdescRight">Castling.  <br /></td></tr>
 <tr class="memitem:a77114011b2edb38b0218c36ce67cf0e6" id="r_a77114011b2edb38b0218c36ce67cf0e6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77114011b2edb38b0218c36ce67cf0e6">is_en_passant</a></td></tr>
-<tr class="memdesc:a77114011b2edb38b0218c36ce67cf0e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Je to en passant?  <br /></td></tr>
+<tr class="memdesc:a77114011b2edb38b0218c36ce67cf0e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">En passant.  <br /></td></tr>
 <tr class="memitem:a96c798a72d6ed66a18c8b2d1e840e604" id="r_a96c798a72d6ed66a18c8b2d1e840e604"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96c798a72d6ed66a18c8b2d1e840e604">score</a></td></tr>
-<tr class="memdesc:a96c798a72d6ed66a18c8b2d1e840e604"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move speed (for AI evaluation, higher = better).  <br /></td></tr>
+<tr class="memdesc:a96c798a72d6ed66a18c8b2d1e840e604"><td class="mdescLeft">&#160;</td><td class="mdescRight">Heuristic score (higher is better). Unused.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Structure of draft draft for parsing. </p>
-<p>This structure contains information about the proposed move, including early and special features (capture, check, castling, en passant). </p>
+<div class="textblock"><p>One suggested move. </p>
+<p>A candidate move plus capture, check, castling, and en passant flags. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00475">475</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
@@ -139,7 +139,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Zdrojovy sloupec (0-7). </p>
+<p>Source file (0-7). </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00477">477</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -157,7 +157,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Zdrojovy radek (0-7). </p>
+<p>Source rank (0-7). </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00476">476</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -175,7 +175,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Je to sebrani? </p>
+<p>Capture. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00481">481</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -193,7 +193,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Is it dew? </p>
+<p>Castling. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00483">483</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -211,7 +211,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Vyvola to sach? </p>
+<p>Gives check. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00482">482</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -229,7 +229,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Je to en passant? </p>
+<p>En passant. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00484">484</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -247,7 +247,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>A figure that moves. </p>
+<p>Piece that moves. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00480">480</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -265,7 +265,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Move speed (for AI evaluation, higher = better). </p>
+<p>Heuristic score (higher is better). Unused. </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00485">485</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -283,7 +283,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Cilovy sloupec (0-7). </p>
+<p>Destination file (0-7). </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00479">479</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
@@ -301,7 +301,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Cilovy radek (0-7). </p>
+<p>Destination rank (0-7). </p>
 
 <p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00478">478</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 

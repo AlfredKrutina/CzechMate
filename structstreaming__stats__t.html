@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,7 +93,7 @@ $(function(){initNavTree('structstreaming__stats__t.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Statistiky streamovani.  
+<p>Write counters.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>&gt;</code></p>
@@ -101,18 +101,18 @@ $(function(){initNavTree('structstreaming__stats__t.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a3fc6196d74629ffc6f67cbbf37809557" id="r_a3fc6196d74629ffc6f67cbbf37809557"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fc6196d74629ffc6f67cbbf37809557">total_writes</a></td></tr>
-<tr class="memdesc:a3fc6196d74629ffc6f67cbbf37809557"><td class="mdescLeft">&#160;</td><td class="mdescRight">Celkovy pocet zapisu.  <br /></td></tr>
+<tr class="memdesc:a3fc6196d74629ffc6f67cbbf37809557"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write calls.  <br /></td></tr>
 <tr class="memitem:ad3c5da4429da544bd592650a4b8cea4a" id="r_ad3c5da4429da544bd592650a4b8cea4a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3c5da4429da544bd592650a4b8cea4a">total_bytes_written</a></td></tr>
-<tr class="memdesc:ad3c5da4429da544bd592650a4b8cea4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Celkovy pocet zapsanych bajtu.  <br /></td></tr>
+<tr class="memdesc:ad3c5da4429da544bd592650a4b8cea4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bytes accepted.  <br /></td></tr>
 <tr class="memitem:acee577c89d193435135d780edd06e52d" id="r_acee577c89d193435135d780edd06e52d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acee577c89d193435135d780edd06e52d">write_errors</a></td></tr>
-<tr class="memdesc:acee577c89d193435135d780edd06e52d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pocet chyb pri zapisu.  <br /></td></tr>
+<tr class="memdesc:acee577c89d193435135d780edd06e52d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Failed writes.  <br /></td></tr>
 <tr class="memitem:ac3d6c57db9ede1dcdd8c63560a655326" id="r_ac3d6c57db9ede1dcdd8c63560a655326"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3d6c57db9ede1dcdd8c63560a655326">truncated_writes</a></td></tr>
-<tr class="memdesc:ac3d6c57db9ede1dcdd8c63560a655326"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pocet zkracenych zapisu.  <br /></td></tr>
+<tr class="memdesc:ac3d6c57db9ede1dcdd8c63560a655326"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes cut to the line buffer.  <br /></td></tr>
 <tr class="memitem:a0e9598ecf82660615a899a243c1e191b" id="r_a0e9598ecf82660615a899a243c1e191b"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e9598ecf82660615a899a243c1e191b">mutex_timeouts</a></td></tr>
-<tr class="memdesc:a0e9598ecf82660615a899a243c1e191b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pocet mutex timeout chyb.  <br /></td></tr>
+<tr class="memdesc:a0e9598ecf82660615a899a243c1e191b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mutex timeouts.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Statistiky streamovani. </p>
+<div class="textblock"><p>Write counters. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00089">89</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
@@ -128,7 +128,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Pocet mutex timeout chyb. </p>
+<p>Mutex timeouts. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00094">94</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 
@@ -146,7 +146,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Celkovy pocet zapsanych bajtu. </p>
+<p>Bytes accepted. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00091">91</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 
@@ -164,7 +164,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Celkovy pocet zapisu. </p>
+<p>Write calls. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00090">90</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 
@@ -182,7 +182,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Pocet zkracenych zapisu. </p>
+<p>Writes cut to the line buffer. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00093">93</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 
@@ -200,7 +200,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Pocet chyb pri zapisu. </p>
+<p>Failed writes. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00092">92</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 

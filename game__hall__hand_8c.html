@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -92,6 +92,9 @@ $(function(){initNavTree('game__hall__hand_8c.html','',''); });
   <div class="headertitle"><div class="title">game_hall_hand.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Lift-order hand.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="game__hall__hand_8h_source.html">game_hall_hand.h</a>&quot;</code><br />
 <code>#include &quot;esp_log.h&quot;</code><br />
 <code>#include &quot;esp_timer.h&quot;</code><br />
@@ -100,34 +103,35 @@ Include dependency graph for game_hall_hand.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__hall__hand_8c__incl.png" border="0" usemap="#agame__hall__hand_8c" loading="lazy" alt=""/></div>
 <map name="agame__hall__hand_8c" id="agame__hall__hand_8c">
-<area shape="rect" title=" " alt="" coords="488,5,627,33"/>
-<area shape="rect" href="game__hall__hand_8h.html" title=" " alt="" coords="351,81,492,109"/>
-<area shape="poly" title=" " alt="" coords="531,35,460,76,458,71,536,32"/>
-<area shape="rect" title=" " alt="" coords="516,81,599,109"/>
-<area shape="poly" title=" " alt="" coords="559,31,560,67,555,64,556,36"/>
-<area shape="rect" title=" " alt="" coords="624,81,721,109"/>
-<area shape="poly" title=" " alt="" coords="578,31,642,72,636,72,578,36"/>
-<area shape="rect" title=" " alt="" coords="183,157,278,184"/>
-<area shape="poly" title=" " alt="" coords="385,111,280,153,278,148,390,108"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="302,157,416,184"/>
-<area shape="poly" title=" " alt="" coords="412,108,381,147,378,143,408,111"/>
-<area shape="rect" title=" " alt="" coords="386,308,457,336"/>
-<area shape="poly" title=" " alt="" coords="447,107,491,133,534,170,552,192,562,214,565,238,556,261,539,281,518,295,472,314,471,309,516,291,535,277,551,259,559,237,557,216,547,194,531,174,487,138,446,112"/>
-<area shape="rect" title=" " alt="" coords="460,232,541,260"/>
-<area shape="poly" title=" " alt="" coords="430,107,489,219,483,218,427,111"/>
-<area shape="rect" title=" " alt="" coords="304,232,384,260"/>
-<area shape="poly" title=" " alt="" coords="358,183,352,219,348,215,354,187"/>
-<area shape="rect" title=" " alt="" coords="158,308,309,336"/>
-<area shape="poly" title=" " alt="" coords="302,186,216,212,181,224,164,234,159,250,165,267,180,283,199,300,194,299,176,287,161,269,153,250,159,231,179,219,215,207,307,184"/>
-<area shape="rect" title=" " alt="" coords="5,308,134,336"/>
-<area shape="poly" title=" " alt="" coords="299,186,217,210,179,223,152,235,116,264,89,297,85,293,113,261,149,230,177,218,215,205,304,184"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="174,232,280,260"/>
-<area shape="poly" title=" " alt="" coords="338,184,265,227,262,222,333,186"/>
-<area shape="poly" title=" " alt="" coords="369,182,399,231,418,294,413,292,394,233,367,187"/>
-<area shape="poly" title=" " alt="" coords="385,182,464,225,459,225,384,188"/>
-<area shape="poly" title=" " alt="" coords="230,259,233,294,229,291,226,263"/>
-<area shape="poly" title=" " alt="" coords="201,260,112,304,110,299,196,261"/>
-<area shape="poly" title=" " alt="" coords="262,258,376,302,370,303,261,263"/>
+<area shape="rect" title="Lift&#45;order hand." alt="" coords="301,5,440,33"/>
+<area shape="rect" href="game__hall__hand_8h.html" title="Lift list for reed switches and UART up/dn." alt="" coords="164,81,304,109"/>
+<area shape="poly" title=" " alt="" coords="344,35,273,76,270,71,348,32"/>
+<area shape="rect" title=" " alt="" coords="329,81,412,109"/>
+<area shape="poly" title=" " alt="" coords="372,31,373,66,368,64,369,36"/>
+<area shape="rect" title=" " alt="" coords="436,81,534,109"/>
+<area shape="poly" title=" " alt="" coords="391,31,455,72,449,73,391,36"/>
+<area shape="rect" title=" " alt="" coords="5,157,101,184"/>
+<area shape="poly" title=" " alt="" coords="200,111,101,153,98,148,203,107"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="274,157,387,184"/>
+<area shape="poly" title=" " alt="" coords="252,107,304,147,299,147,251,112"/>
+<area shape="rect" title=" " alt="" coords="98,308,179,336"/>
+<area shape="poly" title=" " alt="" coords="232,109,152,295,148,292,226,109"/>
+<area shape="rect" title=" " alt="" coords="540,308,611,336"/>
+<area shape="poly" title=" " alt="" coords="287,107,365,129,453,158,531,193,560,212,579,231,586,246,589,262,586,295,582,292,583,263,581,248,575,234,557,216,529,197,451,163,364,134,287,112"/>
+<area shape="rect" title=" " alt="" coords="458,232,538,260"/>
+<area shape="poly" title=" " alt="" coords="361,182,457,226,452,226,360,188"/>
+<area shape="rect" title=" " alt="" coords="203,308,354,336"/>
+<area shape="poly" title=" " alt="" coords="312,183,287,207,269,233,265,248,264,263,270,295,265,292,259,264,260,247,264,231,283,203,307,186"/>
+<area shape="rect" title=" " alt="" coords="378,308,506,336"/>
+<area shape="poly" title=" " alt="" coords="348,182,373,204,398,231,418,262,434,295,429,293,413,265,394,234,370,208,347,188"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="278,232,383,260"/>
+<area shape="poly" title=" " alt="" coords="332,183,333,218,328,215,329,187"/>
+<area shape="poly" title=" " alt="" coords="316,186,169,300,166,296,311,184"/>
+<area shape="poly" title=" " alt="" coords="387,170,428,175,472,185,515,203,552,230,563,244,570,260,577,294,572,291,565,262,558,247,548,234,512,208,471,190,427,180,388,175"/>
+<area shape="poly" title=" " alt="" coords="323,259,298,298,295,293,319,262"/>
+<area shape="poly" title=" " alt="" coords="351,258,413,300,407,299,350,263"/>
+<area shape="poly" title=" " alt="" coords="299,260,188,305,186,300,293,261"/>
+<area shape="poly" title=" " alt="" coords="375,258,529,305,523,306,374,263"/>
 </map>
 </div>
 </div>
@@ -136,19 +140,27 @@ Include dependency graph for game_hall_hand.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:hand_5Fslot_5Ft" id="r_hand_5Fslot_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structhand__slot__t.html">hand_slot_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lift-order hand.  <a href="structhand__slot__t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ae04b4cce548d0a2a1b6d49689f38dcc9" id="r_ae04b4cce548d0a2a1b6d49689f38dcc9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae04b4cce548d0a2a1b6d49689f38dcc9">game_hall_hand_reset</a> (void)</td></tr>
+<tr class="memdesc:ae04b4cce548d0a2a1b6d49689f38dcc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop every lifted piece and the last captured piece.  <br /></td></tr>
 <tr class="memitem:a1280aeac7850b1f5ce8ce0739b59953a" id="r_a1280aeac7850b1f5ce8ce0739b59953a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1280aeac7850b1f5ce8ce0739b59953a">game_hall_hand_push</a> (<a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece, uint8_t row, uint8_t col)</td></tr>
+<tr class="memdesc:a1280aeac7850b1f5ce8ce0739b59953a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record a lift.  <br /></td></tr>
 <tr class="memitem:a6f7944fc3a58e402869b131081885b88" id="r_a6f7944fc3a58e402869b131081885b88"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f7944fc3a58e402869b131081885b88">game_hall_hand_count</a> (void)</td></tr>
+<tr class="memdesc:a6f7944fc3a58e402869b131081885b88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return how many pieces are currently in hand.  <br /></td></tr>
 <tr class="memitem:ab0cfa1ea65a1cd3d2a560624a406a0a4" id="r_ab0cfa1ea65a1cd3d2a560624a406a0a4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0cfa1ea65a1cd3d2a560624a406a0a4">game_hall_hand_get</a> (int index, <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> *piece, uint8_t *row, uint8_t *col)</td></tr>
+<tr class="memdesc:ab0cfa1ea65a1cd3d2a560624a406a0a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy one hand slot into the caller's outputs.  <br /></td></tr>
 <tr class="memitem:a7505275a2af1bdc0caa55c28265cb870" id="r_a7505275a2af1bdc0caa55c28265cb870"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7505275a2af1bdc0caa55c28265cb870">game_hall_hand_remove_at</a> (int index)</td></tr>
+<tr class="memdesc:a7505275a2af1bdc0caa55c28265cb870"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove one hand slot.  <br /></td></tr>
 <tr class="memitem:ae7712130f49716cee0805c2f8589b4ec" id="r_ae7712130f49716cee0805c2f8589b4ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7712130f49716cee0805c2f8589b4ec">game_hall_hand_remove_origin</a> (uint8_t row, uint8_t col)</td></tr>
+<tr class="memdesc:ae7712130f49716cee0805c2f8589b4ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove the hand slot that was lifted from this square.  <br /></td></tr>
 <tr class="memitem:aebf9f1feba85fb3fd012084b46998236" id="r_aebf9f1feba85fb3fd012084b46998236"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebf9f1feba85fb3fd012084b46998236">game_hall_hand_set_piece</a> (int index, <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece)</td></tr>
+<tr class="memdesc:aebf9f1feba85fb3fd012084b46998236"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relabel a hand slot after a Hall reading.  <br /></td></tr>
 <tr class="memitem:aa8d67414ae10618f8bb3c2e5be37cd28" id="r_aa8d67414ae10618f8bb3c2e5be37cd28"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8d67414ae10618f8bb3c2e5be37cd28">game_hall_hand_note_captured</a> (<a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece)</td></tr>
+<tr class="memdesc:aa8d67414ae10618f8bb3c2e5be37cd28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remember the piece most recently captured.  <br /></td></tr>
 <tr class="memitem:ab9b1128f4f148c2df4785c8778182272" id="r_ab9b1128f4f148c2df4785c8778182272"><td class="memItemLeft" align="right" valign="top"><a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9b1128f4f148c2df4785c8778182272">game_hall_hand_last_captured</a> (void)</td></tr>
+<tr class="memdesc:ab9b1128f4f148c2df4785c8778182272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the piece most recently captured.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -157,7 +169,14 @@ Variables</h2></td></tr>
 <tr class="memitem:a69801866fdd2603e6d8967f13b2cda21" id="r_a69801866fdd2603e6d8967f13b2cda21"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69801866fdd2603e6d8967f13b2cda21">s_captured</a> [8]</td></tr>
 <tr class="memitem:a6bbe992ca3d80cbc9cd6fbbd6be2dcba" id="r_a6bbe992ca3d80cbc9cd6fbbd6be2dcba"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bbe992ca3d80cbc9cd6fbbd6be2dcba">s_captured_n</a></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Lift-order hand. </p>
+<p>The newest slot is the last one pushed.</p>
+<p>Hall drops do not assume the last lift is the piece that landed.</p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Lift-order hand. The newest slot is the last one pushed. </p>
+
+<p class="definition">Definition in file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a6f7944fc3a58e402869b131081885b88" name="a6f7944fc3a58e402869b131081885b88"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6f7944fc3a58e402869b131081885b88">&#9670;&#160;</a></span>game_hall_hand_count()</h2>
 
@@ -173,7 +192,11 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00056">56</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Return how many pieces are currently in hand. </p>
+<dl class="section return"><dt>Returns</dt><dd>Count from 0 to 4. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00059">59</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -206,7 +229,20 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00058">58</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Copy one hand slot into the caller's outputs. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Zero-based slot. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Engine piece. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">row</td><td>Rank index, 0 = rank 1. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">col</td><td>File index, 0 = file a. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when <span class="tt">index</span> is out of range. <span class="tt">piece</span>, <span class="tt">row</span>, and <span class="tt">col</span> are outputs. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00061">61</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -225,7 +261,11 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00102">102</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Return the piece most recently captured. </p>
+<dl class="section return"><dt>Returns</dt><dd>Captured piece, or empty. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00105">105</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -244,7 +284,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00095">95</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Remember the piece most recently captured. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Engine piece. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00098">98</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -272,7 +321,19 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00039">39</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Record a lift. </p>
+<p>Capacity is <span class="tt"><a class="el" href="game__hall__hand_8h.html#a2ddcb506bf3fc55bc222595f7e1da8b7">GAME_HALL_HAND_MAX</a></span> (4). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Engine piece. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index, 0 = rank 1. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index, 0 = file a. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when the list is full or the piece is empty. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00042">42</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -291,7 +352,16 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00069">69</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Remove one hand slot. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Zero-based slot. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00072">72</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -314,7 +384,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00079">79</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Remove the hand slot that was lifted from this square. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index, 0 = rank 1. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index, 0 = file a. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00082">82</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -333,7 +413,10 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00034">34</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Drop every lifted piece and the last captured piece. </p>
+<dl class="section note"><dt>Note</dt><dd>Hall hand only. Runs in <span class="tt">game_task</span>. The list is not the legal position. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00037">37</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -356,7 +439,17 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00088">88</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p>Relabel a hand slot after a Hall reading. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Zero-based slot. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Engine piece. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00091">91</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -381,7 +474,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00031">31</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00034">34</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -405,7 +498,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00032">32</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00035">35</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -429,7 +522,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00030">30</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00033">33</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>
@@ -453,7 +546,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00029">29</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__hall__hand_8c_source.html#l00032">32</a> of file <a class="el" href="game__hall__hand_8c_source.html">game_hall_hand.c</a>.</p>
 
 </div>
 </div>

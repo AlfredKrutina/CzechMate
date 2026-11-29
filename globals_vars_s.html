@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -92,8 +92,11 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <div class="textblock">Here is a list of all variables with links to the files they belong to:</div>
 
 <h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>s_abort_as_error&#160;:&#160;<a class="el" href="ota__update_8c.html#aa417324bcc02219bb9b3e2a7053092f0">ota_update.c</a></li>
+<li>s_abort_reason&#160;:&#160;<a class="el" href="ota__update_8c.html#a6f047d44a52c08da6609892e732335e8">ota_update.c</a></li>
 <li>s_acc&#160;:&#160;<a class="el" href="game__led__direct_8c.html#a1b69828b7b80b7f527ab7c80fd124ca8">game_led_direct.c</a></li>
 <li>s_acc_n&#160;:&#160;<a class="el" href="game__led__direct_8c.html#ae84c7240d2888543cc452011dfa0b8df">game_led_direct.c</a></li>
+<li>s_ack_ws_fd&#160;:&#160;<a class="el" href="cmd__wire_8c.html#aab349bbb77e8b5b988b0672ab37d6b2c">cmd_wire.c</a></li>
 <li>s_active&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a95c0d4852541c54e2e54f73d03906258">cmd_wire.c</a></li>
 <li>s_active_mode&#160;:&#160;<a class="el" href="game__task_8c.html#ad1ef95a365433becf40bc90f1f0e4d72">game_task.c</a></li>
 <li>s_advantage_history_count&#160;:&#160;<a class="el" href="game__endgame__report_8c.html#ad670f7558a0128bd46a1f3dfe006321f">game_endgame_report.c</a></li>
@@ -114,15 +117,30 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_black_wins&#160;:&#160;<a class="el" href="game__endgame__report_8c.html#a6a8767c1db2a49bb15a9169d7135ee9e">game_endgame_report.c</a></li>
 <li>s_ble_dispatch_custom_ack_sent&#160;:&#160;<a class="el" href="web__server__task_8c.html#a790faf9ca3eea165994f0f39f14f74ae">web_server_task.c</a></li>
 <li>s_ble_logo&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a84682f6aed5c650a03d50a1bd3f3549b">led_gesture_anim.c</a></li>
+<li>s_ble_ota_chunk_committed&#160;:&#160;<a class="el" href="ota__update_8c.html#a21a19f0a37fe59e0187f45f64cdba4a4">ota_update.c</a></li>
 <li>s_ble_ota_chunk_total_expect&#160;:&#160;<a class="el" href="ota__update_8c.html#a4c1d2e0b2ef6a85cc1e5995c25f738bb">ota_update.c</a></li>
+<li>s_ble_ota_committed_idx&#160;:&#160;<a class="el" href="ota__update_8c.html#a747ed4b2a28ebb5ebcb6ce20e73d625e">ota_update.c</a></li>
+<li>s_ble_ota_crc&#160;:&#160;<a class="el" href="ota__update_8c.html#a622a953b912c4d22aa44f6d3fe739a3f">ota_update.c</a></li>
 <li>s_ble_ota_handle&#160;:&#160;<a class="el" href="ota__update_8c.html#a43786cfd81936b2959d823a820a6674d">ota_update.c</a></li>
 <li>s_ble_ota_have_chunk_meta&#160;:&#160;<a class="el" href="ota__update_8c.html#a81e565ddf3b031a28b3caf8eacbd34ea">ota_update.c</a></li>
+<li>s_ble_ota_job_buf&#160;:&#160;<a class="el" href="ota__update_8c.html#ab8e852807722b29cd5a237bcddf1fea4">ota_update.c</a></li>
+<li>s_ble_ota_job_idx&#160;:&#160;<a class="el" href="ota__update_8c.html#a447d5c1bfc2ae5d96698a8aafc8fbd08">ota_update.c</a></li>
+<li>s_ble_ota_job_len&#160;:&#160;<a class="el" href="ota__update_8c.html#afb16e6af3132558663c0916305461eb8">ota_update.c</a></li>
+<li>s_ble_ota_job_total&#160;:&#160;<a class="el" href="ota__update_8c.html#add0aeb16981220f21ae0fa8d58d04094">ota_update.c</a></li>
 <li>s_ble_ota_next_idx&#160;:&#160;<a class="el" href="ota__update_8c.html#a2351152520fad04e3c230eea999b2d75">ota_update.c</a></li>
 <li>s_ble_ota_part&#160;:&#160;<a class="el" href="ota__update_8c.html#ad17555688fafe157cb1fa913a9a18645">ota_update.c</a></li>
+<li>s_ble_ota_q&#160;:&#160;<a class="el" href="ota__update_8c.html#ab3c8f0d2d072bd65bc0f9e954fa22335">ota_update.c</a></li>
 <li>s_ble_ota_rcvd&#160;:&#160;<a class="el" href="ota__update_8c.html#a3d871085b4f4fe359a44ad504bceeab4">ota_update.c</a></li>
 <li>s_ble_ota_rx&#160;:&#160;<a class="el" href="ota__update_8c.html#a4241edf993102af139a9e26b3a3c20e0">ota_update.c</a></li>
+<li>s_ble_ota_sem_held&#160;:&#160;<a class="el" href="ota__update_8c.html#a84e1e3246e2948a8284b5cd76a344ea5">ota_update.c</a></li>
 <li>s_ble_ota_suspend_timer&#160;:&#160;<a class="el" href="ota__update_8c.html#ab58cebd93c71cf86d77af6d1dee1b5f5">ota_update.c</a></li>
+<li>s_ble_ota_task&#160;:&#160;<a class="el" href="ota__update_8c.html#a0c5c7428c365802da70517a360b5d256">ota_update.c</a></li>
 <li>s_ble_ota_total&#160;:&#160;<a class="el" href="ota__update_8c.html#a15876852fcb729af91544d83cf360008">ota_update.c</a></li>
+<li>s_ble_ota_write_inflight&#160;:&#160;<a class="el" href="ota__update_8c.html#ae5a2cd0abcd0476165ece8534915d8e6">ota_update.c</a></li>
+<li>s_ble_snap_override&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a76e7d4cd06c6868257132983e2078ff6">cmd_wire.c</a></li>
+<li>s_board_ng_loaded&#160;:&#160;<a class="el" href="game__timer_8c.html#ada7ed132d1ec44c20ed5b9fb2a821419">game_timer.c</a></li>
+<li>s_board_ng_mode&#160;:&#160;<a class="el" href="game__timer_8c.html#a03b71dae15f7a527493f8a6d9aefc72a">game_timer.c</a></li>
+<li>s_board_ng_tc&#160;:&#160;<a class="el" href="game__timer_8c.html#abe73ea6af11c5842fa2ebbe260216f14">game_timer.c</a></li>
 <li>s_board_picture_gen&#160;:&#160;<a class="el" href="game__events_8c.html#ac327caaed4405070ce46a2cc7ace8e5e">game_events.c</a></li>
 <li>s_board_setup_tutorial_active&#160;:&#160;<a class="el" href="game__init_8c.html#a236a4ddaad89f940b4b7804d0f842101">game_init.c</a></li>
 <li>s_board_show&#160;:&#160;<a class="el" href="game__events_8c.html#a02a9ae5925f86d8dc775e4757ded4856">game_events.c</a>, <a class="el" href="led__task_8c.html#a7181583da247aa98cad31e7540b20000">led_task.c</a></li>
@@ -144,8 +162,10 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_cap_n&#160;:&#160;<a class="el" href="led__task_8c.html#ad451f71872fe092305ccda6e89724ad9">led_task.c</a></li>
 <li>s_captured&#160;:&#160;<a class="el" href="game__hall__hand_8c.html#a69801866fdd2603e6d8967f13b2cda21">game_hall_hand.c</a></li>
 <li>s_captured_n&#160;:&#160;<a class="el" href="game__hall__hand_8c.html#a6bbe992ca3d80cbc9cd6fbbd6be2dcba">game_hall_hand.c</a></li>
+<li>s_claim_ws&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a0d2a7c7b8a698a48f875e2e85763fb2b">cmd_wire.c</a></li>
 <li>s_clock_held&#160;:&#160;<a class="el" href="game__snapshot_8c.html#ad14aaf0997661a472d6934a75e45a77a">game_snapshot.c</a></li>
 <li>s_clock_json_build_scratch&#160;:&#160;<a class="el" href="web__handlers__game_8c.html#a314873420ad83de3e7f9a6dc403378c0">web_handlers_game.c</a></li>
+<li>s_cmd_dispatch_lock&#160;:&#160;<a class="el" href="web__server__task_8c.html#a0e1753975000abb0ae4c60fe9fbddc4a">web_server_task.c</a></li>
 <li>s_coach_from&#160;:&#160;<a class="el" href="game__led__direct_8c.html#ad9d321220cee8217cf9ea42facd372f7">game_led_direct.c</a></li>
 <li>s_coach_on&#160;:&#160;<a class="el" href="game__led__direct_8c.html#a3e85ecaa7c9809b95c0ac9aa27b48aff">game_led_direct.c</a></li>
 <li>s_coach_to&#160;:&#160;<a class="el" href="game__led__direct_8c.html#afa65546e8bfb13ab05d84a84ef04fecb">game_led_direct.c</a></li>
@@ -173,9 +193,12 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_epoch&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a385e3e4d9715fb04debf89e453d4764e">cmd_wire.c</a></li>
 <li>s_error_led&#160;:&#160;<a class="el" href="led__game__events_8c.html#a11122b5c35bb41d963990a89d0a6a6d4">led_game_events.c</a></li>
 <li>s_error_recovery_state&#160;:&#160;<a class="el" href="game__error__recovery_8c.html#af9af5e909b042e2aa17de2489de41205">game_error_recovery.c</a></li>
+<li>s_export_fen_pos&#160;:&#160;<a class="el" href="game__json__export_8c.html#a84b868ee96c4c8dcabd64eeb29824d27">game_json_export.c</a></li>
 <li>s_export_init_mux&#160;:&#160;<a class="el" href="game__json__export_8c.html#a521c5fc28561ca8161ad17db4349b778">game_json_export.c</a></li>
 <li>s_export_lock&#160;:&#160;<a class="el" href="game__json__export_8c.html#a68ad1821d88d31be3934689318df99a1">game_json_export.c</a></li>
 <li>s_export_lock_buf&#160;:&#160;<a class="el" href="game__json__export_8c.html#a32e06da6fca47d10dde809a9148eadad">game_json_export.c</a></li>
+<li>s_fade_busy_until_ms&#160;:&#160;<a class="el" href="led__task_8c.html#a22e67d2a898b439468fee4d179e57f6c">led_task.c</a></li>
+<li>s_fen_setup_pending&#160;:&#160;<a class="el" href="game__init_8c.html#a46b714d0489e00341cd18ca45fb59f90">game_init.c</a></li>
 <li>s_flash_on&#160;:&#160;<a class="el" href="game__led__direct_8c.html#af8fcccbe19458a57c1baa828d0e02677">game_led_direct.c</a></li>
 <li>s_flash_then&#160;:&#160;<a class="el" href="game__led__direct_8c.html#a700446b50d0910c0dc48e14185f8ca85">game_led_direct.c</a></li>
 <li>s_flash_until_ms&#160;:&#160;<a class="el" href="game__led__direct_8c.html#a1e8ef3b14f6a5f1e1c9d8da4d7cf70b4">game_led_direct.c</a></li>
@@ -189,6 +212,7 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_frame_open&#160;:&#160;<a class="el" href="game__led__direct_8c.html#ab7d98fe5b496168e2c1e3e446c50cbb0">game_led_direct.c</a></li>
 <li>s_frame_patch&#160;:&#160;<a class="el" href="game__led__direct_8c.html#a00f5da7ea6bc0bb28eb6d7809ccaf702">game_led_direct.c</a></li>
 <li>s_frame_px&#160;:&#160;<a class="el" href="game__led__direct_8c.html#a70d5e60267c8d65e5b8ab8b7aa3af3e8">game_led_direct.c</a></li>
+<li>s_full_snap_epoch&#160;:&#160;<a class="el" href="web__server__task_8c.html#a3a441d4838824a4d331979dc1dd48e41">web_server_task.c</a></li>
 <li>s_game_events&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a5227a87b40e27cb72403db831ee8599b">ha_light_task.c</a></li>
 <li>s_game_reason&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a172ad7ecd8935012a661997e01fcabcb">ha_light_task.c</a></li>
 <li>s_game_result&#160;:&#160;<a class="el" href="game__endgame__report_8c.html#af55aa2e81a39ecce5dc69a9ada89ddfd">game_endgame_report.c</a>, <a class="el" href="ha__light__task_8c.html#ae93de88d950548a7ad9d5c1da0ed2998">ha_light_task.c</a></li>
@@ -198,7 +222,10 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_game_state_revision&#160;:&#160;<a class="el" href="game__task_8c.html#ab83e0e5e8665b08af814a672847949f8">game_task.c</a></li>
 <li>s_gesture_busy&#160;:&#160;<a class="el" href="game__events_8c.html#a0ff43d619eb75785e0d945acff778302">game_events.c</a></li>
 <li>s_guard_mode&#160;:&#160;<a class="el" href="game__squares__guard_8c.html#a111ca92c05029e59a2fc663e1c2966e6">game_squares_guard.c</a></li>
+<li>s_guide&#160;:&#160;<a class="el" href="game__led__direct_8c.html#acb25c6abd3219fd98dccc2dfd5796836">game_led_direct.c</a></li>
+<li>s_guide_mux&#160;:&#160;<a class="el" href="game__led__direct_8c.html#ae0db075419b421fa3a9e331310c34b9d">game_led_direct.c</a></li>
 <li>s_ha_light_task_hdl&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a6db1357d47c9403ad18f69b4004d21d5">ha_light_task.c</a></li>
+<li>s_ha_prio_queue&#160;:&#160;<a class="el" href="ha__light__task_8c.html#ae3f53ba8dfda0e36f5ade4e168de4db0">ha_light_task.c</a></li>
 <li>s_half&#160;:&#160;<a class="el" href="power__guard_8c.html#afab4820c27759fbe42ddeb3db034b1f9">power_guard.c</a></li>
 <li>s_hall_ring&#160;:&#160;<a class="el" href="game__resignation_8c.html#aa70030a7e2dfb171e42fc5e5b6f91f19">game_resignation.c</a></li>
 <li>s_hand&#160;:&#160;<a class="el" href="game__hall__hand_8c.html#a7b689644750f35ec9a2034dc67c0dfa7">game_hall_hand.c</a></li>
@@ -214,10 +241,15 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_i2c_bus_ready&#160;:&#160;<a class="el" href="stm32__i2c__bl_8c.html#afab59ee255bd80811c04500656575545">stm32_i2c_bl.c</a></li>
 <li>s_i2c_devs&#160;:&#160;<a class="el" href="stm32__i2c__bl_8c.html#a7169cd89612d7f2e0013d510db44dfcb">stm32_i2c_bl.c</a></li>
 <li>s_i2c_lock&#160;:&#160;<a class="el" href="stm32__i2c__bl_8c.html#aa83369e40f067e59520ad25d31d3dc81">stm32_i2c_bl.c</a></li>
+<li>s_king_on_castle_square&#160;:&#160;<a class="el" href="game__castling_8c.html#a2c2dbb32493b05e93629ac9c5ee10044">game_castling.c</a></li>
 <li>s_knight_moves&#160;:&#160;<a class="el" href="game__move__gen_8c.html#ac75d5247062c977fd1fc30f63ea50f8b">game_move_gen.c</a></li>
 <li>s_lamp_held&#160;:&#160;<a class="el" href="game__events_8c.html#a9f58dd4698708997ea78eef32bfe29ba">game_events.c</a></li>
 <li>s_lamp_hold&#160;:&#160;<a class="el" href="led__task_8c.html#a49a99bdf92ae2eb22bdd676b2ae793fe">led_task.c</a></li>
 <li>s_large_mem&#160;:&#160;<a class="el" href="shared__buffer__pool_8c.html#a8ec4e62cccb6b7657a3561273746792d">shared_buffer_pool.c</a></li>
+<li>s_last_app_custom_inc&#160;:&#160;<a class="el" href="game__timer_8c.html#ad8d312baefbcf573a90b85c022575f5a">game_timer.c</a></li>
+<li>s_last_app_custom_min&#160;:&#160;<a class="el" href="game__timer_8c.html#aad0e60b5fe5f8c4f40f1b4565cc680ba">game_timer.c</a></li>
+<li>s_last_app_tc&#160;:&#160;<a class="el" href="game__timer_8c.html#a1ce8168be34b20f25623bcb17052cf96">game_timer.c</a></li>
+<li>s_last_app_tc_valid&#160;:&#160;<a class="el" href="game__timer_8c.html#a4c551bddad2b5e789cff2e347b0be528">game_timer.c</a></li>
 <li>s_last_err&#160;:&#160;<a class="el" href="ota__update_8c.html#a6c45acac8b5b8a20ea25215c526058f7">ota_update.c</a></li>
 <li>s_last_logged_decile&#160;:&#160;<a class="el" href="ota__guard_8c.html#ac5a98e3bee6fe78a03543bd703be5019">ota_guard.c</a></li>
 <li>s_last_move_time&#160;:&#160;<a class="el" href="game__endgame__report_8c.html#a0aa867c0e7e13fb495ae767acc6604b8">game_endgame_report.c</a></li>
@@ -243,7 +275,9 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_mqtt_down&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a1528e3b42f430a8a68abd5e440f9c630">ha_light_task.c</a></li>
 <li>s_mqtt_gate_since_ms&#160;:&#160;<a class="el" href="ha__light__task_8c.html#ac75fa6248036f9fa030307450b165ac6">ha_light_task.c</a></li>
 <li>s_mqtt_hold_logged&#160;:&#160;<a class="el" href="ha__light__task_8c.html#aa32d1f5311a10feb1d3ec86ef79586b4">ha_light_task.c</a></li>
+<li>s_mqtt_hold_retry_ms&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a99fca4d3eb276c8e6489d6535e37ff76">ha_light_task.c</a></li>
 <li>s_mqtt_payload&#160;:&#160;<a class="el" href="ha__light__task_8c.html#ab44d7ea252ed8ecbafe95e8fbcccd97e">ha_light_task.c</a></li>
+<li>s_mqtt_pub_mutex&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a7cd8e95a0e56a6a4824ae97da79cbbe1">ha_light_task.c</a></li>
 <li>s_mux&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a5e467f105c776cdaa15da1a0600beb46">led_gesture_anim.c</a>, <a class="el" href="ota__guard_8c.html#a5e467f105c776cdaa15da1a0600beb46">ota_guard.c</a></li>
 <li>s_need_push&#160;:&#160;<a class="el" href="led__board__restore__guide_8c.html#aa0800cdbc18621df245f750f8cdd7578">led_board_restore_guide.c</a>, <a class="el" href="led__required__step__guide_8c.html#aa0800cdbc18621df245f750f8cdd7578">led_required_step_guide.c</a></li>
 <li>s_new&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a67ece5d03b8600ce6baee394a9d722ab">led_gesture_anim.c</a></li>
@@ -255,16 +289,26 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_ota_led_last_pct&#160;:&#160;<a class="el" href="ota__update_8c.html#a45717ec738740ef461650f003197f6ae">ota_update.c</a></li>
 <li>s_ota_led_last_tick&#160;:&#160;<a class="el" href="ota__update_8c.html#a779e6adb0296b5c9a152f712531c92b2">ota_update.c</a></li>
 <li>s_ota_sem&#160;:&#160;<a class="el" href="ota__update_8c.html#a88aefe37dfb5e72176b027c6db30ef65">ota_update.c</a></li>
+<li>s_ov_fact&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a70448939a178f1e01c81b75cc0204622">ha_light_task.c</a></li>
+<li>s_ov_fact_valid&#160;:&#160;<a class="el" href="ha__light__task_8c.html#aeaeceadb67f36f35653a38c6b70be138">ha_light_task.c</a></li>
+<li>s_ov_lamp&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a15d1d302b86dafbcd7708dd0e09347f2">ha_light_task.c</a></li>
+<li>s_ov_lamp_valid&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a2e382f3adcbf6ec0f9f8a6ee0a08fe0c">ha_light_task.c</a></li>
+<li>s_ov_mux&#160;:&#160;<a class="el" href="ha__light__task_8c.html#a0081e8dacfa27ce24dcf137d2ded5052">ha_light_task.c</a></li>
 <li>s_pair_acc&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#aee4a7001954e7b4d1a5a8612ccc6ecee">led_gesture_anim.c</a></li>
 <li>s_pair_amount&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a682a3018981b8d037650ecfa47031a6d">led_gesture_anim.c</a></li>
 <li>s_pair_book&#160;:&#160;<a class="el" href="board__api__auth_8c.html#a57f6a2d4acf5301471e8fe74214365c3">board_api_auth.c</a></li>
 <li>s_pair_captured&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a8e6e3c2587aaf59254a758e6114f20ab">led_gesture_anim.c</a></li>
 <li>s_pair_hold&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#aa3c7d9606b20ff3f8ff672f2c9d8ff5e">led_gesture_anim.c</a></li>
 <li>s_pair_mu&#160;:&#160;<a class="el" href="board__api__auth_8c.html#a0622fbaa68b718eaeb4030100fc1b1ac">board_api_auth.c</a></li>
+<li>s_pair_outro&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a3a24aa867f4667df4f0586b82327b4df">led_gesture_anim.c</a></li>
+<li>s_pair_outro_fade&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a0ffef149449924789d030814769284f5">led_gesture_anim.c</a></li>
+<li>s_pair_outro_ok&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#ad195e9d883b6b33c309fbb2097d0918b">led_gesture_anim.c</a></li>
+<li>s_pair_outro_step&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a26e93fb5ee89559b1ca6cc7782284fbf">led_gesture_anim.c</a></li>
 <li>s_pair_ready&#160;:&#160;<a class="el" href="board__api__auth_8c.html#a488b1383829782272967ede6962c45fd">board_api_auth.c</a></li>
 <li>s_pair_step&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a34527b9fb3eb1adb846a402c634a78dc">led_gesture_anim.c</a></li>
 <li>s_pair_stop&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a24344602bf12eb4462a7d9086a80e433">led_gesture_anim.c</a></li>
 <li>s_pair_yield&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a5b0399463883bbbe2b9e2337bcaca607">led_gesture_anim.c</a></li>
+<li>s_paused_by_error_recovery&#160;:&#160;<a class="el" href="game__timer_8c.html#af9e85f74eabf0068761e9a3ae33fcb61">game_timer.c</a></li>
 <li>s_phase&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a63dd6e42011d5ca97f59c7fec2b58427">led_gesture_anim.c</a></li>
 <li>s_pic_gen&#160;:&#160;<a class="el" href="led__task_8c.html#af8df976e8eef6851f466ffdf69c7a582">led_task.c</a></li>
 <li>s_pickup_handle_ms&#160;:&#160;<a class="el" href="game__physical_8c.html#abd6fd9d7d74d3bd0282fdd985c4d4494">game_physical.c</a></li>
@@ -350,6 +394,7 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_uart_wdt_subscribed&#160;:&#160;<a class="el" href="uart__task_8c.html#abe078f5b7002d0ac33c98591bd9c9dc3">uart_task.c</a></li>
 <li>s_ui_prefs_json&#160;:&#160;<a class="el" href="config__manager_8c.html#abff7e89453741983c457821a25a429f2">config_manager.c</a></li>
 <li>s_undo&#160;:&#160;<a class="el" href="game__physical__undo_8c.html#aaa3675c1d4c67ff3aad59866f5ca2bce">game_physical_undo.c</a></li>
+<li>s_wake_pending&#160;:&#160;<a class="el" href="game__led__direct_8c.html#aa68851c389372d6722cb863c54c8cf78">game_led_direct.c</a></li>
 <li>s_wave_acc&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#a49d4fde5021eb1da0539043e96f53daf">led_gesture_anim.c</a></li>
 <li>s_wave_in&#160;:&#160;<a class="el" href="led__gesture__anim_8c.html#aa91ad7f1e3eb3f3c768c7983dcd30d8a">led_gesture_anim.c</a></li>
 <li>s_web_move_rsp_mutex&#160;:&#160;<a class="el" href="web__handlers__game_8c.html#a5828893ac56bfbe8152ff529f372dc91">web_handlers_game.c</a></li>
@@ -367,8 +412,10 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>s_white_wins&#160;:&#160;<a class="el" href="game__endgame__report_8c.html#a24022391eceb448a5cddb1898165cb02">game_endgame_report.c</a></li>
 <li>s_wifi_lease_until_us&#160;:&#160;<a class="el" href="board__api__auth_8c.html#a8addb479862cc30544ad109bc3a0c890">board_api_auth.c</a></li>
 <li>s_wifi_started&#160;:&#160;<a class="el" href="transport__policy_8c.html#a67b8e77b6a1b5659b5a65f3537cd9a93">transport_policy.c</a></li>
-<li>s_ws_move_frame&#160;:&#160;<a class="el" href="web__ws_8c.html#aef741dd7e93989f35959127aa1c5917f">web_ws.c</a></li>
+<li>s_ws_drops&#160;:&#160;<a class="el" href="web__ws_8c.html#a0e8cd88e2c115b48df9b4e968107e0d5">web_ws.c</a></li>
+<li>s_ws_move_frame&#160;:&#160;<a class="el" href="web__ws_8c.html#aa33f5c337e7f870f573c311c70ed2fa8">web_ws.c</a></li>
 <li>s_ws_move_frame_mutex&#160;:&#160;<a class="el" href="web__ws_8c.html#a803e33c4aeb4fae5f047f54ccbcd3e2c">web_ws.c</a></li>
+<li>s_ws_up&#160;:&#160;<a class="el" href="cmd__wire_8c.html#a79bd42c87b37f49a341292561770cfa5">cmd_wire.c</a></li>
 <li>saved_game_name&#160;:&#160;<a class="el" href="game__snapshot_8c.html#a37493b1f0bf22f8cfffaa5d37f6d589d">game_snapshot.c</a>, <a class="el" href="game__snapshot_8h.html#a37493b1f0bf22f8cfffaa5d37f6d589d">game_snapshot.h</a></li>
 <li>scan_count&#160;:&#160;<a class="el" href="squares__task_8c.html#aadac7bd6fb2efeee4da9a5432123db70">squares_task.c</a></li>
 <li>screen_saver_command_queue&#160;:&#160;<a class="el" href="freertos__chess_8c.html#ad6e2650c9733357ca904426081ccee72">freertos_chess.c</a>, <a class="el" href="freertos__chess_8h.html#ad6e2650c9733357ca904426081ccee72">freertos_chess.h</a></li>
@@ -387,13 +434,11 @@ $(function(){initNavTree('globals_vars_s.html','',''); });
 <li>squares_changes&#160;:&#160;<a class="el" href="squares__task_8c.html#a3a9e722054cc0c6b38c8865c8fe099eb">squares_task.c</a></li>
 <li>squares_command_queue&#160;:&#160;<a class="el" href="freertos__chess_8c.html#a729177f0568ddbfdb44c003d51acbd60">freertos_chess.c</a>, <a class="el" href="freertos__chess_8h.html#a729177f0568ddbfdb44c003d51acbd60">freertos_chess.h</a></li>
 <li>squares_component_enabled&#160;:&#160;<a class="el" href="uart__task_8c.html#a5cf3c0ee378a4e117c74de7870f43352">uart_task.c</a></li>
-<li>squares_event_queue&#160;:&#160;<a class="el" href="freertos__chess_8c.html#a7e07130323450a1fa79ce839eea40ed3">freertos_chess.c</a>, <a class="el" href="freertos__chess_8h.html#a7e07130323450a1fa79ce839eea40ed3">freertos_chess.h</a>, <a class="el" href="ha__light__task_8c.html#a7e07130323450a1fa79ce839eea40ed3">ha_light_task.c</a></li>
 <li>squares_guard_expected_state&#160;:&#160;<a class="el" href="squares__task_8c.html#a4ceda99f844163767662ed3b87c6b997">squares_task.c</a></li>
 <li>squares_guard_mode_active&#160;:&#160;<a class="el" href="squares__task_8c.html#a778bb55af04e52f7eea3cc31f5ba5f90">squares_task.c</a></li>
 <li>squares_guard_pause_state&#160;:&#160;<a class="el" href="game__squares__guard_8c.html#a0e98f09715242cc75b33ee35353eb64c">game_squares_guard.c</a></li>
 <li>squares_mutex&#160;:&#160;<a class="el" href="freertos__chess_8c.html#a4c8ef595129f599a15b075154a772971">freertos_chess.c</a>, <a class="el" href="freertos__chess_8h.html#a4c8ef595129f599a15b075154a772971">freertos_chess.h</a></li>
 <li>squares_previous&#160;:&#160;<a class="el" href="squares__task_8c.html#adca151ac777688d019985ef654a9ddfb">squares_task.c</a></li>
-<li>squares_response_queue&#160;:&#160;<a class="el" href="freertos__chess_8c.html#a89521897c88408bceeb1b2fded6d6e66">freertos_chess.c</a>, <a class="el" href="freertos__chess_8h.html#a89521897c88408bceeb1b2fded6d6e66">freertos_chess.h</a></li>
 <li>squares_scan_timer&#160;:&#160;<a class="el" href="freertos__chess_8c.html#a368899a9a334c86fc89df5aadb4c2af8">freertos_chess.c</a>, <a class="el" href="freertos__chess_8h.html#a368899a9a334c86fc89df5aadb4c2af8">freertos_chess.h</a></li>
 <li>squares_scanning_enabled&#160;:&#160;<a class="el" href="squares__task_8c.html#ae6e2722b941efeb817a82ee53e32185a">squares_task.c</a></li>
 <li>squares_state&#160;:&#160;<a class="el" href="squares__task_8c.html#ab452176c61cd479991ca81956c3744ea">squares_task.c</a></li>

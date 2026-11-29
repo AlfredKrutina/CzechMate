@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -106,22 +106,23 @@ Include dependency graph for chess_types.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="chess__types_8h__incl.png" border="0" usemap="#achess__types_8h" loading="lazy" alt=""/></div>
 <map name="achess__types_8h" id="achess__types_8h">
-<area shape="rect" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="202,5,316,33"/>
-<area shape="rect" title=" " alt="" coords="5,81,86,109"/>
-<area shape="poly" title=" " alt="" coords="220,36,99,78,97,73,222,31"/>
-<area shape="rect" title=" " alt="" coords="20,157,170,184"/>
-<area shape="poly" title=" " alt="" coords="223,35,188,56,151,83,127,113,109,145,105,141,123,110,148,79,186,51,228,32"/>
-<area shape="rect" title=" " alt="" coords="195,157,323,184"/>
-<area shape="poly" title=" " alt="" coords="266,31,281,81,281,109,272,144,268,140,276,108,276,81,263,36"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="161,81,266,109"/>
-<area shape="poly" title=" " alt="" coords="253,32,232,69,228,66,249,35"/>
-<area shape="rect" title=" " alt="" coords="348,157,418,184"/>
-<area shape="poly" title=" " alt="" coords="271,31,365,145,360,145,268,35"/>
-<area shape="rect" title=" " alt="" coords="393,81,474,109"/>
-<area shape="poly" title=" " alt="" coords="290,31,391,74,386,75,290,36"/>
-<area shape="poly" title=" " alt="" coords="195,109,130,151,127,146,190,110"/>
-<area shape="poly" title=" " alt="" coords="223,107,245,144,240,143,220,112"/>
-<area shape="poly" title=" " alt="" coords="244,107,342,150,336,151,243,112"/>
+<area shape="rect" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="193,5,306,33"/>
+<area shape="rect" title=" " alt="" coords="36,81,117,109"/>
+<area shape="poly" title=" " alt="" coords="217,36,122,77,120,72,221,32"/>
+<area shape="rect" title=" " alt="" coords="5,157,156,184"/>
+<area shape="poly" title=" " alt="" coords="238,35,108,148,105,144,233,32"/>
+<area shape="rect" title=" " alt="" coords="180,157,309,184"/>
+<area shape="poly" title=" " alt="" coords="247,31,234,81,234,112,238,143,234,140,228,112,229,81,243,35"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="242,81,348,109"/>
+<area shape="poly" title=" " alt="" coords="259,31,282,68,276,67,257,36"/>
+<area shape="rect" title=" " alt="" coords="333,157,414,184"/>
+<area shape="poly" title=" " alt="" coords="293,31,331,50,348,63,363,80,375,110,378,143,374,140,370,111,358,82,345,67,328,54,293,36"/>
+<area shape="rect" title=" " alt="" coords="439,157,509,184"/>
+<area shape="poly" title=" " alt="" coords="288,31,337,51,386,79,424,111,456,146,451,144,421,115,383,83,334,56,288,36"/>
+<area shape="poly" title=" " alt="" coords="259,110,134,154,133,149,254,108"/>
+<area shape="poly" title=" " alt="" coords="288,108,264,146,261,142,284,110"/>
+<area shape="poly" title=" " alt="" coords="310,107,351,146,346,145,308,112"/>
+<area shape="poly" title=" " alt="" coords="328,107,431,150,425,151,327,112"/>
 </map>
 </div>
 </div>
@@ -130,9 +131,9 @@ Include dependency graph for chess_types.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:chess_5Fmove_5Ft" id="r_chess_5Fmove_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structchess__move__t.html">chess_move_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The basic structure of a sach move.  <a href="structchess__move__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One committed move.  <a href="structchess__move__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:chess_5Fmove_5Fextended_5Ft" id="r_chess_5Fmove_5Fextended_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structchess__move__extended__t.html">chess_move_extended_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expanded move structure for complete chess logic.  <a href="structchess__move__extended__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move plus rule flags.  <a href="structchess__move__extended__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:game_5Fresponse_5Ft" id="r_game_5Fresponse_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgame__response__t.html">game_response_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Game response structure for UART communication.  <a href="structgame__response__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:led_5Fcommand_5Ft" id="r_led_5Fcommand_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structled__command__t.html">led_command_t</a></td></tr>
@@ -144,26 +145,26 @@ Data Structures</h2></td></tr>
 <tr class="memitem:squares_5Fcommand_5Ft" id="r_squares_5Fcommand_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsquares__command__t.html">squares_command_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure of matrix command.  <a href="structsquares__command__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:move_5Fsuggestion_5Ft" id="r_move_5Fsuggestion_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmove__suggestion__t.html">move_suggestion_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure of draft draft for parsing.  <a href="structmove__suggestion__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One suggested move.  <a href="structmove__suggestion__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:system_5Fconfig_5Ft" id="r_system_5Fconfig_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsystem__config__t.html">system_config_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">System configuration structure.  <a href="structsystem__config__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:led_5Fanimation_5Fstate_5Ft" id="r_led_5Fanimation_5Fstate_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structled__animation__state__t.html">led_animation_state_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stav animace pro LED efekty.  <a href="structled__animation__state__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One LED animation.  <a href="structled__animation__state__t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:a490b67efe5e74def79831ae40041f654" id="r_a490b67efe5e74def79831ae40041f654"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a490b67efe5e74def79831ae40041f654">CHESS_LED_COUNT_BOARD</a>&#160;&#160;&#160;64</td></tr>
-<tr class="memdesc:a490b67efe5e74def79831ae40041f654"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of LEDs for the box (8x8 = 64).  <br /></td></tr>
+<tr class="memdesc:a490b67efe5e74def79831ae40041f654"><td class="mdescLeft">&#160;</td><td class="mdescRight">Board LEDs (8x8 = 64).  <br /></td></tr>
 <tr class="memitem:ab7815f5333fcf26dd13f9966d6564412" id="r_ab7815f5333fcf26dd13f9966d6564412"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7815f5333fcf26dd13f9966d6564412">CHESS_LED_COUNT_BUTTONS</a>&#160;&#160;&#160;9</td></tr>
 <tr class="memdesc:ab7815f5333fcf26dd13f9966d6564412"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of LEDs for buttons (8 promotion + 1 reset = 9).  <br /></td></tr>
 <tr class="memitem:afb4b5c24ea71da31d1fe1536f5c18728" id="r_afb4b5c24ea71da31d1fe1536f5c18728"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb4b5c24ea71da31d1fe1536f5c18728">CHESS_LED_COUNT_TOTAL</a>&#160;&#160;&#160;(<a class="el" href="#a490b67efe5e74def79831ae40041f654">CHESS_LED_COUNT_BOARD</a> + <a class="el" href="#ab7815f5333fcf26dd13f9966d6564412">CHESS_LED_COUNT_BUTTONS</a>)</td></tr>
-<tr class="memdesc:afb4b5c24ea71da31d1fe1536f5c18728"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total number of LEDs (64 boxes + 9 buttons = 73).  <br /></td></tr>
+<tr class="memdesc:afb4b5c24ea71da31d1fe1536f5c18728"><td class="mdescLeft">&#160;</td><td class="mdescRight">Board LEDs plus button LEDs (73).  <br /></td></tr>
 <tr class="memitem:a6e67f103d41bb597001bdc4f58650cb3" id="r_a6e67f103d41bb597001bdc4f58650cb3"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e67f103d41bb597001bdc4f58650cb3">CHESS_LED_COUNT</a>&#160;&#160;&#160;73</td></tr>
-<tr class="memdesc:a6e67f103d41bb597001bdc4f58650cb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Celkovy pocet LED v systemu (alias pro CHESS_LED_COUNT_TOTAL).  <br /></td></tr>
+<tr class="memdesc:a6e67f103d41bb597001bdc4f58650cb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alias of <span class="tt"><a class="el" href="#afb4b5c24ea71da31d1fe1536f5c18728" title="Board LEDs plus button LEDs (73).">CHESS_LED_COUNT_TOTAL</a></span>.  <br /></td></tr>
 <tr class="memitem:a6f0f1e32a1bc7c5e590c118b42f59b2c" id="r_a6f0f1e32a1bc7c5e590c118b42f59b2c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f0f1e32a1bc7c5e590c118b42f59b2c">CHESS_BUTTON_COUNT</a>&#160;&#160;&#160;9</td></tr>
 <tr class="memdesc:a6f0f1e32a1bc7c5e590c118b42f59b2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of buttons in the system (8 promotion + 1 reset = 9).  <br /></td></tr>
 <tr class="memitem:ae45333b2c65697a8d3913953692e153f" id="r_ae45333b2c65697a8d3913953692e153f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae45333b2c65697a8d3913953692e153f">CHESS_SQUARES_SIZE</a>&#160;&#160;&#160;64</td></tr>
-<tr class="memdesc:ae45333b2c65697a8d3913953692e153f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velikost matrix (8x8 = 64 poli).  <br /></td></tr>
+<tr class="memdesc:ae45333b2c65697a8d3913953692e153f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Squares on the board (64).  <br /></td></tr>
 <tr class="memitem:a3b87426d2e6f6d464ec0a2df2f66dd83" id="r_a3b87426d2e6f6d464ec0a2df2f66dd83"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b87426d2e6f6d464ec0a2df2f66dd83">MAX_MOVE_HISTORY</a>&#160;&#160;&#160;200</td></tr>
 <tr class="memdesc:a3b87426d2e6f6d464ec0a2df2f66dd83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum number of moves in history (200 moves).  <br /></td></tr>
 </table><table class="memberdecls">
@@ -188,7 +189,7 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#ab9be55f539b97c45fb9f57efded733c2a026ec390a91a6f3858e8819b550c1fe6">PIECE_BLACK_KING</a> = 12
 <br />
  }</td></tr>
-<tr class="memdesc:ab9be55f539b97c45fb9f57efded733c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chess figure types.  <a href="#ab9be55f539b97c45fb9f57efded733c2">More...</a><br /></td></tr>
+<tr class="memdesc:ab9be55f539b97c45fb9f57efded733c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Piece types.  <a href="#ab9be55f539b97c45fb9f57efded733c2">More...</a><br /></td></tr>
 <tr class="memitem:a4edce1ca040716922b6e4a79be4e414d" id="r_a4edce1ca040716922b6e4a79be4e414d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4edce1ca040716922b6e4a79be4e414d">game_state_t</a> { <br />
 &#160;&#160;<a class="el" href="#a4edce1ca040716922b6e4a79be4e414dac440660deb460f2f6ad318818cd0458f">GAME_STATE_IDLE</a> = 0
 , <a class="el" href="#a4edce1ca040716922b6e4a79be4e414da9ad0f6945756ecd872133c8d917cb30c">GAME_STATE_INIT</a> = 1
@@ -205,11 +206,11 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a4edce1ca040716922b6e4a79be4e414dadb832f8f2d7cd8e48688d8a4c2f864aa">GAME_STATE_WAITING_FOR_BOARD_SETUP</a> = 10
 <br />
  }</td></tr>
-<tr class="memdesc:a4edce1ca040716922b6e4a79be4e414d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sacha game states.  <a href="#a4edce1ca040716922b6e4a79be4e414d">More...</a><br /></td></tr>
+<tr class="memdesc:a4edce1ca040716922b6e4a79be4e414d"><td class="mdescLeft">&#160;</td><td class="mdescRight">chess game states  <a href="#a4edce1ca040716922b6e4a79be4e414d">More...</a><br /></td></tr>
 <tr class="memitem:a49ff5e2d7800ecd3792c990f4445c3f1" id="r_a49ff5e2d7800ecd3792c990f4445c3f1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> { <a class="el" href="#a49ff5e2d7800ecd3792c990f4445c3f1a3fc75a745f989dff2b00f6b96f5baa9f">PLAYER_WHITE</a> = 0
 , <a class="el" href="#a49ff5e2d7800ecd3792c990f4445c3f1af8db5eba569f0a6497497bf46037c98e">PLAYER_BLACK</a> = 1
  }</td></tr>
-<tr class="memdesc:a49ff5e2d7800ecd3792c990f4445c3f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Definice hracu.  <a href="#a49ff5e2d7800ecd3792c990f4445c3f1">More...</a><br /></td></tr>
+<tr class="memdesc:a49ff5e2d7800ecd3792c990f4445c3f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Player colors.  <a href="#a49ff5e2d7800ecd3792c990f4445c3f1">More...</a><br /></td></tr>
 <tr class="memitem:a4d48e82714c3766a44b6ae5378386b10" id="r_a4d48e82714c3766a44b6ae5378386b10"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d48e82714c3766a44b6ae5378386b10">game_result_type_t</a> { <br />
 &#160;&#160;<a class="el" href="#a4d48e82714c3766a44b6ae5378386b10abb26be1a9e2d11602e9c5968e1a63602">RESULT_WHITE_WINS</a> = 0
 , <a class="el" href="#a4d48e82714c3766a44b6ae5378386b10a0f3de4cbc4ca712f898984075e875990">RESULT_BLACK_WINS</a> = 1
@@ -249,13 +250,13 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#ad29cfdba222dc553f977a701312d18c1adbc56938feb4f9a70401c3190d77f9de">MOVE_ERROR_ILLEGAL_MOVE</a> = 19
 <br />
  }</td></tr>
-<tr class="memdesc:ad29cfdba222dc553f977a701312d18c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pull error types.  <a href="#ad29cfdba222dc553f977a701312d18c1">More...</a><br /></td></tr>
+<tr class="memdesc:ad29cfdba222dc553f977a701312d18c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move error codes.  <a href="#ad29cfdba222dc553f977a701312d18c1">More...</a><br /></td></tr>
 <tr class="memitem:a1b67a105371c4a0066f77f3fa12ad237" id="r_a1b67a105371c4a0066f77f3fa12ad237"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b67a105371c4a0066f77f3fa12ad237">promotion_choice_t</a> { <a class="el" href="#a1b67a105371c4a0066f77f3fa12ad237ace7ae3bfdb598aeffb32c01d08805045">PROMOTION_QUEEN</a> = 0
 , <a class="el" href="#a1b67a105371c4a0066f77f3fa12ad237a86adcf7f4dd13fe13c310740b684fd85">PROMOTION_ROOK</a> = 1
 , <a class="el" href="#a1b67a105371c4a0066f77f3fa12ad237af76338fd133ad75d03265525fab6a060">PROMOTION_BISHOP</a> = 2
 , <a class="el" href="#a1b67a105371c4a0066f77f3fa12ad237a38e92903ca7d679f019bbc0895c00910">PROMOTION_KNIGHT</a> = 3
  }</td></tr>
-<tr class="memdesc:a1b67a105371c4a0066f77f3fa12ad237"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pescu graduation choice types.  <a href="#a1b67a105371c4a0066f77f3fa12ad237">More...</a><br /></td></tr>
+<tr class="memdesc:a1b67a105371c4a0066f77f3fa12ad237"><td class="mdescLeft">&#160;</td><td class="mdescRight">Promotion piece.  <a href="#a1b67a105371c4a0066f77f3fa12ad237">More...</a><br /></td></tr>
 <tr class="memitem:a049445f8ca6e7d0daf13a256e4375576" id="r_a049445f8ca6e7d0daf13a256e4375576"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a049445f8ca6e7d0daf13a256e4375576">move_type_t</a> { <br />
 &#160;&#160;<a class="el" href="#a049445f8ca6e7d0daf13a256e4375576a81d6017982215bfb2df43b04360c21f7">MOVE_TYPE_NORMAL</a> = 0
 , <a class="el" href="#a049445f8ca6e7d0daf13a256e4375576a0c1ae66eb0f22d3d3da0216c3c4a4c43">MOVE_TYPE_CAPTURE</a> = 1
@@ -266,7 +267,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a049445f8ca6e7d0daf13a256e4375576a0616f79303505961b7054938d27c5a0f">MOVE_TYPE_PROMOTION</a> = 5
 <br />
  }</td></tr>
-<tr class="memdesc:a049445f8ca6e7d0daf13a256e4375576"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move types for extended sach logic.  <a href="#a049445f8ca6e7d0daf13a256e4375576">More...</a><br /></td></tr>
+<tr class="memdesc:a049445f8ca6e7d0daf13a256e4375576"><td class="mdescLeft">&#160;</td><td class="mdescRight">Special-move kind.  <a href="#a049445f8ca6e7d0daf13a256e4375576">More...</a><br /></td></tr>
 <tr class="memitem:a03211d5ca1b7406c1cb6ab6851e79502" id="r_a03211d5ca1b7406c1cb6ab6851e79502"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03211d5ca1b7406c1cb6ab6851e79502">game_response_type_t</a> { <br />
 &#160;&#160;<a class="el" href="#a03211d5ca1b7406c1cb6ab6851e79502a422f73724b8ecc76f312621fb868805d">GAME_RESPONSE_SUCCESS</a> = 0
 , <a class="el" href="#a03211d5ca1b7406c1cb6ab6851e79502a39ae193ecb15c805e19efa3c004cda8b">GAME_RESPONSE_ERROR</a> = 1
@@ -346,7 +347,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#a4b9c35d83af38787d5601d9c2443a66dae081bd5b21647bf52eb2bfb33e97a390">LED_CMD_SET_BRIGHTNESS</a> = 100
 <br />
  }</td></tr>
-<tr class="memdesc:a4b9c35d83af38787d5601d9c2443a66d"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED display types.  <a href="#a4b9c35d83af38787d5601d9c2443a66d">More...</a><br /></td></tr>
+<tr class="memdesc:a4b9c35d83af38787d5601d9c2443a66d"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED command opcode.  <a href="#a4b9c35d83af38787d5601d9c2443a66d">More...</a><br /></td></tr>
 <tr class="memitem:a54c67f8a6d26165b932e66b06b5b904b" id="r_a54c67f8a6d26165b932e66b06b5b904b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54c67f8a6d26165b932e66b06b5b904b">button_event_type_t</a> { <a class="el" href="#a54c67f8a6d26165b932e66b06b5b904bac5a8f24e3beed7990f5495be58d2dc79">BUTTON_EVENT_PRESS</a> = 0
 , <a class="el" href="#a54c67f8a6d26165b932e66b06b5b904baf7f5f99d0588a4d7a637bdc77a0c1172">BUTTON_EVENT_RELEASE</a> = 1
 , <a class="el" href="#a54c67f8a6d26165b932e66b06b5b904ba457eb030194c21ed5a0b670f53a00758">BUTTON_EVENT_LONG_PRESS</a> = 2
@@ -374,13 +375,13 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ad58024344b5777da494b4a35f8250c32" id="r_ad58024344b5777da494b4a35f8250c32"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad58024344b5777da494b4a35f8250c32">game_is_valid_square</a> (int row, int col)</td></tr>
-<tr class="memdesc:ad58024344b5777da494b4a35f8250c32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if the position is valid on the inbox.  <br /></td></tr>
+<tr class="memdesc:ad58024344b5777da494b4a35f8250c32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when the square is on the board.  <br /></td></tr>
 <tr class="memitem:a7f31b3ea42f40399386306ba3d88cb9c" id="r_a7f31b3ea42f40399386306ba3d88cb9c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f31b3ea42f40399386306ba3d88cb9c">game_is_own_piece</a> (<a class="el" href="#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece, <a class="el" href="#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> player)</td></tr>
-<tr class="memdesc:a7f31b3ea42f40399386306ba3d88cb9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the figure is your own (belongs to the current player).  <br /></td></tr>
+<tr class="memdesc:a7f31b3ea42f40399386306ba3d88cb9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when the piece belongs to <span class="tt">player</span>.  <br /></td></tr>
 <tr class="memitem:a4a1fae8d66a8db2dd28a091a3b11279c" id="r_a4a1fae8d66a8db2dd28a091a3b11279c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a1fae8d66a8db2dd28a091a3b11279c">game_is_enemy_piece</a> (<a class="el" href="#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> piece, <a class="el" href="#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> player)</td></tr>
-<tr class="memdesc:a4a1fae8d66a8db2dd28a091a3b11279c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the figure is unfriendly.  <br /></td></tr>
+<tr class="memdesc:a4a1fae8d66a8db2dd28a091a3b11279c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when the piece belongs to the opponent.  <br /></td></tr>
 <tr class="memitem:a3d771c47f735ab5e75fee68915b073fc" id="r_a3d771c47f735ab5e75fee68915b073fc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d771c47f735ab5e75fee68915b073fc">game_simulate_move_check</a> (<a class="el" href="structchess__move__extended__t.html">chess_move_extended_t</a> *move, <a class="el" href="#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> player)</td></tr>
-<tr class="memdesc:a3d771c47f735ab5e75fee68915b073fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulates the move and checks if it would leave the king in check.  <br /></td></tr>
+<tr class="memdesc:a3d771c47f735ab5e75fee68915b073fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulates the move and checks if it would leave the mover's king in check.  <br /></td></tr>
 <tr class="memitem:ad744426452d0ddd581a96e82f2369853" id="r_ad744426452d0ddd581a96e82f2369853"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad744426452d0ddd581a96e82f2369853">config_manager_init</a> (void)</td></tr>
 <tr class="memdesc:ad744426452d0ddd581a96e82f2369853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the config manager.  <br /></td></tr>
 <tr class="memitem:a75038f5476c578ca0c192468d004160c" id="r_a75038f5476c578ca0c192468d004160c"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75038f5476c578ca0c192468d004160c">config_load_from_nvs</a> (<a class="el" href="structsystem__config__t.html">system_config_t</a> *config)</td></tr>
@@ -392,16 +393,16 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>ESP32-C6 Chess System v1.8.0 - Common type definition. </p>
-<p>This header contains all common definitions of the used type in the Sacha system. Prevents circular dependencies and provides consistent type definitions across all components.</p>
+<p>This header contains all common definitions of the used type in the chess system. Prevents circular dependencies and provides consistent type definitions across all components.</p>
 <dl class="section author"><dt>Author</dt><dd>Alfred Krutina </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.8.0 </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2025-08-24</dd></dl>
 <p>This file defines all basic data types used in storage system:</p><ul>
-<li>Chess piece types (<a class="el" href="#ab9be55f539b97c45fb9f57efded733c2" title="Chess figure types.">piece_t</a>)</li>
-<li>Game states (<a class="el" href="#a4edce1ca040716922b6e4a79be4e414d" title="Sacha game states.">game_state_t</a>)</li>
-<li>Players (<a class="el" href="#a49ff5e2d7800ecd3792c990f4445c3f1" title="Definice hracu.">player_t</a>)</li>
-<li>Move and error types (<a class="el" href="#ad29cfdba222dc553f977a701312d18c1" title="Pull error types.">move_error_t</a>)</li>
-<li>Structures for moves (<a class="el" href="structchess__move__t.html" title="The basic structure of a sach move.">chess_move_t</a>, <a class="el" href="structchess__move__extended__t.html" title="Expanded move structure for complete chess logic.">chess_move_extended_t</a>)</li>
+<li>Chess piece types (<a class="el" href="#ab9be55f539b97c45fb9f57efded733c2" title="Piece types.">piece_t</a>)</li>
+<li>Game states (<a class="el" href="#a4edce1ca040716922b6e4a79be4e414d" title="chess game states">game_state_t</a>)</li>
+<li>Players (<a class="el" href="#a49ff5e2d7800ecd3792c990f4445c3f1" title="Player colors.">player_t</a>)</li>
+<li>Move and error types (<a class="el" href="#ad29cfdba222dc553f977a701312d18c1" title="Move error codes.">move_error_t</a>)</li>
+<li>Structures for moves (<a class="el" href="structchess__move__t.html" title="One committed move.">chess_move_t</a>, <a class="el" href="structchess__move__extended__t.html" title="Move plus rule flags.">chess_move_extended_t</a>)</li>
 <li>Commands (<a class="el" href="game__cmd_8h.html" title="Tagged game command queued by game_submit.">game_cmd.h</a>) and responses (<a class="el" href="structgame__response__t.html" title="Game response structure for UART communication.">game_response_t</a>)</li>
 <li>LED commands and events</li>
 <li>Button and event matrix</li>
@@ -424,7 +425,7 @@ Functions</h2></td></tr>
 
 <p>Number of buttons in the system (8 promotion + 1 reset = 9). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00459">459</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00460">460</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -440,9 +441,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Celkovy pocet LED v systemu (alias pro CHESS_LED_COUNT_TOTAL). </p>
+<p>Alias of <span class="tt"><a class="el" href="#afb4b5c24ea71da31d1fe1536f5c18728" title="Board LEDs plus button LEDs (73).">CHESS_LED_COUNT_TOTAL</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00455">455</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00456">456</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -458,9 +459,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Number of LEDs for the box (8x8 = 64). </p>
+<p>Board LEDs (8x8 = 64). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00449">449</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00450">450</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -478,7 +479,7 @@ Functions</h2></td></tr>
 
 <p>Number of LEDs for buttons (8 promotion + 1 reset = 9). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00451">451</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00452">452</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -494,9 +495,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Total number of LEDs (64 boxes + 9 buttons = 73). </p>
+<p>Board LEDs plus button LEDs (73). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00453">453</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00454">454</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -512,9 +513,9 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Velikost matrix (8x8 = 64 poli). </p>
+<p>Squares on the board (64). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00463">463</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00464">464</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -532,7 +533,7 @@ Functions</h2></td></tr>
 
 <p>Maximum number of moves in history (200 moves). </p>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00467">467</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00468">468</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -556,13 +557,13 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a54c67f8a6d26165b932e66b06b5b904baf7f5f99d0588a4d7a637bdc77a0c1172" name="a54c67f8a6d26165b932e66b06b5b904baf7f5f99d0588a4d7a637bdc77a0c1172"></a>BUTTON_EVENT_RELEASE&#160;</td><td class="fielddoc"><p>Button released. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a54c67f8a6d26165b932e66b06b5b904ba457eb030194c21ed5a0b670f53a00758" name="a54c67f8a6d26165b932e66b06b5b904ba457eb030194c21ed5a0b670f53a00758"></a>BUTTON_EVENT_LONG_PRESS&#160;</td><td class="fielddoc"><p>Dlouhe stisknuti (vice nez 1 sekunda). </p>
+<tr><td class="fieldname"><a id="a54c67f8a6d26165b932e66b06b5b904ba457eb030194c21ed5a0b670f53a00758" name="a54c67f8a6d26165b932e66b06b5b904ba457eb030194c21ed5a0b670f53a00758"></a>BUTTON_EVENT_LONG_PRESS&#160;</td><td class="fielddoc"><p>Long press (more than 1 s). </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a54c67f8a6d26165b932e66b06b5b904ba2629ec0f6865d8edfac4994530fb4555" name="a54c67f8a6d26165b932e66b06b5b904ba2629ec0f6865d8edfac4994530fb4555"></a>BUTTON_EVENT_DOUBLE_PRESS&#160;</td><td class="fielddoc"><p>Dvojite stisknuti (do 300ms). </p>
+<tr><td class="fieldname"><a id="a54c67f8a6d26165b932e66b06b5b904ba2629ec0f6865d8edfac4994530fb4555" name="a54c67f8a6d26165b932e66b06b5b904ba2629ec0f6865d8edfac4994530fb4555"></a>BUTTON_EVENT_DOUBLE_PRESS&#160;</td><td class="fielddoc"><p>Double press (within 300 ms). </p>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00365">365</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00366">366</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -599,7 +600,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00229">229</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00226">226</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -618,19 +619,19 @@ Functions</h2></td></tr>
 <p>Game result types for stats. </p>
 <p>An enumeration defining all possible outcomes of the game, including a draw. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10abb26be1a9e2d11602e9c5968e1a63602" name="a4d48e82714c3766a44b6ae5378386b10abb26be1a9e2d11602e9c5968e1a63602"></a>RESULT_WHITE_WINS&#160;</td><td class="fielddoc"><p>Bily vitezi. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10abb26be1a9e2d11602e9c5968e1a63602" name="a4d48e82714c3766a44b6ae5378386b10abb26be1a9e2d11602e9c5968e1a63602"></a>RESULT_WHITE_WINS&#160;</td><td class="fielddoc"><p>White wins. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a0f3de4cbc4ca712f898984075e875990" name="a4d48e82714c3766a44b6ae5378386b10a0f3de4cbc4ca712f898984075e875990"></a>RESULT_BLACK_WINS&#160;</td><td class="fielddoc"><p>Cerny vitezi. </p>
+<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a0f3de4cbc4ca712f898984075e875990" name="a4d48e82714c3766a44b6ae5378386b10a0f3de4cbc4ca712f898984075e875990"></a>RESULT_BLACK_WINS&#160;</td><td class="fielddoc"><p>Black wins. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a05e8dcf1a732c2020d364fb5d9cea20e" name="a4d48e82714c3766a44b6ae5378386b10a05e8dcf1a732c2020d364fb5d9cea20e"></a>RESULT_DRAW_STALEMATE&#160;</td><td class="fielddoc"><p>Remiza - pat (stalemate). </p>
+<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a05e8dcf1a732c2020d364fb5d9cea20e" name="a4d48e82714c3766a44b6ae5378386b10a05e8dcf1a732c2020d364fb5d9cea20e"></a>RESULT_DRAW_STALEMATE&#160;</td><td class="fielddoc"><p>Draw by stalemate. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a6577cffad8cbf7e5ca95dd46e504705b" name="a4d48e82714c3766a44b6ae5378386b10a6577cffad8cbf7e5ca95dd46e504705b"></a>RESULT_DRAW_50_MOVE&#160;</td><td class="fielddoc"><p>Tie - 50 turn rule. </p>
+<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a6577cffad8cbf7e5ca95dd46e504705b" name="a4d48e82714c3766a44b6ae5378386b10a6577cffad8cbf7e5ca95dd46e504705b"></a>RESULT_DRAW_50_MOVE&#160;</td><td class="fielddoc"><p>Draw by the fifty-move rule. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a0486ad918f30f8bb5d8db5d92f72c208" name="a4d48e82714c3766a44b6ae5378386b10a0486ad918f30f8bb5d8db5d92f72c208"></a>RESULT_DRAW_REPETITION&#160;</td><td class="fielddoc"><p>Draw - repeat position. </p>
+<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a0486ad918f30f8bb5d8db5d92f72c208" name="a4d48e82714c3766a44b6ae5378386b10a0486ad918f30f8bb5d8db5d92f72c208"></a>RESULT_DRAW_REPETITION&#160;</td><td class="fielddoc"><p>Draw by threefold repetition. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a330166862ce8a46d98a340b42435faad" name="a4d48e82714c3766a44b6ae5378386b10a330166862ce8a46d98a340b42435faad"></a>RESULT_DRAW_INSUFFICIENT&#160;</td><td class="fielddoc"><p>Remiza - nedostatecny material. </p>
+<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a330166862ce8a46d98a340b42435faad" name="a4d48e82714c3766a44b6ae5378386b10a330166862ce8a46d98a340b42435faad"></a>RESULT_DRAW_INSUFFICIENT&#160;</td><td class="fielddoc"><p>Draw by insufficient material. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a01986a09c29c054aee187e20e8544490" name="a4d48e82714c3766a44b6ae5378386b10a01986a09c29c054aee187e20e8544490"></a>RESULT_DRAW_AGREEMENT&#160;</td><td class="fielddoc"><p>Remiza dohodou. </p>
+<tr><td class="fieldname"><a id="a4d48e82714c3766a44b6ae5378386b10a01986a09c29c054aee187e20e8544490" name="a4d48e82714c3766a44b6ae5378386b10a01986a09c29c054aee187e20e8544490"></a>RESULT_DRAW_AGREEMENT&#160;</td><td class="fielddoc"><p>Draw by agreement. </p>
 </td></tr>
 </table>
 
@@ -650,7 +651,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Sacha game states. </p>
+<p>chess game states </p>
 <p>An enumeration defining all possible chess game states since initialization and until the end of the game and error handling. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414dac440660deb460f2f6ad318818cd0458f" name="a4edce1ca040716922b6e4a79be4e414dac440660deb460f2f6ad318818cd0458f"></a>GAME_STATE_IDLE&#160;</td><td class="fielddoc"><p>Idle state (before initialization). </p>
@@ -659,21 +660,21 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414da073e32e8ef26903af9aab57f672e893c" name="a4edce1ca040716922b6e4a79be4e414da073e32e8ef26903af9aab57f672e893c"></a>GAME_STATE_ACTIVE&#160;</td><td class="fielddoc"><p>Active game. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414dae6a757f0eb2e39168756440ac804ffa7" name="a4edce1ca040716922b6e4a79be4e414dae6a757f0eb2e39168756440ac804ffa7"></a>GAME_STATE_PAUSED&#160;</td><td class="fielddoc"><p>Pozastavena hra. </p>
+<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414dae6a757f0eb2e39168756440ac804ffa7" name="a4edce1ca040716922b6e4a79be4e414dae6a757f0eb2e39168756440ac804ffa7"></a>GAME_STATE_PAUSED&#160;</td><td class="fielddoc"><p>Paused. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414da605d180d86561f11b5015a52dbf6d9f2" name="a4edce1ca040716922b6e4a79be4e414da605d180d86561f11b5015a52dbf6d9f2"></a>GAME_STATE_FINISHED&#160;</td><td class="fielddoc"><p>Ukoncena hra. </p>
+<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414da605d180d86561f11b5015a52dbf6d9f2" name="a4edce1ca040716922b6e4a79be4e414da605d180d86561f11b5015a52dbf6d9f2"></a>GAME_STATE_FINISHED&#160;</td><td class="fielddoc"><p>Finished. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414daab30ad97fe24d756e3ed2c9f2420efc2" name="a4edce1ca040716922b6e4a79be4e414daab30ad97fe24d756e3ed2c9f2420efc2"></a>GAME_STATE_ERROR&#160;</td><td class="fielddoc"><p>Error condition. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414dab8ee64fcce8c3b17312b20c78fc9695a" name="a4edce1ca040716922b6e4a79be4e414dab8ee64fcce8c3b17312b20c78fc9695a"></a>GAME_STATE_PLAYING&#160;</td><td class="fielddoc"><p>Probihajici hra. </p>
+<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414dab8ee64fcce8c3b17312b20c78fc9695a" name="a4edce1ca040716922b6e4a79be4e414dab8ee64fcce8c3b17312b20c78fc9695a"></a>GAME_STATE_PLAYING&#160;</td><td class="fielddoc"><p>In progress. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414da755790e6ec07d2f80a27fab71e9c5735" name="a4edce1ca040716922b6e4a79be4e414da755790e6ec07d2f80a27fab71e9c5735"></a>GAME_STATE_PROMOTION&#160;</td><td class="fielddoc"><p>Waiting for selection of graduation sand. </p>
+<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414da755790e6ec07d2f80a27fab71e9c5735" name="a4edce1ca040716922b6e4a79be4e414da755790e6ec07d2f80a27fab71e9c5735"></a>GAME_STATE_PROMOTION&#160;</td><td class="fielddoc"><p>Waiting for a promotion choice. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414dabf733d9340403aaf6b4fcf2fec57596a" name="a4edce1ca040716922b6e4a79be4e414dabf733d9340403aaf6b4fcf2fec57596a"></a>GAME_STATE_ERROR_RECOVERY&#160;</td><td class="fielddoc"><p>Error recovery (new state). </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414da8d38d078f83ba6d016773d797e914e80" name="a4edce1ca040716922b6e4a79be4e414da8d38d078f83ba6d016773d797e914e80"></a>GAME_STATE_WAITING_FOR_RETURN&#160;</td><td class="fielddoc"><p>Waiting for the figurine to be returned to its place. </p>
+<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414da8d38d078f83ba6d016773d797e914e80" name="a4edce1ca040716922b6e4a79be4e414da8d38d078f83ba6d016773d797e914e80"></a>GAME_STATE_WAITING_FOR_RETURN&#160;</td><td class="fielddoc"><p>Waiting for the lifted piece to be returned. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414dadb832f8f2d7cd8e48688d8a4c2f864aa" name="a4edce1ca040716922b6e4a79be4e414dadb832f8f2d7cd8e48688d8a4c2f864aa"></a>GAME_STATE_WAITING_FOR_BOARD_SETUP&#160;</td><td class="fielddoc"><p>Waiting for the physical placement of the figures. </p>
+<tr><td class="fieldname"><a id="a4edce1ca040716922b6e4a79be4e414dadb832f8f2d7cd8e48688d8a4c2f864aa" name="a4edce1ca040716922b6e4a79be4e414dadb832f8f2d7cd8e48688d8a4c2f864aa"></a>GAME_STATE_WAITING_FOR_BOARD_SETUP&#160;</td><td class="fielddoc"><p>Waiting for the physical pieces to be placed. </p>
 </td></tr>
 </table>
 
@@ -693,16 +694,16 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>LED display types. </p>
-<p>Complete list of all commands for controlling the LED system. Contains basic commands, animations, error handling and advanced sach animations. Some legacy values ​​are reserved. </p>
+<p>LED command opcode. </p>
+<p>Complete list of all commands for controlling the LED system. Pixels, animations, and error prompts. Some legacy numbers are reserved. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da8f40e7b12399c8f0cec1d5f78c950577" name="a4b9c35d83af38787d5601d9c2443a66da8f40e7b12399c8f0cec1d5f78c950577"></a>LED_CMD_SET_PIXEL&#160;</td><td class="fielddoc"><p>Nastav barvu jedne LED. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da8f40e7b12399c8f0cec1d5f78c950577" name="a4b9c35d83af38787d5601d9c2443a66da8f40e7b12399c8f0cec1d5f78c950577"></a>LED_CMD_SET_PIXEL&#160;</td><td class="fielddoc"><p>Set one LED. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dab6091468d24a1e3d1335390f4c74bfcd" name="a4b9c35d83af38787d5601d9c2443a66dab6091468d24a1e3d1335390f4c74bfcd"></a>LED_CMD_SET_ALL&#160;</td><td class="fielddoc"><p>Set all LEDs to the same color. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da476971a6dcd45da3995eb36854baecb7" name="a4b9c35d83af38787d5601d9c2443a66da476971a6dcd45da3995eb36854baecb7"></a>LED_CMD_CLEAR&#160;</td><td class="fielddoc"><p>Clear all LEDs. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dad724b31a2397df9b3d6814ff1974e724" name="a4b9c35d83af38787d5601d9c2443a66dad724b31a2397df9b3d6814ff1974e724"></a>LED_CMD_SHOW_BOARD&#160;</td><td class="fielddoc"><p>Show inbox. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dad724b31a2397df9b3d6814ff1974e724" name="a4b9c35d83af38787d5601d9c2443a66dad724b31a2397df9b3d6814ff1974e724"></a>LED_CMD_SHOW_BOARD&#160;</td><td class="fielddoc"><p>Show the board. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf3a2d5ed1608b52c41c9ccd1845c4899" name="a4b9c35d83af38787d5601d9c2443a66daf3a2d5ed1608b52c41c9ccd1845c4899"></a>LED_CMD_BUTTON_FEEDBACK&#160;</td><td class="fielddoc"><p>Button feedback (availability of the button). </p>
 </td></tr>
@@ -720,41 +721,42 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da0c97f4e2b06ed58477bc5822c36f86e6" name="a4b9c35d83af38787d5601d9c2443a66da0c97f4e2b06ed58477bc5822c36f86e6"></a>LED_CMD_SQUARES_ON&#160;</td><td class="fielddoc"><p>Turn on LED effects when scanning the matrix. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da02493a700b3bcd46cde391cb7b84966f" name="a4b9c35d83af38787d5601d9c2443a66da02493a700b3bcd46cde391cb7b84966f"></a>LED_CMD_RESERVED_SLOT_13&#160;</td><td class="fielddoc"><p>Rezervovano (legacy slot). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da02493a700b3bcd46cde391cb7b84966f" name="a4b9c35d83af38787d5601d9c2443a66da02493a700b3bcd46cde391cb7b84966f"></a>LED_CMD_RESERVED_SLOT_13&#160;</td><td class="fielddoc"><p>Reserved legacy opcode. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da99cc49c9086cca2b4d67e431f6f8243e" name="a4b9c35d83af38787d5601d9c2443a66da99cc49c9086cca2b4d67e431f6f8243e"></a>LED_CMD_RESERVED_SLOT_14&#160;</td><td class="fielddoc"><p>Rezervovano (legacy slot). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da99cc49c9086cca2b4d67e431f6f8243e" name="a4b9c35d83af38787d5601d9c2443a66da99cc49c9086cca2b4d67e431f6f8243e"></a>LED_CMD_RESERVED_SLOT_14&#160;</td><td class="fielddoc"><p>Reserved legacy opcode. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da01e63f99b685e64e8d0e8c356b59f9e2" name="a4b9c35d83af38787d5601d9c2443a66da01e63f99b685e64e8d0e8c356b59f9e2"></a>LED_CMD_RESERVED_SLOT_15&#160;</td><td class="fielddoc"><p>Rezervovano (legacy slot). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da01e63f99b685e64e8d0e8c356b59f9e2" name="a4b9c35d83af38787d5601d9c2443a66da01e63f99b685e64e8d0e8c356b59f9e2"></a>LED_CMD_RESERVED_SLOT_15&#160;</td><td class="fielddoc"><p>Reserved legacy opcode. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da6f598eb95d085991a9c7210c7d9f4fbe" name="a4b9c35d83af38787d5601d9c2443a66da6f598eb95d085991a9c7210c7d9f4fbe"></a>LED_CMD_RESERVED_SLOT_16&#160;</td><td class="fielddoc"><p>Rezervovano (legacy slot). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da6f598eb95d085991a9c7210c7d9f4fbe" name="a4b9c35d83af38787d5601d9c2443a66da6f598eb95d085991a9c7210c7d9f4fbe"></a>LED_CMD_RESERVED_SLOT_16&#160;</td><td class="fielddoc"><p>Reserved legacy opcode. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da5ba99e2216abb36215c2d19fa7273c7a" name="a4b9c35d83af38787d5601d9c2443a66da5ba99e2216abb36215c2d19fa7273c7a"></a>LED_CMD_RESERVED_SLOT_17&#160;</td><td class="fielddoc"><p>Rezervovano (legacy slot). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da5ba99e2216abb36215c2d19fa7273c7a" name="a4b9c35d83af38787d5601d9c2443a66da5ba99e2216abb36215c2d19fa7273c7a"></a>LED_CMD_RESERVED_SLOT_17&#160;</td><td class="fielddoc"><p>Reserved legacy opcode. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daea821d2bde7f03358eecf371942fb6be" name="a4b9c35d83af38787d5601d9c2443a66daea821d2bde7f03358eecf371942fb6be"></a>LED_CMD_RESERVED_SLOT_18&#160;</td><td class="fielddoc"><p>Rezervovano (legacy slot). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daea821d2bde7f03358eecf371942fb6be" name="a4b9c35d83af38787d5601d9c2443a66daea821d2bde7f03358eecf371942fb6be"></a>LED_CMD_RESERVED_SLOT_18&#160;</td><td class="fielddoc"><p>Reserved legacy opcode. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dac0069a9eecc579e3bcc3c14d6865fe28" name="a4b9c35d83af38787d5601d9c2443a66dac0069a9eecc579e3bcc3c14d6865fe28"></a>LED_CMD_ANIM_PLAYER_CHANGE&#160;</td><td class="fielddoc"><p>Player change animation (beams). </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dab4580f84f360910c3c26cd55b1ecdf42" name="a4b9c35d83af38787d5601d9c2443a66dab4580f84f360910c3c26cd55b1ecdf42"></a>LED_CMD_ANIM_MOVE_PATH&#160;</td><td class="fielddoc"><p>Stroke path animation. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dab4580f84f360910c3c26cd55b1ecdf42" name="a4b9c35d83af38787d5601d9c2443a66dab4580f84f360910c3c26cd55b1ecdf42"></a>LED_CMD_ANIM_MOVE_PATH&#160;</td><td class="fielddoc"><p>Move-path animation. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dac134d8980d40f9fc8a12f683b967b187" name="a4b9c35d83af38787d5601d9c2443a66dac134d8980d40f9fc8a12f683b967b187"></a>LED_CMD_ANIM_CASTLE&#160;</td><td class="fielddoc"><p>Animace rosady. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dac134d8980d40f9fc8a12f683b967b187" name="a4b9c35d83af38787d5601d9c2443a66dac134d8980d40f9fc8a12f683b967b187"></a>LED_CMD_ANIM_CASTLE&#160;</td><td class="fielddoc"><p>Castling animation. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da08d8d77aeb5693180fb3c7752dccd626" name="a4b9c35d83af38787d5601d9c2443a66da08d8d77aeb5693180fb3c7752dccd626"></a>LED_CMD_ANIM_PROMOTE&#160;</td><td class="fielddoc"><p>Graduation animation. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da08d8d77aeb5693180fb3c7752dccd626" name="a4b9c35d83af38787d5601d9c2443a66da08d8d77aeb5693180fb3c7752dccd626"></a>LED_CMD_ANIM_PROMOTE&#160;</td><td class="fielddoc"><p>Promotion animation. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf8bf66ffd150099b9aed3c2e8a54d430" name="a4b9c35d83af38787d5601d9c2443a66daf8bf66ffd150099b9aed3c2e8a54d430"></a>LED_CMD_ANIM_ENDGAME&#160;</td><td class="fielddoc"><p>Animace konce hry (vlny). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf8bf66ffd150099b9aed3c2e8a54d430" name="a4b9c35d83af38787d5601d9c2443a66daf8bf66ffd150099b9aed3c2e8a54d430"></a>LED_CMD_ANIM_ENDGAME&#160;</td><td class="fielddoc"><p>End-game waves. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da09320b788323ec0c6c037fbe5405fc94" name="a4b9c35d83af38787d5601d9c2443a66da09320b788323ec0c6c037fbe5405fc94"></a>LED_CMD_ANIM_CHECK&#160;</td><td class="fielddoc"><p>Animace sachu. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da09320b788323ec0c6c037fbe5405fc94" name="a4b9c35d83af38787d5601d9c2443a66da09320b788323ec0c6c037fbe5405fc94"></a>LED_CMD_ANIM_CHECK&#160;</td><td class="fielddoc"><p>Check animation. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daa88ade2b1617bd7e2dbb98a0fd8f93ea" name="a4b9c35d83af38787d5601d9c2443a66daa88ade2b1617bd7e2dbb98a0fd8f93ea"></a>LED_CMD_ANIM_CHECKMATE&#160;</td><td class="fielddoc"><p>Animace matu. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daa88ade2b1617bd7e2dbb98a0fd8f93ea" name="a4b9c35d83af38787d5601d9c2443a66daa88ade2b1617bd7e2dbb98a0fd8f93ea"></a>LED_CMD_ANIM_CHECKMATE&#160;</td><td class="fielddoc"><p>Checkmate animation. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da0a3b3480bea2aedbb8ba9ba174a97afc" name="a4b9c35d83af38787d5601d9c2443a66da0a3b3480bea2aedbb8ba9ba174a97afc"></a>LED_CMD_RESERVED_SLOT_26&#160;</td><td class="fielddoc"><p>Rezervovano (legacy slot). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da0a3b3480bea2aedbb8ba9ba174a97afc" name="a4b9c35d83af38787d5601d9c2443a66da0a3b3480bea2aedbb8ba9ba174a97afc"></a>LED_CMD_RESERVED_SLOT_26&#160;</td><td class="fielddoc"><p>Reserved legacy opcode. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da3245bcef006f573a1e0c42e15e75ac3e" name="a4b9c35d83af38787d5601d9c2443a66da3245bcef006f573a1e0c42e15e75ac3e"></a>LED_CMD_DISABLE&#160;</td><td class="fielddoc"><p>Vypni LED komponentu. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da3245bcef006f573a1e0c42e15e75ac3e" name="a4b9c35d83af38787d5601d9c2443a66da3245bcef006f573a1e0c42e15e75ac3e"></a>LED_CMD_DISABLE&#160;</td><td class="fielddoc"><p>Disable the LED driver (alias of checkmate; see file warning). </p>
+<dl class="section warning"><dt>Warning</dt><dd>Same numeric value as <span class="tt"><a class="el" href="#a4b9c35d83af38787d5601d9c2443a66daa88ade2b1617bd7e2dbb98a0fd8f93ea" title="Checkmate animation.">LED_CMD_ANIM_CHECKMATE</a></span> (25). <span class="tt"><a class="el" href="#a4b9c35d83af38787d5601d9c2443a66da0d4704d7f14b5966b4d5e1e15c8effbe" title="Enable the LED driver (alias of slot 26; see file warning).">LED_CMD_ENABLE</a></span> below aliases <span class="tt"><a class="el" href="#a4b9c35d83af38787d5601d9c2443a66da0a3b3480bea2aedbb8ba9ba174a97afc" title="Reserved legacy opcode.">LED_CMD_RESERVED_SLOT_26</a></span> (26). <span class="tt">led_task</span> has a case for checkmate, not for these names. </dd></dl>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da0d4704d7f14b5966b4d5e1e15c8effbe" name="a4b9c35d83af38787d5601d9c2443a66da0d4704d7f14b5966b4d5e1e15c8effbe"></a>LED_CMD_ENABLE&#160;</td><td class="fielddoc"><p>Zapni LED komponentu. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da0d4704d7f14b5966b4d5e1e15c8effbe" name="a4b9c35d83af38787d5601d9c2443a66da0d4704d7f14b5966b4d5e1e15c8effbe"></a>LED_CMD_ENABLE&#160;</td><td class="fielddoc"><p>Enable the LED driver (alias of slot 26; see file warning). </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf8124758b9a58effb1393e3482358b1f" name="a4b9c35d83af38787d5601d9c2443a66daf8124758b9a58effb1393e3482358b1f"></a>LED_CMD_BUTTON_PROMOTION_AVAILABLE&#160;</td><td class="fielddoc"><p>Set power key as available. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf8124758b9a58effb1393e3482358b1f" name="a4b9c35d83af38787d5601d9c2443a66daf8124758b9a58effb1393e3482358b1f"></a>LED_CMD_BUTTON_PROMOTION_AVAILABLE&#160;</td><td class="fielddoc"><p>Promotion button available. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da441731e024d2f2a63ff838654017cb6f" name="a4b9c35d83af38787d5601d9c2443a66da441731e024d2f2a63ff838654017cb6f"></a>LED_CMD_BUTTON_PROMOTION_UNAVAILABLE&#160;</td><td class="fielddoc"><p>Set power key as unavailable. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da441731e024d2f2a63ff838654017cb6f" name="a4b9c35d83af38787d5601d9c2443a66da441731e024d2f2a63ff838654017cb6f"></a>LED_CMD_BUTTON_PROMOTION_UNAVAILABLE&#160;</td><td class="fielddoc"><p>Promotion button unavailable. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da1cd4129febc39d32125f7b63cbb1b968" name="a4b9c35d83af38787d5601d9c2443a66da1cd4129febc39d32125f7b63cbb1b968"></a>LED_CMD_BUTTON_SET_PRESSED&#160;</td><td class="fielddoc"><p>Set button as pressed. </p>
 </td></tr>
@@ -762,7 +764,7 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dae4852702ef287c906e2ca5272c047361" name="a4b9c35d83af38787d5601d9c2443a66dae4852702ef287c906e2ca5272c047361"></a>LED_CMD_GAME_STATE_UPDATE&#160;</td><td class="fielddoc"><p>Update the LED according to the current state of the game. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf0f30b49574874673f7dedf4e3ef637b" name="a4b9c35d83af38787d5601d9c2443a66daf0f30b49574874673f7dedf4e3ef637b"></a>LED_CMD_HIGHLIGHT_PIECES&#160;</td><td class="fielddoc"><p>Highlight figures that can move. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf0f30b49574874673f7dedf4e3ef637b" name="a4b9c35d83af38787d5601d9c2443a66daf0f30b49574874673f7dedf4e3ef637b"></a>LED_CMD_HIGHLIGHT_PIECES&#160;</td><td class="fielddoc"><p>Highlight pieces that can move. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dad5d7870e73aceb328b67166210b27182" name="a4b9c35d83af38787d5601d9c2443a66dad5d7870e73aceb328b67166210b27182"></a>LED_CMD_HIGHLIGHT_MOVES&#160;</td><td class="fielddoc"><p>Highlight the possible moves for the selected piece. </p>
 </td></tr>
@@ -772,13 +774,13 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da61126ce66596b43a74b040d15ae4647c" name="a4b9c35d83af38787d5601d9c2443a66da61126ce66596b43a74b040d15ae4647c"></a>LED_CMD_ERROR_INVALID_MOVE&#160;</td><td class="fielddoc"><p>Show invalid move error. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dab074e02d4c9516005c3bd7d31f8e787b" name="a4b9c35d83af38787d5601d9c2443a66dab074e02d4c9516005c3bd7d31f8e787b"></a>LED_CMD_ERROR_RETURN_PIECE&#160;</td><td class="fielddoc"><p>Prompt the user to return the figure. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66dab074e02d4c9516005c3bd7d31f8e787b" name="a4b9c35d83af38787d5601d9c2443a66dab074e02d4c9516005c3bd7d31f8e787b"></a>LED_CMD_ERROR_RETURN_PIECE&#160;</td><td class="fielddoc"><p>Ask the player to put the piece back. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da6b00fc5d44a9d18c1cb99bb13c0f5815" name="a4b9c35d83af38787d5601d9c2443a66da6b00fc5d44a9d18c1cb99bb13c0f5815"></a>LED_CMD_ERROR_RECOVERY&#160;</td><td class="fielddoc"><p>Recovery from an error state. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da55cf1cd112d68a2c834a4a8b83f26415" name="a4b9c35d83af38787d5601d9c2443a66da55cf1cd112d68a2c834a4a8b83f26415"></a>LED_CMD_SHOW_LEGAL_MOVES&#160;</td><td class="fielddoc"><p>Display all legal moves for a piece type. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da55cf1cd112d68a2c834a4a8b83f26415" name="a4b9c35d83af38787d5601d9c2443a66da55cf1cd112d68a2c834a4a8b83f26415"></a>LED_CMD_SHOW_LEGAL_MOVES&#160;</td><td class="fielddoc"><p>Show the legal moves of one piece. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da58cefa5ccaee7e155c8f0ee780209e39" name="a4b9c35d83af38787d5601d9c2443a66da58cefa5ccaee7e155c8f0ee780209e39"></a>LED_CMD_CASTLING_GUIDANCE&#160;</td><td class="fielddoc"><p>Show instructions for the rook (king/ rook position). </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da58cefa5ccaee7e155c8f0ee780209e39" name="a4b9c35d83af38787d5601d9c2443a66da58cefa5ccaee7e155c8f0ee780209e39"></a>LED_CMD_CASTLING_GUIDANCE&#160;</td><td class="fielddoc"><p>Show the rook squares for castling. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da279bafa5fec225b86ef70ef4ecdd2970" name="a4b9c35d83af38787d5601d9c2443a66da279bafa5fec225b86ef70ef4ecdd2970"></a>LED_CMD_CASTLING_ERROR&#160;</td><td class="fielddoc"><p>Show castling error indication. </p>
 </td></tr>
@@ -786,9 +788,9 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66da0acbe04632886e7fcc679174560cac06" name="a4b9c35d83af38787d5601d9c2443a66da0acbe04632886e7fcc679174560cac06"></a>LED_CMD_CASTLING_TUTORIAL&#160;</td><td class="fielddoc"><p>Show castling tutorial. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daff455cc7d17fa43994e64e9c9b5e663f" name="a4b9c35d83af38787d5601d9c2443a66daff455cc7d17fa43994e64e9c9b5e663f"></a>LED_CMD_CASTLING_CLEAR&#160;</td><td class="fielddoc"><p>Clear all dew indications. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daff455cc7d17fa43994e64e9c9b5e663f" name="a4b9c35d83af38787d5601d9c2443a66daff455cc7d17fa43994e64e9c9b5e663f"></a>LED_CMD_CASTLING_CLEAR&#160;</td><td class="fielddoc"><p>Clear castling LEDs. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf9dfd49be96d73059bdcf3f4e30c42dc" name="a4b9c35d83af38787d5601d9c2443a66daf9dfd49be96d73059bdcf3f4e30c42dc"></a>LED_CMD_HIGHLIGHT_HINT&#160;</td><td class="fielddoc"><p>Zvyrazni napovedu (odkud/kam) - led_index=from, data=(uint8_t*)to_index. </p>
+<tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daf9dfd49be96d73059bdcf3f4e30c42dc" name="a4b9c35d83af38787d5601d9c2443a66daf9dfd49be96d73059bdcf3f4e30c42dc"></a>LED_CMD_HIGHLIGHT_HINT&#160;</td><td class="fielddoc"><p>Hint pair: <span class="tt">led_index</span> is the source, <span class="tt">data</span> is the destination index. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a4b9c35d83af38787d5601d9c2443a66daa1b0d419ef172adea7e5d1c4f93b4c69" name="a4b9c35d83af38787d5601d9c2443a66daa1b0d419ef172adea7e5d1c4f93b4c69"></a>LED_CMD_STATUS_ACTIVE&#160;</td><td class="fielddoc"><p>Status display - active LED. </p>
 </td></tr>
@@ -800,7 +802,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00266">266</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00262">262</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -816,48 +818,48 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Pull error types. </p>
-<p>Enumeration defining all possible types of errors when performing a move. Used for detailed error handling and displaying player predictions. </p>
+<p>Move error codes. </p>
+<p>Enumeration defining all possible reasons a move is refused. Used for detailed error handling and reports to the player. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a4100d3557901ed1bf26cadf95436db60" name="ad29cfdba222dc553f977a701312d18c1a4100d3557901ed1bf26cadf95436db60"></a>MOVE_ERROR_NONE&#160;</td><td class="fielddoc"><p>No error. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a7a0d7fa395f1f1826ecf2859d4b1dfbc" name="ad29cfdba222dc553f977a701312d18c1a7a0d7fa395f1f1826ecf2859d4b1dfbc"></a>MOVE_ERROR_INVALID_SYNTAX&#160;</td><td class="fielddoc"><p>Invalid stroke syntax. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a7a0d7fa395f1f1826ecf2859d4b1dfbc" name="ad29cfdba222dc553f977a701312d18c1a7a0d7fa395f1f1826ecf2859d4b1dfbc"></a>MOVE_ERROR_INVALID_SYNTAX&#160;</td><td class="fielddoc"><p>Move text is not a square or UCI move. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a811b7944c3ffe2044c660548f291c20b" name="ad29cfdba222dc553f977a701312d18c1a811b7944c3ffe2044c660548f291c20b"></a>MOVE_ERROR_INVALID_PARAMETER&#160;</td><td class="fielddoc"><p>Neplatny parameter. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a811b7944c3ffe2044c660548f291c20b" name="ad29cfdba222dc553f977a701312d18c1a811b7944c3ffe2044c660548f291c20b"></a>MOVE_ERROR_INVALID_PARAMETER&#160;</td><td class="fielddoc"><p>Invalid parameter. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ab4cb258bbbe0300855b48b6f2d1b066f" name="ad29cfdba222dc553f977a701312d18c1ab4cb258bbbe0300855b48b6f2d1b066f"></a>MOVE_ERROR_PIECE_NOT_FOUND&#160;</td><td class="fielddoc"><p>Figure not found. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ab4cb258bbbe0300855b48b6f2d1b066f" name="ad29cfdba222dc553f977a701312d18c1ab4cb258bbbe0300855b48b6f2d1b066f"></a>MOVE_ERROR_PIECE_NOT_FOUND&#160;</td><td class="fielddoc"><p>Piece not found. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1afdd1c5dd74c3751769aee3f28589cdea" name="ad29cfdba222dc553f977a701312d18c1afdd1c5dd74c3751769aee3f28589cdea"></a>MOVE_ERROR_INVALID_MOVE&#160;</td><td class="fielddoc"><p>Neplatny tah. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1afdd1c5dd74c3751769aee3f28589cdea" name="ad29cfdba222dc553f977a701312d18c1afdd1c5dd74c3751769aee3f28589cdea"></a>MOVE_ERROR_INVALID_MOVE&#160;</td><td class="fielddoc"><p>Illegal move. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a641b6ce57e59a5c718ca5ee3e51f9444" name="ad29cfdba222dc553f977a701312d18c1a641b6ce57e59a5c718ca5ee3e51f9444"></a>MOVE_ERROR_BLOCKED_PATH&#160;</td><td class="fielddoc"><p>Blokovana cesta. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a641b6ce57e59a5c718ca5ee3e51f9444" name="ad29cfdba222dc553f977a701312d18c1a641b6ce57e59a5c718ca5ee3e51f9444"></a>MOVE_ERROR_BLOCKED_PATH&#160;</td><td class="fielddoc"><p>Path is blocked. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a2fb8b41d9e36545a7a9410d4b8528215" name="ad29cfdba222dc553f977a701312d18c1a2fb8b41d9e36545a7a9410d4b8528215"></a>MOVE_ERROR_CHECK_VIOLATION&#160;</td><td class="fielddoc"><p>Tah by nechal krale v sachu. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a2fb8b41d9e36545a7a9410d4b8528215" name="ad29cfdba222dc553f977a701312d18c1a2fb8b41d9e36545a7a9410d4b8528215"></a>MOVE_ERROR_CHECK_VIOLATION&#160;</td><td class="fielddoc"><p>Move would leave the mover's king in check. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ab3b3ce37d8c4beef920d33cd4b10fbd1" name="ad29cfdba222dc553f977a701312d18c1ab3b3ce37d8c4beef920d33cd4b10fbd1"></a>MOVE_ERROR_SYSTEM_ERROR&#160;</td><td class="fielddoc"><p>System error. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ae25a34f37cd35bcd83411aecc8f439f1" name="ad29cfdba222dc553f977a701312d18c1ae25a34f37cd35bcd83411aecc8f439f1"></a>MOVE_ERROR_NO_PIECE&#160;</td><td class="fielddoc"><p>There is no figure on the source field. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ae25a34f37cd35bcd83411aecc8f439f1" name="ad29cfdba222dc553f977a701312d18c1ae25a34f37cd35bcd83411aecc8f439f1"></a>MOVE_ERROR_NO_PIECE&#160;</td><td class="fielddoc"><p>Source square is empty. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a5723bd10d7972babaac58c5fa122371e" name="ad29cfdba222dc553f977a701312d18c1a5723bd10d7972babaac58c5fa122371e"></a>MOVE_ERROR_WRONG_COLOR&#160;</td><td class="fielddoc"><p>Wrong piece color (not on turn). </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a6dc786a7e8aea2d1f178c80c73848675" name="ad29cfdba222dc553f977a701312d18c1a6dc786a7e8aea2d1f178c80c73848675"></a>MOVE_ERROR_INVALID_PATTERN&#160;</td><td class="fielddoc"><p>Neplatny vzor pohybu. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a6dc786a7e8aea2d1f178c80c73848675" name="ad29cfdba222dc553f977a701312d18c1a6dc786a7e8aea2d1f178c80c73848675"></a>MOVE_ERROR_INVALID_PATTERN&#160;</td><td class="fielddoc"><p>Piece cannot move that way. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a1efb8e4fd12884711d5de2950e74f087" name="ad29cfdba222dc553f977a701312d18c1a1efb8e4fd12884711d5de2950e74f087"></a>MOVE_ERROR_KING_IN_CHECK&#160;</td><td class="fielddoc"><p>The king is in the sack. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a1efb8e4fd12884711d5de2950e74f087" name="ad29cfdba222dc553f977a701312d18c1a1efb8e4fd12884711d5de2950e74f087"></a>MOVE_ERROR_KING_IN_CHECK&#160;</td><td class="fielddoc"><p>King is in check. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a062f25db8c860c564d19c9e46c776fe0" name="ad29cfdba222dc553f977a701312d18c1a062f25db8c860c564d19c9e46c776fe0"></a>MOVE_ERROR_CASTLING_BLOCKED&#160;</td><td class="fielddoc"><p>Castling is blocked. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ac71919eb046ab42ba1e6a622b914863a" name="ad29cfdba222dc553f977a701312d18c1ac71919eb046ab42ba1e6a622b914863a"></a>MOVE_ERROR_EN_PASSANT_INVALID&#160;</td><td class="fielddoc"><p>Neplatny en passant. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ac71919eb046ab42ba1e6a622b914863a" name="ad29cfdba222dc553f977a701312d18c1ac71919eb046ab42ba1e6a622b914863a"></a>MOVE_ERROR_EN_PASSANT_INVALID&#160;</td><td class="fielddoc"><p>Illegal en passant. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a4dab65373947ddaa9d99838441f3fcff" name="ad29cfdba222dc553f977a701312d18c1a4dab65373947ddaa9d99838441f3fcff"></a>MOVE_ERROR_DESTINATION_OCCUPIED&#160;</td><td class="fielddoc"><p>Target field is occupied by own piece. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a4dab65373947ddaa9d99838441f3fcff" name="ad29cfdba222dc553f977a701312d18c1a4dab65373947ddaa9d99838441f3fcff"></a>MOVE_ERROR_DESTINATION_OCCUPIED&#160;</td><td class="fielddoc"><p>Destination holds a friendly piece. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a0d51fa502a0284e356d4c196152a9165" name="ad29cfdba222dc553f977a701312d18c1a0d51fa502a0284e356d4c196152a9165"></a>MOVE_ERROR_OUT_OF_BOUNDS&#160;</td><td class="fielddoc"><p>Coordinates outside the box. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a0d51fa502a0284e356d4c196152a9165" name="ad29cfdba222dc553f977a701312d18c1a0d51fa502a0284e356d4c196152a9165"></a>MOVE_ERROR_OUT_OF_BOUNDS&#160;</td><td class="fielddoc"><p>Square is off the board. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1a98e7980c293506d89bac9ef4fae9e237" name="ad29cfdba222dc553f977a701312d18c1a98e7980c293506d89bac9ef4fae9e237"></a>MOVE_ERROR_GAME_NOT_ACTIVE&#160;</td><td class="fielddoc"><p>The game is not active. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ae99b00ccc116996ee3eb7886d97f72e1" name="ad29cfdba222dc553f977a701312d18c1ae99b00ccc116996ee3eb7886d97f72e1"></a>MOVE_ERROR_INVALID_MOVE_STRUCTURE&#160;</td><td class="fielddoc"><p>Invalid stroke structure. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ae99b00ccc116996ee3eb7886d97f72e1" name="ad29cfdba222dc553f977a701312d18c1ae99b00ccc116996ee3eb7886d97f72e1"></a>MOVE_ERROR_INVALID_MOVE_STRUCTURE&#160;</td><td class="fielddoc"><p>Move record is incomplete. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ad0f6ecbd8e5bf7852d4298269a812f33" name="ad29cfdba222dc553f977a701312d18c1ad0f6ecbd8e5bf7852d4298269a812f33"></a>MOVE_ERROR_INVALID_COORDINATES&#160;</td><td class="fielddoc"><p>Neplatne souradnice. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1ad0f6ecbd8e5bf7852d4298269a812f33" name="ad29cfdba222dc553f977a701312d18c1ad0f6ecbd8e5bf7852d4298269a812f33"></a>MOVE_ERROR_INVALID_COORDINATES&#160;</td><td class="fielddoc"><p>Coordinates are not on the board. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1adbc56938feb4f9a70401c3190d77f9de" name="ad29cfdba222dc553f977a701312d18c1adbc56938feb4f9a70401c3190d77f9de"></a>MOVE_ERROR_ILLEGAL_MOVE&#160;</td><td class="fielddoc"><p>Nelegalni tah. </p>
+<tr><td class="fieldname"><a id="ad29cfdba222dc553f977a701312d18c1adbc56938feb4f9a70401c3190d77f9de" name="ad29cfdba222dc553f977a701312d18c1adbc56938feb4f9a70401c3190d77f9de"></a>MOVE_ERROR_ILLEGAL_MOVE&#160;</td><td class="fielddoc"><p>Illegal move. </p>
 </td></tr>
 </table>
 
@@ -877,24 +879,24 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Move types for extended sach logic. </p>
-<p>Defines special types of moves in chess (castling, en passant, promotion). </p>
+<p>Special-move kind. </p>
+<p>Quiet, capture, castling, en passant, or promotion. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a81d6017982215bfb2df43b04360c21f7" name="a049445f8ca6e7d0daf13a256e4375576a81d6017982215bfb2df43b04360c21f7"></a>MOVE_TYPE_NORMAL&#160;</td><td class="fielddoc"><p>Normalni tah. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a81d6017982215bfb2df43b04360c21f7" name="a049445f8ca6e7d0daf13a256e4375576a81d6017982215bfb2df43b04360c21f7"></a>MOVE_TYPE_NORMAL&#160;</td><td class="fielddoc"><p>Quiet move. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a0c1ae66eb0f22d3d3da0216c3c4a4c43" name="a049445f8ca6e7d0daf13a256e4375576a0c1ae66eb0f22d3d3da0216c3c4a4c43"></a>MOVE_TYPE_CAPTURE&#160;</td><td class="fielddoc"><p>Figures collected. </p>
+<tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a0c1ae66eb0f22d3d3da0216c3c4a4c43" name="a049445f8ca6e7d0daf13a256e4375576a0c1ae66eb0f22d3d3da0216c3c4a4c43"></a>MOVE_TYPE_CAPTURE&#160;</td><td class="fielddoc"><p>Capture. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a348ebd44da63a3260560e30452bd3d4c" name="a049445f8ca6e7d0daf13a256e4375576a348ebd44da63a3260560e30452bd3d4c"></a>MOVE_TYPE_CASTLE_KING&#160;</td><td class="fielddoc"><p>Kingside castling. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a9402d70bce003961f9bef482a0f05abc" name="a049445f8ca6e7d0daf13a256e4375576a9402d70bce003961f9bef482a0f05abc"></a>MOVE_TYPE_CASTLE_QUEEN&#160;</td><td class="fielddoc"><p>Queenside. </p>
+<tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a9402d70bce003961f9bef482a0f05abc" name="a049445f8ca6e7d0daf13a256e4375576a9402d70bce003961f9bef482a0f05abc"></a>MOVE_TYPE_CASTLE_QUEEN&#160;</td><td class="fielddoc"><p>Queenside castling. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a23c92ea1d63a461f09485c3762e3656d" name="a049445f8ca6e7d0daf13a256e4375576a23c92ea1d63a461f09485c3762e3656d"></a>MOVE_TYPE_EN_PASSANT&#160;</td><td class="fielddoc"><p>En passant. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a0616f79303505961b7054938d27c5a0f" name="a049445f8ca6e7d0daf13a256e4375576a0616f79303505961b7054938d27c5a0f"></a>MOVE_TYPE_PROMOTION&#160;</td><td class="fielddoc"><p>Graduation pesc. </p>
+<tr><td class="fieldname"><a id="a049445f8ca6e7d0daf13a256e4375576a0616f79303505961b7054938d27c5a0f" name="a049445f8ca6e7d0daf13a256e4375576a0616f79303505961b7054938d27c5a0f"></a>MOVE_TYPE_PROMOTION&#160;</td><td class="fielddoc"><p>Promotion. </p>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00191">191</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00189">189</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -910,32 +912,32 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Chess figure types. </p>
-<p>Enumeration defining all types of chess pieces for both suits. The value 0 means an empty field. </p>
+<p>Piece types. </p>
+<p>Enumeration defining all types of chess pieces for both colors. The value 0 is an empty square. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a78c1cf9cdf8f00b3f94fcc2f867180f1" name="ab9be55f539b97c45fb9f57efded733c2a78c1cf9cdf8f00b3f94fcc2f867180f1"></a>PIECE_EMPTY&#160;</td><td class="fielddoc"><p>Empty field (back figure). </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a78c1cf9cdf8f00b3f94fcc2f867180f1" name="ab9be55f539b97c45fb9f57efded733c2a78c1cf9cdf8f00b3f94fcc2f867180f1"></a>PIECE_EMPTY&#160;</td><td class="fielddoc"><p>Empty square. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2af13b4b9f9748aed2bca41c5700956f2d" name="ab9be55f539b97c45fb9f57efded733c2af13b4b9f9748aed2bca41c5700956f2d"></a>PIECE_WHITE_PAWN&#160;</td><td class="fielddoc"><p>Bily pesec. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2af13b4b9f9748aed2bca41c5700956f2d" name="ab9be55f539b97c45fb9f57efded733c2af13b4b9f9748aed2bca41c5700956f2d"></a>PIECE_WHITE_PAWN&#160;</td><td class="fielddoc"><p>White pawn. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a4c99e4617db8d3f21a4dd23e497d0b0c" name="ab9be55f539b97c45fb9f57efded733c2a4c99e4617db8d3f21a4dd23e497d0b0c"></a>PIECE_WHITE_KNIGHT&#160;</td><td class="fielddoc"><p>Bily kun. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a4c99e4617db8d3f21a4dd23e497d0b0c" name="ab9be55f539b97c45fb9f57efded733c2a4c99e4617db8d3f21a4dd23e497d0b0c"></a>PIECE_WHITE_KNIGHT&#160;</td><td class="fielddoc"><p>White knight. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2ac5624ba607e63e7a6f7ebdab4b322992" name="ab9be55f539b97c45fb9f57efded733c2ac5624ba607e63e7a6f7ebdab4b322992"></a>PIECE_WHITE_BISHOP&#160;</td><td class="fielddoc"><p>Bily strelec. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2ac5624ba607e63e7a6f7ebdab4b322992" name="ab9be55f539b97c45fb9f57efded733c2ac5624ba607e63e7a6f7ebdab4b322992"></a>PIECE_WHITE_BISHOP&#160;</td><td class="fielddoc"><p>White bishop. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2ac403d9dfd1cf2dc0be0217a0a54c0a42" name="ab9be55f539b97c45fb9f57efded733c2ac403d9dfd1cf2dc0be0217a0a54c0a42"></a>PIECE_WHITE_ROOK&#160;</td><td class="fielddoc"><p>Bila vez. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2ac403d9dfd1cf2dc0be0217a0a54c0a42" name="ab9be55f539b97c45fb9f57efded733c2ac403d9dfd1cf2dc0be0217a0a54c0a42"></a>PIECE_WHITE_ROOK&#160;</td><td class="fielddoc"><p>White rook. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a6d9b099ad26f6f85108b90494697d5dc" name="ab9be55f539b97c45fb9f57efded733c2a6d9b099ad26f6f85108b90494697d5dc"></a>PIECE_WHITE_QUEEN&#160;</td><td class="fielddoc"><p>Bila dama. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a6d9b099ad26f6f85108b90494697d5dc" name="ab9be55f539b97c45fb9f57efded733c2a6d9b099ad26f6f85108b90494697d5dc"></a>PIECE_WHITE_QUEEN&#160;</td><td class="fielddoc"><p>White queen. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a01fd9d2b562a7147017fd02542bd1411" name="ab9be55f539b97c45fb9f57efded733c2a01fd9d2b562a7147017fd02542bd1411"></a>PIECE_WHITE_KING&#160;</td><td class="fielddoc"><p>They were kings. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a01fd9d2b562a7147017fd02542bd1411" name="ab9be55f539b97c45fb9f57efded733c2a01fd9d2b562a7147017fd02542bd1411"></a>PIECE_WHITE_KING&#160;</td><td class="fielddoc"><p>White king. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a153df31a0a287a4198f917f52a56be1b" name="ab9be55f539b97c45fb9f57efded733c2a153df31a0a287a4198f917f52a56be1b"></a>PIECE_BLACK_PAWN&#160;</td><td class="fielddoc"><p>Cerny pesec. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a153df31a0a287a4198f917f52a56be1b" name="ab9be55f539b97c45fb9f57efded733c2a153df31a0a287a4198f917f52a56be1b"></a>PIECE_BLACK_PAWN&#160;</td><td class="fielddoc"><p>Black pawn. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a3888c0ae958fcf54d7b4f77a26bdaa60" name="ab9be55f539b97c45fb9f57efded733c2a3888c0ae958fcf54d7b4f77a26bdaa60"></a>PIECE_BLACK_KNIGHT&#160;</td><td class="fielddoc"><p>Cerny kun. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a3888c0ae958fcf54d7b4f77a26bdaa60" name="ab9be55f539b97c45fb9f57efded733c2a3888c0ae958fcf54d7b4f77a26bdaa60"></a>PIECE_BLACK_KNIGHT&#160;</td><td class="fielddoc"><p>Black knight. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2ae844e749448cbcaae2fda6a56bb70b86" name="ab9be55f539b97c45fb9f57efded733c2ae844e749448cbcaae2fda6a56bb70b86"></a>PIECE_BLACK_BISHOP&#160;</td><td class="fielddoc"><p>Cerny strelec. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2ae844e749448cbcaae2fda6a56bb70b86" name="ab9be55f539b97c45fb9f57efded733c2ae844e749448cbcaae2fda6a56bb70b86"></a>PIECE_BLACK_BISHOP&#160;</td><td class="fielddoc"><p>Black bishop. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a26b69f7adf92c62bfa744b9e77907584" name="ab9be55f539b97c45fb9f57efded733c2a26b69f7adf92c62bfa744b9e77907584"></a>PIECE_BLACK_ROOK&#160;</td><td class="fielddoc"><p>Cerna vez. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a26b69f7adf92c62bfa744b9e77907584" name="ab9be55f539b97c45fb9f57efded733c2a26b69f7adf92c62bfa744b9e77907584"></a>PIECE_BLACK_ROOK&#160;</td><td class="fielddoc"><p>Black rook. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a29e99921b92026f4b6bbeacf08289238" name="ab9be55f539b97c45fb9f57efded733c2a29e99921b92026f4b6bbeacf08289238"></a>PIECE_BLACK_QUEEN&#160;</td><td class="fielddoc"><p>Cerna dama. </p>
+<tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a29e99921b92026f4b6bbeacf08289238" name="ab9be55f539b97c45fb9f57efded733c2a29e99921b92026f4b6bbeacf08289238"></a>PIECE_BLACK_QUEEN&#160;</td><td class="fielddoc"><p>Black queen. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ab9be55f539b97c45fb9f57efded733c2a026ec390a91a6f3858e8819b550c1fe6" name="ab9be55f539b97c45fb9f57efded733c2a026ec390a91a6f3858e8819b550c1fe6"></a>PIECE_BLACK_KING&#160;</td><td class="fielddoc"><p>Black King. </p>
 </td></tr>
@@ -957,10 +959,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Definice hracu. </p>
-<p>Enumerace definujici obe barvy hracu v sach. </p>
+<p>Player colors. </p>
+<p>The two colors in a chess game. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a49ff5e2d7800ecd3792c990f4445c3f1a3fc75a745f989dff2b00f6b96f5baa9f" name="a49ff5e2d7800ecd3792c990f4445c3f1a3fc75a745f989dff2b00f6b96f5baa9f"></a>PLAYER_WHITE&#160;</td><td class="fielddoc"><p>They were toys. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a49ff5e2d7800ecd3792c990f4445c3f1a3fc75a745f989dff2b00f6b96f5baa9f" name="a49ff5e2d7800ecd3792c990f4445c3f1a3fc75a745f989dff2b00f6b96f5baa9f"></a>PLAYER_WHITE&#160;</td><td class="fielddoc"><p>White. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a49ff5e2d7800ecd3792c990f4445c3f1af8db5eba569f0a6497497bf46037c98e" name="a49ff5e2d7800ecd3792c990f4445c3f1af8db5eba569f0a6497497bf46037c98e"></a>PLAYER_BLACK&#160;</td><td class="fielddoc"><p>Black player. </p>
 </td></tr>
@@ -982,20 +984,20 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Pescu graduation choice types. </p>
-<p>When the sandbox reaches the end of the box, the player can choose which figurine the dog wants to graduate to. </p>
+<p>Promotion piece. </p>
+<p>Piece a pawn promotes to on the last rank. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1b67a105371c4a0066f77f3fa12ad237ace7ae3bfdb598aeffb32c01d08805045" name="a1b67a105371c4a0066f77f3fa12ad237ace7ae3bfdb598aeffb32c01d08805045"></a>PROMOTION_QUEEN&#160;</td><td class="fielddoc"><p>Promovat na damu. </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1b67a105371c4a0066f77f3fa12ad237ace7ae3bfdb598aeffb32c01d08805045" name="a1b67a105371c4a0066f77f3fa12ad237ace7ae3bfdb598aeffb32c01d08805045"></a>PROMOTION_QUEEN&#160;</td><td class="fielddoc"><p>Queen. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a1b67a105371c4a0066f77f3fa12ad237a86adcf7f4dd13fe13c310740b684fd85" name="a1b67a105371c4a0066f77f3fa12ad237a86adcf7f4dd13fe13c310740b684fd85"></a>PROMOTION_ROOK&#160;</td><td class="fielddoc"><p>Promovat na vez. </p>
+<tr><td class="fieldname"><a id="a1b67a105371c4a0066f77f3fa12ad237a86adcf7f4dd13fe13c310740b684fd85" name="a1b67a105371c4a0066f77f3fa12ad237a86adcf7f4dd13fe13c310740b684fd85"></a>PROMOTION_ROOK&#160;</td><td class="fielddoc"><p>Rook. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a1b67a105371c4a0066f77f3fa12ad237af76338fd133ad75d03265525fab6a060" name="a1b67a105371c4a0066f77f3fa12ad237af76338fd133ad75d03265525fab6a060"></a>PROMOTION_BISHOP&#160;</td><td class="fielddoc"><p>Promovat na strelce. </p>
+<tr><td class="fieldname"><a id="a1b67a105371c4a0066f77f3fa12ad237af76338fd133ad75d03265525fab6a060" name="a1b67a105371c4a0066f77f3fa12ad237af76338fd133ad75d03265525fab6a060"></a>PROMOTION_BISHOP&#160;</td><td class="fielddoc"><p>Bishop. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a1b67a105371c4a0066f77f3fa12ad237a38e92903ca7d679f019bbc0895c00910" name="a1b67a105371c4a0066f77f3fa12ad237a38e92903ca7d679f019bbc0895c00910"></a>PROMOTION_KNIGHT&#160;</td><td class="fielddoc"><p>Promovat na kone. </p>
+<tr><td class="fieldname"><a id="a1b67a105371c4a0066f77f3fa12ad237a38e92903ca7d679f019bbc0895c00910" name="a1b67a105371c4a0066f77f3fa12ad237a38e92903ca7d679f019bbc0895c00910"></a>PROMOTION_KNIGHT&#160;</td><td class="fielddoc"><p>Knight. </p>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00159">159</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00158">158</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -1018,7 +1020,7 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a69e0bce8cac82c9e703327b394a3a149ac888837149a6e00a6791f653b6d74cc5" name="a69e0bce8cac82c9e703327b394a3a149ac888837149a6e00a6791f653b6d74cc5"></a>SQUARES_CMD_RESET&#160;</td><td class="fielddoc"><p>Reset matrix state. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a69e0bce8cac82c9e703327b394a3a149a919a167dad6d8f56cc00d591d36e741e" name="a69e0bce8cac82c9e703327b394a3a149a919a167dad6d8f56cc00d591d36e741e"></a>SQUARES_CMD_TEST&#160;</td><td class="fielddoc"><p>Testuj matrix funkci. </p>
+<tr><td class="fieldname"><a id="a69e0bce8cac82c9e703327b394a3a149a919a167dad6d8f56cc00d591d36e741e" name="a69e0bce8cac82c9e703327b394a3a149a919a167dad6d8f56cc00d591d36e741e"></a>SQUARES_CMD_TEST&#160;</td><td class="fielddoc"><p>Run a matrix self-test. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a69e0bce8cac82c9e703327b394a3a149a57e8dae7d8ba2a976c34ffb9540ed516" name="a69e0bce8cac82c9e703327b394a3a149a57e8dae7d8ba2a976c34ffb9540ed516"></a>SQUARES_CMD_CALIBRATE&#160;</td><td class="fielddoc"><p>Calibrate matrix (sensitivity settings). </p>
 </td></tr>
@@ -1028,7 +1030,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00424">424</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00425">425</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -1045,11 +1047,11 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Event matrix types. </p>
-<p>Defines all types of events that can be generated by the matrix task when detecting the movement of figures. </p>
+<p>Defines all types of events that can be generated by the matrix task when a piece is lifted or placed. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a29f7db6c7a27cff70a423776ebd77fd9a0641764a07f00a815b24d9af78711f06" name="a29f7db6c7a27cff70a423776ebd77fd9a0641764a07f00a815b24d9af78711f06"></a>SQUARES_EVENT_PIECE_LIFTED&#160;</td><td class="fielddoc"><p>Figure raised (reed switch open). </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a29f7db6c7a27cff70a423776ebd77fd9a0641764a07f00a815b24d9af78711f06" name="a29f7db6c7a27cff70a423776ebd77fd9a0641764a07f00a815b24d9af78711f06"></a>SQUARES_EVENT_PIECE_LIFTED&#160;</td><td class="fielddoc"><p>Piece lifted. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a29f7db6c7a27cff70a423776ebd77fd9a4496d35fb6743fc7d1cff0fb09bd019c" name="a29f7db6c7a27cff70a423776ebd77fd9a4496d35fb6743fc7d1cff0fb09bd019c"></a>SQUARES_EVENT_PIECE_PLACED&#160;</td><td class="fielddoc"><p>Figure placed (reed switch on). </p>
+<tr><td class="fieldname"><a id="a29f7db6c7a27cff70a423776ebd77fd9a4496d35fb6743fc7d1cff0fb09bd019c" name="a29f7db6c7a27cff70a423776ebd77fd9a4496d35fb6743fc7d1cff0fb09bd019c"></a>SQUARES_EVENT_PIECE_PLACED&#160;</td><td class="fielddoc"><p>Piece placed. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a29f7db6c7a27cff70a423776ebd77fd9a1b66323325b4f10c9dd69ce3814890e3" name="a29f7db6c7a27cff70a423776ebd77fd9a1b66323325b4f10c9dd69ce3814890e3"></a>SQUARES_EVENT_MOVE_DETECTED&#160;</td><td class="fielddoc"><p>Complete move detected (lift + place). </p>
 </td></tr>
@@ -1057,7 +1059,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00395">395</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="chess__types_8h_source.html#l00396">396</a> of file <a class="el" href="chess__types_8h_source.html">chess_types.h</a>.</p>
 
 </div>
 </div>
@@ -1189,20 +1191,20 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Check if the figure is unfriendly. </p>
+<p>Return true when the piece belongs to the opponent. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">piece</td><td>The piece to verify </td></tr>
-    <tr><td class="paramname">player</td><td>The player </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Piece to test </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">player</td><td>The player </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the figure is enemy</dd></dl>
-<p>Check if the figure is unfriendly.</p>
+<dl class="section return"><dt>Returns</dt><dd>true when the piece is an enemy piece</dd></dl>
+<p>Return true when the piece belongs to the opponent.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if insufficient material (draw)</dd></dl>
 <p>Check if piece belongs to opponent </p>
 
-<p class="definition">Definition at line <a class="el" href="game__endgame__detect_8c_source.html#l00101">101</a> of file <a class="el" href="game__endgame__detect_8c_source.html">game_endgame_detect.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__endgame__detect_8c_source.html#l00103">103</a> of file <a class="el" href="game__endgame__detect_8c_source.html">game_endgame_detect.c</a>.</p>
 
 </div>
 </div>
@@ -1225,18 +1227,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Check if the figure is your own (belongs to the current player). </p>
+<p>Return true when the piece belongs to <span class="tt">player</span>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">piece</td><td>The piece to verify </td></tr>
-    <tr><td class="paramname">player</td><td>The player </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">piece</td><td>Piece to test </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">player</td><td>The player </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the figure is owned</dd></dl>
-<p>Check if the figure is your own (belongs to the current player). </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the piece belongs to <span class="tt">player</span></dd></dl>
+<p>Return true when the piece belongs to <span class="tt">player</span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__move__gen_8c_source.html#l00052">52</a> of file <a class="el" href="game__move__gen_8c_source.html">game_move_gen.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__move__gen_8c_source.html#l00054">54</a> of file <a class="el" href="game__move__gen_8c_source.html">game_move_gen.c</a>.</p>
 
 </div>
 </div>
@@ -1259,7 +1261,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Verify if the position is valid on the inbox. </p>
+<p>Return true when the square is on the board. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">row</td><td>Row (0-7) </td></tr>
@@ -1268,9 +1270,9 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if position is valid</dd></dl>
-<p>Verify if the position is valid on the inbox. </p>
+<p>Return true when the square is on the board. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__move__gen_8c_source.html#l00045">45</a> of file <a class="el" href="game__move__gen_8c_source.html">game_move_gen.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__move__gen_8c_source.html#l00047">47</a> of file <a class="el" href="game__move__gen_8c_source.html">game_move_gen.c</a>.</p>
 
 </div>
 </div>
@@ -1293,7 +1295,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Simulates the move and checks if it would leave the king in check. </p>
+<p>Simulates the move and checks if it would leave the mover's king in check. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">move</td><td>Move to simulate </td></tr>
@@ -1301,10 +1303,10 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true if the move would leave the king in check</dd></dl>
-<p>Simulates the move and checks if it would leave the king in check. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if the move would leave the mover's king in check</dd></dl>
+<p>Simulates the move and checks if it would leave the mover's king in check. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__move__gen_8c_source.html#l00156">156</a> of file <a class="el" href="game__move__gen_8c_source.html">game_move_gen.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__move__gen_8c_source.html#l00158">158</a> of file <a class="el" href="game__move__gen_8c_source.html">game_move_gen.c</a>.</p>
 
 </div>
 </div>

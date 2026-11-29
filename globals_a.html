@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -92,6 +92,7 @@ $(function(){initNavTree('globals_a.html','',''); });
 <div class="textblock">Here is a list of all functions, variables, defines, enums, and typedefs with links to the files they belong to:</div>
 
 <h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>accept_control_over_error_lock()&#160;:&#160;<a class="el" href="game__dispatch_8c.html#a2383827bccc4fe9df438558117754929">game_dispatch.c</a></li>
 <li>activate_subtle_animations_for_buttons()&#160;:&#160;<a class="el" href="game__led__animations_8h.html#ae9a2e770a4936e32e42c67ebb236ce01">game_led_animations.h</a></li>
 <li>activate_subtle_animations_for_movable_pieces()&#160;:&#160;<a class="el" href="game__led__animations_8h.html#acb38fb824c92dc6d289f623bc15fcac6">game_led_animations.h</a></li>
 <li>active&#160;:&#160;<a class="el" href="game__events_8c.html#a03c996f9fcf0e10baeb3e700be0c409a">game_events.c</a></li>
@@ -129,7 +130,6 @@ $(function(){initNavTree('globals_a.html','',''); });
 <li>ANIM_TYPE_VALID_MOVES&#160;:&#160;<a class="el" href="unified__animation__manager_8h.html#a7e703c09ba390bb0306ced9d307690dfacf2ef3fb5f8340d5c501fd9a475df83b">unified_animation_manager.h</a></li>
 <li>animation_active&#160;:&#160;<a class="el" href="led__task_8c.html#a865a894de09d6963ba453a60b2222bba">led_task.c</a></li>
 <li>animation_cleanup()&#160;:&#160;<a class="el" href="unified__animation__manager_8c.html#a164aec003efd8bc175f2ffa31694fa57">unified_animation_manager.c</a></li>
-<li>animation_command_queue&#160;:&#160;<a class="el" href="freertos__chess_8c.html#a6fa8af7d1c0b048b9f2c363a9fb2b288">freertos_chess.c</a>, <a class="el" href="freertos__chess_8h.html#a6fa8af7d1c0b048b9f2c363a9fb2b288">freertos_chess.h</a></li>
 <li>animation_duration&#160;:&#160;<a class="el" href="led__task_8c.html#a0d754cbffa8c8c66e7dec18f65474c99">led_task.c</a></li>
 <li>animation_fade_out()&#160;:&#160;<a class="el" href="unified__animation__manager_8h.html#ac92b5183b45c3294dc7adf36419e01cb">unified_animation_manager.h</a></li>
 <li>animation_find_by_id()&#160;:&#160;<a class="el" href="unified__animation__manager_8c.html#a0cd70e6c0a667a6075d7d11ceec61451">unified_animation_manager.c</a></li>
@@ -171,14 +171,12 @@ $(function(){initNavTree('globals_a.html','',''); });
 <li>animation_start_simple()&#160;:&#160;<a class="el" href="unified__animation__manager_8h.html#a44d3ff5fe3b1258813e6552946435646">unified_animation_manager.h</a></li>
 <li>animation_start_time&#160;:&#160;<a class="el" href="led__task_8c.html#a381f77567d8c6cc3dcc0cadc9b3ad5ca">led_task.c</a></li>
 <li>animation_state_t&#160;:&#160;<a class="el" href="unified__animation__manager_8h.html#ad6143ee8f8a7f6e8a58b51a947a36fa9">unified_animation_manager.h</a></li>
-<li>animation_status_queue&#160;:&#160;<a class="el" href="freertos__chess_8c.html#ad2c6aca6dc859def2315ed1c26f11aad">freertos_chess.c</a>, <a class="el" href="freertos__chess_8h.html#ad2c6aca6dc859def2315ed1c26f11aad">freertos_chess.h</a></li>
 <li>animation_stop()&#160;:&#160;<a class="el" href="unified__animation__manager_8h.html#a10c9d7146d06f86543ad17f26e2a9d95">unified_animation_manager.h</a></li>
 <li>animation_stop_all()&#160;:&#160;<a class="el" href="unified__animation__manager_8h.html#a01927a2699e720c9b08560ef9399325d">unified_animation_manager.h</a></li>
 <li>animation_stop_all_except_priority()&#160;:&#160;<a class="el" href="unified__animation__manager_8c.html#ae02f54c8a3a0d8afb0aa9464197b3783">unified_animation_manager.c</a></li>
 <li>animation_stop_all_of_type()&#160;:&#160;<a class="el" href="unified__animation__manager_8h.html#aa1f890d113566a136d9c2eff8fc41ea0">unified_animation_manager.h</a></li>
 <li>animation_stop_all_up_to_priority()&#160;:&#160;<a class="el" href="unified__animation__manager_8h.html#a0171410732cf87be81e06aa55a558e98">unified_animation_manager.h</a></li>
 <li>animation_system_active&#160;:&#160;<a class="el" href="game__led__animations_8c.html#a613683b2a29d20556b1ad11c52bdfdb9">game_led_animations.c</a></li>
-<li>animation_task_handle&#160;:&#160;<a class="el" href="main_8c.html#a2a20898222a990efbce3e4239f2d9aee">main.c</a>, <a class="el" href="freertos__chess_8h.html#a2a20898222a990efbce3e4239f2d9aee">freertos_chess.h</a></li>
 <li>ANIMATION_TASK_PRIORITY&#160;:&#160;<a class="el" href="freertos__chess_8h.html#aa535c253da7bfeb4f3fcba9b47fcfe4f">freertos_chess.h</a></li>
 <li>ANIMATION_TASK_STACK_SIZE&#160;:&#160;<a class="el" href="freertos__chess_8h.html#a6e9d80d372a5d67bfe61ef2373242891">freertos_chess.h</a></li>
 <li>animation_timer&#160;:&#160;<a class="el" href="game__led__animations_8c.html#a43f6b3d51a255773c25e705a8df30eb2">game_led_animations.c</a></li>

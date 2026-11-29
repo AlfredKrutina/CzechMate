@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -361,9 +361,12 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a69b6577bff99c21d8c4ac0f3b9bf42be" id="r_a69b6577bff99c21d8c4ac0f3b9bf42be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69b6577bff99c21d8c4ac0f3b9bf42be">uart_task_wdt_set_subscribed</a> (bool subscribed)</td></tr>
 <tr class="memitem:af23b99c8b643d458fb1a6212dad5826c" id="r_af23b99c8b643d458fb1a6212dad5826c"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af23b99c8b643d458fb1a6212dad5826c">uart_task_wdt_reset_safe</a> (void)</td></tr>
+<tr class="memdesc:af23b99c8b643d458fb1a6212dad5826c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the task watchdog only when the UART task is the caller.  <br /></td></tr>
 <tr class="memitem:a85c2fc30eea2313aa471e3124760be42" id="r_a85c2fc30eea2313aa471e3124760be42"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85c2fc30eea2313aa471e3124760be42">uart_task_legacy_loop</a> (void)</td></tr>
 <tr class="memitem:ae5d753ea1abac48933647f6ef6d60030" id="r_ae5d753ea1abac48933647f6ef6d60030"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5d753ea1abac48933647f6ef6d60030">uart_cli_arm_stdin</a> (void)</td></tr>
+<tr class="memdesc:ae5d753ea1abac48933647f6ef6d60030"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart cli arm stdin.  <br /></td></tr>
 <tr class="memitem:a470144116fd003c1e7d03c4dfd8f4771" id="r_a470144116fd003c1e7d03c4dfd8f4771"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a470144116fd003c1e7d03c4dfd8f4771">uart_cli_show_prompt</a> (void)</td></tr>
+<tr class="memdesc:a470144116fd003c1e7d03c4dfd8f4771"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart cli show prompt.  <br /></td></tr>
 <tr class="memitem:a40999291ae23f6ab62823ec1a1595e73" id="r_a40999291ae23f6ab62823ec1a1595e73"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40999291ae23f6ab62823ec1a1595e73">uart_fputs</a> (const char *str)</td></tr>
 <tr class="memdesc:a40999291ae23f6ab62823ec1a1595e73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace fputs with ESP-IDF UART driver.  <br /></td></tr>
 <tr class="memitem:a5e73cb389b8160054b07da47410b12da" id="r_a5e73cb389b8160054b07da47410b12da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e73cb389b8160054b07da47410b12da">uart_send_line</a> (const char *str)</td></tr>
@@ -424,28 +427,43 @@ Functions</h2></td></tr>
 <tr class="memitem:a25d0a7a7a3f253ef4ba5f55e6764f879" id="r_a25d0a7a7a3f253ef4ba5f55e6764f879"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25d0a7a7a3f253ef4ba5f55e6764f879">uart_cmd_help</a> (const char *args)</td></tr>
 <tr class="memitem:aa51818ed0a63737a574a519d121fa3d3" id="r_aa51818ed0a63737a574a519d121fa3d3"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa51818ed0a63737a574a519d121fa3d3">uart_log_level_name</a> (uint8_t level)</td></tr>
 <tr class="memitem:ad4d957bf08f9f0c3667ce1909378b269" id="r_ad4d957bf08f9f0c3667ce1909378b269"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4d957bf08f9f0c3667ce1909378b269">uart_cmd_log</a> (const char *args)</td></tr>
+<tr class="memdesc:ad4d957bf08f9f0c3667ce1909378b269"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the log level.  <br /></td></tr>
 <tr class="memitem:a751f514352196d75fcb5afef4a54bc76" id="r_a751f514352196d75fcb5afef4a54bc76"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a751f514352196d75fcb5afef4a54bc76">uart_display_main_help</a> (void)</td></tr>
 <tr class="memdesc:a751f514352196d75fcb5afef4a54bc76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the main help menu with categories.  <br /></td></tr>
 <tr class="memitem:a21313e7215e44d82c987a6e19ec0dbf3" id="r_a21313e7215e44d82c987a6e19ec0dbf3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21313e7215e44d82c987a6e19ec0dbf3">uart_cmd_status</a> (const char *args)</td></tr>
-<tr class="memdesc:a21313e7215e44d82c987a6e19ec0dbf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zobrazi help specificky pro hru.  <br /></td></tr>
+<tr class="memdesc:a21313e7215e44d82c987a6e19ec0dbf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show the game-specific help.  <br /></td></tr>
 <tr class="memitem:adbe2f7e4f05f1b0c256c81eefb34e95a" id="r_adbe2f7e4f05f1b0c256c81eefb34e95a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbe2f7e4f05f1b0c256c81eefb34e95a">uart_cmd_clear</a> (const char *args)</td></tr>
 <tr class="memitem:ae3e1d270bce963f46ae25884ff307b33" id="r_ae3e1d270bce963f46ae25884ff307b33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3e1d270bce963f46ae25884ff307b33">uart_cmd_demo</a> (const char *args)</td></tr>
 <tr class="memdesc:ae3e1d270bce963f46ae25884ff307b33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggle demo/screensaver mode.  <br /></td></tr>
 <tr class="memitem:af305f126d46460f209547def7ade998f" id="r_af305f126d46460f209547def7ade998f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af305f126d46460f209547def7ade998f">uart_cmd_reset</a> (const char *args)</td></tr>
+<tr class="memdesc:af305f126d46460f209547def7ade998f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restart the chip.  <br /></td></tr>
 <tr class="memitem:aab7b88913655f45d594c25c009c7ec70" id="r_aab7b88913655f45d594c25c009c7ec70"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab7b88913655f45d594c25c009c7ec70">uart_anim_square</a> (const char *text, uint8_t *row, uint8_t *col)</td></tr>
+<tr class="memdesc:aab7b88913655f45d594c25c009c7ec70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart anim square.  <br /></td></tr>
 <tr class="memitem:a32a6bf40775a17b1dfe974dc0048ef51" id="r_a32a6bf40775a17b1dfe974dc0048ef51"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32a6bf40775a17b1dfe974dc0048ef51">uart_anim_lamp_rgb</a> (void)</td></tr>
+<tr class="memdesc:a32a6bf40775a17b1dfe974dc0048ef51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart anim lamp rgb.  <br /></td></tr>
 <tr class="memitem:a66ed55017d6d6c7d77be095dd45754c0" id="r_a66ed55017d6d6c7d77be095dd45754c0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66ed55017d6d6c7d77be095dd45754c0">uart_anim_wait_wave</a> (void)</td></tr>
+<tr class="memdesc:a66ed55017d6d6c7d77be095dd45754c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart anim wait wave.  <br /></td></tr>
 <tr class="memitem:a234dbcf283762d17aa8eb87136f236f8" id="r_a234dbcf283762d17aa8eb87136f236f8"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a234dbcf283762d17aa8eb87136f236f8">uart_led_anim_blocked</a> (void)</td></tr>
+<tr class="memdesc:a234dbcf283762d17aa8eb87136f236f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart led anim blocked.  <br /></td></tr>
 <tr class="memitem:a4aeb3d2c6722df3fd76b54a439e582c0" id="r_a4aeb3d2c6722df3fd76b54a439e582c0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4aeb3d2c6722df3fd76b54a439e582c0">uart_anim_move</a> (uint8_t from_row, uint8_t from_col, uint8_t to_row, uint8_t to_col)</td></tr>
 <tr class="memitem:abc84ec67ca0f18ff9afa6fc49f818e1b" id="r_abc84ec67ca0f18ff9afa6fc49f818e1b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc84ec67ca0f18ff9afa6fc49f818e1b">uart_anim_castle</a> (bool queenside, bool black)</td></tr>
+<tr class="memdesc:abc84ec67ca0f18ff9afa6fc49f818e1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart anim castle.  <br /></td></tr>
 <tr class="memitem:a60ab485ca8461cc86f73d4d319f6e1ee" id="r_a60ab485ca8461cc86f73d4d319f6e1ee"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60ab485ca8461cc86f73d4d319f6e1ee">uart_anim_end</a> (uint8_t row, uint8_t col)</td></tr>
+<tr class="memdesc:a60ab485ca8461cc86f73d4d319f6e1ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart anim end.  <br /></td></tr>
 <tr class="memitem:ac22d209707c76040efc07a6e5da46214" id="r_ac22d209707c76040efc07a6e5da46214"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac22d209707c76040efc07a6e5da46214">uart_anim_lamp_wave</a> (bool inward)</td></tr>
+<tr class="memdesc:ac22d209707c76040efc07a6e5da46214"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart anim lamp wave.  <br /></td></tr>
 <tr class="memitem:a56acd8d2730dd37a60be2b3b25a93401" id="r_a56acd8d2730dd37a60be2b3b25a93401"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56acd8d2730dd37a60be2b3b25a93401">uart_anim_help</a> (void)</td></tr>
+<tr class="memdesc:a56acd8d2730dd37a60be2b3b25a93401"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart anim help.  <br /></td></tr>
 <tr class="memitem:a7bdf944197064a7daf05666345650c9c" id="r_a7bdf944197064a7daf05666345650c9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7bdf944197064a7daf05666345650c9c">uart_cmd_anim</a> (const char *args)</td></tr>
+<tr class="memdesc:a7bdf944197064a7daf05666345650c9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play one named animation, or ALL.  <br /></td></tr>
 <tr class="memitem:a89398e87623a6f1c8f62ea97069798f8" id="r_a89398e87623a6f1c8f62ea97069798f8"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89398e87623a6f1c8f62ea97069798f8">uart_hall_square_arg</a> (const char *args, uint8_t *square_out)</td></tr>
+<tr class="memdesc:a89398e87623a6f1c8f62ea97069798f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uart hall square arg.  <br /></td></tr>
 <tr class="memitem:ad361491fdcfaf9f9fb1515f5464ece17" id="r_ad361491fdcfaf9f9fb1515f5464ece17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad361491fdcfaf9f9fb1515f5464ece17">uart_cmd_hall</a> (const char *args)</td></tr>
+<tr class="memdesc:ad361491fdcfaf9f9fb1515f5464ece17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the Hall image, or light one square.  <br /></td></tr>
 <tr class="memitem:a6af874e0f87720e05598373335bdc2ad" id="r_a6af874e0f87720e05598373335bdc2ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6af874e0f87720e05598373335bdc2ad">uart_cmd_hall_stop</a> (const char *args)</td></tr>
+<tr class="memdesc:a6af874e0f87720e05598373335bdc2ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop the Hall print.  <br /></td></tr>
 <tr class="memitem:ab1540937c3c2ea9ff23c071a73ec3c5d" id="r_ab1540937c3c2ea9ff23c071a73ec3c5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1540937c3c2ea9ff23c071a73ec3c5d">uart_cmd_mag</a> (const char *args)</td></tr>
+<tr class="memdesc:ab1540937c3c2ea9ff23c071a73ec3c5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Magnet bench.  <br /></td></tr>
 <tr class="memitem:a7221e5806cd35fd8640c4f3ef239f9cc" id="r_a7221e5806cd35fd8640c4f3ef239f9cc"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7221e5806cd35fd8640c4f3ef239f9cc">uart_check_memory_health</a> (void)</td></tr>
 <tr class="memdesc:a7221e5806cd35fd8640c4f3ef239f9cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check memory health and report status.  <br /></td></tr>
 <tr class="memitem:a2ac3869f9cbee04268f1aa147aa4eee7" id="r_a2ac3869f9cbee04268f1aa147aa4eee7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ac3869f9cbee04268f1aa147aa4eee7">uart_task_recover_from_error</a> (void)</td></tr>
@@ -463,13 +481,13 @@ Variables</h2></td></tr>
 <tr class="memitem:abe078f5b7002d0ac33c98591bd9c9dc3" id="r_abe078f5b7002d0ac33c98591bd9c9dc3"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe078f5b7002d0ac33c98591bd9c9dc3">s_uart_wdt_subscribed</a></td></tr>
 <tr class="memdesc:abe078f5b7002d0ac33c98591bd9c9dc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Safe WDT reset with WARNING instead of ERROR logging for ESP_ERR_NOT_FOUND.  <br /></td></tr>
 <tr class="memitem:a6cf81c896b094e20ff5752ee1133a8f2" id="r_a6cf81c896b094e20ff5752ee1133a8f2"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cf81c896b094e20ff5752ee1133a8f2">led_task_handle</a></td></tr>
-<tr class="memdesc:a6cf81c896b094e20ff5752ee1133a8f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro LED task.  <br /></td></tr>
+<tr class="memdesc:a6cf81c896b094e20ff5752ee1133a8f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">LED task handle.  <br /></td></tr>
 <tr class="memitem:a7000afd1afa60b015faf625fc3b605c9" id="r_a7000afd1afa60b015faf625fc3b605c9"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7000afd1afa60b015faf625fc3b605c9">squares_task_handle</a></td></tr>
-<tr class="memdesc:a7000afd1afa60b015faf625fc3b605c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Matrix task.  <br /></td></tr>
+<tr class="memdesc:a7000afd1afa60b015faf625fc3b605c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matrix task handle.  <br /></td></tr>
 <tr class="memitem:aba5c2db71f9fa5cd9f3e506e91ffe6d3" id="r_aba5c2db71f9fa5cd9f3e506e91ffe6d3"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba5c2db71f9fa5cd9f3e506e91ffe6d3">button_task_handle</a></td></tr>
-<tr class="memdesc:aba5c2db71f9fa5cd9f3e506e91ffe6d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Button task.  <br /></td></tr>
+<tr class="memdesc:aba5c2db71f9fa5cd9f3e506e91ffe6d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Button task handle.  <br /></td></tr>
 <tr class="memitem:acb49a688d90460dc48f7e0b976ace62d" id="r_acb49a688d90460dc48f7e0b976ace62d"><td class="memItemLeft" align="right" valign="top">TaskHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb49a688d90460dc48f7e0b976ace62d">game_task_handle</a></td></tr>
-<tr class="memdesc:acb49a688d90460dc48f7e0b976ace62d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle pro Game task.  <br /></td></tr>
+<tr class="memdesc:acb49a688d90460dc48f7e0b976ace62d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Game task handle.  <br /></td></tr>
 <tr class="memitem:a5cf3c0ee378a4e117c74de7870f43352" id="r_a5cf3c0ee378a4e117c74de7870f43352"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cf3c0ee378a4e117c74de7870f43352">squares_component_enabled</a> = true</td></tr>
 <tr class="memitem:a8bfc7db202490dafea98d0ede64bc881" id="r_a8bfc7db202490dafea98d0ede64bc881"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bfc7db202490dafea98d0ede64bc881">led_component_enabled</a> = true</td></tr>
 <tr class="memitem:a6196f7e1db4cb31f634fb82f481f1965" id="r_a6196f7e1db4cb31f634fb82f481f1965"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6196f7e1db4cb31f634fb82f481f1965">wifi_component_enabled</a> = false</td></tr>
@@ -576,7 +594,7 @@ CRITICAL RULES</h1>
 <li>NEVER print without uart_mutex! ❌ printf("text"); // RACE - can overlap with another task ✅ xSemaphoreTake(uart_mutex, ...); printf("text"); xSemaphoreGive(...);</li>
 <li>NEVER call blocking operations with a long timeout! ❌ xQueueSend(queue, &amp;data, portMAX_DELAY); // May block WDT ✅ xQueueSend(queue, &amp;data, pdMS_TO_TICKS(1000)); // Max 1s</li>
 <li>NEVER access other tasks' data directly! ❌ game_board[0][0] = PIECE_KING; // Direct access - UNSAFE ✅ Use <a class="el" href="game__dispatch_8c.html#aad72af0371b11489c0dd92fdd2128e3b" title="Process game commands from the queue.">game_submit()</a> with <a class="el" href="structgame__cmd__t.html" title="Queued command.">game_cmd_t</a></li>
-<li>ALWAYS reset WDT in long loops! ✅ <a class="el" href="#af23b99c8b643d458fb1a6212dad5826c">uart_task_wdt_reset_safe()</a>; // Every few seconds</li>
+<li>ALWAYS reset WDT in long loops! ✅ <a class="el" href="#af23b99c8b643d458fb1a6212dad5826c" title="Reset the task watchdog only when the UART task is the caller.">uart_task_wdt_reset_safe()</a>; // Every few seconds</li>
 </ol>
 <hr  />
 <dl class="section author"><dt>Author</dt><dd>Alfred Krutina </dd></dl>
@@ -608,7 +626,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00404">404</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00406">406</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -624,7 +642,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00407">407</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00409">409</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -640,7 +658,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00405">405</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00407">407</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -656,7 +674,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00406">406</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00408">408</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -672,7 +690,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00395">395</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00397">397</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -688,7 +706,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00400">400</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00402">402</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -704,7 +722,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00401">401</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00403">403</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -720,7 +738,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00396">396</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00398">398</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -736,7 +754,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00397">397</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00399">399</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -752,7 +770,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00399">399</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00401">401</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -768,7 +786,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00398">398</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00400">400</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -829,7 +847,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00414">414</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00416">416</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -845,7 +863,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00416">416</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00418">418</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -861,7 +879,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00415">415</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00417">417</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -877,7 +895,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00411">411</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00413">413</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -893,7 +911,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00412">412</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00414">414</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -909,7 +927,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00410">410</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00412">412</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -925,7 +943,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00413">413</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00415">415</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -941,7 +959,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00392">392</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00394">394</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1021,7 +1039,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00389">389</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00391">391</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1037,7 +1055,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00390">390</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00392">392</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1069,7 +1087,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00391">391</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00393">393</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1107,7 +1125,7 @@ CRITICAL RULES</h1>
 <tr><td class="fieldname"><a id="a945fae464be4b4e1c782a66a4401856fa59c33a4e0667c2c411c151ea99b8aab4" name="a945fae464be4b4e1c782a66a4401856fa59c33a4e0667c2c411c151ea99b8aab4"></a>ESC_STATE_BRACKET&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00452">452</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00454">454</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1131,7 +1149,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01181">1181</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01183">1183</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1150,7 +1168,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01213">1213</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01215">1215</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1169,7 +1187,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01205">1205</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01207">1207</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1188,7 +1206,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01174">1174</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01176">1176</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1207,7 +1225,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01221">1221</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01223">1223</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1236,7 +1254,7 @@ CRITICAL RULES</h1>
 
 <p>Handle Arrow Down - show next command from history. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01314">1314</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01316">1316</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1266,7 +1284,7 @@ CRITICAL RULES</h1>
 <p>Handle Arrow Up - show previous command from history. </p>
 <p>Simple compatibility - no complex response system needed All responses are handled directly via printf in game_task. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01275">1275</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01277">1277</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1289,7 +1307,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01119">1119</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01121">1121</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1308,7 +1326,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01127">1127</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01129">1129</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1327,7 +1345,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01113">1113</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01115">1115</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1346,7 +1364,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01106">1106</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01108">1108</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1369,7 +1387,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01137">1137</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01139">1139</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1398,7 +1416,7 @@ CRITICAL RULES</h1>
 
 <p>Refresh input display in terminal. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01240">1240</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01242">1242</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1429,7 +1447,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01808">1808</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart anim castle. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01832">1832</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1460,7 +1480,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01829">1829</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart anim end. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01854">1854</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1487,7 +1509,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01868">1868</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart anim help. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01895">1895</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1514,7 +1538,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01759">1759</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart anim lamp rgb. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01780">1780</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1541,7 +1567,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01845">1845</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart anim lamp wave. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01871">1871</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1582,7 +1610,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01789">1789</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01812">1812</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1618,7 +1646,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01742">1742</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart anim square. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01762">1762</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1645,7 +1675,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01771">1771</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart anim wait wave. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01793">1793</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1667,7 +1699,7 @@ CRITICAL RULES</h1>
 <p>Check memory health and report status. </p>
 <dl class="section return"><dt>Returns</dt><dd>ESP_OK if memory is healthy, ESP_ERR_NO_MEM if low </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02093">2093</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02121">2121</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1694,7 +1726,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00336">336</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart cli arm stdin. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00337">337</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1721,7 +1755,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00347">347</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart cli show prompt. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00349">349</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1740,7 +1776,17 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01879">1879</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Play one named animation, or ALL. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01906">1906</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1759,7 +1805,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01621">1621</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01640">1640</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1779,9 +1825,10 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Toggle demo/screensaver mode. </p>
+<p>Loop the animation show until DEMO OFF.</p>
 <p>Show demo mode status </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01650">1650</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01669">1669</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1800,7 +1847,17 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02011">2011</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Print the Hall image, or light one square. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02039">2039</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1819,7 +1876,17 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02058">2058</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Stop the Hall print. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02086">2086</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1838,7 +1905,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01402">1402</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01404">1404</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1858,10 +1925,11 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Toggle starting position check (hlidani postaveni figurek). </p>
+<p>Cycle every LED through a color test.</p>
 <p>Show the evaluation of the position</p>
 <p>Test all LEDs </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01713">1713</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01732">1732</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1880,7 +1948,17 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01427">1427</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Set the log level. </p>
+<p>The argument is none, error, warn, info, debug, or verbose. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01429">1429</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1899,7 +1977,17 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02064">2064</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Magnet bench. </p>
+<p>The argument is a square such as e4. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02092">2092</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1918,7 +2006,17 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01675">1675</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Restart the chip. </p>
+<p><code class="param">args</code> is ignored. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01694">1694</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1937,14 +2035,14 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p>Zobrazi help specificky pro hru. </p>
-<p>Zobrazi help specificky pro system</p>
-<p>Zobrazi help pro zacatecniky</p>
+<p>Show the game-specific help. </p>
+<p>Show the system-specific help</p>
+<p>Show the beginner help</p>
 <p>Display help for the web interface</p>
 <p>CZECHMATE and Bluetooth LE mobile applications — users + developers</p>
-<p>Zobrazi help pro debug a testovani </p>
+<p>Show help for debug and test commands </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01506">1506</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01508">1508</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -1966,7 +2064,7 @@ CRITICAL RULES</h1>
 <p>Shows the main help menu with categories. </p>
 <p>Show main help. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01473">1473</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01475">1475</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2034,7 +2132,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01997">1997</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart hall square arg. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02025">2025</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2061,7 +2161,9 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01781">1781</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p>Uart led anim blocked. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01804">1804</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2088,7 +2190,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01408">1408</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01410">1410</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2107,7 +2209,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02194">2194</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02222">2222</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2136,7 +2238,7 @@ CRITICAL RULES</h1>
 
 <p>Process UART output messages from queue. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01035">1035</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l01037">1037</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2180,7 +2282,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00987">987</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00989">989</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2214,7 +2316,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>The function automatically adds a color reset to the end of the text and uses a mutex for thread-safe operations. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00749">749</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00751">751</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2238,6 +2340,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Send colored text with a new line via UART. </p>
+<p>Write one line in an ANSI color.</p>
 <p>This function sends text with color formatting and a new line via UART. Uses ANSI escape sequences for colors.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2248,7 +2351,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>The function automatically adds new lines and resets the color to the end of the text and uses a mutex for thread-safe operations. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00782">782</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00784">784</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2276,7 +2379,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00875">875</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00877">877</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2296,6 +2399,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Send an error message via UART. </p>
+<p>Write one red error line.</p>
 <p>This function will send an error message with red color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2304,7 +2408,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00809">809</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00811">811</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2328,6 +2432,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Send a formatted message via UART. </p>
+<p>printf-style console line.</p>
 <p>This function sends a formatted message with printf-style formatting via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2338,7 +2443,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>The function uses vsnprintf for safe formatting and automatically adds a newline to the end of the message. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00902">902</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00904">904</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2366,7 +2471,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00886">886</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00888">888</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2386,6 +2491,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Send information message via UART. </p>
+<p>Write one cyan line.</p>
 <p>This function sends an information message with blue color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2394,7 +2500,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00842">842</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00844">844</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2414,6 +2520,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Send lines of text via UART. </p>
+<p>Write one plain line and a newline.</p>
 <p>This function appends lines of text with a new line via UART. Uses mutex for thread-safe operations.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2423,7 +2530,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>The function automatically adds new lines to the end of the text and uses short mutex timeouts to prevent WDT problems. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00925">925</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00927">927</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2451,7 +2558,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00853">853</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00855">855</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2479,7 +2586,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00864">864</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00866">866</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2498,7 +2605,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00954">954</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00956">956</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2518,6 +2625,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Send success message via UART. </p>
+<p>Write one green line.</p>
 <p>This function will send a successful message with green color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2526,7 +2634,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00820">820</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00822">822</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2546,6 +2654,7 @@ CRITICAL RULES</h1>
 </div><div class="memdoc">
 
 <p>Send warning message via UART. </p>
+<p>Write one yellow line.</p>
 <p>This function will send a yellow warning message via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2554,7 +2663,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00831">831</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00833">833</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2578,7 +2687,7 @@ CRITICAL RULES</h1>
 <p>This function follows the nice ASCII logo of the system via UART. The logo contains the name of the system and is colored.</p>
 <p>The function uses a mutex for thread-safe operations and reinforcement ASCII art logo with color formatting for a better look. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00492">492</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00494">494</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2618,7 +2727,7 @@ CRITICAL RULES</h1>
 </dl>
 <p>The function creates a nice animated progress bar with color formatting. Uses mutex for thread-safe operations and smoothly animates progress. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00665">665</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00667">667</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2639,7 +2748,7 @@ CRITICAL RULES</h1>
 
 <p>Check if UART task is healthy and recover if needed. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02168">2168</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02196">2196</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2666,7 +2775,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02375">2375</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02403">2403</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2687,7 +2796,7 @@ CRITICAL RULES</h1>
 
 <p>Recover UART task from errors and system crashes This function ensures UART continues to work even after WDT errors. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02127">2127</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02155">2155</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2714,7 +2823,7 @@ CRITICAL RULES</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02276">2276</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l02304">2304</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2732,6 +2841,10 @@ CRITICAL RULES</h1>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Reset the task watchdog only when the UART task is the caller. </p>
+<dl class="section return"><dt>Returns</dt><dd>ESP_OK when reset or when the caller is some other task. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Other tasks are not subscribed; calling esp_task_wdt_reset() there logs an error. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00219">219</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
@@ -2804,7 +2917,7 @@ CRITICAL RULES</h1>
 <p>Writes a string with immediate flush. </p>
 <p>Write string immediately to UART. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00366">366</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00368">368</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2829,7 +2942,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p>Handle pro Button task. </p>
+<p>Button task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00271">271</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -2847,7 +2960,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00446">446</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00448">448</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2863,7 +2976,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00465">465</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00467">467</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2887,7 +3000,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00448">448</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00450">450</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2903,7 +3016,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00466">466</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00468">468</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2927,7 +3040,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00458">458</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00460">460</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -2951,7 +3064,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p>Handle pro Game task. </p>
+<p>Game task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00275">275</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -2977,7 +3090,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00459">459</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00461">461</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -3001,7 +3114,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00447">447</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00449">449</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -3017,7 +3130,7 @@ CRITICAL RULES</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00467">467</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00469">469</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -3065,7 +3178,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p>Handle pro LED task. </p>
+<p>LED task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00267">267</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -3144,7 +3257,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p>Handle pro Matrix task. </p>
+<p>Matrix task handle. </p>
 
 <p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00269">269</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
@@ -3170,7 +3283,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00449">449</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00451">451</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -3218,7 +3331,7 @@ CRITICAL RULES</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00445">445</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00447">447</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -3263,7 +3376,7 @@ CRITICAL RULES</h1>
 
 <p>Queue for UART output. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00462">462</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00464">464</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>

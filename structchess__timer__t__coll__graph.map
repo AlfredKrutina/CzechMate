@@ -1,5 +1,5 @@
 <map id="chess_timer_t" name="chess_timer_t">
-<area shape="rect" id="Node000001" title="Stav casoveho systemu." alt="" coords="30,106,142,134"/>
-<area shape="rect" id="Node000002" href="$structtime__control__config__t.html" title="Konfigurace casove kontroly." alt="" coords="5,5,167,33"/>
+<area shape="rect" id="Node000001" title="Chess&#45;clock state." alt="" coords="30,106,142,134"/>
+<area shape="rect" id="Node000002" href="$structtime__control__config__t.html" title="Time&#45;control configuration." alt="" coords="5,5,167,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,47,89,106,83,105,84,50"/>
 </map>

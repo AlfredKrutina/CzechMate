@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -101,17 +101,17 @@ $(function(){initNavTree('structstreaming__output__t.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a895a5d5ffe995c94373720aa83bd6f24" id="r_a895a5d5ffe995c94373720aa83bd6f24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="streaming__output_8h.html#aebb40016c198e3e5e1f82c86929dc454">stream_type_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a895a5d5ffe995c94373720aa83bd6f24">type</a></td></tr>
-<tr class="memdesc:a895a5d5ffe995c94373720aa83bd6f24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output current type.  <br /></td></tr>
+<tr class="memdesc:a895a5d5ffe995c94373720aa83bd6f24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destination kind.  <br /></td></tr>
 <tr class="memitem:a0d62b26ed0234853854e4c89678bdedf" id="r_a0d62b26ed0234853854e4c89678bdedf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d62b26ed0234853854e4c89678bdedf">uart_port</a></td></tr>
-<tr class="memdesc:a0d62b26ed0234853854e4c89678bdedf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cislo UART portu (pro UART proudy).  <br /></td></tr>
+<tr class="memdesc:a0d62b26ed0234853854e4c89678bdedf"><td class="mdescLeft">&#160;</td><td class="mdescRight">UART port number.  <br /></td></tr>
 <tr class="memitem:a4e343bdd2228d1d6b6ba12be90294f79" id="r_a4e343bdd2228d1d6b6ba12be90294f79"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e343bdd2228d1d6b6ba12be90294f79">web_client</a></td></tr>
-<tr class="memdesc:a4e343bdd2228d1d6b6ba12be90294f79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle web klienta (pro web proudy).  <br /></td></tr>
+<tr class="memdesc:a4e343bdd2228d1d6b6ba12be90294f79"><td class="mdescLeft">&#160;</td><td class="mdescRight">HTTP client handle. Not owned.  <br /></td></tr>
 <tr class="memitem:aca41fa5e6f2cf2ddf2d0693cdb71cbc9" id="r_aca41fa5e6f2cf2ddf2d0693cdb71cbc9"><td class="memItemLeft" align="right" valign="top">QueueHandle_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca41fa5e6f2cf2ddf2d0693cdb71cbc9">queue</a></td></tr>
-<tr class="memdesc:aca41fa5e6f2cf2ddf2d0693cdb71cbc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle fronty (pro queue proudy).  <br /></td></tr>
+<tr class="memdesc:aca41fa5e6f2cf2ddf2d0693cdb71cbc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destination queue. Not owned.  <br /></td></tr>
 <tr class="memitem:a69827b451c4042f64dfccd148efd41b7" id="r_a69827b451c4042f64dfccd148efd41b7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69827b451c4042f64dfccd148efd41b7">auto_flush</a></td></tr>
 <tr class="memdesc:a69827b451c4042f64dfccd148efd41b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Auto flush after write.  <br /></td></tr>
 <tr class="memitem:a977a9f506e1525f07917df0db54ddf4f" id="r_a977a9f506e1525f07917df0db54ddf4f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="streaming__output_8h.html#affdaded1b69ffceddaa030802cd994a8">stream_line_ending_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a977a9f506e1525f07917df0db54ddf4f">line_ending</a></td></tr>
-<tr class="memdesc:a977a9f506e1525f07917df0db54ddf4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typ konce radku.  <br /></td></tr>
+<tr class="memdesc:a977a9f506e1525f07917df0db54ddf4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Line ending.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Configuration of streaming output. </p>
@@ -148,7 +148,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Typ konce radku. </p>
+<p>Line ending. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00083">83</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 
@@ -166,7 +166,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Handle fronty (pro queue proudy). </p>
+<p>Destination queue. Not owned. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00081">81</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 
@@ -184,7 +184,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Output current type. </p>
+<p>Destination kind. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00078">78</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 
@@ -202,7 +202,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Cislo UART portu (pro UART proudy). </p>
+<p>UART port number. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00079">79</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 
@@ -220,7 +220,7 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Handle web klienta (pro web proudy). </p>
+<p>HTTP client handle. Not owned. </p>
 
 <p class="definition">Definition at line <a class="el" href="streaming__output_8h_source.html#l00080">80</a> of file <a class="el" href="streaming__output_8h_source.html">streaming_output.h</a>.</p>
 

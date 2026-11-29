@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -183,6 +183,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>OTA state machine and boot guard shared by all OTA transports. </p>
+<p>Single OTA journal shared by HTTPS, HTTP, and BLE. Boot calls are ordered: <a class="el" href="#a42a8ad697b1a37651a69242c0487d55b">ota_guard_boot_early()</a> before NVS, <a class="el" href="#aabd38d75521c531c6c9c6868e9dbcd12">ota_guard_init()</a> after NVS. Confirm only from the main loop.</p>
 <p>Single source of truth for the state reported to the app (<span class="tt">GET /api/system/ota/status</span>, BLE <span class="tt">ota_ble_status</span>, <span class="tt">GET /api/system/firmware</span>).</p>
 <p>Boot side (called from main):</p><ul>
 <li><a class="el" href="#a42a8ad697b1a37651a69242c0487d55b">ota_guard_boot_early()</a>: first thing in app_main, no NVS needed. Arms the confirm deadline when the running image is PENDING_VERIFY and counts crash resets in RTC memory.</li>
@@ -190,7 +191,7 @@ Functions</h2></td></tr>
 <li><a class="el" href="#a186913e238b7c8c2a98521947976d877">ota_guard_confirm_if_healthy()</a>: from the main loop. Confirms the image (esp_ota_mark_app_valid_cancel_rollback) only after a stable uptime with an OTA transport up.</li>
 <li><a class="el" href="#ab43e5ed1055f9017662daf7d6622b08f" title="Safe-mode hook.">ota_guard_on_init_failure()</a>: from safe-mode branches.</li>
 </ul>
-<p>Transport side (<a class="el" href="ota__update_8c.html" title="OTA transports: HTTPS from the Internet (STA + CA bundle), HTTP from the LAN (e.g.">ota_update.c</a>): begin → progress → verifying → validate → rebooting, or aborted / error. Success is reported only after the new image confirmed itself on the next boot. </p>
+<p>Transport side (<a class="el" href="ota__update_8c.html" title="OTA byte path for HTTPS, LAN HTTP, and the BLE OB stream.">ota_update.c</a>): begin → progress → verifying → validate → rebooting, or aborted / error. Success is reported only after the new image confirmed itself on the next boot. </p>
 
 <p class="definition">Definition in file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -208,7 +209,7 @@ Functions</h2></td></tr>
 
 <p>PENDING_VERIFY image not confirmed by then → mark invalid + reboot into previous slot. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8h_source.html#l00052">52</a> of file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8h_source.html#l00053">53</a> of file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
 
 </div>
 </div>
@@ -226,7 +227,7 @@ Functions</h2></td></tr>
 
 <p>Uptime the new image must survive with an OTA transport up before it is confirmed. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8h_source.html#l00050">50</a> of file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8h_source.html#l00051">51</a> of file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
 
 </div>
 </div>
@@ -244,7 +245,7 @@ Functions</h2></td></tr>
 
 <p>Consecutive crash resets (panic / WDT / init failure) before switching to the other slot. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8h_source.html#l00054">54</a> of file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8h_source.html#l00055">55</a> of file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
 
 </div>
 </div>
@@ -271,7 +272,7 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ae6f1e187435f8538749ed6693f665390a6044e28118493a8443d46cba1690bd99" name="ae6f1e187435f8538749ed6693f665390a6044e28118493a8443d46cba1690bd99"></a>OTA_GUARD_ERROR&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8h_source.html#l00038">38</a> of file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8h_source.html#l00039">39</a> of file <a class="el" href="ota__guard_8h_source.html">ota_guard.h</a>.</p>
 
 </div>
 </div>
@@ -298,7 +299,7 @@ Functions</h2></td></tr>
 <p>Transfer interrupted; image is not activated. </p>
 <p><code class="param">resumable:</code> BLE session kept. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00566">566</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00572">572</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -324,7 +325,7 @@ Functions</h2></td></tr>
 <p>Start of a transfer into <code class="param">target</code>. </p>
 <p><code class="param">transport:</code> "https" | "http" | "ble". </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00528">528</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00534">534</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -343,7 +344,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00279">279</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00285">285</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -369,7 +370,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when the running image is confirmed (now or earlier) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00450">450</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00456">456</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -388,7 +389,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00586">586</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00592">592</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -414,7 +415,7 @@ Functions</h2></td></tr>
 <p>Compact JSON object body fields (no braces), e.g. </p>
 <p><span class="tt">"<a class="el" href="ha__light__task_8c.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>":"receiving","percent":12,...</span> — callers wrap it. </p><dl class="section return"><dt>Returns</dt><dd>number of characters written (snprintf semantics) or &lt;0 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00214">214</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00220">220</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -433,7 +434,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00205">205</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00211">211</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -452,7 +453,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00372">372</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00378">378</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -474,7 +475,7 @@ Functions</h2></td></tr>
 <p>Safe-mode hook. </p>
 <p>PENDING_VERIFY image → rollback + reboot (does not return). Confirmed image with a valid other slot → counts toward crash loop and restarts (does not return). Otherwise returns and the caller keeps its UART safe mode. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00499">499</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00505">505</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -493,7 +494,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00547">547</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00553">553</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -514,7 +515,7 @@ Functions</h2></td></tr>
 
 <p>Human readable mapping of esp_ota / esp_https_ota errors to stable reason codes. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00234">234</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00240">240</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -535,7 +536,7 @@ Functions</h2></td></tr>
 
 <p>Boot partition switched to <code class="param">target</code>; restart follows. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00633">633</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00639">639</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -556,7 +557,7 @@ Functions</h2></td></tr>
 
 <p>BLE session resumed after reconnect. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00576">576</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00582">582</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -577,7 +578,7 @@ Functions</h2></td></tr>
 
 <p>esp_restart after <code class="param">delay_ms</code> from an esp_timer (lets BLE/HTTP responses go out). </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00652">652</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00659">659</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -596,7 +597,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00068">68</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00069">69</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -631,7 +632,7 @@ Functions</h2></td></tr>
 
 <p>Same check from an already parsed descriptor (HTTPS: esp_https_ota_get_img_desc). </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00602">602</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00608">608</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -662,7 +663,7 @@ Functions</h2></td></tr>
 <p>Checks the app descriptor of a fully written image against the running app (project name). </p>
 <p>Fills <code class="param">why</code> on failure. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00621">621</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00627">627</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>
@@ -683,7 +684,7 @@ Functions</h2></td></tr>
 
 <p>All bytes received; esp_ota_end / image verification follows. </p>
 
-<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00596">596</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="ota__guard_8c_source.html#l00602">602</a> of file <a class="el" href="ota__guard_8c_source.html">ota_guard.c</a>.</p>
 
 </div>
 </div>

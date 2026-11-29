@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -103,26 +103,27 @@ Include dependency graph for game_board_core.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__board__core_8h__incl.png" border="0" usemap="#agame__board__core_8h" loading="lazy" alt=""/></div>
 <map name="agame__board__core_8h" id="agame__board__core_8h">
-<area shape="rect" title="Board initialization, FEN load, and piece helpers (internal + public API in game_task...." alt="" coords="426,5,575,33"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="288,81,401,109"/>
-<area shape="poly" title=" " alt="" coords="470,35,387,76,385,72,475,32"/>
-<area shape="rect" title=" " alt="" coords="386,232,457,260"/>
-<area shape="poly" title=" " alt="" coords="512,31,535,61,556,100,563,121,567,143,565,165,556,186,539,205,518,220,472,238,471,233,516,215,535,201,551,183,559,164,561,144,558,123,551,102,530,64,511,36"/>
-<area shape="rect" title=" " alt="" coords="460,157,541,184"/>
-<area shape="poly" title=" " alt="" coords="502,31,503,142,498,140,498,35"/>
-<area shape="rect" title=" " alt="" coords="304,157,384,184"/>
-<area shape="poly" title=" " alt="" coords="346,107,346,142,342,140,343,111"/>
-<area shape="rect" title=" " alt="" coords="158,232,309,260"/>
-<area shape="poly" title=" " alt="" coords="284,99,254,107,220,117,189,134,164,158,159,175,165,191,180,207,199,224,194,223,176,211,161,194,154,175,159,155,186,130,218,112,253,101,289,97"/>
-<area shape="rect" title=" " alt="" coords="5,232,134,260"/>
-<area shape="poly" title=" " alt="" coords="285,107,220,127,185,141,152,159,117,189,89,222,85,218,113,185,149,154,183,136,219,122,289,105"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="174,157,280,184"/>
-<area shape="poly" title=" " alt="" coords="326,108,261,151,259,146,321,110"/>
-<area shape="poly" title=" " alt="" coords="359,107,380,129,399,155,411,187,419,219,415,216,406,188,394,158,376,132,358,112"/>
-<area shape="poly" title=" " alt="" coords="372,107,461,150,456,150,372,112"/>
-<area shape="poly" title=" " alt="" coords="230,183,233,218,229,215,226,187"/>
-<area shape="poly" title=" " alt="" coords="201,185,112,228,110,223,196,185"/>
-<area shape="poly" title=" " alt="" coords="262,182,376,226,370,227,261,188"/>
+<area shape="rect" title="Board initialization, FEN load, and piece helpers (internal + public API in game_task...." alt="" coords="209,5,358,33"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="227,81,340,109"/>
+<area shape="poly" title=" " alt="" coords="285,31,286,66,281,64,282,36"/>
+<area shape="rect" title=" " alt="" coords="5,232,87,260"/>
+<area shape="poly" title=" " alt="" coords="263,35,199,87,119,159,66,222,62,218,115,155,196,83,267,32"/>
+<area shape="rect" title=" " alt="" coords="448,232,518,260"/>
+<area shape="poly" title=" " alt="" coords="322,31,364,49,410,76,453,111,472,132,487,156,495,187,492,219,488,215,490,187,482,158,468,135,450,115,407,80,362,54,322,36"/>
+<area shape="rect" title=" " alt="" coords="366,157,446,184"/>
+<area shape="poly" title=" " alt="" coords="306,107,374,148,369,149,305,112"/>
+<area shape="rect" title=" " alt="" coords="111,232,261,260"/>
+<area shape="poly" title=" " alt="" coords="235,111,204,130,188,143,176,158,171,172,170,187,176,219,171,217,165,188,166,171,172,155,185,139,201,125,240,108"/>
+<area shape="rect" title=" " alt="" coords="286,232,414,260"/>
+<area shape="poly" title=" " alt="" coords="291,107,340,218,335,217,287,111"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="185,157,291,184"/>
+<area shape="poly" title=" " alt="" coords="277,108,256,145,252,141,273,111"/>
+<area shape="poly" title=" " alt="" coords="251,110,211,133,163,159,115,192,74,225,71,220,112,188,161,154,208,128,256,108"/>
+<area shape="poly" title=" " alt="" coords="341,100,403,118,434,133,460,155,477,185,484,219,480,216,472,187,456,158,431,138,401,123,341,105"/>
+<area shape="poly" title=" " alt="" coords="231,184,206,222,202,218,226,186"/>
+<area shape="poly" title=" " alt="" coords="259,182,320,224,315,224,257,187"/>
+<area shape="poly" title=" " alt="" coords="205,187,95,229,93,224,203,182"/>
+<area shape="poly" title=" " alt="" coords="282,182,436,229,431,231,281,188"/>
 </map>
 </div>
 </div>
@@ -138,6 +139,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ae2fece07cf1a0e656387ebff64200332" id="r_ae2fece07cf1a0e656387ebff64200332"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2fece07cf1a0e656387ebff64200332">game_parse_fen</a> (const char *fen, <a class="el" href="structgame__fen__position__t.html">game_fen_position_t</a> *out)</td></tr>
 <tr class="memdesc:ae2fece07cf1a0e656387ebff64200332"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure parse.  <br /></td></tr>
 <tr class="memitem:a2bee90ad546979bc31ca65dfde7d94af" id="r_a2bee90ad546979bc31ca65dfde7d94af"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bee90ad546979bc31ca65dfde7d94af">game_load_position_from_fen</a> (const char *fen, <a class="el" href="chess__types_8h.html#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> *active_player)</td></tr>
+<tr class="memdesc:a2bee90ad546979bc31ca65dfde7d94af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the live position with a FEN.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -163,6 +165,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Board initialization, FEN load, and piece helpers (internal + public API in <a class="el" href="game__task_8h.html" title="Game task entry: rules, command dispatch, and JSON export.">game_task.h</a>). </p>
+<p>Session mirrors of <span class="tt"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a></span>. <span class="tt"><a class="el" href="#a0620fd0930d19a0b135c237682869d90">white_king_moved</a></span> is inferred as true only when both white castling rights are gone, so a FEN with <span class="tt">-</span> marks the king moved even if it still stands on e1. That still forbids castling. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__board__core_8h_source.html">game_board_core.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -185,7 +188,18 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00110">110</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p>Replace the live position with a FEN. </p>
+<p>Uses the shared logic scratch buffer. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">fen</td><td>NUL-terminated FEN. Not retained. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">active_player</td><td>Side to move after a successful load. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when the FEN parses. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="fen_8c.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. Also overwrites <span class="tt"><a class="el" href="game__board__core_8c.html#a965fa436d8339bef767a2b0f4d193548" title="Shared scratch position for non-reentrant game_task helpers.">game_logic_scratch_position()</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00112">112</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -211,7 +225,7 @@ Variables</h2></td></tr>
 <p>Pure parse. </p>
 <p>Does not touch the live board. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00067">67</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00069">69</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -236,7 +250,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00029">29</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00031">31</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -260,7 +274,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00030">30</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00032">32</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -284,7 +298,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00031">31</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00033">33</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -308,7 +322,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00022">22</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00024">24</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -332,7 +346,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00023">23</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00025">25</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -356,7 +370,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00032">32</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00034">34</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -380,7 +394,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00034">34</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00036">36</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -404,7 +418,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00033">33</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00035">35</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -428,7 +442,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00036">36</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00038">38</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -452,7 +466,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00035">35</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00037">37</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -476,7 +490,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00025">25</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00027">27</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -500,7 +514,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00039">39</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00041">41</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -524,7 +538,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00024">24</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00026">26</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -548,7 +562,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00038">38</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00040">40</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -572,7 +586,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00037">37</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00039">39</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -596,7 +610,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00040">40</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00042">42</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -620,7 +634,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00026">26</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00028">28</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -644,7 +658,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00027">27</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00029">29</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>
@@ -668,7 +682,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00028">28</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__board__core_8c_source.html#l00030">30</a> of file <a class="el" href="game__board__core_8c_source.html">game_board_core.c</a>.</p>
 
 </div>
 </div>

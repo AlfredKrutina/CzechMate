@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -120,88 +120,89 @@ Include dependency graph for test_task.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="test__task_8c__incl.png" border="0" usemap="#atest__task_8c" loading="lazy" alt=""/></div>
 <map name="atest__task_8c" id="atest__task_8c">
-<area shape="rect" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Implementation of Test taska." alt="" coords="1393,5,1486,33"/>
-<area shape="rect" href="test__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Test Task Head." alt="" coords="622,157,716,184"/>
-<area shape="poly" title=" " alt="" coords="1390,21,1298,27,1170,36,1025,54,880,84,786,116,708,152,706,147,784,111,879,78,1024,49,1170,31,1298,22,1396,21"/>
-<area shape="rect" title=" " alt="" coords="176,308,327,336"/>
-<area shape="poly" title=" " alt="" coords="1391,23,741,43,374,60,240,71,162,84,118,95,84,107,56,125,30,158,15,185,9,210,12,233,26,258,46,273,79,286,164,306,160,310,77,291,43,278,22,262,7,235,3,209,10,183,25,155,53,121,82,102,117,90,160,78,239,66,374,55,741,37,1395,20"/>
-<area shape="rect" title=" " alt="" coords="47,232,163,260"/>
-<area shape="poly" title=" " alt="" coords="1390,22,1095,32,662,53,445,71,256,94,178,107,114,123,68,140,42,158,36,174,42,190,55,206,74,222,69,224,52,210,37,193,31,174,38,155,66,135,113,118,177,102,255,88,445,65,662,48,1095,26,1395,21"/>
-<area shape="rect" title=" " alt="" coords="810,308,938,336"/>
-<area shape="poly" title=" " alt="" coords="1440,32,1434,79,1418,141,1405,175,1388,207,1366,237,1340,262,1308,278,1266,290,1161,301,1049,306,954,311,953,305,1049,300,1160,296,1265,284,1306,273,1337,258,1362,234,1383,205,1400,173,1413,140,1429,78,1437,35"/>
-<area shape="rect" title=" " alt="" coords="1190,232,1326,260"/>
-<area shape="poly" title=" " alt="" coords="1432,32,1398,82,1368,136,1355,159,1334,186,1290,225,1288,221,1330,183,1350,156,1363,133,1393,80,1428,35"/>
-<area shape="rect" title=" " alt="" coords="1036,232,1166,260"/>
-<area shape="poly" title=" " alt="" coords="1427,33,1345,104,1289,147,1229,187,1148,228,1146,223,1226,182,1286,142,1342,100,1423,35"/>
-<area shape="rect" title=" " alt="" coords="963,308,1033,336"/>
-<area shape="poly" title=" " alt="" coords="1446,31,1459,76,1468,137,1469,170,1464,203,1453,234,1435,262,1408,281,1367,296,1317,307,1261,314,1145,322,1049,324,1049,319,1145,317,1261,309,1316,301,1366,291,1405,276,1431,258,1449,232,1459,202,1463,170,1463,137,1454,77,1443,36"/>
-<area shape="rect" title=" " alt="" coords="778,232,859,260"/>
-<area shape="poly" title=" " alt="" coords="1408,33,998,187,873,229,872,224,996,182,1403,34"/>
-<area shape="rect" href="freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="891,81,1020,109"/>
-<area shape="poly" title=" " alt="" coords="1391,28,1036,84,1035,79,1396,27"/>
-<area shape="rect" href="task__wdt_8h.html" title="Shared Task Watchdog reset helpers (ESP_ERR_NOT_FOUND → WARNING)." alt="" coords="52,157,144,184"/>
-<area shape="poly" title=" " alt="" coords="1390,23,1072,44,852,61,628,84,367,122,161,160,159,154,366,117,627,78,852,56,1072,38,1395,22"/>
-<area shape="rect" href="led__task__simple_8h.html" title="Simple LED system &#45; Safe multi&#45;fiber interface." alt="" coords="270,157,409,184"/>
-<area shape="poly" title=" " alt="" coords="1390,24,1139,45,969,62,797,84,588,119,414,155,412,150,587,114,797,78,969,57,1138,40,1396,23"/>
-<area shape="rect" title=" " alt="" coords="1502,81,1585,109"/>
-<area shape="poly" title=" " alt="" coords="1459,31,1516,73,1511,72,1458,36"/>
-<area shape="rect" title=" " alt="" coords="1609,81,1721,109"/>
-<area shape="poly" title=" " alt="" coords="1480,31,1613,76,1608,76,1480,36"/>
-<area shape="rect" title=" " alt="" coords="1744,81,1842,109"/>
-<area shape="poly" title=" " alt="" coords="1487,27,1732,80,1726,80,1486,33"/>
-<area shape="rect" title=" " alt="" coords="1865,81,1998,109"/>
-<area shape="poly" title=" " alt="" coords="1486,24,1853,80,1848,81,1486,30"/>
-<area shape="rect" title=" " alt="" coords="2022,81,2145,109"/>
-<area shape="poly" title=" " alt="" coords="1486,22,1707,43,2010,80,2004,81,1706,48,1486,27"/>
-<area shape="rect" title=" " alt="" coords="2168,81,2239,109"/>
-<area shape="poly" title=" " alt="" coords="1486,19,1602,23,1765,33,1956,51,2156,81,2150,81,1955,56,1765,39,1601,29,1486,24"/>
-<area shape="rect" title=" " alt="" coords="2263,81,2328,109"/>
-<area shape="poly" title=" " alt="" coords="1486,18,1615,21,1802,30,2021,48,2250,81,2245,81,2021,53,1802,35,1615,26,1486,23"/>
-<area shape="rect" title=" " alt="" coords="2353,81,2422,109"/>
-<area shape="poly" title=" " alt="" coords="1486,18,1629,20,1837,28,2084,46,2212,60,2341,81,2335,81,2211,66,2083,51,1837,33,1628,25,1487,23"/>
-<area shape="rect" title=" " alt="" coords="2446,81,2513,109"/>
-<area shape="poly" title=" " alt="" coords="1486,17,1641,18,1873,25,2147,43,2290,58,2434,81,2428,81,2290,64,2147,49,1873,30,1641,23,1486,23"/>
-<area shape="poly" title=" " alt="" coords="626,184,483,235,425,262,308,305,306,300,423,258,481,230,621,186"/>
-<area shape="poly" title=" " alt="" coords="619,183,609,187,374,220,179,241,178,235,373,214,609,182,624,181"/>
-<area shape="poly" title=" " alt="" coords="716,180,812,205,852,219,874,230,882,245,885,262,883,295,879,291,880,262,877,247,870,234,850,224,811,211,716,185"/>
-<area shape="poly" title=" " alt="" coords="716,180,728,182,852,199,950,208,1049,215,1177,232,1172,232,1048,221,949,213,851,204,727,187,716,185"/>
-<area shape="poly" title=" " alt="" coords="716,179,728,182,1023,232,1018,233,727,187,716,185"/>
-<area shape="rect" title=" " alt="" coords="289,232,369,260"/>
-<area shape="poly" title=" " alt="" coords="619,183,385,236,384,230,624,181"/>
-<area shape="poly" title=" " alt="" coords="716,179,816,203,863,217,897,230,943,261,979,298,974,296,939,265,894,235,862,222,815,208,716,184"/>
-<area shape="poly" title=" " alt="" coords="696,182,781,225,776,225,695,188"/>
-<area shape="poly" title=" " alt="" coords="889,98,729,104,529,114,353,131,292,144,272,151,260,159,250,173,243,189,237,225,239,261,245,294,241,292,234,262,231,225,237,187,245,170,256,155,270,146,290,139,352,126,529,108,729,98,894,96"/>
-<area shape="poly" title=" " alt="" coords="888,97,736,103,540,112,350,130,273,143,215,159,190,172,166,188,128,223,124,219,163,184,187,167,213,154,271,138,349,124,539,106,736,97,893,96"/>
-<area shape="poly" title=" " alt="" coords="970,107,995,142,1002,163,1000,185,981,220,957,252,906,301,903,296,953,249,977,218,994,184,997,164,990,144,968,112"/>
-<area shape="poly" title=" " alt="" coords="989,107,1098,154,1226,225,1220,224,1096,159,988,112"/>
-<area shape="poly" title=" " alt="" coords="997,106,1037,126,1072,155,1090,185,1099,219,1095,216,1085,187,1068,158,1034,130,996,112"/>
-<area shape="poly" title=" " alt="" coords="888,96,806,101,700,110,585,129,528,142,473,159,363,226,360,221,471,154,526,137,584,123,699,105,806,96,894,95"/>
-<area shape="poly" title=" " alt="" coords="1020,95,1098,104,1187,126,1231,143,1273,166,1310,195,1341,231,1347,246,1340,262,1320,277,1291,290,1212,307,1125,317,1049,322,1049,316,1125,312,1212,302,1289,285,1318,273,1336,258,1341,246,1336,234,1306,199,1270,171,1229,148,1185,131,1097,109,1021,100"/>
-<area shape="poly" title=" " alt="" coords="966,107,983,144,985,166,978,186,957,208,931,224,903,235,875,242,874,236,901,230,929,219,954,204,973,183,979,165,978,146,963,112"/>
-<area shape="rect" title=" " alt="" coords="740,157,835,184"/>
-<area shape="poly" title=" " alt="" coords="928,108,832,153,830,148,923,110"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="484,157,598,184"/>
-<area shape="poly" title=" " alt="" coords="889,108,614,159,612,154,894,107"/>
-<area shape="rect" title=" " alt="" coords="860,157,963,184"/>
-<area shape="poly" title=" " alt="" coords="950,108,929,145,926,141,946,111"/>
-<area shape="poly" title=" " alt="" coords="521,184,382,262,296,304,294,299,380,258,516,186"/>
-<area shape="poly" title=" " alt="" coords="566,182,722,258,827,302,822,302,720,262,565,187"/>
-<area shape="poly" title=" " alt="" coords="506,184,382,229,380,224,501,186"/>
-<area shape="poly" title=" " alt="" coords="583,182,713,230,739,244,766,258,814,274,854,284,951,308,946,307,853,289,813,279,764,262,737,249,711,235,583,188"/>
-<area shape="poly" title=" " alt="" coords="591,182,765,230,760,230,590,188"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="495,232,600,260"/>
-<area shape="poly" title=" " alt="" coords="544,183,547,218,543,215,541,187"/>
-<area shape="poly" title=" " alt="" coords="497,260,320,306,319,301,492,261"/>
-<area shape="poly" title=" " alt="" coords="601,257,803,304,798,304,601,262"/>
-<area shape="poly" title=" " alt="" coords="601,254,620,257,783,279,855,289,951,308,945,308,855,294,782,284,619,263,601,260"/>
-<area shape="poly" title=" " alt="" coords="76,187,59,202,41,221,32,240,32,249,36,258,55,272,85,285,163,305,159,308,83,290,52,277,32,262,27,251,26,239,36,217,55,198,79,183"/>
-<area shape="poly" title=" " alt="" coords="100,182,105,217,100,216,99,187"/>
-<area shape="poly" title=" " alt="" coords="140,182,276,226,272,229,139,188"/>
-<area shape="poly" title=" " alt="" coords="324,183,300,207,279,234,266,264,258,295,254,291,261,262,275,231,296,204,319,186"/>
-<area shape="poly" title=" " alt="" coords="296,187,162,230,160,225,300,183"/>
-<area shape="poly" title=" " alt="" coords="340,183,335,219,331,216,336,187"/>
-<area shape="poly" title=" " alt="" coords="404,182,612,230,707,257,826,282,951,308,946,308,825,287,706,263,611,235,404,188"/>
-<area shape="poly" title=" " alt="" coords="410,180,764,235,760,238,410,185"/>
+<area shape="rect" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Implementation of Test taska." alt="" coords="1439,5,1532,33"/>
+<area shape="rect" href="test__task_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Test Task Head." alt="" coords="460,157,554,184"/>
+<area shape="poly" title=" " alt="" coords="1436,22,1324,28,1164,37,979,55,793,84,664,117,556,153,554,148,662,112,792,78,978,49,1163,32,1324,22,1442,21"/>
+<area shape="rect" title=" " alt="" coords="942,308,1093,336"/>
+<area shape="poly" title=" " alt="" coords="1491,31,1499,61,1504,100,1504,143,1493,185,1479,214,1462,233,1441,248,1412,262,1356,280,1278,295,1108,316,1108,310,1277,290,1355,275,1410,258,1438,243,1458,229,1474,211,1488,183,1499,143,1499,100,1494,62,1488,36"/>
+<area shape="rect" title=" " alt="" coords="1210,232,1326,260"/>
+<area shape="poly" title=" " alt="" coords="1470,32,1405,87,1367,121,1330,158,1306,190,1285,221,1282,217,1301,187,1326,155,1363,117,1402,83,1465,35"/>
+<area shape="rect" title=" " alt="" coords="367,308,495,336"/>
+<area shape="poly" title=" " alt="" coords="1437,23,818,42,471,60,344,71,270,84,234,98,208,113,153,159,118,184,88,208,78,219,73,231,74,244,82,258,99,272,125,283,194,300,275,310,354,318,349,318,275,316,193,305,123,288,97,276,78,262,69,246,68,230,73,217,84,204,115,180,149,155,204,109,232,93,269,78,343,66,470,54,818,37,1441,20"/>
+<area shape="rect" title=" " alt="" coords="103,232,239,260"/>
+<area shape="poly" title=" " alt="" coords="1436,22,1245,29,970,39,693,57,578,69,492,84,406,112,324,150,254,191,202,225,199,221,251,186,322,145,404,107,490,78,577,64,692,52,970,34,1245,23,1442,21"/>
+<area shape="rect" title=" " alt="" coords="263,232,393,260"/>
+<area shape="poly" title=" " alt="" coords="1436,21,1309,27,1121,37,904,54,683,84,599,94,533,102,470,120,436,136,398,159,367,188,344,221,340,217,363,184,395,155,434,131,468,115,532,97,598,89,683,78,903,49,1121,31,1309,22,1442,21"/>
+<area shape="rect" title=" " alt="" coords="573,308,643,336"/>
+<area shape="poly" title=" " alt="" coords="1436,21,1229,26,929,35,626,53,500,66,406,84,305,105,224,124,188,139,156,161,124,191,93,234,79,251,63,264,30,279,8,282,3,279,10,275,49,272,136,273,284,282,507,305,560,314,555,314,507,311,284,288,136,278,49,277,11,280,8,279,8,277,29,274,60,260,75,247,89,231,120,188,152,157,186,135,222,119,304,100,405,78,500,61,626,47,929,29,1229,21,1441,20"/>
+<area shape="rect" title=" " alt="" coords="1270,308,1352,336"/>
+<area shape="poly" title=" " alt="" coords="1493,31,1512,67,1538,107,1552,120,1565,129,1578,139,1588,155,1600,185,1606,211,1603,236,1588,262,1573,274,1551,284,1494,301,1428,312,1367,319,1367,314,1428,307,1493,296,1549,279,1570,269,1584,258,1598,234,1600,211,1595,186,1583,158,1574,142,1562,133,1549,124,1534,110,1508,70,1490,36"/>
+<area shape="rect" href="freertos__chess_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Main system header." alt="" coords="804,81,932,109"/>
+<area shape="poly" title=" " alt="" coords="1437,27,948,87,947,81,1442,25"/>
+<area shape="rect" href="task__wdt_8h.html" title="Shared Task Watchdog reset helpers (ESP_ERR_NOT_FOUND → WARNING)." alt="" coords="1122,157,1214,184"/>
+<area shape="poly" title=" " alt="" coords="1442,29,1366,52,1286,83,1236,115,1194,149,1192,144,1233,111,1283,79,1364,47,1436,30"/>
+<area shape="rect" href="led__task__simple_8h.html" title="Simple LED system &#45; Safe multi&#45;fiber interface." alt="" coords="1340,157,1479,184"/>
+<area shape="poly" title=" " alt="" coords="1477,32,1444,82,1419,144,1416,140,1439,80,1472,35"/>
+<area shape="rect" title=" " alt="" coords="1548,81,1631,109"/>
+<area shape="poly" title=" " alt="" coords="1505,31,1562,73,1556,72,1504,36"/>
+<area shape="rect" title=" " alt="" coords="1655,81,1767,109"/>
+<area shape="poly" title=" " alt="" coords="1526,31,1659,76,1654,76,1526,36"/>
+<area shape="rect" title=" " alt="" coords="1790,81,1888,109"/>
+<area shape="poly" title=" " alt="" coords="1533,27,1778,80,1772,80,1532,33"/>
+<area shape="rect" title=" " alt="" coords="1911,81,2044,109"/>
+<area shape="poly" title=" " alt="" coords="1532,24,1899,80,1894,81,1532,30"/>
+<area shape="rect" title=" " alt="" coords="2068,81,2191,109"/>
+<area shape="poly" title=" " alt="" coords="1532,22,1753,43,2056,81,2050,81,1752,48,1532,27"/>
+<area shape="rect" title=" " alt="" coords="2214,81,2285,109"/>
+<area shape="poly" title=" " alt="" coords="1532,19,1648,23,1811,33,2002,51,2202,81,2196,81,2001,56,1811,39,1647,29,1532,24"/>
+<area shape="rect" title=" " alt="" coords="2309,81,2374,109"/>
+<area shape="poly" title=" " alt="" coords="1532,18,1661,21,1848,30,2067,48,2296,81,2291,81,2067,53,1848,35,1661,26,1532,23"/>
+<area shape="rect" title=" " alt="" coords="2399,81,2468,109"/>
+<area shape="poly" title=" " alt="" coords="1532,18,1675,20,1883,28,2129,46,2258,60,2387,81,2381,81,2257,66,2129,51,1883,33,1674,25,1533,23"/>
+<area shape="rect" title=" " alt="" coords="2492,81,2559,109"/>
+<area shape="poly" title=" " alt="" coords="1532,17,1687,18,1919,25,2193,43,2336,58,2480,81,2474,81,2336,64,2193,49,1919,30,1687,23,1532,23"/>
+<area shape="poly" title=" " alt="" coords="532,182,612,219,712,257,823,286,930,308,925,308,822,291,710,263,610,224,532,187"/>
+<area shape="poly" title=" " alt="" coords="554,174,625,182,1147,230,1198,237,1192,237,1147,235,624,187,554,180"/>
+<area shape="poly" title=" " alt="" coords="498,183,465,234,441,295,437,291,461,231,494,186"/>
+<area shape="poly" title=" " alt="" coords="458,184,247,231,245,226,462,180"/>
+<area shape="poly" title=" " alt="" coords="478,184,375,229,373,224,472,186"/>
+<area shape="rect" title=" " alt="" coords="1055,232,1135,260"/>
+<area shape="poly" title=" " alt="" coords="554,175,1042,236,1037,239,554,180"/>
+<area shape="poly" title=" " alt="" coords="516,182,566,258,592,297,587,295,562,262,514,187"/>
+<area shape="poly" title=" " alt="" coords="554,177,841,230,963,257,1258,312,1252,312,962,263,840,235,554,182"/>
+<area shape="poly" title=" " alt="" coords="878,107,1003,295,998,294,875,111"/>
+<area shape="poly" title=" " alt="" coords="933,97,1011,104,1097,115,1175,132,1206,142,1229,155,1242,168,1252,184,1265,219,1260,217,1248,187,1238,171,1225,159,1204,147,1174,137,1096,120,1010,109,933,103"/>
+<area shape="poly" title=" " alt="" coords="801,97,632,105,525,113,415,125,308,142,214,165,174,179,140,196,112,214,93,234,88,246,93,258,109,271,134,282,200,299,277,309,354,318,348,318,277,315,199,304,132,287,106,276,89,262,83,246,89,231,109,210,137,191,172,175,212,160,307,136,414,119,525,107,632,100,807,96"/>
+<area shape="poly" title=" " alt="" coords="801,100,619,119,508,136,397,159,297,192,213,228,211,223,295,187,396,154,507,131,619,114,806,99"/>
+<area shape="poly" title=" " alt="" coords="801,96,729,102,639,111,543,129,449,159,397,189,354,224,351,219,394,185,447,154,541,124,638,106,729,97,806,95"/>
+<area shape="poly" title=" " alt="" coords="886,107,992,182,1061,225,1055,224,990,187,885,112"/>
+<area shape="poly" title=" " alt="" coords="801,104,699,126,654,141,626,159,609,190,601,226,601,261,604,294,600,291,596,262,596,225,604,188,622,155,652,136,698,121,806,103"/>
+<area shape="poly" title=" " alt="" coords="933,95,1079,100,1255,111,1410,128,1463,140,1493,155,1501,167,1503,182,1495,211,1477,239,1457,262,1436,278,1414,291,1367,310,1366,305,1411,287,1433,274,1453,258,1473,236,1490,209,1497,181,1496,169,1489,159,1462,145,1409,133,1255,116,1079,106,933,100"/>
+<area shape="rect" title=" " alt="" coords="1003,157,1099,184"/>
+<area shape="poly" title=" " alt="" coords="901,107,1007,151,1002,151,901,112"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="764,157,877,184"/>
+<area shape="poly" title=" " alt="" coords="862,108,839,146,835,142,857,111"/>
+<area shape="rect" title=" " alt="" coords="637,157,740,184"/>
+<area shape="poly" title=" " alt="" coords="839,108,735,153,733,148,834,110"/>
+<area shape="poly" title=" " alt="" coords="838,182,991,299,986,298,837,187"/>
+<area shape="poly" title=" " alt="" coords="789,185,480,305,478,300,783,185"/>
+<area shape="poly" title=" " alt="" coords="870,182,1042,230,1037,230,869,188"/>
+<area shape="poly" title=" " alt="" coords="796,184,755,208,712,235,670,267,633,300,631,295,667,263,709,230,752,204,791,186"/>
+<area shape="poly" title=" " alt="" coords="849,182,936,219,1044,257,1156,287,1258,311,1252,310,1155,292,1042,263,934,224,849,187"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="722,232,828,260"/>
+<area shape="poly" title=" " alt="" coords="814,183,793,221,789,217,810,186"/>
+<area shape="poly" title=" " alt="" coords="819,258,962,303,957,303,818,263"/>
+<area shape="poly" title=" " alt="" coords="725,259,508,307,507,302,719,259"/>
+<area shape="poly" title=" " alt="" coords="748,260,653,304,651,299,743,261"/>
+<area shape="poly" title=" " alt="" coords="828,252,1257,313,1252,313,828,257"/>
+<area shape="poly" title=" " alt="" coords="1170,183,1167,222,1160,243,1149,262,1120,287,1086,305,1084,300,1117,283,1145,258,1155,241,1162,221,1167,187"/>
+<area shape="poly" title=" " alt="" coords="1187,182,1241,224,1236,222,1185,187"/>
+<area shape="poly" title=" " alt="" coords="1158,184,1120,224,1117,219,1153,186"/>
+<area shape="poly" title=" " alt="" coords="1412,183,1407,223,1399,244,1385,262,1365,275,1337,285,1266,302,1186,312,1108,319,1108,314,1185,307,1265,296,1336,280,1362,270,1381,258,1394,242,1402,222,1408,187"/>
+<area shape="poly" title=" " alt="" coords="1387,184,1308,227,1306,222,1382,186"/>
+<area shape="poly" title=" " alt="" coords="1356,185,1151,235,1150,229,1350,185"/>
+<area shape="poly" title=" " alt="" coords="1406,183,1382,225,1363,246,1340,262,1300,274,1230,284,1035,302,659,321,659,316,1035,296,1229,279,1298,269,1338,258,1359,242,1377,222,1401,186"/>
+<area shape="poly" title=" " alt="" coords="1420,182,1439,219,1442,241,1436,261,1422,278,1405,292,1367,310,1366,305,1403,287,1419,274,1431,259,1437,240,1434,221,1418,187"/>
 </map>
 </div>
 </div>
@@ -294,9 +295,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a206b14c593b5b749fa9f00b346cbbf39" id="r_a206b14c593b5b749fa9f00b346cbbf39"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a206b14c593b5b749fa9f00b346cbbf39">test_process_commands</a> (void)</td></tr>
 <tr class="memdesc:a206b14c593b5b749fa9f00b346cbbf39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process test commands from the queue.  <br /></td></tr>
 <tr class="memitem:a30a2be5d905ed5d99cb45aa9d74d4416" id="r_a30a2be5d905ed5d99cb45aa9d74d4416"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30a2be5d905ed5d99cb45aa9d74d4416">test_print_status</a> (void)</td></tr>
-<tr class="memdesc:a30a2be5d905ed5d99cb45aa9d74d4416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vypis status testu.  <br /></td></tr>
+<tr class="memdesc:a30a2be5d905ed5d99cb45aa9d74d4416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the test-task status.  <br /></td></tr>
 <tr class="memitem:a9e321b54269fca785bff5da1f6c1c972" id="r_a9e321b54269fca785bff5da1f6c1c972"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e321b54269fca785bff5da1f6c1c972">test_print_detailed_results</a> (void)</td></tr>
-<tr class="memdesc:a9e321b54269fca785bff5da1f6c1c972"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vypis detailni vysledky testu.  <br /></td></tr>
+<tr class="memdesc:a9e321b54269fca785bff5da1f6c1c972"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print detailed test results.  <br /></td></tr>
 <tr class="memitem:ac2da45140d1e39b72d5f585c1f1c14c6" id="r_ac2da45140d1e39b72d5f585c1f1c14c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2da45140d1e39b72d5f585c1f1c14c6">test_reset_results</a> (void)</td></tr>
 <tr class="memdesc:ac2da45140d1e39b72d5f585c1f1c14c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resetuj vysledky testu.  <br /></td></tr>
 <tr class="memitem:ade8ae2c431fa32bffcffc266a37c71f8" id="r_ade8ae2c431fa32bffcffc266a37c71f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade8ae2c431fa32bffcffc266a37c71f8">test_run_performance_benchmark</a> (void)</td></tr>
@@ -1016,7 +1017,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Vypis detailni vysledky testu. </p>
+<p>Print detailed test results. </p>
 
 <p class="definition">Definition at line <a class="el" href="test__task_8c_source.html#l00874">874</a> of file <a class="el" href="test__task_8c_source.html">test_task.c</a>.</p>
 
@@ -1037,7 +1038,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Vypis status testu. </p>
+<p>Print the test-task status. </p>
 
 <p class="definition">Definition at line <a class="el" href="test__task_8c_source.html#l00857">857</a> of file <a class="el" href="test__task_8c_source.html">test_task.c</a>.</p>
 

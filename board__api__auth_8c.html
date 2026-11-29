@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,7 +93,7 @@ $(function(){initNavTree('board__api__auth_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>NVS API token + Bearer kontrola pro admin HTTP endpointy.  
+<p>NVS API token and Bearer check for admin HTTP endpoints.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="board__api__auth_8h_source.html">board_api_auth.h</a>&quot;</code><br />
 <code>#include &quot;sdkconfig.h&quot;</code><br />
@@ -112,7 +112,7 @@ Include dependency graph for board_api_auth.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="board__api__auth_8c__incl.png" border="0" usemap="#aboard__api__auth_8c" loading="lazy" alt=""/></div>
 <map name="aboard__api__auth_8c" id="aboard__api__auth_8c">
-<area shape="rect" title="NVS API token + Bearer kontrola pro admin HTTP endpointy." alt="" coords="714,5,846,33"/>
+<area shape="rect" title="NVS API token and Bearer check for admin HTTP endpoints." alt="" coords="714,5,846,33"/>
 <area shape="rect" href="board__api__auth_8h.html" title="Board REST API token (NVS) + HTTP Bearer check for sensitive endpoints." alt="" coords="185,157,318,184"/>
 <area shape="poly" title=" " alt="" coords="710,25,509,46,408,62,368,72,338,83,318,96,300,112,270,146,267,142,296,108,315,92,336,79,366,67,407,57,509,40,715,23"/>
 <area shape="rect" title=" " alt="" coords="299,232,394,260"/>
@@ -199,9 +199,13 @@ Macros</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a27a2d4e50c361c344e1fa7736c8822d7" id="r_a27a2d4e50c361c344e1fa7736c8822d7"><td class="memItemLeft" align="right" valign="top">static esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27a2d4e50c361c344e1fa7736c8822d7">board_pair_slots_init</a> (void)</td></tr>
+<tr class="memdesc:a27a2d4e50c361c344e1fa7736c8822d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Board pair slots init.  <br /></td></tr>
 <tr class="memitem:aab99216ca863e699f18c88a7bde94af5" id="r_aab99216ca863e699f18c88a7bde94af5"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab99216ca863e699f18c88a7bde94af5">ct_memeq</a> (const uint8_t *a, const uint8_t *<a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>, size_t n)</td></tr>
+<tr class="memdesc:aab99216ca863e699f18c88a7bde94af5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ct memeq.  <br /></td></tr>
 <tr class="memitem:a525d0cd8e8480e336832f8115761ab92" id="r_a525d0cd8e8480e336832f8115761ab92"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a525d0cd8e8480e336832f8115761ab92">hex_nibble</a> (char c)</td></tr>
+<tr class="memdesc:a525d0cd8e8480e336832f8115761ab92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hex nibble.  <br /></td></tr>
 <tr class="memitem:a16ba81f6c1dfa44c1eb12e87c9768947" id="r_a16ba81f6c1dfa44c1eb12e87c9768947"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16ba81f6c1dfa44c1eb12e87c9768947">parse_hex32</a> (const char *hex, uint8_t *out32)</td></tr>
+<tr class="memdesc:a16ba81f6c1dfa44c1eb12e87c9768947"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse hex32.  <br /></td></tr>
 <tr class="memitem:ae69414b0bf5b1f31145e0fdbc4816aa6" id="r_ae69414b0bf5b1f31145e0fdbc4816aa6"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae69414b0bf5b1f31145e0fdbc4816aa6">board_api_auth_init</a> (void)</td></tr>
 <tr class="memdesc:ae69414b0bf5b1f31145e0fdbc4816aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">NVS initialization / token generation on first boot.  <br /></td></tr>
 <tr class="memitem:af0630014db3572ad88deb3e622229de3" id="r_af0630014db3572ad88deb3e622229de3"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0630014db3572ad88deb3e622229de3">board_api_auth_get_token_hex</a> (char *out_hex, size_t cap)</td></tr>
@@ -209,16 +213,24 @@ Functions</h2></td></tr>
 <tr class="memitem:accc9a84c5a029d1a15f66e15201f029f" id="r_accc9a84c5a029d1a15f66e15201f029f"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accc9a84c5a029d1a15f66e15201f029f">board_api_auth_rotate_token</a> (void)</td></tr>
 <tr class="memdesc:accc9a84c5a029d1a15f66e15201f029f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a new token (the old one becomes invalid).  <br /></td></tr>
 <tr class="memitem:a192cf35e63ba555fe379df90d80c0603" id="r_a192cf35e63ba555fe379df90d80c0603"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a192cf35e63ba555fe379df90d80c0603">pair_lock</a> (void)</td></tr>
+<tr class="memdesc:a192cf35e63ba555fe379df90d80c0603"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pair lock.  <br /></td></tr>
 <tr class="memitem:a10f6d5a91a1ee4dd4ad4532467010961" id="r_a10f6d5a91a1ee4dd4ad4532467010961"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10f6d5a91a1ee4dd4ad4532467010961">pair_unlock</a> (void)</td></tr>
+<tr class="memdesc:a10f6d5a91a1ee4dd4ad4532467010961"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pair unlock.  <br /></td></tr>
 <tr class="memitem:a5029c6c44853326607fa9de9035ac8b6" id="r_a5029c6c44853326607fa9de9035ac8b6"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5029c6c44853326607fa9de9035ac8b6">slot_store</a> (const <a class="el" href="structboard__pair__slot__t.html">board_pair_slot_t</a> *slot, uint8_t blob[44])</td></tr>
+<tr class="memdesc:a5029c6c44853326607fa9de9035ac8b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slot store.  <br /></td></tr>
 <tr class="memitem:a62c5de4a8653beef542aaf3e39f67da5" id="r_a62c5de4a8653beef542aaf3e39f67da5"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62c5de4a8653beef542aaf3e39f67da5">slot_load</a> (<a class="el" href="structboard__pair__slot__t.html">board_pair_slot_t</a> *slot, const uint8_t blob[44])</td></tr>
+<tr class="memdesc:a62c5de4a8653beef542aaf3e39f67da5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slot load.  <br /></td></tr>
 <tr class="memitem:a753f24845533f6e42a1f442d918bb25a" id="r_a753f24845533f6e42a1f442d918bb25a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a753f24845533f6e42a1f442d918bb25a">persist_book_locked</a> (void)</td></tr>
+<tr class="memdesc:a753f24845533f6e42a1f442d918bb25a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist book locked.  <br /></td></tr>
 <tr class="memitem:a8db493812d7744cdc89b2cf5bcf91e11" id="r_a8db493812d7744cdc89b2cf5bcf91e11"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8db493812d7744cdc89b2cf5bcf91e11">token_to_hex</a> (const uint8_t token[<a class="el" href="board__pair__policy_8h.html#a530a6b9e8f5ad2c4e2c7499583dac907">BOARD_PAIR_TOKEN_LEN</a>], char *out, size_t cap)</td></tr>
 <tr class="memitem:ac1c9d669add85aeedc9af5d3ea3a8ad7" id="r_ac1c9d669add85aeedc9af5d3ea3a8ad7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1c9d669add85aeedc9af5d3ea3a8ad7">expire_wifi_lease_locked</a> (void)</td></tr>
+<tr class="memdesc:ac1c9d669add85aeedc9af5d3ea3a8ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expire wifi lease locked.  <br /></td></tr>
 <tr class="memitem:a2470e32f146dda5a142100e5988677bd" id="r_a2470e32f146dda5a142100e5988677bd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2470e32f146dda5a142100e5988677bd">arm_wifi_lease_locked</a> (void)</td></tr>
+<tr class="memdesc:a2470e32f146dda5a142100e5988677bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arm wifi lease locked.  <br /></td></tr>
 <tr class="memitem:a7cfc882413a5c1a4561d5fd690597fe8" id="r_a7cfc882413a5c1a4561d5fd690597fe8"><td class="memItemLeft" align="right" valign="top">static esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7cfc882413a5c1a4561d5fd690597fe8">issue_locked</a> (uint8_t kind, uint8_t addr_type, const uint8_t addr[6], char *out_hex, size_t cap)</td></tr>
 <tr class="memitem:a1357e4b540d3077513f8598ae63eada3" id="r_a1357e4b540d3077513f8598ae63eada3"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1357e4b540d3077513f8598ae63eada3">board_pair_issue_for_peer</a> (uint8_t addr_type, const uint8_t addr[6], char *out_hex, size_t cap)</td></tr>
 <tr class="memdesc:a1357e4b540d3077513f8598ae63eada3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device command tokens (max 3), stored beside the admin <span class="tt">api_tok</span>.  <br /></td></tr>
+<tr class="memitem:a83400921113f123b5b9e2245bf76ebb6" id="r_a83400921113f123b5b9e2245bf76ebb6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83400921113f123b5b9e2245bf76ebb6">board_pair_clear_ble</a> (void)</td></tr>
 <tr class="memitem:a055ed906275a45ac6d357263b3eaef8a" id="r_a055ed906275a45ac6d357263b3eaef8a"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a055ed906275a45ac6d357263b3eaef8a">board_pair_issue_wifi</a> (char *out_hex, size_t cap)</td></tr>
 <tr class="memitem:ac7dffca69cce8667ba65420bf334a1d2" id="r_ac7dffca69cce8667ba65420bf334a1d2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7dffca69cce8667ba65420bf334a1d2">board_pair_copy_token_hex</a> (uint8_t addr_type, const uint8_t addr[6], char *out_hex, size_t cap)</td></tr>
 <tr class="memitem:a1c21f1d462455801c82a79967c35a4bc" id="r_a1c21f1d462455801c82a79967c35a4bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c21f1d462455801c82a79967c35a4bc">board_pair_on_ble_up</a> (uint8_t addr_type, const uint8_t addr[6])</td></tr>
@@ -235,7 +247,8 @@ Variables</h2></td></tr>
 <tr class="memitem:a8addb479862cc30544ad109bc3a0c890" id="r_a8addb479862cc30544ad109bc3a0c890"><td class="memItemLeft" align="right" valign="top">static int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8addb479862cc30544ad109bc3a0c890">s_wifi_lease_until_us</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>NVS API token + Bearer kontrola pro admin HTTP endpointy. </p>
+<div class="textblock"><p>NVS API token and Bearer check for admin HTTP endpoints. </p>
+<p>NVS token and the pairing book. <a class="el" href="#a192cf35e63ba555fe379df90d80c0603" title="Pair lock.">pair_lock()</a> times out after 250 ms. HTTP checks run on the httpd worker. Do not call NVS from the NimBLE host while holding the pair mutex across a flash write if the host stack is tight. </p>
 
 <p class="definition">Definition in file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -251,7 +264,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00026">26</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00027">27</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -267,7 +280,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00025">25</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00026">26</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -283,7 +296,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00198">198</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00203">203</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -299,7 +312,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00199">199</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00204">204</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -327,7 +340,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00278">278</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Arm wifi lease locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00290">290</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -352,7 +367,7 @@ Variables</h2></td></tr>
 
 <p>UART / diagnostics: hex string (64 characters) + '\0'. </p>
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00112">112</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00116">116</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -373,7 +388,7 @@ Variables</h2></td></tr>
 
 <p>NVS initialization / token generation on first boot. </p>
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00073">73</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00077">77</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -394,7 +409,26 @@ Variables</h2></td></tr>
 
 <p>Generates a new token (the old one becomes invalid). </p>
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00123">123</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00127">127</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+
+</div>
+</div>
+<a id="a83400921113f123b5b9e2245bf76ebb6" name="a83400921113f123b5b9e2245bf76ebb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83400921113f123b5b9e2245bf76ebb6">&#9670;&#160;</a></span>board_pair_clear_ble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void board_pair_clear_ble </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00358">358</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -427,7 +461,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00354">354</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00389">389</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -463,7 +497,7 @@ Variables</h2></td></tr>
 <p>Device command tokens (max 3), stored beside the admin <span class="tt">api_tok</span>. </p>
 <p>A phone learns its token from the BLE cmd_ack notify <span class="tt">code=paired</span>. A host without BLE learns it from POST /api/pair, and only while the pairing window is open. Both paths use the same 32-byte token style. </p>
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00334">334</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00347">347</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -486,7 +520,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00345">345</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00380">380</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -505,7 +539,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00382">382</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00417">417</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -528,7 +562,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00374">374</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00409">409</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -555,7 +589,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00301">301</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Board pair slots init. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00314">314</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -591,7 +627,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00033">33</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Ct memeq. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00035">35</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -618,7 +656,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00267">267</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Expire wifi lease locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00278">278</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -645,7 +685,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00041">41</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Hex nibble. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00044">44</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -691,7 +733,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00286">286</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00298">298</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -718,7 +760,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00206">206</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Pair lock. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00212">212</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -745,7 +789,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00213">213</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Pair unlock. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00220">220</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -776,7 +822,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00054">54</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Parse hex32. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00058">58</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -803,7 +851,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00240">240</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Persist book locked. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00250">250</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -834,7 +884,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00228">228</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Slot load. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00237">237</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -865,7 +917,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00219">219</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p>Slot store. </p>
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00227">227</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -901,7 +955,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00257">257</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00267">267</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -926,7 +980,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00029">29</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00030">30</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -950,7 +1004,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00201">201</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00206">206</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -974,7 +1028,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00202">202</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00207">207</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -998,7 +1052,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00203">203</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00208">208</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -1022,7 +1076,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00028">28</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00029">29</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -1046,7 +1100,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00204">204</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00209">209</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -1070,7 +1124,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00023">23</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00024">24</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>

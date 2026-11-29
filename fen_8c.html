@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -129,18 +129,28 @@ Include dependency graph for fen.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ab9a52382c135b7595ed570a77a303422" id="r_ab9a52382c135b7595ed570a77a303422"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9a52382c135b7595ed570a77a303422">take_token</a> (const char **pp, char *tok, size_t cap)</td></tr>
+<tr class="memdesc:ab9a52382c135b7595ed570a77a303422"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the next FEN field into the caller buffer.  <br /></td></tr>
 <tr class="memitem:ad216b90034c21d990a8a44f5cc0991a5" id="r_ad216b90034c21d990a8a44f5cc0991a5"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad216b90034c21d990a8a44f5cc0991a5">parse_u32</a> (const char *s, unsigned *out, unsigned maxv)</td></tr>
+<tr class="memdesc:ad216b90034c21d990a8a44f5cc0991a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse u32.  <br /></td></tr>
 <tr class="memitem:a12c6f94e5759a96080c8b3a839b09a73" id="r_a12c6f94e5759a96080c8b3a839b09a73"><td class="memItemLeft" align="right" valign="top">static uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12c6f94e5759a96080c8b3a839b09a73">piece_from_fen</a> (char c)</td></tr>
+<tr class="memdesc:a12c6f94e5759a96080c8b3a839b09a73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helper <span class="tt"><a class="el" href="#a12c6f94e5759a96080c8b3a839b09a73" title="Helper piece_from_fen.">piece_from_fen</a></span>.  <br /></td></tr>
 <tr class="memitem:a7d582e9ee1884d16c1f5aa37edbfcda3" id="r_a7d582e9ee1884d16c1f5aa37edbfcda3"><td class="memItemLeft" align="right" valign="top">static char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d582e9ee1884d16c1f5aa37edbfcda3">fen_char</a> (uint8_t piece)</td></tr>
+<tr class="memdesc:a7d582e9ee1884d16c1f5aa37edbfcda3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the FEN letter for a piece byte.  <br /></td></tr>
 <tr class="memitem:acdb0a0cb08f1265ee0eb6f7660968801" id="r_acdb0a0cb08f1265ee0eb6f7660968801"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acdb0a0cb08f1265ee0eb6f7660968801">infer_castling</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *out)</td></tr>
+<tr class="memdesc:acdb0a0cb08f1265ee0eb6f7660968801"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grant rights when the king and rook still stand on their start squares.  <br /></td></tr>
 <tr class="memitem:a708a78a2f736172f457b19ba6e264563" id="r_a708a78a2f736172f457b19ba6e264563"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a708a78a2f736172f457b19ba6e264563">apply_castle_token</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *out, const char *tok)</td></tr>
+<tr class="memdesc:a708a78a2f736172f457b19ba6e264563"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse the castling field of a FEN.  <br /></td></tr>
 <tr class="memitem:afb2ba7259cdc3d15054ff8de2758afea" id="r_afb2ba7259cdc3d15054ff8de2758afea"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb2ba7259cdc3d15054ff8de2758afea">apply_ep_token</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *out, const char *tok)</td></tr>
+<tr class="memdesc:afb2ba7259cdc3d15054ff8de2758afea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse the en-passant field of a FEN.  <br /></td></tr>
 <tr class="memitem:affdb2687859e18e4a135b54af6e5f0ea" id="r_affdb2687859e18e4a135b54af6e5f0ea"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea">position_from_fen</a> (<a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, const char *fen)</td></tr>
+<tr class="memdesc:affdb2687859e18e4a135b54af6e5f0ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a FEN into <span class="tt">p</span>.  <br /></td></tr>
 <tr class="memitem:a6d5083b3e62bbd258a0b2a3eb77a9a6a" id="r_a6d5083b3e62bbd258a0b2a3eb77a9a6a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d5083b3e62bbd258a0b2a3eb77a9a6a">position_to_fen</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, char *out, size_t out_cap)</td></tr>
+<tr class="memdesc:a6d5083b3e62bbd258a0b2a3eb77a9a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a FEN.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>FEN load and save. </p>
-<p>A failed parse leaves the destination unchanged. </p>
+<p>A failed parse leaves the destination unchanged.</p>
+<p><span class="tt"><a class="el" href="#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span> parses into <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span> and copies out on success. A nested <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span> or <span class="tt"><a class="el" href="position_8h.html#a45a51b6cdf3eb99a0e8fb14977544d6c" title="Check, mate, stalemate, fifty-move, repetition, and insufficient material.">position_status</a></span> during that parse corrupts the trial. <span class="tt"><a class="el" href="#a6d5083b3e62bbd258a0b2a3eb77a9a6a" title="Write a FEN.">position_to_fen</a></span> is stack-only and needs <span class="tt">out_cap</span> &gt;= 128. </p>
 
 <p class="definition">Definition in file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -171,7 +181,10 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00133">133</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Parse the castling field of a FEN. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00141">141</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -202,7 +215,10 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00170">170</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Parse the en-passant field of a FEN. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00179">179</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -229,7 +245,10 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00086">86</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Return the FEN letter for a piece byte. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00092">92</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -256,7 +275,10 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00117">117</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Grant rights when the king and rook still stand on their start squares. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00124">124</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -292,7 +314,10 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00036">36</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Parse u32. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00040">40</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -319,7 +344,10 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00055">55</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Helper <span class="tt"><a class="el" href="#a12c6f94e5759a96080c8b3a839b09a73" title="Helper piece_from_fen.">piece_from_fen</a></span>. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00060">60</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -342,7 +370,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00203">203</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Parse a FEN into <span class="tt">p</span>. </p>
+<p>The parse buffer is <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">fen</td><td>NUL-terminated FEN. Not retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when <span class="tt">p</span> or <span class="tt">fen</span> is NULL or the FEN is illegal. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="position_8h.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00212">212</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -370,7 +409,19 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00328">328</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Write a FEN. </p>
+<p>Does not use the static trial buffer. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Caller-owned output. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">out_cap</td><td>Capacity of <span class="tt">out</span> in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when <span class="tt">out_cap</span> is below 128. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Caller owns <span class="tt">out</span>. Stack use is a small local board string. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00337">337</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>
@@ -406,7 +457,10 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00012">12</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
+<p>Copy the next FEN field into the caller buffer. </p>
+<dl class="section note"><dt>Note</dt><dd>File-local. Do not call reentrantly; see <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="fen_8c_source.html#l00015">15</a> of file <a class="el" href="fen_8c_source.html">fen.c</a>.</p>
 
 </div>
 </div>

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -103,31 +103,46 @@ Include dependency graph for game_led_direct.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__led__direct_8h__incl.png" border="0" usemap="#agame__led__direct_8h" loading="lazy" alt=""/></div>
 <map name="agame__led__direct_8h" id="agame__led__direct_8h">
-<area shape="rect" title="PRIME LED FUNCTION FOR GAME TASK &#45; Back Queue Hell." alt="" coords="150,5,291,33"/>
-<area shape="rect" title=" " alt="" coords="5,157,87,184"/>
-<area shape="poly" title=" " alt="" coords="207,36,75,148,71,144,205,31"/>
-<area shape="rect" title=" " alt="" coords="426,232,496,260"/>
-<area shape="poly" title=" " alt="" coords="274,31,323,48,376,73,426,109,447,131,464,155,470,171,473,187,470,219,466,216,468,187,465,172,460,158,443,134,422,113,373,78,321,53,274,36"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="164,81,277,109"/>
-<area shape="poly" title=" " alt="" coords="222,31,223,66,218,64,219,36"/>
-<area shape="poly" title=" " alt="" coords="188,112,92,153,90,148,191,107"/>
-<area shape="poly" title=" " alt="" coords="278,95,318,100,360,111,401,128,437,155,448,169,455,185,462,218,457,216,450,186,443,171,433,159,399,133,358,116,317,105,278,100"/>
-<area shape="rect" title=" " alt="" coords="343,157,424,184"/>
-<area shape="poly" title=" " alt="" coords="250,107,343,149,338,151,249,112"/>
-<area shape="rect" title=" " alt="" coords="202,232,352,260"/>
-<area shape="poly" title=" " alt="" coords="215,107,202,144,200,164,204,183,220,205,241,224,235,223,216,208,200,185,195,165,197,143,211,111"/>
-<area shape="rect" title=" " alt="" coords="48,232,177,260"/>
-<area shape="poly" title=" " alt="" coords="214,109,133,221,129,218,209,109"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="213,157,319,184"/>
-<area shape="poly" title=" " alt="" coords="230,107,253,144,247,143,228,112"/>
-<area shape="poly" title=" " alt="" coords="301,182,415,226,409,227,300,188"/>
-<area shape="poly" title=" " alt="" coords="270,183,275,218,270,216,266,187"/>
-<area shape="poly" title=" " alt="" coords="241,184,155,228,152,223,236,185"/>
+<area shape="rect" title="PRIME LED FUNCTION FOR GAME TASK &#45; Back Queue Hell." alt="" coords="5,5,147,33"/>
+<area shape="rect" title=" " alt="" coords="86,232,167,260"/>
+<area shape="poly" title=" " alt="" coords="69,36,62,63,53,101,50,143,53,164,60,183,74,204,94,223,88,224,70,208,55,186,48,165,45,143,48,100,57,61,71,31"/>
+<area shape="rect" title=" " alt="" coords="202,232,272,260"/>
+<area shape="poly" title=" " alt="" coords="80,31,106,101,127,143,154,183,176,204,202,224,197,224,173,208,150,186,123,146,101,103,79,36"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="225,81,338,109"/>
+<area shape="poly" title=" " alt="" coords="113,31,232,74,228,77,113,36"/>
+<area shape="poly" title=" " alt="" coords="227,111,190,130,170,143,154,158,138,187,131,219,126,216,133,185,150,155,167,139,187,125,232,108"/>
+<area shape="poly" title=" " alt="" coords="280,107,259,185,248,219,244,215,253,184,276,110"/>
+<area shape="rect" title=" " alt="" coords="164,157,244,184"/>
+<area shape="poly" title=" " alt="" coords="270,108,230,148,227,144,265,111"/>
+<area shape="rect" title=" " alt="" coords="297,232,447,260"/>
+<area shape="poly" title=" " alt="" coords="338,100,366,107,394,118,419,134,440,155,445,175,438,193,424,211,407,226,404,221,421,207,434,191,440,174,435,158,416,138,391,122,365,112,339,105"/>
+<area shape="rect" title=" " alt="" coords="472,232,600,260"/>
+<area shape="poly" title=" " alt="" coords="338,105,399,124,431,138,460,154,495,185,522,221,517,219,491,189,457,159,428,142,398,129,338,110"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="319,157,425,184"/>
+<area shape="poly" title=" " alt="" coords="298,107,347,147,341,147,297,112"/>
+<area shape="poly" title=" " alt="" coords="331,185,183,231,181,226,325,185"/>
+<area shape="poly" title=" " alt="" coords="351,184,275,227,273,222,345,186"/>
+<area shape="poly" title=" " alt="" coords="374,183,374,218,370,215,370,187"/>
+<area shape="poly" title=" " alt="" coords="402,182,496,226,490,226,401,187"/>
 </map>
 </div>
 </div>
 <p><a href="game__led__direct_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:game_5Fled_5Fguide_5Fsq_5Ft" id="r_game_5Fled_5Fguide_5Fsq_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgame__led__guide__sq__t.html">game_led_guide_sq_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One square inside an already open frame.  <a href="structgame__led__guide__sq__t.html#details">More...</a><br /></td></tr>
+<tr class="memitem:game_5Fled_5Fguide_5Finfo_5Ft" id="r_game_5Fled_5Fguide_5Finfo_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgame__led__guide__info__t.html">game_led_guide_info_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ad1f43240b71266a41f90237ef2e7cef7" id="r_ad1f43240b71266a41f90237ef2e7cef7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1f43240b71266a41f90237ef2e7cef7">GAME_LED_GUIDE_SOURCE</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:aeffae077007d3d7f1482895c47c07432" id="r_aeffae077007d3d7f1482895c47c07432"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeffae077007d3d7f1482895c47c07432">GAME_LED_GUIDE_TARGET</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memitem:a9231dc0b2c420bfaf36f5158125def75" id="r_a9231dc0b2c420bfaf36f5158125def75"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9231dc0b2c420bfaf36f5158125def75">GAME_LED_GUIDE_ZONE</a>&#160;&#160;&#160;3</td></tr>
+<tr class="memitem:ad232df5138ef2da8af9482d77b162a0a" id="r_ad232df5138ef2da8af9482d77b162a0a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad232df5138ef2da8af9482d77b162a0a">GAME_LED_GUIDE_ERROR</a>&#160;&#160;&#160;4</td></tr>
+<tr class="memitem:a7c20acb70c46174a6f89a05cfa208f72" id="r_a7c20acb70c46174a6f89a05cfa208f72"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c20acb70c46174a6f89a05cfa208f72">GAME_LED_GUIDE_SETUP</a>&#160;&#160;&#160;5</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a65d45d8068e75012a3bf91d813a86993" id="r_a65d45d8068e75012a3bf91d813a86993"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65d45d8068e75012a3bf91d813a86993">game_show_move_direct</a> (uint8_t from_row, uint8_t from_col, uint8_t to_row, uint8_t to_col)</td></tr>
@@ -141,30 +156,53 @@ Functions</h2></td></tr>
 <tr class="memitem:a002b9dd58ec7cfbcac57367df453f258" id="r_a002b9dd58ec7cfbcac57367df453f258"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a002b9dd58ec7cfbcac57367df453f258">game_show_state_direct</a> (<a class="el" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> *board)</td></tr>
 <tr class="memdesc:a002b9dd58ec7cfbcac57367df453f258"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show game state with prime LED calls.  <br /></td></tr>
 <tr class="memitem:a0ace822d82e2da6de18559787be957d0" id="r_a0ace822d82e2da6de18559787be957d0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ace822d82e2da6de18559787be957d0">game_show_check_direct</a> (uint8_t king_row, uint8_t king_col)</td></tr>
-<tr class="memdesc:a0ace822d82e2da6de18559787be957d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display sach with prime LED calls.  <br /></td></tr>
+<tr class="memdesc:a0ace822d82e2da6de18559787be957d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show check through led_task.  <br /></td></tr>
 <tr class="memitem:aea44edb838b9522e00dfd55da1856986" id="r_aea44edb838b9522e00dfd55da1856986"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea44edb838b9522e00dfd55da1856986">game_show_checkmate_direct</a> (uint8_t king_row, uint8_t king_col)</td></tr>
 <tr class="memdesc:aea44edb838b9522e00dfd55da1856986"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show checkmate with prime LED calls.  <br /></td></tr>
 <tr class="memitem:a47ce5497c44b6af58ed04cc1c3d806b8" id="r_a47ce5497c44b6af58ed04cc1c3d806b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47ce5497c44b6af58ed04cc1c3d806b8">game_show_promotion_direct</a> (uint8_t row, uint8_t col)</td></tr>
-<tr class="memdesc:a47ce5497c44b6af58ed04cc1c3d806b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show graduation with prime LED calls.  <br /></td></tr>
+<tr class="memdesc:a47ce5497c44b6af58ed04cc1c3d806b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show a promotion through led_task.  <br /></td></tr>
 <tr class="memitem:aa112414da6cba72225e1b2958c958fa3" id="r_aa112414da6cba72225e1b2958c958fa3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa112414da6cba72225e1b2958c958fa3">game_show_castling_direct</a> (uint8_t king_from_row, uint8_t king_from_col, uint8_t king_to_row, uint8_t king_to_col, uint8_t <a class="el" href="game__board__machine_8c.html#a2e655fa25f4bbdd873eabad03e266985">rook_from_row</a>, uint8_t <a class="el" href="game__board__machine_8c.html#aaf08ecb764a4aa8e2ce3d75d9bcf58f2">rook_from_col</a>, uint8_t <a class="el" href="game__board__machine_8c.html#ad71601a1741c8dcb2c45992ebfc373b0">rook_to_row</a>, uint8_t <a class="el" href="game__board__machine_8c.html#a802ed5327f737b0304fbc1809d0aac8f">rook_to_col</a>)</td></tr>
 <tr class="memdesc:aa112414da6cba72225e1b2958c958fa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display a row with prime LED calls.  <br /></td></tr>
 <tr class="memitem:a36d9a5fa5c697e0298813885a5488138" id="r_a36d9a5fa5c697e0298813885a5488138"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36d9a5fa5c697e0298813885a5488138">game_led_frame_begin</a> (uint16_t <a class="el" href="game__events_8c.html#a5cfe2ea4f5c5ba465c7956abfab039c9">fade_ms</a>, bool patch)</td></tr>
 <tr class="memdesc:a36d9a5fa5c697e0298813885a5488138"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulate one board picture, then post a single game event.  <br /></td></tr>
 <tr class="memitem:a2077353a7be193bd1957d1f5cbb2cc9d" id="r_a2077353a7be193bd1957d1f5cbb2cc9d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2077353a7be193bd1957d1f5cbb2cc9d">game_led_frame_is_open</a> (void)</td></tr>
+<tr class="memdesc:a2077353a7be193bd1957d1f5cbb2cc9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true between frame begin and frame end.  <br /></td></tr>
 <tr class="memitem:add36b6ab8a8820eabcf002a69ffff6f7" id="r_add36b6ab8a8820eabcf002a69ffff6f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add36b6ab8a8820eabcf002a69ffff6f7">game_led_frame_sq</a> (uint8_t row, uint8_t col, uint8_t <a class="el" href="ha__light__task_8c.html#a4c5c6ceb8ed33456261fa907136e0c3a">r</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a1673907d4d89d763bb7b94ec1eeb7b60">g</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>)</td></tr>
+<tr class="memdesc:add36b6ab8a8820eabcf002a69ffff6f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add one square to the open LED frame.  <br /></td></tr>
 <tr class="memitem:a252df756f5079e28432e2e78eeaed948" id="r_a252df756f5079e28432e2e78eeaed948"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a252df756f5079e28432e2e78eeaed948">game_led_frame_breathe</a> (uint8_t row, uint8_t col, uint8_t <a class="el" href="ha__light__task_8c.html#a4c5c6ceb8ed33456261fa907136e0c3a">r</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a1673907d4d89d763bb7b94ec1eeb7b60">g</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>, uint8_t mode, uint8_t floor, uint16_t period_ms, uint16_t phase_ms)</td></tr>
+<tr class="memdesc:a252df756f5079e28432e2e78eeaed948"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a breathing square to the open LED frame.  <br /></td></tr>
 <tr class="memitem:aab6f3b69c1e42b41635cfe77321a3f74" id="r_aab6f3b69c1e42b41635cfe77321a3f74"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab6f3b69c1e42b41635cfe77321a3f74">game_led_frame_end</a> (void)</td></tr>
+<tr class="memdesc:aab6f3b69c1e42b41635cfe77321a3f74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post the accumulated frame as one game event.  <br /></td></tr>
 <tr class="memitem:a6bde0f5bd929058a0a311c789b252a8a" id="r_a6bde0f5bd929058a0a311c789b252a8a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bde0f5bd929058a0a311c789b252a8a">game_led_paint_led</a> (uint8_t led, uint8_t <a class="el" href="ha__light__task_8c.html#a4c5c6ceb8ed33456261fa907136e0c3a">r</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a1673907d4d89d763bb7b94ec1eeb7b60">g</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>)</td></tr>
+<tr class="memdesc:a6bde0f5bd929058a0a311c789b252a8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set one LED in the direct frame, including button LEDs.  <br /></td></tr>
 <tr class="memitem:ac341c075c6ddd4edf92563ca18c480c7" id="r_ac341c075c6ddd4edf92563ca18c480c7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac341c075c6ddd4edf92563ca18c480c7">game_led_flush</a> (void)</td></tr>
+<tr class="memdesc:ac341c075c6ddd4edf92563ca18c480c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post the direct frame now.  <br /></td></tr>
+<tr class="memitem:aa0ffb450a20266678d86654cca239262" id="r_aa0ffb450a20266678d86654cca239262"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0ffb450a20266678d86654cca239262">game_led_wake_output</a> (void)</td></tr>
+<tr class="memdesc:aa0ffb450a20266678d86654cca239262"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop lamp-off, standby blackout, and a zero lamp level so the next frame is visible.  <br /></td></tr>
+<tr class="memitem:aef5ec40fd8b6d3aaaf3bfb801445140a" id="r_aef5ec40fd8b6d3aaaf3bfb801445140a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef5ec40fd8b6d3aaaf3bfb801445140a">game_led_wake_for_lift</a> (void)</td></tr>
+<tr class="memdesc:aef5ec40fd8b6d3aaaf3bfb801445140a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lift hints must be visible while the lamp is off.  <br /></td></tr>
+<tr class="memitem:a8950392a2124e84abd269f260d6f68af" id="r_a8950392a2124e84abd269f260d6f68af"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8950392a2124e84abd269f260d6f68af">game_led_wake_commit_pending</a> (void)</td></tr>
+<tr class="memdesc:a8950392a2124e84abd269f260d6f68af"><td class="mdescLeft">&#160;</td><td class="mdescRight">If a wake is still waiting, ask the LED task to commit the frame now.  <br /></td></tr>
 <tr class="memitem:a4bd575d64b68951fc4615c483600e981" id="r_a4bd575d64b68951fc4615c483600e981"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bd575d64b68951fc4615c483600e981">game_led_clear_board</a> (void)</td></tr>
+<tr class="memdesc:a4bd575d64b68951fc4615c483600e981"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear board LEDs in the direct frame.  <br /></td></tr>
 <tr class="memitem:a37784ac4e85407644589edfb92980d94" id="r_a37784ac4e85407644589edfb92980d94"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37784ac4e85407644589edfb92980d94">game_coach_hint_clear</a> (void)</td></tr>
 <tr class="memdesc:a37784ac4e85407644589edfb92980d94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stored app hint.  <br /></td></tr>
 <tr class="memitem:a0316960155736055254fea635f0624d2" id="r_a0316960155736055254fea635f0624d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0316960155736055254fea635f0624d2">game_coach_hint_paint</a> (void)</td></tr>
+<tr class="memdesc:a0316960155736055254fea635f0624d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint the stored app hint into the open frame.  <br /></td></tr>
 <tr class="memitem:a834fb59edec6ab100507921a30c32c18" id="r_a834fb59edec6ab100507921a30c32c18"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a834fb59edec6ab100507921a30c32c18">game_coach_hint_is_set</a> (void)</td></tr>
+<tr class="memdesc:a834fb59edec6ab100507921a30c32c18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when an app hint is stored.  <br /></td></tr>
+<tr class="memitem:ad73736ea3da50ac127a7468193652d68" id="r_ad73736ea3da50ac127a7468193652d68"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad73736ea3da50ac127a7468193652d68">game_led_guide_squares</a> (const char *kind, const char *message_key, const <a class="el" href="structgame__led__guide__sq__t.html">game_led_guide_sq_t</a> *sq, uint8_t <a class="el" href="game__events_8c.html#a20302e2c99a60d3f612dba57e3f6333b">count</a>)</td></tr>
+<tr class="memdesc:ad73736ea3da50ac127a7468193652d68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint source, target, zone, error, or setup squares into the open frame.  <br /></td></tr>
+<tr class="memitem:a8afb2b1d50e06c8abba96e9b3dc0f15a" id="r_a8afb2b1d50e06c8abba96e9b3dc0f15a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8afb2b1d50e06c8abba96e9b3dc0f15a">game_led_guide_info</a> (<a class="el" href="structgame__led__guide__info__t.html">game_led_guide_info_t</a> *out)</td></tr>
+<tr class="memdesc:a8afb2b1d50e06c8abba96e9b3dc0f15a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the active guide into the caller's struct.  <br /></td></tr>
+<tr class="memitem:a0f68da6164e44fa74fcdb98cf67a6467" id="r_a0f68da6164e44fa74fcdb98cf67a6467"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f68da6164e44fa74fcdb98cf67a6467">game_led_guide_clear</a> (void)</td></tr>
+<tr class="memdesc:a0f68da6164e44fa74fcdb98cf67a6467"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop the active move guide.  <br /></td></tr>
 <tr class="memitem:aaa268571c7e35ad3e7dfc54e21159242" id="r_aaa268571c7e35ad3e7dfc54e21159242"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa268571c7e35ad3e7dfc54e21159242">game_board_flash</a> (uint8_t <a class="el" href="ha__light__task_8c.html#a4c5c6ceb8ed33456261fa907136e0c3a">r</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a1673907d4d89d763bb7b94ec1eeb7b60">g</a>, uint8_t <a class="el" href="ha__light__task_8c.html#a4313c9563516f94387762ab05763456b">b</a>, void(*then)(void))</td></tr>
 <tr class="memdesc:aaa268571c7e35ad3e7dfc54e21159242"><td class="mdescLeft">&#160;</td><td class="mdescRight">Full-board color for ~300 ms, then [then] redraws the real picture.  <br /></td></tr>
 <tr class="memitem:a8da64c6634d651f9043d4daca34890f9" id="r_a8da64c6634d651f9043d4daca34890f9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8da64c6634d651f9043d4daca34890f9">game_board_flash_active</a> (void)</td></tr>
+<tr class="memdesc:a8da64c6634d651f9043d4daca34890f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true while the full-board flash is on.  <br /></td></tr>
 <tr class="memitem:afa0995229ae3479e2b22d633bd0c1591" id="r_afa0995229ae3479e2b22d633bd0c1591"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa0995229ae3479e2b22d633bd0c1591">game_board_flash_poll</a> (void)</td></tr>
+<tr class="memdesc:afa0995229ae3479e2b22d633bd0c1591"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finish the flash and run its redraw callback when the time is up.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>PRIME LED FUNCTION FOR GAME TASK - Back Queue Hell. </p>
@@ -179,7 +217,88 @@ Functions</h2></td></tr>
 <p>This module provides prime LED functions for game tasks without using queues. Eliminates queue hell and timing problems by calling the LED function directly. All functions are thread-safe thanks to the use of a mutex in led_task. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__led__direct_8h_source.html">game_led_direct.h</a>.</p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
+<a id="ad232df5138ef2da8af9482d77b162a0a" name="ad232df5138ef2da8af9482d77b162a0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad232df5138ef2da8af9482d77b162a0a">&#9670;&#160;</a></span>GAME_LED_GUIDE_ERROR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GAME_LED_GUIDE_ERROR&#160;&#160;&#160;4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8h_source.html#l00243">243</a> of file <a class="el" href="game__led__direct_8h_source.html">game_led_direct.h</a>.</p>
+
+</div>
+</div>
+<a id="a7c20acb70c46174a6f89a05cfa208f72" name="a7c20acb70c46174a6f89a05cfa208f72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c20acb70c46174a6f89a05cfa208f72">&#9670;&#160;</a></span>GAME_LED_GUIDE_SETUP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GAME_LED_GUIDE_SETUP&#160;&#160;&#160;5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8h_source.html#l00244">244</a> of file <a class="el" href="game__led__direct_8h_source.html">game_led_direct.h</a>.</p>
+
+</div>
+</div>
+<a id="ad1f43240b71266a41f90237ef2e7cef7" name="ad1f43240b71266a41f90237ef2e7cef7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1f43240b71266a41f90237ef2e7cef7">&#9670;&#160;</a></span>GAME_LED_GUIDE_SOURCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GAME_LED_GUIDE_SOURCE&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8h_source.html#l00240">240</a> of file <a class="el" href="game__led__direct_8h_source.html">game_led_direct.h</a>.</p>
+
+</div>
+</div>
+<a id="aeffae077007d3d7f1482895c47c07432" name="aeffae077007d3d7f1482895c47c07432"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeffae077007d3d7f1482895c47c07432">&#9670;&#160;</a></span>GAME_LED_GUIDE_TARGET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GAME_LED_GUIDE_TARGET&#160;&#160;&#160;2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8h_source.html#l00241">241</a> of file <a class="el" href="game__led__direct_8h_source.html">game_led_direct.h</a>.</p>
+
+</div>
+</div>
+<a id="a9231dc0b2c420bfaf36f5158125def75" name="a9231dc0b2c420bfaf36f5158125def75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9231dc0b2c420bfaf36f5158125def75">&#9670;&#160;</a></span>GAME_LED_GUIDE_ZONE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GAME_LED_GUIDE_ZONE&#160;&#160;&#160;3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8h_source.html#l00242">242</a> of file <a class="el" href="game__led__direct_8h_source.html">game_led_direct.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="aaa268571c7e35ad3e7dfc54e21159242" name="aaa268571c7e35ad3e7dfc54e21159242"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa268571c7e35ad3e7dfc54e21159242">&#9670;&#160;</a></span>game_board_flash()</h2>
 
@@ -211,7 +330,7 @@ Functions</h2></td></tr>
 
 <p>Full-board color for ~300 ms, then [then] redraws the real picture. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00040">40</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00049">49</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -230,7 +349,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00055">55</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Return true while the full-board flash is on. </p>
+<dl class="section return"><dt>Returns</dt><dd>true during the flash. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00064">64</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -249,7 +372,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00057">57</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Finish the flash and run its redraw callback when the time is up. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00066">66</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -270,9 +396,9 @@ Functions</h2></td></tr>
 
 <p>Clear highlighting with direct LED calls. </p>
 <p>Clears all LED highlights on the box (save button).</p>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00225">225</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00343">343</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -294,7 +420,7 @@ Functions</h2></td></tr>
 <p>Stored app hint. </p>
 <p>Painted into an already open LED frame. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00075">75</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00152">152</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -313,7 +439,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00081">81</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Return true when an app hint is stored. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when a hint is waiting to be painted. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00159">159</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -332,7 +462,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00083">83</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Paint the stored app hint into the open frame. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00161">161</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -351,7 +484,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00194">194</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Clear board LEDs in the direct frame. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00312">312</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -370,7 +506,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00113">113</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Post the direct frame now. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00229">229</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -395,7 +534,7 @@ Functions</h2></td></tr>
 
 <p>Accumulate one board picture, then post a single game event. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00123">123</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00240">240</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -453,7 +592,24 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00160">160</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Add a breathing square to the open LED frame. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index, 0 = rank 1. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index, 0 = file a. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">r</td><td>Red, 0..255. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">g</td><td>Green, 0..255. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Blue, 0..255. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>Mode vtable. Not copied; the caller keeps it alive. NULL clears. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">floor</td><td>Minimum breathe brightness. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">period_ms</td><td>Breathe period in milliseconds. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">phase_ms</td><td>Breathe phase in milliseconds. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00277">277</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -472,7 +628,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00185">185</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Post the accumulated frame as one game event. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00302">302</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -491,7 +650,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00132">132</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Return true between frame begin and frame end. </p>
+<dl class="section return"><dt>Returns</dt><dd>true while squares are being accumulated. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00249">249</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -529,7 +692,107 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00134">134</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Add one square to the open LED frame. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index, 0 = rank 1. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index, 0 = file a. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">r</td><td>Red, 0..255. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">g</td><td>Green, 0..255. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Blue, 0..255. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00251">251</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+
+</div>
+</div>
+<a id="a0f68da6164e44fa74fcdb98cf67a6467" name="a0f68da6164e44fa74fcdb98cf67a6467"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f68da6164e44fa74fcdb98cf67a6467">&#9670;&#160;</a></span>game_led_guide_clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_led_guide_clear </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Drop the active move guide. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00091">91</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+
+</div>
+</div>
+<a id="a8afb2b1d50e06c8abba96e9b3dc0f15a" name="a8afb2b1d50e06c8abba96e9b3dc0f15a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8afb2b1d50e06c8abba96e9b3dc0f15a">&#9670;&#160;</a></span>game_led_guide_info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool game_led_guide_info </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structgame__led__guide__info__t.html">game_led_guide_info_t</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy the active guide into the caller's struct. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Caller-owned output. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when no guide is active. <span class="tt">out</span> is caller-owned. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00098">98</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+
+</div>
+</div>
+<a id="ad73736ea3da50ac127a7468193652d68" name="ad73736ea3da50ac127a7468193652d68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad73736ea3da50ac127a7468193652d68">&#9670;&#160;</a></span>game_led_guide_squares()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_led_guide_squares </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>message_key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structgame__led__guide__sq__t.html">game_led_guide_sq_t</a> *</td>          <td class="paramname"><span class="paramname"><em>sq</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Paint source, target, zone, error, or setup squares into the open frame. </p>
+<p>Does nothing when the frame is closed. Does not call led_task. </p>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00108">108</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -562,7 +825,84 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00199">199</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p>Set one LED in the direct frame, including button LEDs. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">led</td><td>LED index. Board LEDs are 0..63. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">r</td><td>Red, 0..255. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">g</td><td>Green, 0..255. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Blue, 0..255. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Posts a game event for <span class="tt">led_task</span>. Does not write WS2812 pixels in this task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00317">317</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+
+</div>
+</div>
+<a id="a8950392a2124e84abd269f260d6f68af" name="a8950392a2124e84abd269f260d6f68af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8950392a2124e84abd269f260d6f68af">&#9670;&#160;</a></span>game_led_wake_commit_pending()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_led_wake_commit_pending </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>If a wake is still waiting, ask the LED task to commit the frame now. </p>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00177">177</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+
+</div>
+</div>
+<a id="aef5ec40fd8b6d3aaaf3bfb801445140a" name="aef5ec40fd8b6d3aaaf3bfb801445140a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef5ec40fd8b6d3aaaf3bfb801445140a">&#9670;&#160;</a></span>game_led_wake_for_lift()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_led_wake_for_lift </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lift hints must be visible while the lamp is off. </p>
+<p>An active lamp stays. The caller paints; <a class="el" href="#a8950392a2124e84abd269f260d6f68af" title="If a wake is still waiting, ask the LED task to commit the frame now.">game_led_wake_commit_pending()</a> pushes the frame. </p>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00185">185</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+
+</div>
+</div>
+<a id="aa0ffb450a20266678d86654cca239262" name="aa0ffb450a20266678d86654cca239262"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0ffb450a20266678d86654cca239262">&#9670;&#160;</a></span>game_led_wake_output()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_led_wake_output </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Drop lamp-off, standby blackout, and a zero lamp level so the next frame is visible. </p>
+<p>The caller paints; <a class="el" href="#a8950392a2124e84abd269f260d6f68af" title="If a wake is still waiting, ask the LED task to commit the frame now.">game_led_wake_commit_pending()</a> pushes it. </p>
+
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00203">203</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -623,16 +963,16 @@ Functions</h2></td></tr>
     <tr><td class="paramname">king_from_col</td><td>Source king column (0-7) </td></tr>
     <tr><td class="paramname">king_to_row</td><td>Target rows of the king (0-7) </td></tr>
     <tr><td class="paramname">king_to_col</td><td>Target column of the king (0-7) </td></tr>
-    <tr><td class="paramname">rook_from_row</td><td>Source rows rook (0-7) </td></tr>
-    <tr><td class="paramname">rook_from_col</td><td>Source column of rook (0-7) </td></tr>
-    <tr><td class="paramname">rook_to_row</td><td>Target rook rows (0-7) </td></tr>
-    <tr><td class="paramname">rook_to_col</td><td>Destination column of rook (0-7)</td></tr>
+    <tr><td class="paramname">rook_from_row</td><td>Rook source rank (0-7) </td></tr>
+    <tr><td class="paramname">rook_from_col</td><td>Rook source file (0-7) </td></tr>
+    <tr><td class="paramname">rook_to_row</td><td>Rook destination rank (0-7) </td></tr>
+    <tr><td class="paramname">rook_to_col</td><td>Rook destination file (0-7)</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00291">291</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00465">465</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -655,8 +995,8 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Display sach with prime LED calls. </p>
-<p>Displays a red flashing LED on the king position in chess.</p>
+<p>Show check through led_task. </p>
+<p>Flash the king square red.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">king_row</td><td>King row (0-7) </td></tr>
@@ -664,9 +1004,9 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00233">233</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00351">351</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -698,9 +1038,9 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00258">258</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00376">376</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -732,9 +1072,9 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00221">221</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00339">339</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -778,9 +1118,9 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00209">209</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00327">327</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -807,14 +1147,14 @@ Functions</h2></td></tr>
 <p>Displays a gentle pulsating yellow-orange animation at the raised figure position.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">row</td><td>Row of figurines (0-7) </td></tr>
-    <tr><td class="paramname">col</td><td>Column of the figure (0-7)</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index (0-7) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index (0-7)</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00217">217</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00335">335</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -837,7 +1177,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Show graduation with prime LED calls. </p>
+<p>Show a promotion through led_task. </p>
 <p>Displays a gold-white flashing animation at the position of the graduated sand.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -846,9 +1186,9 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00262">262</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00380">380</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>
@@ -868,16 +1208,16 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Show game state with prime LED calls. </p>
-<p>Displays the current position of all pieces on the chest with the help of LEDs. White figures = white color, black figures = blue color.</p>
+<p>Displays the current position of all pieces on the board through led_task. White pieces are white, black pieces are blue.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">board</td><td>Pointer to the inbox state array (64 elements)</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">board</td><td>64 pieces, rank-major. Not retained.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>PRIME CALLS - no queue </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Posts one game event. Does not write pixels here. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00229">229</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__led__direct_8c_source.html#l00347">347</a> of file <a class="el" href="game__led__direct_8c_source.html">game_led_direct.c</a>.</p>
 
 </div>
 </div>

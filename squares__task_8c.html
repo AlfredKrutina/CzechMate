@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -269,16 +269,16 @@ Functions</h2></td></tr>
 <tr class="memitem:a0ed8eb7df8292f50b222c6e3bdff7851" id="r_a0ed8eb7df8292f50b222c6e3bdff7851"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ed8eb7df8292f50b222c6e3bdff7851">squares_detect_complete_move</a> (uint8_t from_square, uint8_t to_square)</td></tr>
 <tr class="memdesc:a0ed8eb7df8292f50b222c6e3bdff7851"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detect complete stroke.  <br /></td></tr>
 <tr class="memitem:a4184857109c8780bd4c624164352cf94" id="r_a4184857109c8780bd4c624164352cf94"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4184857109c8780bd4c624164352cf94">squares_square_to_notation</a> (uint8_t square, char *notation)</td></tr>
-<tr class="memdesc:a4184857109c8780bd4c624164352cf94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts an array number to Sach notation.  <br /></td></tr>
+<tr class="memdesc:a4184857109c8780bd4c624164352cf94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a square index to chess notation.  <br /></td></tr>
 <tr class="memitem:a7462d6652f2945070f37c5459f3d2319" id="r_a7462d6652f2945070f37c5459f3d2319"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7462d6652f2945070f37c5459f3d2319">squares_notation_to_square</a> (const char *notation)</td></tr>
-<tr class="memdesc:a7462d6652f2945070f37c5459f3d2319"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts Saxon notation to array number.  <br /></td></tr>
+<tr class="memdesc:a7462d6652f2945070f37c5459f3d2319"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert chess notation to a square index.  <br /></td></tr>
 <tr class="memitem:abf7e9eea0e0b77b3f8d174b4100d0645" id="r_abf7e9eea0e0b77b3f8d174b4100d0645"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf7e9eea0e0b77b3f8d174b4100d0645">squares_get_state</a> (uint8_t *state_buffer)</td></tr>
 <tr class="memdesc:abf7e9eea0e0b77b3f8d174b4100d0645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the state of the matrix.  <br /></td></tr>
 <tr class="memitem:ab2c89c03e1fd43cba7a09c62bedfb9f9" id="r_ab2c89c03e1fd43cba7a09c62bedfb9f9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2c89c03e1fd43cba7a09c62bedfb9f9">squares_print_state</a> (void)</td></tr>
 <tr class="memdesc:ab2c89c03e1fd43cba7a09c62bedfb9f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">List the current state of the matrix.  <br /></td></tr>
 <tr class="memitem:a13049a844aef47eb536cecdef5730e97" id="r_a13049a844aef47eb536cecdef5730e97"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13049a844aef47eb536cecdef5730e97">squares_test_scanning</a> (void)</td></tr>
 <tr class="memitem:a7e8e754faa6087a4be350eb646c62684" id="r_a7e8e754faa6087a4be350eb646c62684"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e8e754faa6087a4be350eb646c62684">squares_simulate_move</a> (const char *from, const char *to)</td></tr>
-<tr class="memdesc:a7e8e754faa6087a4be350eb646c62684"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulate a pull in a matrix.  <br /></td></tr>
+<tr class="memdesc:a7e8e754faa6087a4be350eb646c62684"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulate a piece transfer on the matrix.  <br /></td></tr>
 <tr class="memitem:a89821352cb82f522ab9e2ef71574c6b1" id="r_a89821352cb82f522ab9e2ef71574c6b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89821352cb82f522ab9e2ef71574c6b1">squares_process_commands</a> (void)</td></tr>
 <tr class="memdesc:a89821352cb82f522ab9e2ef71574c6b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process matrix commands from the queue.  <br /></td></tr>
 <tr class="memitem:afac897ef75057f1eb98ee89edf5736c0" id="r_afac897ef75057f1eb98ee89edf5736c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afac897ef75057f1eb98ee89edf5736c0">squares_reset</a> (void)</td></tr>
@@ -432,7 +432,7 @@ TABLE OF CONTENTS</h1>
 
 <p>Report activity on the board (interrupt demo mode) Called from squares_task when any change is detected. </p>
 
-<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00595">595</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="main_8c_source.html#l00587">587</a> of file <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
 </div>
 </div>
@@ -454,7 +454,7 @@ TABLE OF CONTENTS</h1>
 <p>Cancels the local matrix guard and aligns the baseline (previous = HW state). </p>
 <p>Calls game_task when we ignore the matrix guard on the game side (tutorial / puzzle), or after game_reset — to avoid stuck detection and invalid last_piece_lifted didn't cause false "multiple lifts at once". </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00871">871</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00874">874</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -477,7 +477,7 @@ TABLE OF CONTENTS</h1>
 <p>Restore normal matrix scanning mode after button scan window.</p>
 <p>This function is called after button scan window. The Matrix can continue in normal scanning. </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00929">929</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00932">932</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -510,7 +510,7 @@ TABLE OF CONTENTS</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00584">584</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00587">587</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -532,7 +532,7 @@ TABLE OF CONTENTS</h1>
 <p>Detect moves from a matrix. </p>
 <p>Search for transitions 1-&gt;0 (figure raised) and 0-&gt;1 (figure laid down) and generates matrix events. </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00576">576</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00579">579</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -553,7 +553,7 @@ TABLE OF CONTENTS</h1>
 
 <p>Square waiting for DROP (255 = none), for races with a game pickup queue. </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00837">837</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00840">840</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -580,7 +580,7 @@ TABLE OF CONTENTS</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00631">631</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00634">634</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -602,7 +602,7 @@ TABLE OF CONTENTS</h1>
 <p>Set expected physical occupancy for matrix guard (0/1 per field). </p>
 <p>Matches the recovery target with the logic board (board[]). Calls game_task on activation guard or after NVS restore. </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00807">807</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00810">810</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -623,7 +623,7 @@ TABLE OF CONTENTS</h1>
 
 <p>Is the matrix guard active on the matrix side? </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00835">835</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00838">838</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -642,16 +642,16 @@ TABLE OF CONTENTS</h1>
       </table>
 </div><div class="memdoc">
 
-<p>Converts Saxon notation to array number. </p>
+<p>Convert chess notation to a square index. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">notation</td><td>Sach's notation (eg "e2") </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">notation</td><td>Chess notation, for example "e2". </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Field number (0-63) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Square index 0-63, or 255 when notation is invalid. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00614">614</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00617">617</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -674,7 +674,7 @@ TABLE OF CONTENTS</h1>
 <p>Verify if matrix pins are released for button scan.</p>
 <dl class="section return"><dt>Returns</dt><dd>true if all row pins are HIGH (released) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00942">942</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00945">945</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -694,9 +694,9 @@ TABLE OF CONTENTS</h1>
 </div><div class="memdoc">
 
 <p>List the current state of the matrix. </p>
-<p>Prints an 8x8 matrix with the current state of all fields (0 = empty, 1 = figure). </p>
+<p>Prints an 8x8 matrix (0 = empty, 1 = piece). </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00639">639</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00642">642</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -718,7 +718,7 @@ TABLE OF CONTENTS</h1>
 <p>Process matrix commands from the queue. </p>
 <p>Reads commands from squares_command_queue and executes them (scan, reset, test, calibrate, enable/disable). </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00736">736</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00739">739</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -741,7 +741,7 @@ TABLE OF CONTENTS</h1>
 <p>Set all row pins to HIGH (inactive state) to button task could clean column pins without interference.</p>
 <p>This function is called before the button scan window (20-25ms). All row pins are set to HIGH (pulled up) so column pins can be safely read for button detection. </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00913">913</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00916">916</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -763,7 +763,7 @@ TABLE OF CONTENTS</h1>
 <p>Reset the matrix state. </p>
 <p>Clears all internal matrix states and resets pull detection. </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00780">780</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00783">783</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -785,7 +785,7 @@ TABLE OF CONTENTS</h1>
 <p>Scan the entire matrix. </p>
 <p>Scans all 8 rows of the matrix and detects state changes. Uses mutex for thread-safe access to array state. </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00308">308</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00309">309</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -813,7 +813,7 @@ TABLE OF CONTENTS</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00263">263</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00264">264</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -858,7 +858,7 @@ TABLE OF CONTENTS</h1>
 <p>Stabilization wait: After activating the row pin to LOW, it waits 5 ms for correct establishing the voltage state. Without this waiting, something could go wrong reading the status of the column pin due to electromagnetic interference and capacitance effect.</p>
 <dl class="section note"><dt>Note</dt><dd>Callers must hold the squares_mutex before calling this function </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00252">252</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00253">253</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -898,7 +898,7 @@ TABLE OF CONTENTS</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00457">457</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00458">458</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -944,7 +944,7 @@ TABLE OF CONTENTS</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00489">489</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00490">490</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -979,7 +979,7 @@ TABLE OF CONTENTS</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00427">427</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00428">428</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -1008,7 +1008,7 @@ TABLE OF CONTENTS</h1>
 
 <p>Moves are accepted only after boot, and after Hall has locked a real baseline once. </p>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00293">293</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00294">294</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -1031,17 +1031,17 @@ TABLE OF CONTENTS</h1>
       </table>
 </div><div class="memdoc">
 
-<p>Simulate a pull in a matrix. </p>
-<p>For testing - simulates picking up pieces from one square and placed on another field.</p>
+<p>Simulate a piece transfer on the matrix. </p>
+<p>For testing - simulates lifting a piece from one square and placing it on another square.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">from</td><td>Source's Sach notation (eg "e2") </td></tr>
-    <tr><td class="paramname">to</td><td>Cila's Sacha notation (eg "e4") </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">from</td><td>Source square in chess notation, for example "e2". </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">to</td><td>Destination square in chess notation, for example "e4". </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00709">709</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00712">712</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -1064,7 +1064,7 @@ TABLE OF CONTENTS</h1>
       </table>
 </div><div class="memdoc">
 
-<p>Converts an array number to Sach notation. </p>
+<p>Convert a square index to chess notation. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir"></td><td class="paramname">square</td><td>Square number (0-63) </td></tr>
@@ -1073,7 +1073,7 @@ TABLE OF CONTENTS</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00602">602</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00605">605</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -1101,7 +1101,7 @@ TABLE OF CONTENTS</h1>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00952">952</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00955">955</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -1120,7 +1120,7 @@ TABLE OF CONTENTS</h1>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00663">663</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00666">666</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -1145,7 +1145,7 @@ TABLE OF CONTENTS</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00215">215</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00216">216</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -1289,7 +1289,7 @@ TABLE OF CONTENTS</h1>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00287">287</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00288">288</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>
@@ -1376,7 +1376,7 @@ TABLE OF CONTENTS</h1>
 <div class="line">     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,</div>
 <div class="line">     0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}}</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00199">199</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="squares__task_8c_source.html#l00200">200</a> of file <a class="el" href="squares__task_8c_source.html">squares_task.c</a>.</p>
 
 </div>
 </div>

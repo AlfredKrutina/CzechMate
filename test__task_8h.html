@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -210,9 +210,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a206b14c593b5b749fa9f00b346cbbf39" id="r_a206b14c593b5b749fa9f00b346cbbf39"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a206b14c593b5b749fa9f00b346cbbf39">test_process_commands</a> (void)</td></tr>
 <tr class="memdesc:a206b14c593b5b749fa9f00b346cbbf39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process test commands from the queue.  <br /></td></tr>
 <tr class="memitem:a30a2be5d905ed5d99cb45aa9d74d4416" id="r_a30a2be5d905ed5d99cb45aa9d74d4416"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30a2be5d905ed5d99cb45aa9d74d4416">test_print_status</a> (void)</td></tr>
-<tr class="memdesc:a30a2be5d905ed5d99cb45aa9d74d4416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vypis status testu.  <br /></td></tr>
+<tr class="memdesc:a30a2be5d905ed5d99cb45aa9d74d4416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the test-task status.  <br /></td></tr>
 <tr class="memitem:a9e321b54269fca785bff5da1f6c1c972" id="r_a9e321b54269fca785bff5da1f6c1c972"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e321b54269fca785bff5da1f6c1c972">test_print_detailed_results</a> (void)</td></tr>
-<tr class="memdesc:a9e321b54269fca785bff5da1f6c1c972"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vypis detailni vysledky testu.  <br /></td></tr>
+<tr class="memdesc:a9e321b54269fca785bff5da1f6c1c972"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print detailed test results.  <br /></td></tr>
 <tr class="memitem:ac2da45140d1e39b72d5f585c1f1c14c6" id="r_ac2da45140d1e39b72d5f585c1f1c14c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2da45140d1e39b72d5f585c1f1c14c6">test_reset_results</a> (void)</td></tr>
 <tr class="memdesc:ac2da45140d1e39b72d5f585c1f1c14c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resetuj vysledky testu.  <br /></td></tr>
 <tr class="memitem:ade8ae2c431fa32bffcffc266a37c71f8" id="r_ade8ae2c431fa32bffcffc266a37c71f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade8ae2c431fa32bffcffc266a37c71f8">test_run_performance_benchmark</a> (void)</td></tr>
@@ -263,7 +263,7 @@ Variables</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a113ea1691ec5f80092fe8a21515419a8a44e37fcf48b4f55fa5cc4abc7b44011f" name="a113ea1691ec5f80092fe8a21515419a8a44e37fcf48b4f55fa5cc4abc7b44011f"></a>TEST_CMD_RUN_SINGLE&#160;</td><td class="fielddoc"><p>Run single test. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a113ea1691ec5f80092fe8a21515419a8affeed03e7ecbbefc776a8944a498f0ad" name="a113ea1691ec5f80092fe8a21515419a8affeed03e7ecbbefc776a8944a498f0ad"></a>TEST_CMD_GET_STATUS&#160;</td><td class="fielddoc"><p>Ziskej status testu. </p>
+<tr><td class="fieldname"><a id="a113ea1691ec5f80092fe8a21515419a8affeed03e7ecbbefc776a8944a498f0ad" name="a113ea1691ec5f80092fe8a21515419a8affeed03e7ecbbefc776a8944a498f0ad"></a>TEST_CMD_GET_STATUS&#160;</td><td class="fielddoc"><p>Read the test status. </p>
 </td></tr>
 </table>
 
@@ -885,7 +885,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Vypis detailni vysledky testu. </p>
+<p>Print detailed test results. </p>
 
 <p class="definition">Definition at line <a class="el" href="test__task_8c_source.html#l00874">874</a> of file <a class="el" href="test__task_8c_source.html">test_task.c</a>.</p>
 
@@ -906,7 +906,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Vypis status testu. </p>
+<p>Print the test-task status. </p>
 
 <p class="definition">Definition at line <a class="el" href="test__task_8c_source.html#l00857">857</a> of file <a class="el" href="test__task_8c_source.html">test_task.c</a>.</p>
 
@@ -1106,7 +1106,7 @@ Variables</h2></td></tr>
 <p>Test command queue handle. </p>
 <p>Test command queue handle. </p>
 
-<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00115">115</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="freertos__chess_8c_source.html#l00111">111</a> of file <a class="el" href="freertos__chess_8c_source.html">freertos_chess.c</a>.</p>
 
 </div>
 </div>

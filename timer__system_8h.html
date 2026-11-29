@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -118,9 +118,9 @@ Include dependency graph for timer_system.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:time_5Fcontrol_5Fconfig_5Ft" id="r_time_5Fcontrol_5Fconfig_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtime__control__config__t.html">time_control_config_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konfigurace casove kontroly.  <a href="structtime__control__config__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time-control configuration.  <a href="structtime__control__config__t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:chess_5Ftimer_5Ft" id="r_chess_5Ftimer_5Ft"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structchess__timer__t.html">chess_timer_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stav casoveho systemu.  <a href="structchess__timer__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chess-clock state.  <a href="structchess__timer__t.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -204,7 +204,7 @@ Functions</h2></td></tr>
 <p>This component manages the time system for the chess game:</p><ul>
 <li>Different types of time checks (bullet, blitz, rapid, classical)</li>
 <li>Accurate time measurement with ESP32 timer API</li>
-<li>Thread-safe operations with case</li>
+<li>Thread-safe operations with a mutex</li>
 <li>Integration with game task</li>
 <li>Web API for time control</li>
 </ul>
@@ -333,12 +333,12 @@ Functions</h2></td></tr>
 <p>Ziska seznam dostupnych casovych kontrol. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">controls</td><td>Ukazatel na pole konfiguraci </td></tr>
-    <tr><td class="paramname">max_count</td><td>Maximalni pocet konfiguraci </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">controls</td><td>Array that receives the configurations. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">max_count</td><td>Capacity of controls. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pocet ziskanych konfiguraci </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of configurations written. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="timer__system_8c_source.html#l00718">718</a> of file <a class="el" href="timer__system_8c_source.html">timer_system.c</a>.</p>
 

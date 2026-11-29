@@ -1,21 +1,22 @@
 <map id="game_move_validate.h" name="game_move_validate.h">
-<area shape="rect" id="Node000001" title="Move validation (internal to game_task component)." alt="" coords="267,5,441,33"/>
-<area shape="rect" id="Node000002" href="$chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="250,81,364,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="347,32,325,70,322,66,344,35"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="396,157,477,184"/>
-<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="362,31,425,143,419,143,360,35"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="190,157,270,184"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="296,108,256,148,253,144,291,111"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="109,232,260,260"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="308,107,303,146,295,167,284,186,260,210,232,228,230,223,257,205,280,183,290,164,297,144,305,111"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="288,232,417,260"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="313,107,328,156,347,219,342,216,323,157,310,111"/>
-<area shape="rect" id="Node000006" href="$game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="60,157,165,184"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="270,111,162,153,160,149,274,108"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="5,232,76,260"/>
-<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="248,104,133,123,81,139,62,148,49,158,41,171,38,186,37,217,32,216,32,185,37,169,45,155,59,144,79,134,132,118,252,100"/>
-<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="331,107,403,149,398,149,330,112"/>
-<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="126,182,164,221,159,221,124,187"/>
-<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="156,182,297,226,293,229,155,188"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="102,184,66,223,62,219,97,186"/>
+<area shape="rect" id="Node000001" title="Move validation (internal to game_task component)." alt="" coords="295,5,469,33"/>
+<area shape="rect" id="Node000002" href="$chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="229,81,342,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="367,32,316,74,313,69,362,35"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="428,232,509,260"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="389,31,461,218,455,218,385,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="128,157,209,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="267,108,203,151,200,146,263,111"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="100,232,250,260"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="226,101,199,109,169,120,141,136,119,158,114,174,119,190,131,206,147,223,141,222,127,210,114,192,109,174,114,155,138,132,166,115,198,104,231,99"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="275,232,403,260"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="308,106,334,127,354,156,358,171,359,188,352,219,348,216,353,187,353,172,349,158,330,131,307,112"/>
+<area shape="rect" id="Node000006" href="$game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="233,157,338,184"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="287,107,288,142,283,140,284,111"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="307,107,374,155,447,222,442,221,371,159,305,112"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="5,232,76,260"/>
+<area shape="poly" id="edge11_Node000002_Node000008" title=" " alt="" coords="226,108,168,127,136,141,107,159,78,188,56,220,52,217,74,185,104,155,134,136,166,122,231,105"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="269,184,208,226,206,221,263,186"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="297,182,323,220,318,219,294,187"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="319,182,425,226,419,226,318,187"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="243,187,91,233,90,227,241,182"/>
 </map>

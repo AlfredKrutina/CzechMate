@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -189,7 +189,7 @@ Functions</h2></td></tr>
 <tr class="memitem:afa898189615e2a3f5ee1a607879065db" id="r_afa898189615e2a3f5ee1a607879065db"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa898189615e2a3f5ee1a607879065db">timer_check_warnings</a> (uint32_t time_ms, bool is_white_turn)</td></tr>
 <tr class="memdesc:afa898189615e2a3f5ee1a607879065db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks for low time notification.  <br /></td></tr>
 <tr class="memitem:aed96788fc40bba853b0b829fe0a92171" id="r_aed96788fc40bba853b0b829fe0a92171"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed96788fc40bba853b0b829fe0a92171">timer_reset_warnings</a> (void)</td></tr>
-<tr class="memdesc:aed96788fc40bba853b0b829fe0a92171"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resetuje upozorneni.  <br /></td></tr>
+<tr class="memdesc:aed96788fc40bba853b0b829fe0a92171"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the low-time warning flags.  <br /></td></tr>
 <tr class="memitem:a8ad517573ace8a78289a8305b9acb3ea" id="r_a8ad517573ace8a78289a8305b9acb3ea"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ad517573ace8a78289a8305b9acb3ea">timer_system_init</a> (void)</td></tr>
 <tr class="memdesc:a8ad517573ace8a78289a8305b9acb3ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the timer system.  <br /></td></tr>
 <tr class="memitem:a158cdf2baa4bc74c696f82e8c610737d" id="r_a158cdf2baa4bc74c696f82e8c610737d"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a158cdf2baa4bc74c696f82e8c610737d">timer_set_time_control</a> (const <a class="el" href="structtime__control__config__t.html">time_control_config_t</a> *config)</td></tr>
@@ -250,7 +250,7 @@ Variables</h2></td></tr>
 <div class="textblock"><p>ESP32-C6 Chess System v1.8.0 - Timer System implementation. </p>
 <p>This component implements the time system for a chess game:</p><ul>
 <li>Accurate time measurement with ESP32 timer API</li>
-<li>Thread-safe operations with case</li>
+<li>Thread-safe operations with a mutex</li>
 <li>Different types of time checks</li>
 <li>JSON API for web interface</li>
 <li>NVS persistence settings</li>
@@ -385,12 +385,12 @@ Variables</h2></td></tr>
 <p>Ziska seznam dostupnych casovych kontrol. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">controls</td><td>Ukazatel na pole konfiguraci </td></tr>
-    <tr><td class="paramname">max_count</td><td>Maximalni pocet konfiguraci </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">controls</td><td>Array that receives the configurations. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">max_count</td><td>Capacity of controls. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pocet ziskanych konfiguraci </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of configurations written. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="timer__system_8c_source.html#l00718">718</a> of file <a class="el" href="timer__system_8c_source.html">timer_system.c</a>.</p>
 
@@ -780,7 +780,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Resetuje upozorneni. </p>
+<p>Clear the low-time warning flags. </p>
 
 <p class="definition">Definition at line <a class="el" href="timer__system_8c_source.html#l00153">153</a> of file <a class="el" href="timer__system_8c_source.html">timer_system.c</a>.</p>
 

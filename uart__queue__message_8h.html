@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -116,7 +116,7 @@ Data Structures</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
 <tr class="memitem:aa0c7e3c7267cdb535a415767546119a1" id="r_aa0c7e3c7267cdb535a415767546119a1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0c7e3c7267cdb535a415767546119a1">UART_MESSAGE_TEXT_MAX</a>&#160;&#160;&#160;128</td></tr>
-<tr class="memdesc:aa0c7e3c7267cdb535a415767546119a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velikost textu ve fronte (kompatibilni s drivejsi optimalizaci ~128 B/polozka).  <br /></td></tr>
+<tr class="memdesc:aa0c7e3c7267cdb535a415767546119a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bytes in one UART queue item, including the NUL.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -133,7 +133,8 @@ Enumerations</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Common message type for UART output queue (one true for sizeof). </p>
-<p><a class="el" href="freertos__chess_8c.html" title="ESP32-C6 Chess System v1.8.0 - Implementation of the FreeRTOS Chess component.">freertos_chess.c</a> creates a queue with item size = sizeof(uart_message_t). <a class="el" href="uart__task_8c.html" title="UART Terminal Task - diagnostics console (no chess commands).">uart_task.c</a> sends/receives the same type — mustn't mess with magic numbers. </p>
+<p><a class="el" href="freertos__chess_8c.html" title="ESP32-C6 Chess System v1.8.0 - Implementation of the FreeRTOS Chess component.">freertos_chess.c</a> creates a queue with item size = sizeof(uart_message_t). <a class="el" href="uart__task_8c.html" title="UART Terminal Task - diagnostics console (no chess commands).">uart_task.c</a> sends/receives the same type — mustn't mess with magic numbers.</p>
+<p>freertos_chess. Queues, mutexes, types, and stack sizes shared by the tasks. Common message type for UART output queue (one true for sizeof). </p>
 
 <p class="definition">Definition in file <a class="el" href="uart__queue__message_8h_source.html">uart_queue_message.h</a>.</p>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
@@ -149,9 +150,10 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Velikost textu ve fronte (kompatibilni s drivejsi optimalizaci ~128 B/polozka). </p>
+<p>Bytes in one UART queue item, including the NUL. </p>
+<p>Matches the earlier 128-byte slot. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__queue__message_8h_source.html#l00022">22</a> of file <a class="el" href="uart__queue__message_8h_source.html">uart_queue_message.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__queue__message_8h_source.html#l00024">24</a> of file <a class="el" href="uart__queue__message_8h_source.html">uart_queue_message.h</a>.</p>
 
 </div>
 </div>
@@ -176,7 +178,7 @@ Enumerations</h2></td></tr>
 <tr><td class="fieldname"><a id="a708a8ff292163e24f246572bc7bf1036a877a61fdb522d990e286ad329d955f04" name="a708a8ff292163e24f246572bc7bf1036a877a61fdb522d990e286ad329d955f04"></a>UART_MSG_DEBUG&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="uart__queue__message_8h_source.html#l00012">12</a> of file <a class="el" href="uart__queue__message_8h_source.html">uart_queue_message.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__queue__message_8h_source.html#l00014">14</a> of file <a class="el" href="uart__queue__message_8h_source.html">uart_queue_message.h</a>.</p>
 
 </div>
 </div>

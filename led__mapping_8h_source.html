@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,37 +93,37 @@ $(function(){initNavTree('led__mapping_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="led__mapping_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifndef LED_MAPPING_H</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#define LED_MAPPING_H</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#ifndef LED_MAPPING_H</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#define LED_MAPPING_H</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">// ============================================================================</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">// POSITION MAPPING FUNCTION</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// ============================================================================</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>uint8_t <a class="code hl_function" href="led__mapping_8h.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a>(uint8_t row, uint8_t col);</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keywordtype">void</span> <a class="code hl_function" href="led__mapping_8h.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a>(uint8_t led_index, uint8_t* row, uint8_t* col);</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>uint8_t <a class="code hl_function" href="led__mapping_8h.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* notation);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keywordtype">void</span> <a class="code hl_function" href="led__mapping_8h.html#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a>(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="preprocessor">#ifdef __cplusplus</span></div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>}</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="preprocessor">#endif </span><span class="comment">// LED_MAPPING_H</span></div>
-<div class="ttc" id="aled__mapping_8h_html_a6f6c321f16b2494986ebfb82fa9bf5df"><div class="ttname"><a href="led__mapping_8h.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a></div><div class="ttdeci">uint8_t chess_pos_to_led_index(uint8_t row, uint8_t col)</div><div class="ttdoc">Converts the box position to an LED index.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00053">led_mapping.c:53</a></div></div>
-<div class="ttc" id="aled__mapping_8h_html_a8fdf823e1e4db3abca2c962afc09f826"><div class="ttname"><a href="led__mapping_8h.html#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a></div><div class="ttdeci">void test_led_mapping(void)</div><div class="ttdoc">Tests the correctness of the LED mapping.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00119">led_mapping.c:119</a></div></div>
-<div class="ttc" id="aled__mapping_8h_html_ac190470b2f78837d3df987b0951264dd"><div class="ttname"><a href="led__mapping_8h.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a></div><div class="ttdeci">uint8_t chess_notation_to_led_index(const char *notation)</div><div class="ttdoc">Converts Sach notation to LED index.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00092">led_mapping.c:92</a></div></div>
-<div class="ttc" id="aled__mapping_8h_html_afa2f63d0405f6da06cdeceee60aaa9d7"><div class="ttname"><a href="led__mapping_8h.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a></div><div class="ttdeci">void led_index_to_chess_pos(uint8_t led_index, uint8_t *row, uint8_t *col)</div><div class="ttdoc">Converts the LED index to the box position.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00070">led_mapping.c:70</a></div></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// POSITION MAPPING FUNCTION</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">// ============================================================================</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>uint8_t <a class="code hl_function" href="led__mapping_8h.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a>(uint8_t row, uint8_t col);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">void</span> <a class="code hl_function" href="led__mapping_8h.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a>(uint8_t led_index, uint8_t* row, uint8_t* col);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>uint8_t <a class="code hl_function" href="led__mapping_8h.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>* notation);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keywordtype">void</span> <a class="code hl_function" href="led__mapping_8h.html#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="preprocessor">#ifdef __cplusplus</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>}</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="preprocessor">#endif </span><span class="comment">// LED_MAPPING_H</span></div>
+<div class="ttc" id="aled__mapping_8h_html_a6f6c321f16b2494986ebfb82fa9bf5df"><div class="ttname"><a href="led__mapping_8h.html#a6f6c321f16b2494986ebfb82fa9bf5df">chess_pos_to_led_index</a></div><div class="ttdeci">uint8_t chess_pos_to_led_index(uint8_t row, uint8_t col)</div><div class="ttdoc">Square to LED index.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00055">led_mapping.c:55</a></div></div>
+<div class="ttc" id="aled__mapping_8h_html_a8fdf823e1e4db3abca2c962afc09f826"><div class="ttname"><a href="led__mapping_8h.html#a8fdf823e1e4db3abca2c962afc09f826">test_led_mapping</a></div><div class="ttdeci">void test_led_mapping(void)</div><div class="ttdoc">Tests the correctness of the LED mapping.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00121">led_mapping.c:121</a></div></div>
+<div class="ttc" id="aled__mapping_8h_html_ac190470b2f78837d3df987b0951264dd"><div class="ttname"><a href="led__mapping_8h.html#ac190470b2f78837d3df987b0951264dd">chess_notation_to_led_index</a></div><div class="ttdeci">uint8_t chess_notation_to_led_index(const char *notation)</div><div class="ttdoc">Algebraic square to LED index.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00094">led_mapping.c:94</a></div></div>
+<div class="ttc" id="aled__mapping_8h_html_afa2f63d0405f6da06cdeceee60aaa9d7"><div class="ttname"><a href="led__mapping_8h.html#afa2f63d0405f6da06cdeceee60aaa9d7">led_index_to_chess_pos</a></div><div class="ttdeci">void led_index_to_chess_pos(uint8_t led_index, uint8_t *row, uint8_t *col)</div><div class="ttdoc">LED index to square.</div><div class="ttdef"><b>Definition</b> <a href="led__mapping_8c_source.html#l00072">led_mapping.c:72</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

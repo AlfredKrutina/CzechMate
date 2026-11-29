@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -97,28 +97,39 @@ $(function(){initNavTree('globals_func_b.html','',''); });
 <li>ble_addr_same()&#160;:&#160;<a class="el" href="board__pair__policy_8c.html#abd0c740de41edf25302a5f0d8f3f2f3d">board_pair_policy.c</a></li>
 <li>ble_dispatch_ack_needs_encryption()&#160;:&#160;<a class="el" href="web__server__task_8c.html#a965fefb27ff5e85d0c386f71669feff5">web_server_task.c</a></li>
 <li>ble_nimble_stack_init()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#af8fc7a27c506d40b2942c0741d9bc86e">ble_nimble_impl.c</a></li>
+<li>ble_ota_enqueue()&#160;:&#160;<a class="el" href="ota__update_8c.html#aa9e04dfb4166b53dc4e04272b71ebf0a">ota_update.c</a></li>
 <li>ble_ota_fail_unlock()&#160;:&#160;<a class="el" href="ota__update_8c.html#afb00f7e6b3456f322e9b8998f889f006">ota_update.c</a></li>
 <li>ble_ota_finalize_and_restart()&#160;:&#160;<a class="el" href="ota__update_8c.html#a790138b259ee2bfc4fb05469b03e96f8">ota_update.c</a></li>
+<li>ble_ota_on_worker()&#160;:&#160;<a class="el" href="ota__update_8c.html#ab0420470e6cac83a1f85fb9d63c3f706">ota_update.c</a></li>
 <li>ble_ota_release_session()&#160;:&#160;<a class="el" href="ota__update_8c.html#ae428ce0d107d7e0bc892883fa0a51b45">ota_update.c</a></li>
 <li>ble_ota_session_reset()&#160;:&#160;<a class="el" href="ota__update_8c.html#a01cece7511b35f4f2637a3a32382ef5e">ota_update.c</a></li>
 <li>ble_ota_suspend_timer_arm()&#160;:&#160;<a class="el" href="ota__update_8c.html#a0defc12cf04adb9cbe105e0fcadd3c94">ota_update.c</a></li>
 <li>ble_ota_suspend_timer_cancel()&#160;:&#160;<a class="el" href="ota__update_8c.html#ac8f697fa53e9a3a4fd446ae0728f1157">ota_update.c</a></li>
 <li>ble_ota_suspend_timer_cb()&#160;:&#160;<a class="el" href="ota__update_8c.html#ad0f66a8b67ea1981cc4edbfef89cbec9">ota_update.c</a></li>
+<li>ble_ota_worker()&#160;:&#160;<a class="el" href="ota__update_8c.html#a5e6226ef17b636126cc5444c58aec74b">ota_update.c</a></li>
+<li>ble_ota_worker_begin()&#160;:&#160;<a class="el" href="ota__update_8c.html#af3d426f8f6ffb8ee069cdead7fce9b14">ota_update.c</a></li>
+<li>ble_ota_worker_start()&#160;:&#160;<a class="el" href="ota__update_8c.html#ad93bfae7b0b0e1f907c7717f34252810">ota_update.c</a></li>
+<li>ble_ota_worker_write()&#160;:&#160;<a class="el" href="ota__update_8c.html#ab1d591d97382d7b8ef5c46abaa7d2eeb">ota_update.c</a></li>
 <li>ble_task_claim_pairing_success()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#acffd502204e5dca54975c46de341c682">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#acffd502204e5dca54975c46de341c682">ble_task.h</a></li>
+<li>ble_task_cmd_ack_max_bytes()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a4c940b0ebc7380b0a0d3c6c96fd8f913">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a4c940b0ebc7380b0a0d3c6c96fd8f913">ble_task.h</a></li>
 <li>ble_task_conn_is_encrypted()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a0cab5d9344d6f549e499d0d068171b7d">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a0cab5d9344d6f549e499d0d068171b7d">ble_task.h</a></li>
 <li>ble_task_finish_pairing_window()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a7c467bc80ad28146a58649711641db32">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a7c467bc80ad28146a58649711641db32">ble_task.h</a></li>
 <li>ble_task_format_status()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a6b4a8c3038cad15fbaa84b624d0c76db">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a6b4a8c3038cad15fbaa84b624d0c76db">ble_task.h</a></li>
 <li>ble_task_host_synced()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a82996ed011d3ad3549aadab2935c7882">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a82996ed011d3ad3549aadab2935c7882">ble_task.h</a></li>
 <li>ble_task_init()&#160;:&#160;<a class="el" href="ble__task_8c.html#a673bf35c9275637c2030e5e6676564a8">ble_task.c</a>, <a class="el" href="ble__task_8h.html#a673bf35c9275637c2030e5e6676564a8">ble_task.h</a></li>
+<li>ble_task_link_quality()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#ae109ef05b868c4e2576d5957b24ec9cf">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#ae109ef05b868c4e2576d5957b24ec9cf">ble_task.h</a></li>
+<li>ble_task_link_up()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a0705d50236066a188a7ff1735e8ec893">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a0705d50236066a188a7ff1735e8ec893">ble_task.h</a></li>
 <li>ble_task_notify_cmd_ack_json()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a1993d0374ca8f378da44d083d6846652">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a1993d0374ca8f378da44d083d6846652">ble_task.h</a></li>
 <li>ble_task_notify_command_result()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#aaee353732e7076c851cae405b1efe174">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#aaee353732e7076c851cae405b1efe174">ble_task.h</a></li>
 <li>ble_task_pair_after_first_flash()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a746f62b25f979d32bc2310ee25de1965">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a746f62b25f979d32bc2310ee25de1965">ble_task.h</a></li>
 <li>ble_task_pairing_pulse_wanted()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#aab8556fac36fb64bff3697b281142537">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#aab8556fac36fb64bff3697b281142537">ble_task.h</a></li>
 <li>ble_task_pairing_window_is_open()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#ae65733cc3e5b201aeb813e817b5956d7">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#ae65733cc3e5b201aeb813e817b5956d7">ble_task.h</a></li>
+<li>ble_task_publish_pairing_result()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a10048e5d41be1a1b985ce4ff957dcd22">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a10048e5d41be1a1b985ce4ff957dcd22">ble_task.h</a></li>
 <li>ble_task_push_network_info()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#ae3f14fff1b4f2adebb8e416728e07fec">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#ae3f14fff1b4f2adebb8e416728e07fec">ble_task.h</a></li>
 <li>ble_task_push_snapshot_json()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a0dd461464f4847a6b8944d0c3911852a">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a0dd461464f4847a6b8944d0c3911852a">ble_task.h</a></li>
 <li>ble_task_request_pairing()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a384893b40a2b2f818241081b931d35c3">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a384893b40a2b2f818241081b931d35c3">ble_task.h</a></li>
 <li>ble_task_should_push_snapshot()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a2697e0c5cc513fd6cd85ff2582f26aaf">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a2697e0c5cc513fd6cd85ff2582f26aaf">ble_task.h</a></li>
+<li>ble_task_take_pairing_result()&#160;:&#160;<a class="el" href="ble__nimble__impl_8c.html#a554d87d6371d17eab11977fc13d5587b">ble_nimble_impl.c</a>, <a class="el" href="ble__task_8h.html#a554d87d6371d17eab11977fc13d5587b">ble_task.h</a></li>
 <li>board_api_auth_get_token_hex()&#160;:&#160;<a class="el" href="board__api__auth_8c.html#af0630014db3572ad88deb3e622229de3">board_api_auth.c</a>, <a class="el" href="board__api__auth_8h.html#af0630014db3572ad88deb3e622229de3">board_api_auth.h</a></li>
 <li>board_api_auth_init()&#160;:&#160;<a class="el" href="board__api__auth_8c.html#ae69414b0bf5b1f31145e0fdbc4816aa6">board_api_auth.c</a>, <a class="el" href="board__api__auth_8h.html#ae69414b0bf5b1f31145e0fdbc4816aa6">board_api_auth.h</a></li>
 <li>board_api_auth_rotate_token()&#160;:&#160;<a class="el" href="board__api__auth_8c.html#accc9a84c5a029d1a15f66e15201f029f">board_api_auth.c</a>, <a class="el" href="board__api__auth_8h.html#accc9a84c5a029d1a15f66e15201f029f">board_api_auth.h</a></li>
@@ -128,6 +139,8 @@ $(function(){initNavTree('globals_func_b.html','',''); });
 <li>board_machine_on_castle_king_applied()&#160;:&#160;<a class="el" href="game__board__machine_8c.html#a433767a38aab74975fa920c93b049019">game_board_machine.c</a>, <a class="el" href="game__board__machine_8h.html#a433767a38aab74975fa920c93b049019">game_board_machine.h</a></li>
 <li>board_machine_on_promo_pawn_applied()&#160;:&#160;<a class="el" href="game__board__machine_8c.html#a017b44cf2ababee950a7a8d633e19662">game_board_machine.c</a>, <a class="el" href="game__board__machine_8h.html#a017b44cf2ababee950a7a8d633e19662">game_board_machine.h</a></li>
 <li>board_machine_reset()&#160;:&#160;<a class="el" href="game__board__machine_8c.html#a810a3fb8dc8bb43a9a909bee16b6f31b">game_board_machine.c</a>, <a class="el" href="game__board__machine_8h.html#a810a3fb8dc8bb43a9a909bee16b6f31b">game_board_machine.h</a></li>
+<li>board_ng_apply_type()&#160;:&#160;<a class="el" href="game__timer_8c.html#ac197714bdd6585db4e32e142a15c4692">game_timer.c</a></li>
+<li>board_ng_load()&#160;:&#160;<a class="el" href="game__timer_8c.html#a9001d0ed285f21a021693dcb377c03e0">game_timer.c</a></li>
 <li>board_pair_book_command()&#160;:&#160;<a class="el" href="board__pair__policy_8c.html#a666f94e1f9982804475b09a5aa1ecd5f">board_pair_policy.c</a>, <a class="el" href="board__pair__policy_8h.html#ae60845d127fb5d184a35aade7be6af16">board_pair_policy.h</a></li>
 <li>board_pair_book_find_token()&#160;:&#160;<a class="el" href="board__pair__policy_8c.html#a434dab1f3acb27b35319633281344515">board_pair_policy.c</a>, <a class="el" href="board__pair__policy_8h.html#a30966ac9163c04039e41dc022a0b8929">board_pair_policy.h</a></li>
 <li>board_pair_book_init()&#160;:&#160;<a class="el" href="board__pair__policy_8c.html#acedc3bd7d2eca357c6916ebf11a81d8a">board_pair_policy.c</a>, <a class="el" href="board__pair__policy_8h.html#acedc3bd7d2eca357c6916ebf11a81d8a">board_pair_policy.h</a></li>
@@ -137,6 +150,7 @@ $(function(){initNavTree('globals_func_b.html','',''); });
 <li>board_pair_book_release_wifi_fd()&#160;:&#160;<a class="el" href="board__pair__policy_8c.html#ae845a7dd2d4395ef5f2fa8e6d3cfede5">board_pair_policy.c</a>, <a class="el" href="board__pair__policy_8h.html#ae845a7dd2d4395ef5f2fa8e6d3cfede5">board_pair_policy.h</a></li>
 <li>board_pair_book_release_wifi_lease()&#160;:&#160;<a class="el" href="board__pair__policy_8c.html#a2e0f8bd79137099fbe0fee18df707b2f">board_pair_policy.c</a>, <a class="el" href="board__pair__policy_8h.html#a2e0f8bd79137099fbe0fee18df707b2f">board_pair_policy.h</a></li>
 <li>board_pair_book_set_ble()&#160;:&#160;<a class="el" href="board__pair__policy_8c.html#a590f118f00739fe0c96c9b25c382b8c3">board_pair_policy.c</a>, <a class="el" href="board__pair__policy_8h.html#a590f118f00739fe0c96c9b25c382b8c3">board_pair_policy.h</a></li>
+<li>board_pair_clear_ble()&#160;:&#160;<a class="el" href="board__api__auth_8c.html#a83400921113f123b5b9e2245bf76ebb6">board_api_auth.c</a>, <a class="el" href="board__api__auth_8h.html#a83400921113f123b5b9e2245bf76ebb6">board_api_auth.h</a></li>
 <li>board_pair_copy_token_hex()&#160;:&#160;<a class="el" href="board__api__auth_8c.html#ac7dffca69cce8667ba65420bf334a1d2">board_api_auth.c</a>, <a class="el" href="board__api__auth_8h.html#ac7dffca69cce8667ba65420bf334a1d2">board_api_auth.h</a></li>
 <li>board_pair_issue_for_peer()&#160;:&#160;<a class="el" href="board__api__auth_8c.html#a1357e4b540d3077513f8598ae63eada3">board_api_auth.c</a>, <a class="el" href="board__api__auth_8h.html#a1357e4b540d3077513f8598ae63eada3">board_api_auth.h</a></li>
 <li>board_pair_issue_wifi()&#160;:&#160;<a class="el" href="board__api__auth_8c.html#a055ed906275a45ac6d357263b3eaef8a">board_api_auth.c</a>, <a class="el" href="board__api__auth_8h.html#a055ed906275a45ac6d357263b3eaef8a">board_api_auth.h</a></li>

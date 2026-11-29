@@ -1,10 +1,6 @@
 var searchData=
 [
-  ['dependencies_0',['DEPENDENCIES',['../game__task_8c.html#autotoc_md20',1,'DEPENDENCIES'],['../led__task_8c.html#autotoc_md40',1,'DEPENDENCIES'],['../uart__task_8c.html#autotoc_md68',1,'DEPENDENCIES']]],
-  ['did_20this_20component_20do_1',['WHAT DID THIS COMPONENT DO?',['../ha__light__task_8h.html#autotoc_md26',1,'']]],
-  ['did_20this_20file_20do_2',['DID THIS FILE DO',['../button__task_8c.html#autotoc_md1',1,'WHAT DID THIS FILE DO?'],['../ha__light__task_8c.html#autotoc_md24',1,'WHAT DID THIS FILE DO?'],['../led__task_8c.html#autotoc_md28',1,'WHAT DID THIS FILE DO?'],['../squares__task_8c.html#autotoc_md45',1,'WHAT DID THIS FILE DO?'],['../web__server__task_8c.html#autotoc_md77',1,'WHAT DID THIS FILE DO?']]],
-  ['do_3',['DO',['../ha__light__task_8h.html#autotoc_md26',1,'WHAT DID THIS COMPONENT DO?'],['../button__task_8c.html#autotoc_md1',1,'WHAT DID THIS FILE DO?'],['../ha__light__task_8c.html#autotoc_md24',1,'WHAT DID THIS FILE DO?'],['../led__task_8c.html#autotoc_md28',1,'WHAT DID THIS FILE DO?'],['../squares__task_8c.html#autotoc_md45',1,'WHAT DID THIS FILE DO?'],['../web__server__task_8c.html#autotoc_md77',1,'WHAT DID THIS FILE DO?']]],
-  ['documentation_4',['Documentation',['../index.html#autotoc_md104',1,'']]],
-  ['does_5',['DOES',['../game__task_8c.html#autotoc_md10',1,'WHAT THIS FILE DOES'],['../uart__task_8c.html#autotoc_md58',1,'WHAT THIS FILE DOES']]],
-  ['does_20it_20work_6',['DOES IT WORK',['../led__task_8c.html#autotoc_md30',1,'HOW DOES IT WORK?'],['../squares__task_8c.html#autotoc_md47',1,'HOW DOES IT WORK?']]]
+  ['3_20—_20dispose_20leaves_20the_20ble_20ack_20callback_20installed_0',['L-3 — &lt;span class=&quot;tt&quot;&gt;dispose&lt;/span&gt; leaves the BLE ack callback installed',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md148',1,'']]],
+  ['3_20—_20end_20game_20think_20time_20assigns_20black’s_20gaps_20to_20white_1',['M-3 — End-game think time assigns Black’s gaps to White',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md140',1,'']]],
+  ['3_20—_20led_5fcmd_5fdisable_20and_20led_5fcmd_5fanim_5fcheckmate_20are_20both_2025_2',['H-3 — &lt;span class=&quot;tt&quot;&gt;LED_CMD_DISABLE&lt;/span&gt; and &lt;span class=&quot;tt&quot;&gt;LED_CMD_ANIM_CHECKMATE&lt;/span&gt; are both 25',['../md_docs_2CODE__AUDIT__BUGS.html#autotoc_md132',1,'']]]
 ];

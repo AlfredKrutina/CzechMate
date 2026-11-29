@@ -1,24 +1,25 @@
 <map id="game_hall_position.h" name="game_hall_position.h">
-<area shape="rect" id="Node000001" title="Last legal position compared with the live Hall snapshot." alt="" coords="341,5,502,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="183,81,278,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="385,35,280,78,278,73,390,32"/>
-<area shape="rect" id="Node000003" href="$chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="302,81,416,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="412,32,381,71,378,67,408,35"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="386,232,457,260"/>
-<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="447,31,491,58,534,95,552,116,562,138,565,162,556,186,539,205,518,220,472,238,471,233,516,215,535,201,551,183,559,161,557,140,547,119,531,98,487,62,446,36"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="460,157,541,184"/>
-<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="430,31,489,143,483,142,427,35"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="304,157,384,184"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="358,107,352,143,348,140,354,111"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="158,232,309,260"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="302,111,216,136,181,149,164,158,159,174,165,191,180,207,199,224,194,223,176,211,161,194,153,175,159,155,179,144,215,131,307,108"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="5,232,134,260"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="299,110,217,134,179,147,152,159,116,189,89,222,85,218,113,185,149,154,177,142,215,129,304,108"/>
-<area shape="rect" id="Node000007" href="$game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="174,157,280,184"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="338,108,265,151,262,146,333,110"/>
-<area shape="poly" id="edge11_Node000003_Node000008" title=" " alt="" coords="369,107,399,156,418,219,413,216,394,158,367,111"/>
-<area shape="poly" id="edge10_Node000003_Node000009" title=" " alt="" coords="385,107,464,149,459,149,384,112"/>
-<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="230,183,233,218,229,215,226,187"/>
-<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="201,185,112,228,110,223,196,185"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="262,182,376,226,370,227,261,188"/>
+<area shape="rect" id="Node000001" title="Last legal position compared with the live Hall snapshot." alt="" coords="154,5,314,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,101,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,36,101,77,98,73,203,31"/>
+<area shape="rect" id="Node000003" href="$chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="274,81,387,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="252,31,304,71,299,72,251,36"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="98,232,179,260"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="232,33,152,219,148,217,226,33"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="540,232,611,260"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="315,24,383,37,456,61,492,78,525,99,555,125,579,155,586,170,589,187,586,219,582,216,583,187,581,172,575,158,551,128,522,104,489,83,454,66,382,42,315,30"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="458,157,538,184"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="361,107,457,150,452,151,360,112"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="203,232,354,260"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="312,108,287,131,269,158,265,172,264,187,270,219,265,216,259,188,260,171,264,156,283,128,307,111"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="378,232,506,260"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="348,107,373,128,398,155,418,187,434,220,429,217,413,189,394,158,370,132,347,112"/>
+<area shape="rect" id="Node000007" href="$game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="278,157,383,184"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="332,107,333,142,328,140,329,111"/>
+<area shape="poly" id="edge11_Node000003_Node000008" title=" " alt="" coords="316,110,169,225,166,220,311,108"/>
+<area shape="poly" id="edge12_Node000003_Node000009" title=" " alt="" coords="387,94,428,99,472,110,515,128,552,155,563,169,570,185,577,218,572,215,565,186,558,171,548,159,512,132,471,115,427,105,388,100"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="323,184,298,222,295,218,319,186"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="351,182,413,224,407,224,350,187"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="299,185,188,229,186,224,293,185"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="375,182,529,230,523,230,374,188"/>
 </map>

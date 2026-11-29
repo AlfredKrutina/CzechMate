@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -112,18 +112,23 @@ Include dependency graph for game_gesture.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1426014ec7b0f7ded133e12150f59007" id="r_a1426014ec7b0f7ded133e12150f59007"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1426014ec7b0f7ded133e12150f59007">game_gesture_poll</a> (void)</td></tr>
+<tr class="memdesc:a1426014ec7b0f7ded133e12150f59007"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a finished button gesture: lamp commit, new game, pairing, or sleep.  <br /></td></tr>
 <tr class="memitem:a0ead6188effa7c1dab1784a21cf0ba6a" id="r_a0ead6188effa7c1dab1784a21cf0ba6a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ead6188effa7c1dab1784a21cf0ba6a">game_gesture_cancel_new_game_dwell</a> (void)</td></tr>
 <tr class="memdesc:a0ead6188effa7c1dab1784a21cf0ba6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop a pending post-sweep new-game start.  <br /></td></tr>
 <tr class="memitem:a6f16458e10b1daa78645695815bdb49c" id="r_a6f16458e10b1daa78645695815bdb49c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f16458e10b1daa78645695815bdb49c">game_gesture_request_lamp_wave</a> (void)</td></tr>
 <tr class="memdesc:a6f16458e10b1daa78645695815bdb49c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outward lamp wave, then commit HA mode.  <br /></td></tr>
 <tr class="memitem:ae7689b514e96742bbf5a3dcb022eff73" id="r_ae7689b514e96742bbf5a3dcb022eff73"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7689b514e96742bbf5a3dcb022eff73">game_gesture_request_lamp_off_wave</a> (void)</td></tr>
 <tr class="memdesc:ae7689b514e96742bbf5a3dcb022eff73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inward wave that shrinks the current lamp color to black, then leaves the lamp off.  <br /></td></tr>
+<tr class="memitem:a7c1beb1dbd55a4524b1a44fb7021a24a" id="r_a7c1beb1dbd55a4524b1a44fb7021a24a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c1beb1dbd55a4524b1a44fb7021a24a">game_gesture_release_lamp_hold</a> (void)</td></tr>
+<tr class="memdesc:a7c1beb1dbd55a4524b1a44fb7021a24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop a pending lamp-off or lamp-mode wave so a game frame can own the strip.  <br /></td></tr>
 <tr class="memitem:ad70d73bde2d94783c13a3d0ae15e12fe" id="r_ad70d73bde2d94783c13a3d0ae15e12fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad70d73bde2d94783c13a3d0ae15e12fe">game_demo_show_set</a> (bool on)</td></tr>
 <tr class="memdesc:ad70d73bde2d94783c13a3d0ae15e12fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Live animation show.  <br /></td></tr>
 <tr class="memitem:a21257a11e93f2123d418e5418f679c78" id="r_a21257a11e93f2123d418e5418f679c78"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21257a11e93f2123d418e5418f679c78">game_demo_show_active</a> (void)</td></tr>
+<tr class="memdesc:a21257a11e93f2123d418e5418f679c78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true while the live demo animation is running.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Game-task side of the V2 button: mode commit, new game, pairing, sleep. </p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Game-task side of the V2 button: mode commit, new game, pairing, sleep. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__gesture_8h_source.html">game_gesture.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -142,7 +147,11 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00289">289</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
+<p>Return true while the live demo animation is running. </p>
+<dl class="section return"><dt>Returns</dt><dd>true while the show is on. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span>. Read-only. Hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> if called from another task. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00298">298</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
 
 </div>
 </div>
@@ -164,7 +173,7 @@ Functions</h2></td></tr>
 <p>Live animation show. </p>
 <p>Nothing is stored; it ends on reset, stop, or a piece move. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00265">265</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00274">274</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
 
 </div>
 </div>
@@ -186,7 +195,7 @@ Functions</h2></td></tr>
 <p>Drop a pending post-sweep new-game start. </p>
 <p>Safe if none is armed. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00937">937</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00996">996</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
 
 </div>
 </div>
@@ -205,7 +214,31 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00932">932</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
+<p>Apply a finished button gesture: lamp commit, new game, pairing, or sleep. </p>
+<dl class="section note"><dt>Note</dt><dd>Runs in <span class="tt">game_task</span> (stack <span class="tt"><a class="el" href="freertos__chess_8h.html#a3742ac4e005f9654c81dac1b035e8a14">GAME_TASK_STACK_SIZE</a></span>, 6 KB). Session globals belong to that task; another task must hold <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span>. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00991">991</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
+
+</div>
+</div>
+<a id="a7c1beb1dbd55a4524b1a44fb7021a24a" name="a7c1beb1dbd55a4524b1a44fb7021a24a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c1beb1dbd55a4524b1a44fb7021a24a">&#9670;&#160;</a></span>game_gesture_release_lamp_hold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_gesture_release_lamp_hold </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Drop a pending lamp-off or lamp-mode wave so a game frame can own the strip. </p>
+
+<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00985">985</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
 
 </div>
 </div>
@@ -226,7 +259,7 @@ Functions</h2></td></tr>
 
 <p>Inward wave that shrinks the current lamp color to black, then leaves the lamp off. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00928">928</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00981">981</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
 
 </div>
 </div>
@@ -248,7 +281,7 @@ Functions</h2></td></tr>
 <p>Outward lamp wave, then commit HA mode. </p>
 <p>Same picture as the button. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00924">924</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__gesture_8c_source.html#l00977">977</a> of file <a class="el" href="game__gesture_8c_source.html">game_gesture.c</a>.</p>
 
 </div>
 </div>

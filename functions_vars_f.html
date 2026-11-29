@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -102,7 +102,7 @@ $(function(){initNavTree('functions_vars_f.html','',''); });
 <li>flags&#160;:&#160;<a class="el" href="structgame__event__msg__t.html#a5813f258c15cc1cdf91895df66837e2f">game_event_msg_t</a>, <a class="el" href="structgame__event__t.html#af56c5bec84bb8650fa62cd8f3d715426">game_event_t</a></li>
 <li>flash_count&#160;:&#160;<a class="el" href="structerror__system__config__t.html#ab9332345cfa6e3584a5e148399845955">error_system_config_t</a></li>
 <li>flash_duration_ms&#160;:&#160;<a class="el" href="structerror__system__config__t.html#aac1d5a5146938b908431709b41a5d2eb">error_system_config_t</a></li>
-<li>floor&#160;:&#160;<a class="el" href="structgame__evt__breathe__t.html#a17c2a2c26728a23adb27dbee3cfcd911">game_evt_breathe_t</a></li>
+<li>floor&#160;:&#160;<a class="el" href="structgame__evt__breathe__t.html#a17c2a2c26728a23adb27dbee3cfcd911">game_evt_breathe_t</a>, <a class="el" href="structgame__led__guide__sq__t.html#aade27f8a3d7cd41657bb2790664fbc07">game_led_guide_sq_t</a></li>
 <li>format&#160;:&#160;<a class="el" href="structgame__snapshot__full__t.html#a5c49e1149fbcbb5300824f26bd7616e7">game_snapshot_full_t</a>, <a class="el" href="structgame__snapshot__min__t.html#aacd89658dcbcc72e005f0b51b7d7ed60">game_snapshot_min_t</a>, <a class="el" href="structgame__snapshot__v2__t.html#a1806ef8b6c262431393e6ba8b7ed145b">game_snapshot_v2_t</a></li>
 <li>frame&#160;:&#160;<a class="el" href="structsubtle__animation__state__t.html#abb3851357c569eed9dadb3d1930d62e2">subtle_animation_state_t</a>, <a class="el" href="structwave__animation__state__t.html#a14d86f2ce0c27cbaf849141fdaaf53f6">wave_animation_state_t</a></li>
 <li>frame_drops&#160;:&#160;<a class="el" href="structled__health__stats__t.html#a77bac0504651661760667dab1de0b5dc">led_health_stats_t</a></li>
@@ -110,10 +110,11 @@ $(function(){initNavTree('functions_vars_f.html','',''); });
 <li>frame_id&#160;:&#160;<a class="el" href="structled__frame__buffer__t.html#ad59373747e464a6f577533997ee29925">led_frame_buffer_t</a></li>
 <li>fringe_veto&#160;:&#160;<a class="el" href="structhall__presence__inputs__t.html#a069eaf50edf9512322c28cb0f4b54c07">hall_presence_inputs_t</a></li>
 <li>from&#160;:&#160;<a class="el" href="structgame__cmd__drop__fields__t.html#abf1b0bfd97bad74e6e5a54a37d55a4f1">game_cmd_drop_fields_t</a>, <a class="el" href="structgame__cmd__move__fields__t.html#abbb6f661e9bc64891e42a5a9cd7aeadf">game_cmd_move_fields_t</a>, <a class="el" href="structgame__event__msg__t.html#a3dcd1055f697a47ca3f6a82ef1f5357e">game_event_msg_t</a>, <a class="el" href="structgame__event__t.html#ab96cad19713620ff3162712c8c65fbaa">game_event_t</a>, <a class="el" href="structposition__move__t.html#a915548c455ff11c6b1028af5fc87f084">position_move_t</a></li>
+<li>from_app&#160;:&#160;<a class="el" href="structgame__cmd__t.html#acaf007af8ad7bfcb85bbdecf0a96e5de">game_cmd_t</a></li>
 <li>from_col&#160;:&#160;<a class="el" href="structanimation__state__struct.html#a7d7b84971c84f2be81d1d16b8ed861a4">animation_state_struct</a>, <a class="el" href="structchess__move__extended__t.html#a8ff4fcb8d2a94dfbc8f099a4815534c8">chess_move_extended_t</a>, <a class="el" href="structchess__move__t.html#a3b8bdb363c16e1f221da6c3e80d9aa70">chess_move_t</a>, <a class="el" href="structgame__snapshot__hist__v2__t.html#ab344e0fd63646ab1cfc71c2cc5d3cd8c">game_snapshot_hist_v2_t</a>, <a class="el" href="structmove__suggestion__t.html#a5805172608c1e85601ee674644b69fe7">move_suggestion_t</a>, <a class="el" href="structsquares__event__t.html#a2a8835a12589b56d28f04b664976960b">squares_event_t</a></li>
 <li>from_led&#160;:&#160;<a class="el" href="structanimation__state__struct.html#abb19daa0d3794443fa78e3eb363ed314">animation_state_struct</a></li>
 <li>from_row&#160;:&#160;<a class="el" href="structanimation__state__struct.html#a7cde404deed44276640c337ff89c9a94">animation_state_struct</a>, <a class="el" href="structchess__move__extended__t.html#a7e73820058cbbef9a1cfa47dfd1e5f9e">chess_move_extended_t</a>, <a class="el" href="structchess__move__t.html#a87e6934d4b28fea1a59c341d6cbe9eb7">chess_move_t</a>, <a class="el" href="structgame__snapshot__hist__v2__t.html#a7cadbf10abaa83223697bfbfeb6799f8">game_snapshot_hist_v2_t</a>, <a class="el" href="structmove__suggestion__t.html#a940eca031248f8df49031c483af30f13">move_suggestion_t</a>, <a class="el" href="structsquares__event__t.html#abeb23aa6f55c72d15bce50ea09c702b0">squares_event_t</a></li>
-<li>from_sq&#160;:&#160;<a class="el" href="structgame__cmd__hint__fields__t.html#ac8ea437d25b5e34803dd8decd09b9089">game_cmd_hint_fields_t</a></li>
+<li>from_sq&#160;:&#160;<a class="el" href="structgame__cmd__hint__fields__t.html#ac8ea437d25b5e34803dd8decd09b9089">game_cmd_hint_fields_t</a>, <a class="el" href="structgame__led__guide__info__t.html#a0e96163ba50b878f520a586548de452f">game_led_guide_info_t</a></li>
 <li>from_square&#160;:&#160;<a class="el" href="structsquares__event__t.html#a99d48c8c1ea618609cc6bd7a8f617696">squares_event_t</a></li>
 <li>fullmove&#160;:&#160;<a class="el" href="structgame__snap__pos__t.html#a81568955fc5b88ab11e8d8ffc04beff0">game_snap_pos_t</a>, <a class="el" href="structposition.html#a65efe3db5032217f44cbc109acfdb0ac">position</a></li>
 <li>fullmove_before&#160;:&#160;<a class="el" href="structposition__hist__t.html#a4bf4e70e30ab7a8fd9e7bee4b770b68d">position_hist_t</a></li>

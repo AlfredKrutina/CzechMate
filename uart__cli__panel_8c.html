@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -163,15 +163,19 @@ Functions</h2></td></tr>
 <tr class="memitem:aadc15ad30b458f1f25f63c2400ed3e4e" id="r_aadc15ad30b458f1f25f63c2400ed3e4e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadc15ad30b458f1f25f63c2400ed3e4e">uart_send_success</a> (const char *message)</td></tr>
 <tr class="memdesc:aadc15ad30b458f1f25f63c2400ed3e4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send success message via UART.  <br /></td></tr>
 <tr class="memitem:af15e84a1f0c0382355b80a7876d16045" id="r_af15e84a1f0c0382355b80a7876d16045"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af15e84a1f0c0382355b80a7876d16045">uart_send_formatted</a> (const char *format,...) <a class="el" href="freertos__chess_8c.html#a43c4623c2553d09a59385aabe971d75d">__attribute__</a>((format(printf</td></tr>
+<tr class="memdesc:af15e84a1f0c0382355b80a7876d16045"><td class="mdescLeft">&#160;</td><td class="mdescRight">printf-style console line.  <br /></td></tr>
 <tr class="memitem:a108a58f33562aa03f1bb6d14a707b6bd" id="r_a108a58f33562aa03f1bb6d14a707b6bd"><td class="memItemLeft" align="right" valign="top">void void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a108a58f33562aa03f1bb6d14a707b6bd">uart_send_line</a> (const char *str)</td></tr>
 <tr class="memdesc:a108a58f33562aa03f1bb6d14a707b6bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send lines of text via UART.  <br /></td></tr>
 <tr class="memitem:aeb57740a2a0a9624b89a8655740688de" id="r_aeb57740a2a0a9624b89a8655740688de"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb57740a2a0a9624b89a8655740688de">skip_leading_ws</a> (const char *s)</td></tr>
 <tr class="memitem:acf9fa191373d66da3d321459fd8b444f" id="r_acf9fa191373d66da3d321459fd8b444f"><td class="memItemLeft" align="right" valign="top">static size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf9fa191373d66da3d321459fd8b444f">stm32_hex_to_bin</a> (const char *hex, uint8_t *out, size_t out_max)</td></tr>
+<tr class="memdesc:acf9fa191373d66da3d321459fd8b444f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stm32 hex to bin.  <br /></td></tr>
 <tr class="memitem:ac421e26a41b78ff56764d4c1d2cd01b9" id="r_ac421e26a41b78ff56764d4c1d2cd01b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63">command_result_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac421e26a41b78ff56764d4c1d2cd01b9">uart_cmd_stm32</a> (const char *args)</td></tr>
+<tr class="memdesc:ac421e26a41b78ff56764d4c1d2cd01b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">STM32 ROM bootloader subcommands.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>STM32 ROM bootloader command. </p>
-<p>The rest of the old panel is not in the CLI. </p>
+<p>The rest of the old panel is not in the CLI.</p>
+<p>STM32 subcommands of the UART console. Hex payloads are parsed into a caller-sized buffer. A bad hex string returns length 0 and does not flash. </p>
 
 <p class="definition">Definition in file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -198,7 +202,7 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__cli__panel_8c_source.html#l00029">29</a> of file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__cli__panel_8c_source.html#l00030">30</a> of file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
 
 </div>
 </div>
@@ -234,7 +238,9 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__cli__panel_8c_source.html#l00039">39</a> of file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
+<p>Stm32 hex to bin. </p>
+
+<p class="definition">Definition at line <a class="el" href="uart__cli__panel_8c_source.html#l00041">41</a> of file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
 
 </div>
 </div>
@@ -253,7 +259,17 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="uart__cli__panel_8c_source.html#l00054">54</a> of file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
+<p>STM32 ROM bootloader subcommands. </p>
+<p>See STM32 HELP. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td>Rest of the command line. May be empty. Not NULL from the parser. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CMD_SUCCESS or a <a class="el" href="uart__task_8h.html#ad67e3977ebd069018cc01fb52b551c63" title="The result types of the command.">command_result_t</a> error. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task. Do not call from the NimBLE host. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="uart__cli__panel_8c_source.html#l00056">56</a> of file <a class="el" href="uart__cli__panel_8c_source.html">uart_cli_panel.c</a>.</p>
 
 </div>
 </div>
@@ -281,6 +297,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Send an error message via UART. </p>
+<p>Write one red error line.</p>
 <p>This function will send an error message with red color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -289,7 +306,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00809">809</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00811">811</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -320,6 +337,16 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>printf-style console line. </p>
+<p>The format string is trusted firmware, not user text. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">format</td><td>printf format. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Nothing. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>UART task or a caller that already serialized console access. </dd></dl>
+
 </div>
 </div>
 <a id="a108a58f33562aa03f1bb6d14a707b6bd" name="a108a58f33562aa03f1bb6d14a707b6bd"></a>
@@ -346,6 +373,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Send lines of text via UART. </p>
+<p>Write one plain line and a newline.</p>
 <p>This function appends lines of text with a new line via UART. Uses mutex for thread-safe operations.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -355,7 +383,7 @@ Functions</h2></td></tr>
 </dl>
 <p>The function automatically adds new lines to the end of the text and uses short mutex timeouts to prevent WDT problems. </p>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00925">925</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00927">927</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>
@@ -383,6 +411,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Send success message via UART. </p>
+<p>Write one green line.</p>
 <p>This function will send a successful message with green color via UART.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -391,7 +420,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00820">820</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="uart__task_8c_source.html#l00822">822</a> of file <a class="el" href="uart__task_8c_source.html">uart_task.c</a>.</p>
 
 </div>
 </div>

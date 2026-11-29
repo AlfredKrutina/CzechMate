@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -108,13 +108,17 @@ Collaboration diagram for led_required_step_plan_t:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a88aec2c4b234bb9551efa5698a46834d" id="r_a88aec2c4b234bb9551efa5698a46834d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88aec2c4b234bb9551efa5698a46834d">active</a></td></tr>
+<tr class="memdesc:a88aec2c4b234bb9551efa5698a46834d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plan should be painted.  <br /></td></tr>
 <tr class="memitem:a1380e9631c8bbf7bdbe79517d2a146aa" id="r_a1380e9631c8bbf7bdbe79517d2a146aa"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1380e9631c8bbf7bdbe79517d2a146aa">count</a></td></tr>
+<tr class="memdesc:a1380e9631c8bbf7bdbe79517d2a146aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used entries in px.  <br /></td></tr>
 <tr class="memitem:a5e5882c10a28822259d4a1868d195201" id="r_a5e5882c10a28822259d4a1868d195201"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structgame__evt__hint__pixel__t.html">game_evt_hint_pixel_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e5882c10a28822259d4a1868d195201">px</a> [<a class="el" href="game__events_8h.html#a5e26fbdc1490c997fb6bb0d2f44e65ac">GAME_EVT_HINT_MAX</a>]</td></tr>
+<tr class="memdesc:a5e5882c10a28822259d4a1868d195201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Squares and colors.  <br /></td></tr>
 <tr class="memitem:a38d58e2681b68b0c625443571add2a43" id="r_a38d58e2681b68b0c625443571add2a43"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38d58e2681b68b0c625443571add2a43">fade_ms</a></td></tr>
+<tr class="memdesc:a38d58e2681b68b0c625443571add2a43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fade length.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00015">15</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00016">16</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
 <a id="a88aec2c4b234bb9551efa5698a46834d" name="a88aec2c4b234bb9551efa5698a46834d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a88aec2c4b234bb9551efa5698a46834d">&#9670;&#160;</a></span>active</h2>
@@ -128,7 +132,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00016">16</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
+<p>Plan should be painted. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00017">17</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
 
 </div>
 </div>
@@ -144,7 +150,9 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00017">17</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
+<p>Used entries in px. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00018">18</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
 
 </div>
 </div>
@@ -160,7 +168,10 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00019">19</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
+<p>Fade length. </p>
+<p>0 selects the default. </p>
+
+<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00020">20</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
 
 </div>
 </div>
@@ -176,7 +187,10 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00018">18</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
+<p>Squares and colors. </p>
+<p>Copied by apply(). </p>
+
+<p class="definition">Definition at line <a class="el" href="led__required__step__guide_8h_source.html#l00019">19</a> of file <a class="el" href="led__required__step__guide_8h_source.html">led_required_step_guide.h</a>.</p>
 
 </div>
 </div>

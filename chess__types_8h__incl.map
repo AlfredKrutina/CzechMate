@@ -1,18 +1,19 @@
 <map id="chess_types.h" name="chess_types.h">
-<area shape="rect" id="Node000001" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="202,5,316,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,86,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,36,99,78,97,73,222,31"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="20,157,170,184"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,35,188,56,151,83,127,113,109,145,105,141,123,110,148,79,186,51,228,32"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="195,157,323,184"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="266,31,281,81,281,109,272,144,268,140,276,108,276,81,263,36"/>
-<area shape="rect" id="Node000005" href="$game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="161,81,266,109"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="253,32,232,69,228,66,249,35"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="348,157,418,184"/>
-<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="271,31,365,145,360,145,268,35"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="393,81,474,109"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="290,31,391,74,386,75,290,36"/>
-<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="195,109,130,151,127,146,190,110"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="223,107,245,144,240,143,220,112"/>
-<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="244,107,342,150,336,151,243,112"/>
+<area shape="rect" id="Node000001" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="193,5,306,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="36,81,117,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,36,122,77,120,72,221,32"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,157,156,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="238,35,108,148,105,144,233,32"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="180,157,309,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="247,31,234,81,234,112,238,143,234,140,228,112,229,81,243,35"/>
+<area shape="rect" id="Node000005" href="$game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="242,81,348,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="259,31,282,68,276,67,257,36"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="333,157,414,184"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="293,31,331,50,348,63,363,80,375,110,378,143,374,140,370,111,358,82,345,67,328,54,293,36"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="439,157,509,184"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="288,31,337,51,386,79,424,111,456,146,451,144,421,115,383,83,334,56,288,36"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="259,110,134,154,133,149,254,108"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="288,108,264,146,261,142,284,110"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="310,107,351,146,346,145,308,112"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="328,107,431,150,425,151,327,112"/>
 </map>

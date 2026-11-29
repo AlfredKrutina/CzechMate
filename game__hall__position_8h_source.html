@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,59 +93,120 @@ $(function(){initNavTree('game__hall__position_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="game__hall__position_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef GAME_HALL_POSITION_H</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define GAME_HALL_POSITION_H</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;sdkconfig.h&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="chess__types_8h.html">chess_types.h</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#ifndef GAME_HALL_POSITION_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#define GAME_HALL_POSITION_H</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;sdkconfig.h&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="chess__types_8h.html">chess_types.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">typedef</span> <span class="keyword">enum</span> {</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  GAME_HALL_POS_EQUAL = 0,</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  GAME_HALL_POS_ONE_LEGAL,</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  GAME_HALL_POS_PREVIOUS,</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  GAME_HALL_POS_CAPTURE_PARTIAL,</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  GAME_HALL_POS_EP_PARTIAL,</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  GAME_HALL_POS_CASTLE_PARTIAL,</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  GAME_HALL_POS_MOVE_PARTIAL,</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  GAME_HALL_POS_RESTORE,</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>} game_hall_pos_class_t;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keywordtype">void</span> game_hall_snapshot_last_valid(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordtype">void</span> game_hall_position_clear_castle_wait(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keywordtype">bool</span> game_hall_positions_equal(<span class="keyword">const</span> <a class="code hl_enumeration" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> expected[8][8]);</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keywordtype">bool</span> game_hall_sensors_match_last_valid(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keywordtype">int</span> game_hall_position_mismatch_count(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keywordtype">void</span> game_hall_position_service(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keywordtype">void</span> game_hall_position_on_matrix_event(<span class="keyword">const</span> <a class="code hl_struct" href="structgame__cmd__t.html">game_cmd_t</a> *cmd);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keywordtype">bool</span> game_hall_position_blocks_idle_leds(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="keywordtype">void</span> game_hall_position_arm_idle_handover(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keywordtype">void</span> game_hall_position_mark_idle_repaint_pending(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keywordtype">void</span> game_hall_position_clear_idle_repaint_pending(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="keywordtype">void</span> game_hall_position_enter_chaos_restore(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keywordtype">bool</span> game_hall_position_in_chaos_restore(<span class="keywordtype">void</span>);</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="preprocessor">#endif </span><span class="comment">/* CONFIG_CHESS_MATRIX_INPUT_I2C_HALL */</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="preprocessor">#endif </span><span class="comment">/* GAME_HALL_POSITION_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">typedef</span> <span class="keyword">enum</span> {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  GAME_HALL_POS_EQUAL = 0,</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  GAME_HALL_POS_ONE_LEGAL,</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  GAME_HALL_POS_PREVIOUS,</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>  GAME_HALL_POS_CAPTURE_PARTIAL,</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  GAME_HALL_POS_EP_PARTIAL,</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  GAME_HALL_POS_CASTLE_PARTIAL,</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>  GAME_HALL_POS_MOVE_PARTIAL,</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  GAME_HALL_POS_RESTORE,</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>} game_hall_pos_class_t;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keywordtype">void</span> game_hall_snapshot_last_valid(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keywordtype">void</span> game_hall_position_clear_castle_wait(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keywordtype">bool</span> game_hall_positions_equal(<span class="keyword">const</span> <a class="code hl_enumeration" href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a> expected[8][8]);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keywordtype">bool</span> game_hall_sensors_match_last_valid(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">int</span> game_hall_position_mismatch_count(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keywordtype">void</span> game_hall_position_service(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keywordtype">void</span> game_hall_position_on_matrix_event(<span class="keyword">const</span> <a class="code hl_struct" href="structgame__cmd__t.html">game_cmd_t</a> *cmd);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="keywordtype">bool</span> game_hall_position_blocks_idle_leds(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keywordtype">void</span> game_hall_position_arm_idle_handover(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keywordtype">void</span> game_hall_position_mark_idle_repaint_pending(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="keywordtype">void</span> game_hall_position_clear_idle_repaint_pending(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="keywordtype">void</span> game_hall_position_enter_chaos_restore(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="keywordtype">bool</span> game_hall_position_in_chaos_restore(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__hall__position_8h.html#a510b09c5883ceafae6c13636d0a3e6bb">game_hall_note_user_clock_control</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__hall__position_8h.html#a82a4b5969f7a403e83b0c15bbd4c995b">game_hall_remote_defer_snapshot</a>(<span class="keywordtype">bool</span> defer);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#a2c0cb5ebcb27ee43398c61a4841aed01">game_hall_remote_snapshot_deferred</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#ad444385528f5628f66cdb6bbb202d195">game_hall_remote_move_finish</a>(uint8_t from_row, uint8_t from_col,</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>                                  uint8_t to_row, uint8_t to_col, <span class="keywordtype">bool</span> capture);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#a0beaab98c146185107054f1b4f9fe7e2">game_hall_remote_move_waiting</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#ad8ff891ea52d4a88b6bec0aaf3f103a4">game_hall_defer_ai_move</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structchess__move__t.html">chess_move_t</a> *move, <span class="keywordtype">char</span> promotion);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="keywordtype">void</span> <a class="code hl_function" href="game__hall__position_8h.html#a617c13d503b59923aa2eb49d891bf698">game_hall_clear_deferred_ai</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#a12709cb10f491ccdbed540a51e0974ce">game_hall_deferred_ai_notation</a>(<span class="keywordtype">char</span> from[4], <span class="keywordtype">char</span> to[4]);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="preprocessor">#endif </span><span class="comment">/* CONFIG_CHESS_MATRIX_INPUT_I2C_HALL */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="preprocessor">#ifndef CONFIG_CHESS_MATRIX_INPUT_I2C_HALL</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="game__hall__position_8h.html#a510b09c5883ceafae6c13636d0a3e6bb">  121</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="game__hall__position_8h.html#a510b09c5883ceafae6c13636d0a3e6bb">game_hall_note_user_clock_control</a>(<span class="keywordtype">void</span>) {}</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="game__hall__position_8h.html#a82a4b5969f7a403e83b0c15bbd4c995b">  122</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="game__hall__position_8h.html#a82a4b5969f7a403e83b0c15bbd4c995b">game_hall_remote_defer_snapshot</a>(<span class="keywordtype">bool</span> defer) { (void)defer; }</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="game__hall__position_8h.html#a2c0cb5ebcb27ee43398c61a4841aed01">  123</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#a2c0cb5ebcb27ee43398c61a4841aed01">game_hall_remote_snapshot_deferred</a>(<span class="keywordtype">void</span>) { <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="foldopen" id="foldopen00124" data-start="{" data-end="}">
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="game__hall__position_8h.html#ad444385528f5628f66cdb6bbb202d195">  124</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#ad444385528f5628f66cdb6bbb202d195">game_hall_remote_move_finish</a>(uint8_t from_row, uint8_t from_col,</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>                                                uint8_t to_row, uint8_t to_col,</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>                                                <span class="keywordtype">bool</span> capture) {</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>  (void)from_row;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  (void)from_col;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>  (void)to_row;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>  (void)to_col;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>  (void)capture;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>}</div>
+</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="game__hall__position_8h.html#a0beaab98c146185107054f1b4f9fe7e2">  134</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#a0beaab98c146185107054f1b4f9fe7e2">game_hall_remote_move_waiting</a>(<span class="keywordtype">void</span>) { <span class="keywordflow">return</span> <span class="keyword">false</span>; }</div>
+<div class="foldopen" id="foldopen00135" data-start="{" data-end="}">
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="game__hall__position_8h.html#ad8ff891ea52d4a88b6bec0aaf3f103a4">  135</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#ad8ff891ea52d4a88b6bec0aaf3f103a4">game_hall_defer_ai_move</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structchess__move__t.html">chess_move_t</a> *move,</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>                                           <span class="keywordtype">char</span> promotion) {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>  (void)move;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>  (void)promotion;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>  <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>}</div>
+</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="game__hall__position_8h.html#a617c13d503b59923aa2eb49d891bf698">  141</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="game__hall__position_8h.html#a617c13d503b59923aa2eb49d891bf698">game_hall_clear_deferred_ai</a>(<span class="keywordtype">void</span>) {}</div>
+<div class="foldopen" id="foldopen00142" data-start="{" data-end="}">
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="game__hall__position_8h.html#a12709cb10f491ccdbed540a51e0974ce">  142</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="game__hall__position_8h.html#a12709cb10f491ccdbed540a51e0974ce">game_hall_deferred_ai_notation</a>(<span class="keywordtype">char</span> from[4], <span class="keywordtype">char</span> to[4]) {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>  (void)from;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>  (void)to;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>  <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
+</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="preprocessor">#endif </span><span class="comment">/* GAME_HALL_POSITION_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="achess__types_8h_html"><div class="ttname"><a href="chess__types_8h.html">chess_types.h</a></div><div class="ttdoc">ESP32-C6 Chess System v1.8.0 - Common type definition.</div></div>
-<div class="ttc" id="achess__types_8h_html_ab9be55f539b97c45fb9f57efded733c2"><div class="ttname"><a href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a></div><div class="ttdeci">piece_t</div><div class="ttdoc">Chess figure types.</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00051">chess_types.h:51</a></div></div>
-<div class="ttc" id="astructgame__cmd__t_html"><div class="ttname"><a href="structgame__cmd__t.html">game_cmd_t</a></div><div class="ttdoc">Queued command.</div><div class="ttdef"><b>Definition</b> <a href="game__cmd_8h_source.html#l00121">game_cmd.h:121</a></div></div>
+<div class="ttc" id="achess__types_8h_html_ab9be55f539b97c45fb9f57efded733c2"><div class="ttname"><a href="chess__types_8h.html#ab9be55f539b97c45fb9f57efded733c2">piece_t</a></div><div class="ttdeci">piece_t</div><div class="ttdoc">Piece types.</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00051">chess_types.h:51</a></div></div>
+<div class="ttc" id="agame__hall__position_8h_html_a0beaab98c146185107054f1b4f9fe7e2"><div class="ttname"><a href="game__hall__position_8h.html#a0beaab98c146185107054f1b4f9fe7e2">game_hall_remote_move_waiting</a></div><div class="ttdeci">static bool game_hall_remote_move_waiting(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00134">game_hall_position.h:134</a></div></div>
+<div class="ttc" id="agame__hall__position_8h_html_a12709cb10f491ccdbed540a51e0974ce"><div class="ttname"><a href="game__hall__position_8h.html#a12709cb10f491ccdbed540a51e0974ce">game_hall_deferred_ai_notation</a></div><div class="ttdeci">static bool game_hall_deferred_ai_notation(char from[4], char to[4])</div><div class="ttdef"><b>Definition</b> <a href="#l00142">game_hall_position.h:142</a></div></div>
+<div class="ttc" id="agame__hall__position_8h_html_a2c0cb5ebcb27ee43398c61a4841aed01"><div class="ttname"><a href="game__hall__position_8h.html#a2c0cb5ebcb27ee43398c61a4841aed01">game_hall_remote_snapshot_deferred</a></div><div class="ttdeci">static bool game_hall_remote_snapshot_deferred(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00123">game_hall_position.h:123</a></div></div>
+<div class="ttc" id="agame__hall__position_8h_html_a510b09c5883ceafae6c13636d0a3e6bb"><div class="ttname"><a href="game__hall__position_8h.html#a510b09c5883ceafae6c13636d0a3e6bb">game_hall_note_user_clock_control</a></div><div class="ttdeci">static void game_hall_note_user_clock_control(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00121">game_hall_position.h:121</a></div></div>
+<div class="ttc" id="agame__hall__position_8h_html_a617c13d503b59923aa2eb49d891bf698"><div class="ttname"><a href="game__hall__position_8h.html#a617c13d503b59923aa2eb49d891bf698">game_hall_clear_deferred_ai</a></div><div class="ttdeci">static void game_hall_clear_deferred_ai(void)</div><div class="ttdef"><b>Definition</b> <a href="#l00141">game_hall_position.h:141</a></div></div>
+<div class="ttc" id="agame__hall__position_8h_html_a82a4b5969f7a403e83b0c15bbd4c995b"><div class="ttname"><a href="game__hall__position_8h.html#a82a4b5969f7a403e83b0c15bbd4c995b">game_hall_remote_defer_snapshot</a></div><div class="ttdeci">static void game_hall_remote_defer_snapshot(bool defer)</div><div class="ttdef"><b>Definition</b> <a href="#l00122">game_hall_position.h:122</a></div></div>
+<div class="ttc" id="agame__hall__position_8h_html_ad444385528f5628f66cdb6bbb202d195"><div class="ttname"><a href="game__hall__position_8h.html#ad444385528f5628f66cdb6bbb202d195">game_hall_remote_move_finish</a></div><div class="ttdeci">static bool game_hall_remote_move_finish(uint8_t from_row, uint8_t from_col, uint8_t to_row, uint8_t to_col, bool capture)</div><div class="ttdef"><b>Definition</b> <a href="#l00124">game_hall_position.h:124</a></div></div>
+<div class="ttc" id="agame__hall__position_8h_html_ad8ff891ea52d4a88b6bec0aaf3f103a4"><div class="ttname"><a href="game__hall__position_8h.html#ad8ff891ea52d4a88b6bec0aaf3f103a4">game_hall_defer_ai_move</a></div><div class="ttdeci">static bool game_hall_defer_ai_move(const chess_move_t *move, char promotion)</div><div class="ttdef"><b>Definition</b> <a href="#l00135">game_hall_position.h:135</a></div></div>
+<div class="ttc" id="astructchess__move__t_html"><div class="ttname"><a href="structchess__move__t.html">chess_move_t</a></div><div class="ttdoc">One committed move.</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00174">chess_types.h:174</a></div></div>
+<div class="ttc" id="astructgame__cmd__t_html"><div class="ttname"><a href="structgame__cmd__t.html">game_cmd_t</a></div><div class="ttdoc">Queued command.</div><div class="ttdef"><b>Definition</b> <a href="game__cmd_8h_source.html#l00129">game_cmd.h:129</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

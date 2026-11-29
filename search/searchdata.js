@@ -1,15 +1,15 @@
 var indexSectionsWithContent =
 {
-  0: "_abcdefghijklmnopqrstuvw",
+  0: "01234567_abcdefghijklmnopqrstuvwz—“",
   1: "abcefghiklmoprstuw",
   2: "bcdfghlmoprstuvw",
-  3: "_abcdefghijlmopqrstuvw",
-  4: "abcdefghiklmnopqrstuvw",
+  3: "_abcdefghijlmnopqrstuvw",
+  4: "abcdefghiklmnopqrstuvwz",
   5: "acghlp",
   6: "abceghlmopstuvw",
   7: "abcdeghlmoprstuw",
   8: "abcdefghijklmoprstuw",
-  9: "abcdefghilmnopqrstuvw"
+  9: "01234567_abcdefghijklmnopqrstuvw—“"
 };
 
 var indexSectionNames =

@@ -1,6 +1,6 @@
 <map id="hall_presence.c" name="hall_presence.c">
-<area shape="rect" id="Node000001" title=" " alt="" coords="96,5,218,33"/>
-<area shape="rect" id="Node000002" href="$hall__presence_8h.html" title=" " alt="" coords="34,81,157,109"/>
+<area shape="rect" id="Node000001" title="Debounce and lift re&#45;arm for one Hall square." alt="" coords="96,5,218,33"/>
+<area shape="rect" id="Node000002" href="$hall__presence_8h.html" title="Per&#45;square Hall occupancy debounce." alt="" coords="34,81,157,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,32,118,71,114,67,144,36"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="181,81,255,109"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="168,31,200,69,195,69,167,36"/>

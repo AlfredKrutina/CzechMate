@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -92,7 +92,7 @@ $(function(){initNavTree('functions_vars_b.html','',''); });
 <div class="textblock">Here is a list of all variables with links to the structures/unions they belong to:</div>
 
 <h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
-<li>b&#160;:&#160;<a class="el" href="structanimation__state__struct.html#a54ad728f789eaa216561ab83c8281b18">animation_state_struct</a>, <a class="el" href="structgame__evt__breathe__t.html#a9e3582a2e4f8b53505fe2b406c513352">game_evt_breathe_t</a>, <a class="el" href="structgame__evt__hint__pixel__t.html#ac7e49aa2e315781c67d2060c948a3472">game_evt_hint_pixel_t</a>, <a class="el" href="structguide__rgb__t.html#aa25ed177d1d2cfa4274d9c8eabaee436">guide_rgb_t</a>, <a class="el" href="structha__light__command__t.html#ac0d94b0ad425ea4ccca6791883c34a1a">ha_light_command_t</a>, <a class="el" href="structled__color__t.html#a2f586742abe86e32f633fbcefaf9db9d">led_color_t</a>, <a class="el" href="structled__pixel__t.html#a45671018a6c9259bb3986ff7fdd75453">led_pixel_t</a>, <a class="el" href="structrgb__color__t.html#a6e7156f19f70236f20113f612b7ea1d2">rgb_color_t</a></li>
+<li>b&#160;:&#160;<a class="el" href="structanimation__state__struct.html#a54ad728f789eaa216561ab83c8281b18">animation_state_struct</a>, <a class="el" href="structgame__evt__breathe__t.html#a9e3582a2e4f8b53505fe2b406c513352">game_evt_breathe_t</a>, <a class="el" href="structgame__evt__hint__pixel__t.html#ac7e49aa2e315781c67d2060c948a3472">game_evt_hint_pixel_t</a>, <a class="el" href="structgame__led__guide__sq__t.html#a11349e6c43b7b678bdb8a828239157b0">game_led_guide_sq_t</a>, <a class="el" href="structguide__rgb__t.html#aa25ed177d1d2cfa4274d9c8eabaee436">guide_rgb_t</a>, <a class="el" href="structha__light__command__t.html#ac0d94b0ad425ea4ccca6791883c34a1a">ha_light_command_t</a>, <a class="el" href="structled__color__t.html#a2f586742abe86e32f633fbcefaf9db9d">led_color_t</a>, <a class="el" href="structled__pixel__t.html#a45671018a6c9259bb3986ff7fdd75453">led_pixel_t</a>, <a class="el" href="structrgb__color__t.html#a6e7156f19f70236f20113f612b7ea1d2">rgb_color_t</a></li>
 <li>base_color&#160;:&#160;<a class="el" href="structsubtle__animation__state__t.html#a7260489ddfb0f0039463d116b0341250">subtle_animation_state_t</a></li>
 <li>black_king_moved&#160;:&#160;<a class="el" href="structgame__fen__position__t.html#a156cb5de9d6b6fb271638129ed25768b">game_fen_position_t</a>, <a class="el" href="structgame__snapshot__full__t.html#aafbb44e7ce0001d45b8096f98c0322d2">game_snapshot_full_t</a>, <a class="el" href="structgame__snapshot__hist__v2__t.html#a72bd93c9915aa2437366c440d976a816">game_snapshot_hist_v2_t</a>, <a class="el" href="structgame__snapshot__min__t.html#a8074b42301d8a149d8bd8eabaeab4f74">game_snapshot_min_t</a>, <a class="el" href="structgame__snapshot__v2__t.html#ad1540a3b55e703ea4cf237ec89a73432">game_snapshot_v2_t</a>, <a class="el" href="structmove__undo__meta__t.html#a12dcd318a5b9242fa643a7d1fa4d007e">move_undo_meta_t</a></li>
 <li>black_remaining_ms&#160;:&#160;<a class="el" href="structgame__session__snap__t.html#a9579330fcfc4e50c034d62b44f7488aa">game_session_snap_t</a>, <a class="el" href="structgame__snapshot__full__t.html#abdd4cff970021e936086d0f46a4168a5">game_snapshot_full_t</a>, <a class="el" href="structgame__snapshot__v2__t.html#aa54be298cc16fdf369acdeb3953c1695">game_snapshot_v2_t</a></li>
@@ -115,6 +115,7 @@ $(function(){initNavTree('functions_vars_b.html','',''); });
 <li>br_floor&#160;:&#160;<a class="el" href="structled__tgt__t.html#a3d3c9383d215e5051e2179f3cee1d695">led_tgt_t</a></li>
 <li>br_period&#160;:&#160;<a class="el" href="structled__tgt__t.html#a7c6ac8bf354281db63e14c28747a1ef5">led_tgt_t</a></li>
 <li>br_phase&#160;:&#160;<a class="el" href="structled__tgt__t.html#a8a95f48f2ab43d7cef361d434e129091">led_tgt_t</a></li>
+<li>breathe&#160;:&#160;<a class="el" href="structgame__led__guide__sq__t.html#a7089be685deb8b80321159db87120fb6">game_led_guide_sq_t</a></li>
 <li>breathe_count&#160;:&#160;<a class="el" href="structgame__event__t.html#a535921aadce81398b3c992931577d2e4">game_event_t</a></li>
 <li>breathes&#160;:&#160;<a class="el" href="structgame__event__slot__t.html#ac4f8c46c4aa71502774bc0b64b4f47ec">game_event_slot_t</a>, <a class="el" href="structgame__event__t.html#a653f41dc0f0248aa18c6bd7e37fe7258">game_event_t</a></li>
 <li>brightness&#160;:&#160;<a class="el" href="structha__light__command__t.html#a682b290a513bf27b18db2c465f04b6de">ha_light_command_t</a>, <a class="el" href="structled__pixel__t.html#a5cb1f7787f6504a80d57c3dbe4da536b">led_pixel_t</a></li>

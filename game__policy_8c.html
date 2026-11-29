@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -110,92 +110,93 @@ Include dependency graph for game_policy.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="game__policy_8c__incl.png" border="0" usemap="#agame__policy_8c" loading="lazy" alt=""/></div>
 <map name="agame__policy_8c" id="agame__policy_8c">
-<area shape="rect" title="Kconfig&#45;driven gameplay policy helpers." alt="" coords="1375,5,1489,33"/>
-<area shape="rect" href="game__policy_8h.html" title="Compile&#45;time gameplay gates." alt="" coords="880,157,995,184"/>
-<area shape="poly" title=" " alt="" coords="1372,24,1180,45,1082,61,1043,72,1015,83,996,96,980,112,954,146,951,141,976,108,993,92,1012,79,1041,67,1081,56,1179,40,1377,23"/>
-<area shape="rect" href="game__task_8h.html" title="Game task entry: rules, command dispatch, and JSON export." alt="" coords="453,157,558,184"/>
-<area shape="poly" title=" " alt="" coords="1372,28,1197,52,976,84,755,123,574,158,572,153,754,117,976,78,1196,47,1378,26"/>
-<area shape="rect" href="game__board__core_8h.html" title="Board initialization, FEN load, and piece helpers (internal + public API in game_task...." alt="" coords="1981,157,2131,184"/>
-<area shape="poly" title=" " alt="" coords="1462,31,1564,79,1588,94,1613,106,1665,116,1757,130,1969,159,1963,159,1756,135,1664,122,1611,111,1585,98,1561,83,1462,36"/>
-<area shape="rect" href="game__board__machine_8h.html" title="Physical board state machine (lift/drop); does not write position_t." alt="" coords="1729,157,1906,184"/>
-<area shape="poly" title=" " alt="" coords="1451,31,1513,73,1569,106,1644,132,1721,153,1716,153,1643,138,1567,111,1510,78,1450,36"/>
-<area shape="rect" href="game__snapshot_8h.html" title="NVS game snapshot save/load and boot restore logic." alt="" coords="1312,81,1448,109"/>
-<area shape="poly" title=" " alt="" coords="1425,32,1399,71,1396,66,1421,35"/>
-<area shape="rect" href="game__squares__guard_8h.html" title="Pause play when the physical board disagrees with the logical position." alt="" coords="1121,157,1293,184"/>
-<area shape="poly" title=" " alt="" coords="1398,33,1350,56,1302,83,1262,115,1229,148,1226,143,1258,111,1299,79,1348,51,1393,34"/>
-<area shape="rect" href="game__led__direct_8h.html" title="PRIME LED FUNCTION FOR GAME TASK &#45; Back Queue Hell." alt="" coords="1563,157,1704,184"/>
-<area shape="poly" title=" " alt="" coords="1443,31,1476,67,1519,107,1554,129,1590,150,1585,149,1551,134,1516,111,1472,71,1441,36"/>
-<area shape="rect" href="game__events_8h.html" title="Session&#45;to&#45;LED events (no WS2812 in game_task)." alt="" coords="1138,241,1259,268"/>
-<area shape="poly" title=" " alt="" coords="1372,26,1309,40,1235,63,1199,80,1165,101,1135,127,1110,158,1106,168,1106,178,1116,198,1135,216,1160,234,1154,233,1132,220,1111,201,1101,179,1101,167,1106,155,1131,123,1161,97,1196,75,1233,58,1308,34,1377,25"/>
-<area shape="rect" title=" " alt="" coords="1624,81,1707,109"/>
-<area shape="poly" title=" " alt="" coords="1474,31,1612,76,1607,76,1474,36"/>
-<area shape="rect" title=" " alt="" coords="1731,81,1826,109"/>
-<area shape="poly" title=" " alt="" coords="1489,30,1719,80,1713,80,1489,35"/>
-<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="1001,241,1114,268"/>
-<area shape="poly" title=" " alt="" coords="957,182,1028,232,1023,231,956,188"/>
-<area shape="rect" title=" " alt="" coords="1237,401,1307,428"/>
-<area shape="poly" title=" " alt="" coords="942,182,960,228,973,253,991,275,1046,319,1108,354,1170,380,1224,400,1219,400,1168,385,1106,359,1043,324,987,279,969,256,955,230,939,187"/>
-<area shape="rect" title=" " alt="" coords="1370,325,1451,353"/>
-<area shape="poly" title=" " alt="" coords="995,171,1054,177,1125,187,1200,204,1273,230,1307,248,1338,269,1390,315,1384,313,1335,273,1304,252,1271,235,1199,209,1124,192,1054,182,995,177"/>
-<area shape="rect" title=" " alt="" coords="512,325,592,353"/>
-<area shape="poly" title=" " alt="" coords="997,264,826,292,611,328,608,328,607,323,610,322,825,287,1003,263"/>
-<area shape="rect" title=" " alt="" coords="518,401,669,428"/>
-<area shape="poly" title=" " alt="" coords="997,264,800,295,708,312,657,327,641,340,628,356,606,389,603,385,623,352,638,336,655,323,707,307,799,290,1003,263"/>
-<area shape="rect" title=" " alt="" coords="693,401,822,428"/>
-<area shape="poly" title=" " alt="" coords="1035,269,796,396,795,391,1030,270"/>
-<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="667,325,773,353"/>
-<area shape="poly" title=" " alt="" coords="1006,269,788,324,787,319,1001,270"/>
-<area shape="poly" title=" " alt="" coords="1076,267,1245,392,1239,391,1074,272"/>
-<area shape="poly" title=" " alt="" coords="1099,266,1127,274,1249,303,1357,327,1352,327,1248,308,1126,280,1098,272"/>
-<area shape="poly" title=" " alt="" coords="700,353,630,395,628,390,695,354"/>
-<area shape="poly" title=" " alt="" coords="728,351,746,388,742,386,725,355"/>
-<area shape="poly" title=" " alt="" coords="773,347,792,350,1033,383,1224,408,1219,407,1032,388,792,355,773,352"/>
-<area shape="poly" title=" " alt="" coords="558,176,931,230,989,241,983,241,930,235,558,182"/>
-<area shape="poly" title=" " alt="" coords="450,173,367,178,270,188,182,205,150,218,129,234,122,245,120,255,122,265,129,275,153,293,190,307,237,318,290,325,401,334,499,338,493,339,401,339,290,331,236,323,189,312,151,298,125,279,117,267,114,255,117,243,125,231,147,214,181,200,269,182,367,173,455,171"/>
-<area shape="poly" title=" " alt="" coords="451,177,208,197,93,214,54,224,34,234,15,264,8,293,14,322,34,351,56,362,98,373,223,389,370,400,505,410,500,410,370,406,222,394,97,378,54,367,30,355,10,324,3,293,10,261,30,230,52,219,92,209,208,192,454,173"/>
-<area shape="poly" title=" " alt="" coords="450,173,365,177,262,186,214,194,171,204,136,218,114,234,107,245,105,255,107,265,114,275,136,285,185,299,339,333,680,397,676,401,338,338,184,304,134,290,110,279,102,267,100,255,102,242,110,231,134,213,169,199,213,189,262,181,364,172,455,171"/>
-<area shape="poly" title=" " alt="" coords="526,182,595,226,685,275,783,319,885,350,977,371,1070,387,1224,409,1219,409,1069,392,976,376,883,355,781,324,683,279,593,230,525,188"/>
-<area shape="poly" title=" " alt="" coords="558,173,708,192,798,208,887,230,917,241,939,252,961,264,990,274,1089,298,1190,314,1358,334,1352,334,1189,320,1088,303,989,280,959,269,937,257,915,246,886,235,797,213,707,197,558,179"/>
-<area shape="rect" title=" " alt="" coords="139,241,275,268"/>
-<area shape="poly" title=" " alt="" coords="455,187,270,239,268,234,459,183"/>
-<area shape="rect" title=" " alt="" coords="299,241,416,268"/>
-<area shape="poly" title=" " alt="" coords="484,184,396,235,393,231,479,186"/>
-<area shape="rect" title=" " alt="" coords="440,241,571,268"/>
-<area shape="poly" title=" " alt="" coords="507,183,508,227,503,224,504,187"/>
-<area shape="rect" href="timer__system_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Timer System component." alt="" coords="696,232,875,277"/>
-<area shape="poly" title=" " alt="" coords="550,182,699,227,694,228,550,188"/>
-<area shape="poly" title=" " alt="" coords="726,277,604,322,603,317,721,278"/>
-<area shape="poly" title=" " alt="" coords="814,275,873,314,945,350,1018,373,1094,390,1224,410,1219,409,1093,395,1017,378,943,355,870,319,813,280"/>
-<area shape="poly" title=" " alt="" coords="875,271,894,274,1151,308,1357,332,1352,332,1151,314,893,280,875,277"/>
-<area shape="poly" title=" " alt="" coords="1978,179,1919,187,1798,194,1695,197,1521,198,1348,205,1246,216,1127,235,1110,239,1109,234,1126,230,1246,211,1347,200,1521,192,1695,192,1798,189,1918,182,1983,179"/>
-<area shape="poly" title=" " alt="" coords="2050,184,2025,222,1986,269,1935,317,1907,338,1876,355,1829,371,1766,384,1610,402,1449,411,1323,415,1323,410,1449,406,1609,396,1765,378,1827,366,1874,350,1904,333,1932,313,1982,265,2021,218,2045,186"/>
-<area shape="poly" title=" " alt="" coords="1983,182,1841,207,1775,221,1729,235,1710,245,1698,256,1684,268,1665,279,1614,299,1562,314,1467,333,1466,328,1560,309,1613,294,1663,275,1681,264,1694,252,1707,241,1727,230,1774,216,1840,202,1978,182"/>
-<area shape="poly" title=" " alt="" coords="1726,183,1716,187,1550,199,1420,203,1291,211,1127,235,1111,239,1109,234,1126,230,1291,205,1420,197,1550,194,1716,182,1731,183"/>
-<area shape="poly" title=" " alt="" coords="1831,183,1848,205,1861,232,1864,259,1863,298,1857,354,1828,369,1776,380,1626,397,1458,408,1323,414,1323,409,1458,403,1626,392,1775,375,1826,363,1852,351,1858,298,1858,259,1856,233,1844,208,1829,187"/>
-<area shape="poly" title=" " alt="" coords="1789,184,1685,235,1646,258,1606,279,1534,306,1467,326,1466,321,1533,301,1604,275,1644,253,1683,230,1784,186"/>
-<area shape="rect" href="position_8h.html" title="Standalone chess position." alt="" coords="1740,241,1825,268"/>
-<area shape="poly" title=" " alt="" coords="1814,183,1796,229,1792,225,1810,186"/>
-<area shape="poly" title=" " alt="" coords="1753,269,1649,311,1519,355,1415,384,1322,405,1322,400,1413,379,1518,350,1647,306,1748,270"/>
-<area shape="poly" title=" " alt="" coords="1750,269,1722,280,1585,311,1467,332,1466,326,1584,305,1721,274,1745,270"/>
-<area shape="rect" title=" " alt="" coords="1746,325,1819,353"/>
-<area shape="poly" title=" " alt="" coords="1785,267,1785,311,1781,308,1781,271"/>
-<area shape="poly" title=" " alt="" coords="1309,96,1263,103,1210,113,1157,131,1110,159,1095,173,1083,191,1066,228,1063,224,1078,188,1091,170,1106,155,1155,126,1209,108,1262,98,1314,95"/>
-<area shape="poly" title=" " alt="" coords="1309,95,1187,102,1110,110,1026,121,939,139,851,163,765,194,685,235,626,276,578,317,576,312,623,271,683,230,763,189,849,158,937,134,1025,116,1109,104,1187,97,1314,95"/>
-<area shape="poly" title=" " alt="" coords="1434,107,1472,125,1489,139,1502,155,1511,177,1512,199,1507,222,1497,244,1470,284,1439,317,1436,312,1466,281,1493,241,1502,220,1507,199,1506,178,1498,158,1485,142,1469,130,1433,112"/>
-<area shape="poly" title=" " alt="" coords="1449,99,1731,124,1859,140,1901,147,1920,155,1929,169,1929,182,1923,194,1911,205,1879,224,1841,239,1840,234,1877,220,1908,201,1918,191,1924,181,1924,170,1917,159,1899,152,1858,145,1731,129,1449,104"/>
-<area shape="rect" href="game__physical__undo_8h.html" title="Physical takeback: lift the last mover, restore the piece, then rewind." alt="" coords="1318,157,1488,184"/>
-<area shape="poly" title=" " alt="" coords="1385,107,1396,143,1392,140,1383,111"/>
-<area shape="poly" title=" " alt="" coords="1339,184,1127,235,1114,239,1113,233,1126,230,1333,185"/>
-<area shape="poly" title=" " alt="" coords="1416,182,1442,215,1467,259,1476,283,1480,308,1477,332,1466,354,1436,382,1399,400,1360,411,1323,415,1323,410,1359,405,1397,395,1433,378,1462,351,1472,330,1474,308,1470,285,1462,261,1437,218,1414,187"/>
-<area shape="poly" title=" " alt="" coords="1408,182,1420,232,1421,273,1417,311,1413,308,1416,273,1415,233,1405,187"/>
-<area shape="poly" title=" " alt="" coords="1185,184,1096,235,1094,230,1180,186"/>
-<area shape="poly" title=" " alt="" coords="1229,182,1254,203,1274,231,1286,272,1289,314,1286,353,1280,387,1277,384,1281,353,1284,314,1281,273,1270,233,1251,207,1227,187"/>
-<area shape="poly" title=" " alt="" coords="1276,182,1325,201,1348,214,1369,230,1383,248,1394,269,1408,311,1403,308,1390,271,1379,251,1365,234,1345,218,1323,205,1276,188"/>
-<area shape="poly" title=" " alt="" coords="1560,179,1331,206,1213,221,1127,235,1111,239,1110,233,1126,230,1212,216,1330,201,1565,178"/>
-<area shape="poly" title=" " alt="" coords="1705,181,1785,201,1818,215,1840,231,1846,256,1846,294,1842,332,1834,354,1806,368,1757,379,1614,396,1453,408,1323,414,1323,409,1453,402,1613,391,1756,374,1805,363,1830,351,1837,331,1840,294,1840,256,1835,234,1816,219,1784,206,1704,186"/>
-<area shape="poly" title=" " alt="" coords="1631,183,1610,231,1593,256,1571,279,1547,296,1520,310,1467,328,1466,323,1518,305,1544,291,1568,275,1588,253,1605,228,1627,186"/>
-<area shape="poly" title=" " alt="" coords="1206,267,1262,387,1257,385,1203,271"/>
-<area shape="poly" title=" " alt="" coords="1233,266,1366,319,1360,319,1232,272"/>
+<area shape="rect" title="Kconfig&#45;driven gameplay policy helpers." alt="" coords="1784,5,1897,33"/>
+<area shape="rect" href="game__policy_8h.html" title="Compile&#45;time gameplay gates." alt="" coords="2067,157,2181,184"/>
+<area shape="poly" title=" " alt="" coords="1866,31,2089,149,2083,149,1864,36"/>
+<area shape="rect" href="game__task_8h.html" title="Game task entry: rules, command dispatch, and JSON export." alt="" coords="494,157,600,184"/>
+<area shape="poly" title=" " alt="" coords="1781,25,1527,50,1191,84,868,125,615,161,614,156,868,120,1191,78,1526,44,1786,24"/>
+<area shape="rect" href="game__board__core_8h.html" title="Board initialization, FEN load, and piece helpers (internal + public API in game_task...." alt="" coords="1894,157,2043,184"/>
+<area shape="poly" title=" " alt="" coords="1852,31,1950,145,1945,144,1850,36"/>
+<area shape="rect" href="game__board__machine_8h.html" title="Physical board state machine (lift/drop); does not write position_t." alt="" coords="1692,157,1869,184"/>
+<area shape="poly" title=" " alt="" coords="1837,32,1793,144,1789,140,1833,35"/>
+<area shape="rect" href="game__snapshot_8h.html" title="NVS game snapshot save/load and boot restore logic." alt="" coords="1263,81,1399,109"/>
+<area shape="poly" title=" " alt="" coords="1781,29,1415,84,1414,79,1786,28"/>
+<area shape="rect" href="game__squares__guard_8h.html" title="Pause play when the physical board disagrees with the logical position." alt="" coords="1033,157,1205,184"/>
+<area shape="poly" title=" " alt="" coords="1781,23,1506,44,1358,61,1297,71,1252,84,1222,97,1193,114,1146,149,1143,144,1190,109,1219,92,1250,78,1296,66,1357,55,1505,38,1786,22"/>
+<area shape="rect" href="game__led__direct_8h.html" title="PRIME LED FUNCTION FOR GAME TASK &#45; Back Queue Hell." alt="" coords="1475,157,1616,184"/>
+<area shape="poly" title=" " alt="" coords="1817,33,1586,152,1584,147,1812,34"/>
+<area shape="rect" href="game__events_8h.html" title="Session&#45;to&#45;LED events (no WS2812 in game_task)." alt="" coords="2108,325,2229,353"/>
+<area shape="poly" title=" " alt="" coords="1898,21,1970,31,2052,54,2093,71,2132,93,2167,121,2196,155,2206,174,2211,195,2209,238,2199,279,2184,313,2181,309,2194,277,2204,237,2205,196,2201,176,2191,158,2163,125,2129,98,2091,76,2050,59,1968,36,1898,26"/>
+<area shape="rect" title=" " alt="" coords="2256,81,2339,109"/>
+<area shape="poly" title=" " alt="" coords="1897,25,2051,48,2238,78,2244,82,2238,82,2237,84,2051,53,1897,31"/>
+<area shape="rect" title=" " alt="" coords="2363,81,2459,109"/>
+<area shape="poly" title=" " alt="" coords="1898,23,2093,43,2351,81,2346,81,2093,49,1898,28"/>
+<area shape="rect" href="chess__types_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Common type definition." alt="" coords="1212,241,1325,268"/>
+<area shape="poly" title=" " alt="" coords="2069,182,2055,187,1853,211,1652,229,1341,252,1340,247,1651,224,1852,205,2055,182,2064,183"/>
+<area shape="rect" title=" " alt="" coords="1322,401,1404,428"/>
+<area shape="poly" title=" " alt="" coords="2110,184,2060,222,1987,268,1900,316,1806,355,1730,373,1625,388,1419,411,1419,406,1624,383,1729,367,1805,350,1898,311,1984,263,2057,217,2105,186"/>
+<area shape="rect" title=" " alt="" coords="1530,401,1601,428"/>
+<area shape="poly" title=" " alt="" coords="2124,183,2118,220,2102,266,2077,315,2060,337,2039,355,2006,371,1959,385,1842,403,1718,412,1616,415,1616,410,1718,407,1842,397,1958,379,2004,366,2036,350,2056,333,2072,312,2097,264,2112,218,2120,186"/>
+<area shape="rect" title=" " alt="" coords="861,325,942,353"/>
+<area shape="poly" title=" " alt="" coords="1214,268,957,328,956,323,1208,269"/>
+<area shape="rect" title=" " alt="" coords="846,401,997,428"/>
+<area shape="poly" title=" " alt="" coords="1233,269,1164,296,1089,327,958,395,957,390,1087,323,1162,291,1228,270"/>
+<area shape="rect" title=" " alt="" coords="1021,401,1150,428"/>
+<area shape="poly" title=" " alt="" coords="1214,266,1157,290,1131,306,1109,327,1094,355,1088,387,1084,383,1089,353,1105,323,1128,302,1155,285,1209,267"/>
+<area shape="rect" href="game__cmd_8h.html" title="Tagged game command queued by game_submit." alt="" coords="1118,325,1224,353"/>
+<area shape="poly" title=" " alt="" coords="1255,268,1199,318,1196,313,1250,270"/>
+<area shape="poly" title=" " alt="" coords="1277,267,1350,388,1345,386,1275,271"/>
+<area shape="poly" title=" " alt="" coords="1294,267,1530,393,1525,393,1292,272"/>
+<area shape="poly" title=" " alt="" coords="1129,353,981,398,980,393,1124,354"/>
+<area shape="poly" title=" " alt="" coords="1158,352,1113,393,1111,388,1153,354"/>
+<area shape="poly" title=" " alt="" coords="1206,351,1317,395,1312,394,1205,356"/>
+<area shape="poly" title=" " alt="" coords="1224,347,1518,404,1513,404,1224,353"/>
+<area shape="poly" title=" " alt="" coords="600,175,1198,243,1194,247,600,180"/>
+<area shape="poly" title=" " alt="" coords="600,173,671,179,751,190,823,207,851,218,871,230,886,248,895,268,903,311,899,308,890,270,881,251,868,234,849,222,822,212,750,196,670,184,600,178"/>
+<area shape="poly" title=" " alt="" coords="492,175,370,183,218,195,86,212,40,222,17,234,10,244,8,254,10,265,17,275,40,297,71,317,110,334,156,349,262,373,382,391,507,402,629,408,833,414,828,414,629,414,507,407,381,396,261,379,154,354,108,339,69,321,37,301,13,279,5,267,3,254,5,242,13,230,38,217,85,206,218,189,369,178,496,173"/>
+<area shape="poly" title=" " alt="" coords="491,177,464,184,433,195,405,211,383,234,375,254,383,276,404,303,431,326,464,345,501,361,585,382,678,393,772,397,863,397,1009,401,1003,401,863,402,772,402,677,398,584,387,499,366,462,350,428,331,400,307,378,278,369,254,378,231,402,207,431,190,463,179,496,175"/>
+<area shape="poly" title=" " alt="" coords="552,183,565,219,587,266,619,313,639,334,661,350,690,357,751,364,934,381,1310,410,1304,410,933,386,750,370,689,362,659,355,635,338,615,317,582,268,560,221,549,187"/>
+<area shape="poly" title=" " alt="" coords="600,174,729,193,788,209,811,219,828,230,838,246,842,262,839,294,837,324,841,337,851,350,1518,408,1512,410,848,355,836,340,831,324,834,293,837,263,834,248,824,234,809,224,787,214,728,198,600,179"/>
+<area shape="rect" title=" " alt="" coords="181,241,318,268"/>
+<area shape="poly" title=" " alt="" coords="497,186,313,239,311,234,501,183"/>
+<area shape="rect" title=" " alt="" coords="393,241,509,268"/>
+<area shape="poly" title=" " alt="" coords="534,184,479,233,476,228,529,186"/>
+<area shape="rect" title=" " alt="" coords="27,241,157,268"/>
+<area shape="poly" title=" " alt="" coords="492,180,348,202,170,235,153,239,151,234,169,230,347,197,497,177"/>
+<area shape="rect" href="timer__system_8h.html" title="ESP32&#45;C6 Chess System v1.8.0 &#45; Timer System component." alt="" coords="635,232,813,277"/>
+<area shape="poly" title=" " alt="" coords="576,182,666,225,661,225,575,188"/>
+<area shape="poly" title=" " alt="" coords="772,275,862,318,857,318,771,280"/>
+<area shape="poly" title=" " alt="" coords="726,275,735,316,743,335,756,350,779,357,830,365,984,381,1310,409,1304,409,984,386,829,370,778,362,754,355,739,338,729,317,723,280"/>
+<area shape="poly" title=" " alt="" coords="737,275,765,316,785,335,807,350,862,370,933,382,1016,390,1106,393,1281,395,1416,398,1518,409,1512,409,1416,403,1281,400,1105,399,1016,395,933,388,860,375,804,355,781,339,761,319,734,280"/>
+<area shape="poly" title=" " alt="" coords="1896,182,1882,187,1581,223,1341,249,1340,243,1581,217,1881,182,1891,183"/>
+<area shape="poly" title=" " alt="" coords="1959,184,1867,277,1813,325,1769,355,1702,375,1607,391,1419,411,1419,406,1607,386,1701,370,1767,350,1810,321,1864,273,1954,186"/>
+<area shape="poly" title=" " alt="" coords="1966,183,1948,230,1934,255,1916,279,1883,309,1845,334,1805,355,1764,373,1684,397,1617,410,1616,405,1683,391,1762,368,1803,351,1843,330,1879,305,1912,275,1929,252,1944,227,1962,186"/>
+<area shape="poly" title=" " alt="" coords="1701,185,1341,244,1340,239,1695,185"/>
+<area shape="poly" title=" " alt="" coords="1784,183,1786,219,1783,264,1770,313,1758,335,1742,355,1725,363,1695,372,1609,387,1419,410,1419,405,1608,382,1694,366,1723,358,1739,351,1754,332,1765,311,1778,264,1781,218,1780,187"/>
+<area shape="poly" title=" " alt="" coords="1785,183,1793,218,1796,265,1789,313,1779,335,1763,355,1730,379,1691,396,1652,406,1617,412,1616,407,1651,401,1690,391,1727,374,1760,351,1774,333,1784,312,1791,264,1788,219,1782,187"/>
+<area shape="rect" href="position_8h.html" title="Standalone chess position." alt="" coords="1648,241,1734,268"/>
+<area shape="poly" title=" " alt="" coords="1768,184,1717,233,1715,228,1764,186"/>
+<area shape="poly" title=" " alt="" coords="1666,269,1405,396,1403,391,1661,270"/>
+<area shape="poly" title=" " alt="" coords="1707,266,1725,284,1741,306,1749,330,1748,343,1742,354,1716,380,1684,397,1649,408,1616,413,1616,408,1648,403,1682,392,1713,375,1738,351,1743,341,1744,331,1736,309,1721,288,1705,271"/>
+<area shape="rect" title=" " alt="" coords="1654,325,1728,353"/>
+<area shape="poly" title=" " alt="" coords="1693,267,1693,311,1689,308,1689,271"/>
+<area shape="poly" title=" " alt="" coords="1313,108,1289,131,1271,158,1264,192,1265,227,1261,224,1258,191,1266,156,1285,128,1308,110"/>
+<area shape="poly" title=" " alt="" coords="1260,101,1186,109,1102,120,1027,137,998,147,978,159,948,192,927,233,914,274,907,311,903,308,909,273,922,231,944,189,975,155,996,142,1026,132,1101,115,1185,104,1265,100"/>
+<area shape="poly" title=" " alt="" coords="1260,100,1194,109,1122,119,1060,136,1037,146,1023,158,1019,170,1023,184,1035,237,1049,279,1070,314,1109,351,1156,378,1208,396,1260,406,1309,413,1304,413,1260,411,1207,401,1154,383,1105,355,1066,318,1044,281,1030,239,1018,185,1014,170,1018,155,1035,142,1058,131,1121,114,1194,103,1265,99"/>
+<area shape="poly" title=" " alt="" coords="1399,93,1453,97,1513,107,1574,125,1630,154,1648,170,1662,188,1683,228,1678,225,1658,191,1644,173,1627,159,1572,130,1512,112,1452,102,1399,98"/>
+<area shape="rect" href="game__physical__undo_8h.html" title="Physical takeback: lift the last mover, restore the piece, then rewind." alt="" coords="1280,157,1451,184"/>
+<area shape="poly" title=" " alt="" coords="1338,107,1355,144,1351,141,1336,112"/>
+<area shape="poly" title=" " alt="" coords="1352,184,1296,233,1294,229,1348,186"/>
+<area shape="poly" title=" " alt="" coords="1367,183,1365,387,1361,384,1363,187"/>
+<area shape="poly" title=" " alt="" coords="1378,182,1548,389,1543,388,1375,187"/>
+<area shape="poly" title=" " alt="" coords="1143,182,1234,233,1228,233,1142,188"/>
+<area shape="poly" title=" " alt="" coords="1030,177,915,187,787,199,680,215,644,224,625,234,619,244,617,253,625,276,646,306,668,324,696,337,732,350,823,366,985,382,1309,409,1304,409,984,387,823,371,730,355,694,342,665,329,642,310,621,278,612,254,614,242,621,230,642,219,679,209,787,193,915,181,1035,176"/>
+<area shape="poly" title=" " alt="" coords="1127,183,1157,228,1178,253,1202,275,1240,301,1282,323,1368,360,1449,385,1518,404,1513,404,1448,390,1366,365,1279,328,1238,305,1199,279,1174,257,1153,231,1125,187"/>
+<area shape="poly" title=" " alt="" coords="1504,184,1328,239,1327,233,1498,185"/>
+<area shape="poly" title=" " alt="" coords="1538,184,1383,390,1380,386,1533,186"/>
+<area shape="poly" title=" " alt="" coords="1549,183,1566,387,1561,384,1545,187"/>
+<area shape="poly" title=" " alt="" coords="2110,346,2038,355,1420,411,1419,406,2037,350,2104,346"/>
+<area shape="poly" title=" " alt="" coords="2110,350,2089,355,1823,388,1616,411,1616,405,1822,383,2088,350,2105,350"/>
 </map>
 </div>
 </div>
@@ -220,6 +221,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a6a1fd85933ca3dadc67ac6c6f9c33270" id="r_a6a1fd85933ca3dadc67ac6c6f9c33270"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a1fd85933ca3dadc67ac6c6f9c33270">game_policy_error_recovery_led_valid_blue</a> (void)</td></tr>
 <tr class="memitem:abd3d3a5a108b5bf7b052903b42e80d49" id="r_abd3d3a5a108b5bf7b052903b42e80d49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd3d3a5a108b5bf7b052903b42e80d49">game_policy_error_recovery_enter_lock</a> (void)</td></tr>
 <tr class="memdesc:abd3d3a5a108b5bf7b052903b42e80d49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set waiting_for_move_correction when lock-on-error is enabled.  <br /></td></tr>
+<tr class="memitem:ad2069a637a7889aaa164d2bebc23678b" id="r_ad2069a637a7889aaa164d2bebc23678b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad2069a637a7889aaa164d2bebc23678b">game_policy_error_recovery_release_lock</a> (void)</td></tr>
+<tr class="memdesc:ad2069a637a7889aaa164d2bebc23678b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop waiting_for_move_correction and a clock paused by it.  <br /></td></tr>
 <tr class="memitem:ac05e39b42d55602ab27b629c153bc3ba" id="r_ac05e39b42d55602ab27b629c153bc3ba"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac05e39b42d55602ab27b629c153bc3ba">game_policy_move_hints_enabled</a> (void)</td></tr>
 <tr class="memitem:a798af14500c152885119e4ee23cf6160" id="r_a798af14500c152885119e4ee23cf6160"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a798af14500c152885119e4ee23cf6160">game_policy_move_hints_legal_blue</a> (void)</td></tr>
 <tr class="memitem:a6ecdf67c3c99ab8b684d812337c7d9de" id="r_a6ecdf67c3c99ab8b684d812337c7d9de"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ecdf67c3c99ab8b684d812337c7d9de">game_policy_move_hints_castling_blue</a> (void)</td></tr>
@@ -241,6 +244,7 @@ Variables</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Kconfig-driven gameplay policy helpers. </p>
+<p>game_task component. Runs in <span class="tt">game_task</span> unless a function note says otherwise. Other tasks take <span class="tt"><a class="el" href="freertos__chess_8c.html#af5298ceb88597b4b25328ac7e1af7ff0" title="Mutex for game operations (protect game state).">game_mutex</a></span> before reading session globals. LED changes are game events, not WS2812 writes. Kconfig-driven gameplay policy helpers. </p>
 
 <p class="definition">Definition in file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -260,7 +264,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when CONFIG_CHESS_ER_ENABLE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00102">102</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00104">104</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -282,7 +286,7 @@ Variables</h2></td></tr>
 <p>Set waiting_for_move_correction when lock-on-error is enabled. </p>
 <p>No-op when <a class="el" href="game__policy_8h.html#a212a5488e0ccae5db1b1d021fc196f7f">game_policy_error_recovery_should_lock()</a> is false. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00150">150</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00152">152</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -302,7 +306,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when error recovery is on and CONFIG_CHESS_ER_LED_RED_BLINK is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00134">134</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00136">136</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -322,7 +326,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when error recovery is on and CONFIG_CHESS_ER_LED_RED_PERSIST is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00126">126</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00128">128</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -342,7 +346,29 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when error recovery is on and CONFIG_CHESS_ER_LED_VALID_BLUE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00142">142</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00144">144</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+
+</div>
+</div>
+<a id="ad2069a637a7889aaa164d2bebc23678b" name="ad2069a637a7889aaa164d2bebc23678b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2069a637a7889aaa164d2bebc23678b">&#9670;&#160;</a></span>game_policy_error_recovery_release_lock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void game_policy_error_recovery_release_lock </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Drop waiting_for_move_correction and a clock paused by it. </p>
+<p>Restores PLAYING when the game was held in error recovery, then bumps state_version. No-op when no error lock is held. </p>
+
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00164">164</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -362,7 +388,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when error recovery is on and CONFIG_CHESS_ER_LOCK_GAME is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00110">110</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00112">112</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -382,7 +408,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when error recovery is on and CONFIG_CHESS_ER_MUTATE_BOARD is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00118">118</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00120">120</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -404,7 +430,7 @@ Variables</h2></td></tr>
 <p>Highlight movable pieces when that hint is enabled. </p>
 <p>Skipped while the Hall restore guide is showing its own LEDs. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00197">197</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00217">217</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -425,7 +451,7 @@ Variables</h2></td></tr>
 
 <p>Log the profile and whether guard, error recovery, hints, and UART detail are on. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00294">294</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00314">314</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -445,7 +471,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when guard LEDs are on and CONFIG_CHESS_MG_LED_BLACK_BLUE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00075">75</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00077">77</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -465,7 +491,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when guard LEDs are on and CONFIG_CHESS_MG_LED_GHOST_ORANGE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00084">84</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00086">86</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -485,7 +511,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when guard LEDs are on and CONFIG_CHESS_MG_LED_MISSING_WHITE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00093">93</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00095">95</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -505,7 +531,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when guard LEDs are on and CONFIG_CHESS_MG_LED_WHITE_YELLOW is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00066">66</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00068">68</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -525,7 +551,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when move hints are on and CONFIG_CHESS_MH_CASTLING_BLUE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00173">173</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00193">193</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -545,7 +571,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when CONFIG_CHESS_MH_ENABLE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00157">157</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00177">177</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -565,7 +591,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when move hints are on and CONFIG_CHESS_MH_LEGAL_MOVES_BLUE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00165">165</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00185">185</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -585,7 +611,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when move hints are on and CONFIG_CHESS_MH_MOVABLE_YELLOW is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00189">189</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00209">209</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -605,7 +631,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when move hints are on and CONFIG_CHESS_MH_PROMOTION_BLUE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00181">181</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00201">201</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -627,7 +653,7 @@ Variables</h2></td></tr>
 <p>Active gameplay profile name from Kconfig. </p>
 <dl class="section return"><dt>Returns</dt><dd>"FULL", "DEV", "LITE", "FACTORY", or "CUSTOM". </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00280">280</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00300">300</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -649,7 +675,7 @@ Variables</h2></td></tr>
 <p>Clear the board, draw movable hints, then check overlay if needed. </p>
 <p>No-op while restore guide LEDs are active or special move UX is pending. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00208">208</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00228">228</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -669,7 +695,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when the guard is enabled and CONFIG_CHESS_MG_AUTO_CLEAR is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00042">42</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00044">44</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -689,7 +715,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when CONFIG_CHESS_MG_ENABLE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00026">26</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00028">28</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -709,7 +735,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when the guard is enabled and CONFIG_CHESS_MG_LED_ENABLE is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00058">58</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00060">60</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -729,7 +755,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when the guard is enabled and CONFIG_CHESS_MG_NVS_RESYNC is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00050">50</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00052">52</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -749,7 +775,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when the guard is enabled and CONFIG_CHESS_MG_FREEZE_MOVES is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00034">34</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00036">36</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -769,7 +795,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>true when CONFIG_CHESS_DIAG_UART_ERROR_DETAIL is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00272">272</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00292">292</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>
@@ -794,7 +820,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00024">24</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__policy_8c_source.html#l00026">26</a> of file <a class="el" href="game__policy_8c_source.html">game_policy.c</a>.</p>
 
 </div>
 </div>

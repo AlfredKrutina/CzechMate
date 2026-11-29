@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -137,6 +137,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:accc9a84c5a029d1a15f66e15201f029f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a new token (the old one becomes invalid).  <br /></td></tr>
 <tr class="memitem:a1357e4b540d3077513f8598ae63eada3" id="r_a1357e4b540d3077513f8598ae63eada3"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1357e4b540d3077513f8598ae63eada3">board_pair_issue_for_peer</a> (uint8_t addr_type, const uint8_t addr[6], char *out_hex, size_t cap)</td></tr>
 <tr class="memdesc:a1357e4b540d3077513f8598ae63eada3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device command tokens (max 3), stored beside the admin <span class="tt">api_tok</span>.  <br /></td></tr>
+<tr class="memitem:a83400921113f123b5b9e2245bf76ebb6" id="r_a83400921113f123b5b9e2245bf76ebb6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83400921113f123b5b9e2245bf76ebb6">board_pair_clear_ble</a> (void)</td></tr>
 <tr class="memitem:a055ed906275a45ac6d357263b3eaef8a" id="r_a055ed906275a45ac6d357263b3eaef8a"><td class="memItemLeft" align="right" valign="top">esp_err_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a055ed906275a45ac6d357263b3eaef8a">board_pair_issue_wifi</a> (char *out_hex, size_t cap)</td></tr>
 <tr class="memitem:ac7dffca69cce8667ba65420bf334a1d2" id="r_ac7dffca69cce8667ba65420bf334a1d2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7dffca69cce8667ba65420bf334a1d2">board_pair_copy_token_hex</a> (uint8_t addr_type, const uint8_t addr[6], char *out_hex, size_t cap)</td></tr>
 <tr class="memitem:a1c21f1d462455801c82a79967c35a4bc" id="r_a1c21f1d462455801c82a79967c35a4bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c21f1d462455801c82a79967c35a4bc">board_pair_on_ble_up</a> (uint8_t addr_type, const uint8_t addr[6])</td></tr>
@@ -144,6 +145,7 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Board REST API token (NVS) + HTTP Bearer check for sensitive endpoints. </p>
+<p>Admin HTTP is open on the LAN while the web lock is off. Command tokens are a separate 3-slot book. BLE admin commands still require an encrypted link.</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Auth matrix (HTTP)</h2>
 <ul>
@@ -181,7 +183,7 @@ BLE (see ble_task_conn_is_encrypted)</h2>
 
 <p>UART / diagnostics: hex string (64 characters) + '\0'. </p>
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00112">112</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00116">116</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -202,7 +204,7 @@ BLE (see ble_task_conn_is_encrypted)</h2>
 
 <p>NVS initialization / token generation on first boot. </p>
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00073">73</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00077">77</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -223,7 +225,26 @@ BLE (see ble_task_conn_is_encrypted)</h2>
 
 <p>Generates a new token (the old one becomes invalid). </p>
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00123">123</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00127">127</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+
+</div>
+</div>
+<a id="a83400921113f123b5b9e2245bf76ebb6" name="a83400921113f123b5b9e2245bf76ebb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83400921113f123b5b9e2245bf76ebb6">&#9670;&#160;</a></span>board_pair_clear_ble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void board_pair_clear_ble </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00358">358</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -256,7 +277,7 @@ BLE (see ble_task_conn_is_encrypted)</h2>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00354">354</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00389">389</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -292,7 +313,7 @@ BLE (see ble_task_conn_is_encrypted)</h2>
 <p>Device command tokens (max 3), stored beside the admin <span class="tt">api_tok</span>. </p>
 <p>A phone learns its token from the BLE cmd_ack notify <span class="tt">code=paired</span>. A host without BLE learns it from POST /api/pair, and only while the pairing window is open. Both paths use the same 32-byte token style. </p>
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00334">334</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00347">347</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -315,7 +336,7 @@ BLE (see ble_task_conn_is_encrypted)</h2>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00345">345</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00380">380</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -334,7 +355,7 @@ BLE (see ble_task_conn_is_encrypted)</h2>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00382">382</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00417">417</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>
@@ -357,7 +378,7 @@ BLE (see ble_task_conn_is_encrypted)</h2>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00374">374</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="board__api__auth_8c_source.html#l00409">409</a> of file <a class="el" href="board__api__auth_8c_source.html">board_api_auth.c</a>.</p>
 
 </div>
 </div>

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,23 +93,23 @@ $(function(){initNavTree('game__move__exec_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="game__move__exec_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef GAME_MOVE_EXEC_H</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define GAME_MOVE_EXEC_H</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="chess__types_8h.html">chess_types.h</a>&quot;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><a class="code hl_enumeration" href="chess__types_8h.html#a4edce1ca040716922b6e4a79be4e414d">game_state_t</a> <a class="code hl_function" href="game__move__exec_8h.html#a5d48aea6f905097dca8c53e1c2a057b1">game_analyze_position</a>(<a class="code hl_enumeration" href="chess__types_8h.html#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> player);</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__move__exec_8h.html#a5ab63491e32394b086a3c916db195c31">game_execute_move_enhanced</a>(<a class="code hl_struct" href="structchess__move__extended__t.html">chess_move_extended_t</a> *move);</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#endif </span><span class="comment">/* GAME_MOVE_EXEC_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef GAME_MOVE_EXEC_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define GAME_MOVE_EXEC_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="chess__types_8h.html">chess_types.h</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><a class="code hl_enumeration" href="chess__types_8h.html#a4edce1ca040716922b6e4a79be4e414d">game_state_t</a> <a class="code hl_function" href="game__move__exec_8h.html#a5d48aea6f905097dca8c53e1c2a057b1">game_analyze_position</a>(<a class="code hl_enumeration" href="chess__types_8h.html#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a> player);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keywordtype">bool</span> <a class="code hl_function" href="game__move__exec_8h.html#a5ab63491e32394b086a3c916db195c31">game_execute_move_enhanced</a>(<a class="code hl_struct" href="structchess__move__extended__t.html">chess_move_extended_t</a> *move);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#endif </span><span class="comment">/* GAME_MOVE_EXEC_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="achess__types_8h_html"><div class="ttname"><a href="chess__types_8h.html">chess_types.h</a></div><div class="ttdoc">ESP32-C6 Chess System v1.8.0 - Common type definition.</div></div>
-<div class="ttc" id="achess__types_8h_html_a49ff5e2d7800ecd3792c990f4445c3f1"><div class="ttname"><a href="chess__types_8h.html#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a></div><div class="ttdeci">player_t</div><div class="ttdoc">Definice hracu.</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00098">chess_types.h:98</a></div></div>
-<div class="ttc" id="achess__types_8h_html_a4edce1ca040716922b6e4a79be4e414d"><div class="ttname"><a href="chess__types_8h.html#a4edce1ca040716922b6e4a79be4e414d">game_state_t</a></div><div class="ttdeci">game_state_t</div><div class="ttdoc">Sacha game states.</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00079">chess_types.h:79</a></div></div>
-<div class="ttc" id="agame__move__exec_8h_html_a5ab63491e32394b086a3c916db195c31"><div class="ttname"><a href="game__move__exec_8h.html#a5ab63491e32394b086a3c916db195c31">game_execute_move_enhanced</a></div><div class="ttdeci">bool game_execute_move_enhanced(chess_move_extended_t *move)</div><div class="ttdoc">Execute an enhanced chess move on the board.</div><div class="ttdef"><b>Definition</b> <a href="game__move__exec_8c_source.html#l00772">game_move_exec.c:772</a></div></div>
-<div class="ttc" id="agame__move__exec_8h_html_a5d48aea6f905097dca8c53e1c2a057b1"><div class="ttname"><a href="game__move__exec_8h.html#a5d48aea6f905097dca8c53e1c2a057b1">game_analyze_position</a></div><div class="ttdeci">game_state_t game_analyze_position(player_t player)</div><div class="ttdoc">Check for checkmate or stalemate.</div><div class="ttdef"><b>Definition</b> <a href="game__move__exec_8c_source.html#l00063">game_move_exec.c:63</a></div></div>
-<div class="ttc" id="astructchess__move__extended__t_html"><div class="ttname"><a href="structchess__move__extended__t.html">chess_move_extended_t</a></div><div class="ttdoc">Expanded move structure for complete chess logic.</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00206">chess_types.h:206</a></div></div>
+<div class="ttc" id="achess__types_8h_html_a49ff5e2d7800ecd3792c990f4445c3f1"><div class="ttname"><a href="chess__types_8h.html#a49ff5e2d7800ecd3792c990f4445c3f1">player_t</a></div><div class="ttdeci">player_t</div><div class="ttdoc">Player colors.</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00098">chess_types.h:98</a></div></div>
+<div class="ttc" id="achess__types_8h_html_a4edce1ca040716922b6e4a79be4e414d"><div class="ttname"><a href="chess__types_8h.html#a4edce1ca040716922b6e4a79be4e414d">game_state_t</a></div><div class="ttdeci">game_state_t</div><div class="ttdoc">chess game states</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00079">chess_types.h:79</a></div></div>
+<div class="ttc" id="agame__move__exec_8h_html_a5ab63491e32394b086a3c916db195c31"><div class="ttname"><a href="game__move__exec_8h.html#a5ab63491e32394b086a3c916db195c31">game_execute_move_enhanced</a></div><div class="ttdeci">bool game_execute_move_enhanced(chess_move_extended_t *move)</div><div class="ttdoc">Apply an extended move, including castling and promotion bookkeeping.</div><div class="ttdef"><b>Definition</b> <a href="game__move__exec_8c_source.html#l00781">game_move_exec.c:781</a></div></div>
+<div class="ttc" id="agame__move__exec_8h_html_a5d48aea6f905097dca8c53e1c2a057b1"><div class="ttname"><a href="game__move__exec_8h.html#a5d48aea6f905097dca8c53e1c2a057b1">game_analyze_position</a></div><div class="ttdeci">game_state_t game_analyze_position(player_t player)</div><div class="ttdoc">Detect check, checkmate, stalemate, and the draw rules for the side to move.</div><div class="ttdef"><b>Definition</b> <a href="game__move__exec_8c_source.html#l00065">game_move_exec.c:65</a></div></div>
+<div class="ttc" id="astructchess__move__extended__t_html"><div class="ttname"><a href="structchess__move__extended__t.html">chess_move_extended_t</a></div><div class="ttdoc">Move plus rule flags.</div><div class="ttdef"><b>Definition</b> <a href="chess__types_8h_source.html#l00203">chess_types.h:203</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -120,14 +120,18 @@ Include dependency graph for position_internal.h:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a0101677c361c92ec2e68e3dbeb7329f4" id="r_a0101677c361c92ec2e68e3dbeb7329f4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0101677c361c92ec2e68e3dbeb7329f4">position_sq_attacked</a> (const uint8_t board[8][8], int row, int col, int by_white)</td></tr>
+<tr class="memdesc:a0101677c361c92ec2e68e3dbeb7329f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when <span class="tt">by_white</span> attacks this square.  <br /></td></tr>
 <tr class="memitem:ad4c406dc21c3910b10aeb7f36fd1679e" id="r_ad4c406dc21c3910b10aeb7f36fd1679e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4c406dc21c3910b10aeb7f36fd1679e">position_mover_in_check</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p, uint8_t side)</td></tr>
+<tr class="memdesc:ad4c406dc21c3910b10aeb7f36fd1679e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when <span class="tt">side</span> has its king attacked.  <br /></td></tr>
 <tr class="memitem:a6bcfae9dd063d7a53f0e629979671bce" id="r_a6bcfae9dd063d7a53f0e629979671bce"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bcfae9dd063d7a53f0e629979671bce">position_has_legal_move</a> (const <a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *p)</td></tr>
+<tr class="memdesc:a6bcfae9dd063d7a53f0e629979671bce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when <span class="tt">side</span> to move has at least one legal move.  <br /></td></tr>
 <tr class="memitem:a49b6fb61f54bd94764a7f5b838756e12" id="r_a49b6fb61f54bd94764a7f5b838756e12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49b6fb61f54bd94764a7f5b838756e12">position_core_trial</a> (void)</td></tr>
 <tr class="memitem:ab37506945d3846f8f7faa74b49194184" id="r_ab37506945d3846f8f7faa74b49194184"><td class="memItemLeft" align="right" valign="top"><a class="el" href="position_8h.html#af4dc030c1cd0aa4a06faddec003c076e">position_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab37506945d3846f8f7faa74b49194184">position_core_apply</a> (void)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Helpers shared inside chess_core. </p>
-<p>Not a public header. </p>
+<p>Not a public header.</p>
+<p>Private to chess_core. The two accessors return the static buffers documented on <span class="tt"><a class="el" href="position_8h.html" title="Standalone chess position.">position.h</a></span>. </p>
 
 <p class="definition">Definition in file <a class="el" href="position__internal_8h_source.html">position_internal.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -146,7 +150,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00016">16</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00018">18</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -165,7 +169,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00014">14</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
+<p class="definition">Definition at line <a class="el" href="position_8c_source.html#l00016">16</a> of file <a class="el" href="position_8c_source.html">position.c</a>.</p>
 
 </div>
 </div>
@@ -184,7 +188,17 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="movegen_8c_source.html#l00133">133</a> of file <a class="el" href="movegen_8c_source.html">movegen.c</a>.</p>
+<p>Return true when <span class="tt">side</span> to move has at least one legal move. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when a legal move exists. Uses <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span> via <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="fen_8c.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="movegen_8c_source.html#l00139">139</a> of file <a class="el" href="movegen_8c_source.html">movegen.c</a>.</p>
 
 </div>
 </div>
@@ -207,7 +221,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="movegen_8c_source.html#l00097">97</a> of file <a class="el" href="movegen_8c_source.html">movegen.c</a>.</p>
+<p>Return true when <span class="tt">side</span> has its king attacked. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Position buffer. Caller-owned. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">side</td><td>0 white, 1 black. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when that king is in check. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="fen_8c.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="movegen_8c_source.html#l00102">102</a> of file <a class="el" href="movegen_8c_source.html">movegen.c</a>.</p>
 
 </div>
 </div>
@@ -240,7 +265,20 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="movegen_8c_source.html#l00022">22</a> of file <a class="el" href="movegen_8c_source.html">movegen.c</a>.</p>
+<p>Return true when <span class="tt">by_white</span> attacks this square. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">board[8][8</td><td>See</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">row</td><td>Rank index, 0 = rank 1. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">col</td><td>File index, 0 = file a. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">by_white</td><td>Nonzero when the attackers are white. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when the square is attacked. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>No FreeRTOS objects. Not reentrant: <span class="tt"><a class="el" href="fen_8c.html#affdb2687859e18e4a135b54af6e5f0ea" title="Parse a FEN into p.">position_from_fen</a></span>, <span class="tt"><a class="el" href="position_8h.html#ad2079e180b86856d66c763bc569471d0" title="Return true when the move can be applied, including a last-rank pawn with no promotion piece yet.">position_legal</a></span>, and repetition replay share <span class="tt"><a class="el" href="position_8c.html#a5ad08695acae407bad1e024aac762ebc">s_core_trial</a></span>; <span class="tt"><a class="el" href="position_8h.html#a9e19c6bea6cf3b4858890c630456ef48" title="Apply a move.">position_apply</a></span> uses <span class="tt"><a class="el" href="position_8c.html#ad53fce128201c214655d9ad6aa560e3d">s_core_apply</a></span>. Call from <span class="tt">game_task</span> only, and do not nest those calls. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="movegen_8c_source.html#l00027">27</a> of file <a class="el" href="movegen_8c_source.html">movegen.c</a>.</p>
 
 </div>
 </div>

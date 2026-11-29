@@ -28,7 +28,7 @@
   <td id="projectalign">
    <div id="projectname">CZECHMATE<span id="projectnumber">&#160;1.8.0</span>
    </div>
-   <div id="projectbrief">CzechMate — chess system (FW 1.8.0): LED board, V1 reed matrix in repo and on video; commercial V2 with Hall sensors — see context/hardware/HARDWARE_VERSIONS.md</div>
+   <div id="projectbrief">CzechMate 1.8.0 — ESP32-C6 Hall chessboard (main/ + components/). Archived reed tree under kos/ is excluded.</div>
   </td>
  </tr>
  </tbody>
@@ -93,39 +93,39 @@ $(function(){initNavTree('hall__i2c__spec_8h_source.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a href="hall__i2c__spec_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#pragma once</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#ae13aec30f2dbcef32cd194241844864f">   26</a></span><span class="preprocessor">#define HALL_I2C_REG_POINTER_RAW 0x00u</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#ae9e095585f711b1d3a3adbf684a54462">   29</a></span><span class="preprocessor">#define HALL_I2C_REG_POINTER_PROTO_VER 0x01u</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a940e47a07cf20b5c47e5973914c32793">   30</a></span><span class="preprocessor">#define HALL_I2C_PROTOCOL_VERSION 1u</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#aebb15ef88fb8f35535fe5486c51103c0">   33</a></span><span class="preprocessor">#define HALL_I2C_FIELDS_PER_SEGMENT 16u</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a51d0b053b1593e7625b72ac9f51e8a2b">   36</a></span><span class="preprocessor">#define HALL_I2C_SENSORS_PER_FIELD 2u</span><span class="preprocessor"></span></div>
-<div class="foldopen" id="foldopen00038" data-start="" data-end="">
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a03f03f77ad9c15de1fe49d03665a5c7c">   38</a></span><span class="preprocessor">#define HALL_I2C_UINT16_PER_SEGMENT                                                \</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="preprocessor">  (HALL_I2C_FIELDS_PER_SEGMENT * HALL_I2C_SENSORS_PER_FIELD)</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#ae13aec30f2dbcef32cd194241844864f">   27</a></span><span class="preprocessor">#define HALL_I2C_REG_POINTER_RAW 0x00u</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#ae9e095585f711b1d3a3adbf684a54462">   30</a></span><span class="preprocessor">#define HALL_I2C_REG_POINTER_PROTO_VER 0x01u</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a940e47a07cf20b5c47e5973914c32793">   31</a></span><span class="preprocessor">#define HALL_I2C_PROTOCOL_VERSION 1u</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#aebb15ef88fb8f35535fe5486c51103c0">   34</a></span><span class="preprocessor">#define HALL_I2C_FIELDS_PER_SEGMENT 16u</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a51d0b053b1593e7625b72ac9f51e8a2b">   37</a></span><span class="preprocessor">#define HALL_I2C_SENSORS_PER_FIELD 2u</span><span class="preprocessor"></span></div>
+<div class="foldopen" id="foldopen00039" data-start="" data-end="">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a03f03f77ad9c15de1fe49d03665a5c7c">   39</a></span><span class="preprocessor">#define HALL_I2C_UINT16_PER_SEGMENT                                                \</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">  (HALL_I2C_FIELDS_PER_SEGMENT * HALL_I2C_SENSORS_PER_FIELD)</span></div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor"></span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a8c545818e09cbb5d504cf48276abe049">   41</a></span><span class="preprocessor">#define HALL_I2C_PAYLOAD_BYTES (HALL_I2C_UINT16_PER_SEGMENT * sizeof(uint16_t))</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a65ecc18f5bc9bd64a1087788fcb31d85">   80</a></span><span class="keyword">static</span> <span class="keyword">inline</span> uint16_t <a class="code hl_function" href="hall__i2c__spec_8h.html#a65ecc18f5bc9bd64a1087788fcb31d85">hall_i2c_spec_read_le16</a>(<span class="keyword">const</span> uint8_t *p) {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>  <span class="keywordflow">return</span> (uint16_t)p[0] | ((uint16_t)p[1] &lt;&lt; 8);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a8c545818e09cbb5d504cf48276abe049">   42</a></span><span class="preprocessor">#define HALL_I2C_PAYLOAD_BYTES (HALL_I2C_UINT16_PER_SEGMENT * sizeof(uint16_t))</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="foldopen" id="foldopen00081" data-start="{" data-end="}">
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a65ecc18f5bc9bd64a1087788fcb31d85">   81</a></span><span class="keyword">static</span> <span class="keyword">inline</span> uint16_t <a class="code hl_function" href="hall__i2c__spec_8h.html#a65ecc18f5bc9bd64a1087788fcb31d85">hall_i2c_spec_read_le16</a>(<span class="keyword">const</span> uint8_t *p) {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="keywordflow">return</span> (uint16_t)p[0] | ((uint16_t)p[1] &lt;&lt; 8);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>}</div>
 </div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
-<div class="foldopen" id="foldopen00084" data-start="{" data-end="}">
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a2e0cdc2e147c38d88f1116de66e7afb6">   84</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="hall__i2c__spec_8h.html#a2e0cdc2e147c38d88f1116de66e7afb6">hall_i2c_spec_write_le16</a>(uint8_t *p, uint16_t v) {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  p[0] = (uint8_t)(v &amp; 0xFFu);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  p[1] = (uint8_t)((v &gt;&gt; 8) &amp; 0xFFu);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>}</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="hall__i2c__spec_8h.html#a2e0cdc2e147c38d88f1116de66e7afb6">   85</a></span><span class="keyword">static</span> <span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="hall__i2c__spec_8h.html#a2e0cdc2e147c38d88f1116de66e7afb6">hall_i2c_spec_write_le16</a>(uint8_t *p, uint16_t v) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  p[0] = (uint8_t)(v &amp; 0xFFu);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  p[1] = (uint8_t)((v &gt;&gt; 8) &amp; 0xFFu);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>}</div>
 </div>
-<div class="ttc" id="ahall__i2c__spec_8h_html_a2e0cdc2e147c38d88f1116de66e7afb6"><div class="ttname"><a href="hall__i2c__spec_8h.html#a2e0cdc2e147c38d88f1116de66e7afb6">hall_i2c_spec_write_le16</a></div><div class="ttdeci">static void hall_i2c_spec_write_le16(uint8_t *p, uint16_t v)</div><div class="ttdef"><b>Definition</b> <a href="#l00084">hall_i2c_spec.h:84</a></div></div>
-<div class="ttc" id="ahall__i2c__spec_8h_html_a65ecc18f5bc9bd64a1087788fcb31d85"><div class="ttname"><a href="hall__i2c__spec_8h.html#a65ecc18f5bc9bd64a1087788fcb31d85">hall_i2c_spec_read_le16</a></div><div class="ttdeci">static uint16_t hall_i2c_spec_read_le16(const uint8_t *p)</div><div class="ttdoc">=== Payload layout 0x00 (64 B) === Offset in bytes: field 0..15, sensor 0..1 off = field * 4 + sensor...</div><div class="ttdef"><b>Definition</b> <a href="#l00080">hall_i2c_spec.h:80</a></div></div>
+<div class="ttc" id="ahall__i2c__spec_8h_html_a2e0cdc2e147c38d88f1116de66e7afb6"><div class="ttname"><a href="hall__i2c__spec_8h.html#a2e0cdc2e147c38d88f1116de66e7afb6">hall_i2c_spec_write_le16</a></div><div class="ttdeci">static void hall_i2c_spec_write_le16(uint8_t *p, uint16_t v)</div><div class="ttdef"><b>Definition</b> <a href="#l00085">hall_i2c_spec.h:85</a></div></div>
+<div class="ttc" id="ahall__i2c__spec_8h_html_a65ecc18f5bc9bd64a1087788fcb31d85"><div class="ttname"><a href="hall__i2c__spec_8h.html#a65ecc18f5bc9bd64a1087788fcb31d85">hall_i2c_spec_read_le16</a></div><div class="ttdeci">static uint16_t hall_i2c_spec_read_le16(const uint8_t *p)</div><div class="ttdoc">=== Payload layout 0x00 (64 B) === Offset in bytes: field 0..15, sensor 0..1 off = field * 4 + sensor...</div><div class="ttdef"><b>Definition</b> <a href="#l00081">hall_i2c_spec.h:81</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
