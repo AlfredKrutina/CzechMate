@@ -936,7 +936,7 @@ void led_correct_sk6812(uint8_t r, uint8_t g, uint8_t b, uint8_t brightness,
 void led_set_ha_color(uint8_t r, uint8_t g, uint8_t b, uint8_t brightness) {
   /* A gesture animation (shutdown, sweep, wave) owns the squares until it
    * finishes. Applying the lamp here would wipe that picture. */
-  if (led_gesture_anim_busy()) {
+  if (led_gesture_anim_busy() || led_gesture_pair_active()) {
     ESP_LOGI(TAG, "HA color deferred, gesture animation owns the board");
     return;
   }
@@ -2288,7 +2288,9 @@ void led_task_start(void *pvParameters) {
     /* Game animations paint and refresh their own frames. Drawing the board
      * again here mixes the two pictures onto the strip. */
     static bool s_was_pair_active = false;
+    static bool s_was_hall_rest_active = false;
     bool pair_active = led_gesture_pair_active();
+    bool hall_rest_active = led_gesture_hall_rest_active();
     if (s_board_show == 0) {
       led_update_animation();
       led_update_endgame_wave();
@@ -2298,13 +2300,19 @@ void led_task_start(void *pvParameters) {
       }
       led_process_duration_expirations();
       led_gesture_anim_tick();
-    } else if (pair_active) {
+    } else if (pair_active || hall_rest_active) {
       led_gesture_anim_tick();
     }
-    if (s_was_pair_active && !led_gesture_pair_active() && s_board_show != 0) {
+    if (s_was_pair_active && !pair_active) {
+      led_board_restore_guide_yield();
+      led_required_step_guide_yield();
+    }
+    if ((s_was_pair_active && !pair_active && s_board_show != 0) ||
+        (s_was_hall_rest_active && !hall_rest_active && s_board_show != 0)) {
       led_force_immediate_update();
     }
-    s_was_pair_active = led_gesture_pair_active();
+    s_was_pair_active = pair_active;
+    s_was_hall_rest_active = hall_rest_active;
 
     led_process_button_blink_timers();
     if (s_forced_blackout) {
@@ -3800,6 +3808,9 @@ static void led_decode_output(uint32_t color, uint8_t *red, uint8_t *green,
   *blue = color & 0xFF;
   *white = (color >> 24) & 0xFF;
   unsigned scale = global_brightness;
+  if (scale < 25u && led_gesture_pair_active()) {
+    scale = 25u;
+  }
   if (power_guard_output_half()) {
     scale /= 2u;
   }
@@ -4269,7 +4280,8 @@ static void led_render_targets(void) {
   uint8_t i;
   if (s_picture_open || s_held_picture || s_board_show > 0 ||
       endgame_wave.active || s_forced_blackout || led_is_booting() ||
-      led_game_pixels_blocked()) {
+      led_game_pixels_blocked() || led_gesture_pair_active() ||
+      led_gesture_anim_busy()) {
     return;
   }
   if (!led_tgt_lock()) {

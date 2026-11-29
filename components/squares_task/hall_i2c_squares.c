@@ -21,6 +21,7 @@
 #include "esp_log.h"
 #include "esp_task_wdt.h"
 #include "led_board_restore_guide.h"
+#include "led_gesture_anim.h"
 #include "led_mapping.h"
 #include "led_task.h"
 #include "stm32_i2c_bl.h"
@@ -252,6 +253,7 @@ typedef struct {
     uint8_t ring_count;             /**< Raw pairs collected (0..5) for trimmed mean. */
     bool confirmed_empty;           /**< Midpoint captured while the square was empty. */
     bool provisional;               /**< Midpoint copied from other empty squares. */
+    bool nvs_loaded;                /**< Midpoint loaded from NVS, pending boot check. */
     bool ever_locked;               /**< Debounce has accepted one result since baseline. */
     bool occupied;                  /**< Latched by |dev| sum, before the type is named. */
     uint8_t vacant_scans;           /**< Consecutive scans under the off threshold while occupied. */
@@ -287,6 +289,13 @@ typedef struct {
 
 /** Per-square state — hysteresis and debounce are NOT global across the board. */
 static hall_poc_square_state_t s_poc_state[64];
+
+static portMUX_TYPE s_rest_mux = portMUX_INITIALIZER_UNLOCKED;
+static volatile bool s_rest_measure_req = false;
+static bool s_rest_measuring = false;
+static uint8_t s_rest_scans = 0;
+static uint32_t s_rest_sum[64][2];
+static uint8_t s_rest_cnt[64];
 
 /** @brief Hall poc reset lift track. */
 static void hall_poc_reset_lift_track(hall_poc_square_state_t *st) {
@@ -635,6 +644,8 @@ static void hall_baseline_apply(const hall_baseline_blob_t *blob) {
     hall_poc_square_state_t *st = &s_poc_state[sq];
     st->midpoint[0] = blob->mid0[sq];
     st->midpoint[1] = blob->mid1[sq];
+    st->ctx_valid = false;
+    st->nvs_loaded = true;
     st->initialized = true;
     st->confirmed_empty = true;
     st->provisional = false;
@@ -1107,8 +1118,9 @@ static uint8_t hall_poc_update_square(uint8_t sq, uint16_t r0, uint16_t r1) {
     hall_poc_square_state_t *st = &s_poc_state[sq];
     st->identity_settled = false;
 
-    /* Nucleo / no-real-data guard: a zero-filled payload is not a Hall sample. */
-    if (r0 == HALL_POC_NO_DATA_RAW && r1 == HALL_POC_NO_DATA_RAW) {
+    /* Nucleo / no-real-data / invalid-12bit guard: zero or > 4095 (e.g. 0xFFFF) is not a Hall sample. */
+    if ((r0 == HALL_POC_NO_DATA_RAW && r1 == HALL_POC_NO_DATA_RAW) ||
+        r0 > 4095u || r1 > 4095u) {
         st->current_piece = HALL_PIECE_TYPE_NONE;
         st->current_color = HALL_PIECE_COLOR_NONE;
         st->pending_piece = HALL_PIECE_TYPE_NONE;
@@ -1186,6 +1198,37 @@ static uint8_t hall_poc_update_square(uint8_t sq, uint16_t r0, uint16_t r1) {
     st->prev_dev1 = dev1;
 
     int32_t energy = dev0 * dev0 + dev1 * dev1;
+    if (st->nvs_loaded) {
+        if (st->ever_locked) {
+            st->nvs_loaded = false;
+        } else if (st->live_valid &&
+                   st->stable_scans >= HALL_POC_BOOT_CAL_SCANS &&
+                   s_logical_known && s_logical_empty[sq] != 0 &&
+                   hall_clean_neighborhood(sq, s_logical_empty)) {
+            if (energy >= HALL_REOCCUPY_ENERGY) {
+                hall_zero_begin(st, (int32_t)filt0, (int32_t)filt1);
+                st->occupied = false;
+                st->reported = false;
+                st->prev_occupied = false;
+                st->current_piece = HALL_PIECE_TYPE_NONE;
+                st->current_color = HALL_PIECE_COLOR_NONE;
+                st->pending_piece = HALL_PIECE_TYPE_NONE;
+                st->pending_color = HALL_PIECE_COLOR_NONE;
+                st->stable_ticks = 0;
+                st->peak_energy = 0;
+                st->settle_scans = 0;
+                st->prove_scans = 0;
+                st->nvs_loaded = false;
+                s_baseline_dirty = true;
+                s_baseline_need_soon = true;
+                ESP_LOGW(TAG,
+                         "sq %u NVS baseline stale (energy=%ld) on empty square — re-baselined to (%d,%d)",
+                         (unsigned)sq, (long)energy, filt0, filt1);
+                return 0;
+            }
+            st->nvs_loaded = false;
+        }
+    }
     st->live_energy = energy;
     st->live_dev0 = dev0;
     st->live_dev1 = dev1;
@@ -1656,6 +1699,7 @@ void hall_i2c_squares_prepare_scan(void) {
     s_hall_scan.seg_ok[seg] = 1;
   }
   s_hall_scan.valid = 1;
+  hall_baseline_flush();
 }
 
 bool hall_i2c_squares_segments_ok(void) {
@@ -1677,6 +1721,81 @@ void hall_i2c_squares_publish_scan(uint8_t squares_state[64]) {
   }
   s_hall_scan.valid = 0;
 
+  unsigned seg_max = hall_cfg_segment_count();
+  bool start_rest = false;
+  bool measuring = false;
+  taskENTER_CRITICAL(&s_rest_mux);
+  if (s_rest_measure_req) {
+    s_rest_measure_req = false;
+    s_rest_measuring = true;
+    start_rest = true;
+  }
+  measuring = s_rest_measuring;
+  taskEXIT_CRITICAL(&s_rest_mux);
+  if (start_rest) {
+    s_rest_scans = 0;
+    memset(s_rest_sum, 0, sizeof(s_rest_sum));
+    memset(s_rest_cnt, 0, sizeof(s_rest_cnt));
+    ESP_LOGI(TAG, "Hall rest measure started (%d scans)",
+             HALL_POC_BOOT_CAL_SCANS);
+  }
+  if (measuring) {
+    for (unsigned seg = 0; seg < seg_max; seg++) {
+      if (!s_hall_scan.seg_ok[seg]) {
+        continue;
+      }
+      const uint8_t *buf = s_hall_scan.payload[seg];
+      for (unsigned field = 0; field < HALL_I2C_FIELDS_PER_SEGMENT; field++) {
+        unsigned off = field * sizeof(uint16_t) * HALL_I2C_SENSORS_PER_FIELD;
+        uint16_t r0 = hall_i2c_spec_read_le16(&buf[off]);
+        uint16_t r1 = hall_i2c_spec_read_le16(&buf[off + sizeof(uint16_t)]);
+        uint8_t sq = hall_map_segment_field_to_square(seg, field);
+        if (sq >= 64u) {
+          continue;
+        }
+        if (r0 == HALL_POC_NO_DATA_RAW && r1 == HALL_POC_NO_DATA_RAW) {
+          continue;
+        }
+        s_rest_sum[sq][0] += r0;
+        s_rest_sum[sq][1] += r1;
+        s_rest_cnt[sq]++;
+      }
+    }
+    memset(squares_state, 0, 64);
+    s_rest_scans++;
+    if (s_rest_scans < HALL_POC_BOOT_CAL_SCANS) {
+      return;
+    }
+    taskENTER_CRITICAL(&s_rest_mux);
+    s_rest_measuring = false;
+    taskEXIT_CRITICAL(&s_rest_mux);
+    int measured_n = 0;
+    for (uint8_t sq = 0; sq < 64u; sq++) {
+      if (s_rest_cnt[sq] == 0) {
+        continue;
+      }
+      int32_t m0 = (int32_t)(s_rest_sum[sq][0] / s_rest_cnt[sq]);
+      int32_t m1 = (int32_t)(s_rest_sum[sq][1] / s_rest_cnt[sq]);
+      hall_poc_square_state_t *st = &s_poc_state[sq];
+      memset(st, 0, sizeof(*st));
+      st->midpoint[0] = m0;
+      st->midpoint[1] = m1;
+      st->initialized = true;
+      st->confirmed_empty = true;
+      st->provisional = false;
+      st->ctx_ref[0] = m0;
+      st->ctx_ref[1] = m1;
+      st->ctx_valid = true;
+      measured_n++;
+    }
+    s_baseline_dirty = true;
+    s_baseline_need_soon = true;
+    s_baseline_saved_ms = 0;
+    ESP_LOGI(TAG, "Hall rest measure complete — %d/64 squares zeroed (save queued)",
+             measured_n);
+    return;
+  }
+
   static uint32_t s_scan;
   s_scan++;
 #if CONFIG_CHESS_HALL_LOG_INTERVAL_SCANS > 0
@@ -1685,7 +1804,6 @@ void hall_i2c_squares_publish_scan(uint8_t squares_state[64]) {
   bool do_log = false;
 #endif
 
-  unsigned seg_max = hall_cfg_segment_count();
   for (unsigned seg = seg_max; seg < 4u; seg++) {
     for (unsigned field = 0; field < HALL_I2C_FIELDS_PER_SEGMENT; field++) {
       uint8_t sq = hall_map_segment_field_to_square(seg, field);
@@ -1698,6 +1816,14 @@ void hall_i2c_squares_publish_scan(uint8_t squares_state[64]) {
 
   for (unsigned seg = 0; seg < seg_max; seg++) {
     if (!s_hall_scan.seg_ok[seg]) {
+      if (s_seg_backoff[seg] > 0) {
+        for (unsigned field = 0; field < HALL_I2C_FIELDS_PER_SEGMENT; field++) {
+          uint8_t sq = hall_map_segment_field_to_square(seg, field);
+          if (sq < 64u && !s_poc_state[sq].initialized) {
+            squares_state[sq] = 0;
+          }
+        }
+      }
       continue;
     }
     uint8_t addr = segment_addr(seg);
@@ -1727,7 +1853,6 @@ void hall_i2c_squares_publish_scan(uint8_t squares_state[64]) {
                hall_i2c_squares_piece_color_name(s_poc_state[sq0].current_color));
     }
   }
-  hall_baseline_flush();
   hall_mag_light_locked();
 }
 
@@ -1829,10 +1954,6 @@ static void hall_dbg_log_settled(unsigned seg, unsigned field, uint8_t row,
            hall_i2c_squares_piece_type_name(piece), d0 + d1, (long)energy);
 }
 
-void hall_i2c_squares_request_rest_measure(void) {
-  s_dbg_rest_request = true;
-}
-
 /** @brief Hall dbg rest save. */
 static void hall_dbg_rest_save(void) {
   nvs_handle_t handle;
@@ -1855,8 +1976,14 @@ void hall_i2c_squares_debug_light_pieces(void) {
   squares_scanning_enabled = false;
   led_board_restore_guide_clear();
 
+  bool dbg_rest_req = false;
+  taskENTER_CRITICAL(&s_rest_mux);
   if (s_dbg_rest_request) {
     s_dbg_rest_request = false;
+    dbg_rest_req = true;
+  }
+  taskEXIT_CRITICAL(&s_rest_mux);
+  if (dbg_rest_req) {
     s_dbg_rest_n = 0;
     memset(s_dbg_sum, 0, sizeof(s_dbg_sum));
   }
@@ -2001,8 +2128,37 @@ void hall_i2c_squares_debug_light_pieces(void) {
 }
 #else
 void hall_i2c_squares_debug_light_pieces(void) {}
-void hall_i2c_squares_request_rest_measure(void) {}
 #endif
+
+void hall_i2c_squares_request_rest_measure(void) {
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+  bool started = false;
+  taskENTER_CRITICAL(&s_rest_mux);
+  if (!s_rest_measuring && !s_rest_measure_req) {
+#if HALL_DEBUG_LIGHT_WHERE_PIECE
+    s_dbg_rest_request = true;
+#endif
+    s_rest_measure_req = true;
+    started = true;
+  }
+  taskEXIT_CRITICAL(&s_rest_mux);
+  if (started && !led_is_booting()) {
+    (void)led_gesture_start_hall_rest();
+  }
+#endif
+}
+
+bool hall_i2c_squares_rest_measure_active(void) {
+#if CONFIG_CHESS_MATRIX_INPUT_I2C_HALL
+  bool active;
+  taskENTER_CRITICAL(&s_rest_mux);
+  active = s_rest_measure_req || s_rest_measuring;
+  taskEXIT_CRITICAL(&s_rest_mux);
+  return active;
+#else
+  return false;
+#endif
+}
 
 void hall_i2c_squares_corner_probe(void) {
   if (!s_i2c_ready) {

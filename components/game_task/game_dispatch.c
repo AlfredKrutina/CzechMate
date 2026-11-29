@@ -18,6 +18,7 @@
 #include "freertos_chess.h"
 #include "game_led_direct.h"
 #include "game_hall_position.h"
+#include "led_gesture_anim.h"
 
 #include "../button_task/include/button_task.h"
 #include "../button_task/include/button_gesture.h"
@@ -234,6 +235,9 @@ void game_process_commands(void) {
       switch (cmd.kind) {
       case GCMD_NEW_GAME:
         ESP_LOGI(TAG, "Processing NEW GAME");
+        if (led_gesture_snake_active()) {
+          led_gesture_snake_cancel();
+        }
         game_hall_clear_deferred_ai();
         accept_control_over_error_lock();
         game_prepare_app_new_game_time(cmd.from_app != 0,

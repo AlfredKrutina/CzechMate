@@ -149,7 +149,9 @@ void led_board_restore_guide_apply(const led_restore_guide_plan_t *plan) {
     led_board_restore_guide_clear();
     return;
   }
-  bool overlay_blocks = led_gesture_anim_busy() || led_lamp_board_held();
+  bool overlay_blocks =
+      led_gesture_anim_busy() || led_gesture_pair_active() ||
+      led_lamp_board_held();
   if (!overlay_blocks && s_plan.active && s_plan.mark_count == plan->mark_count &&
       memcmp(s_plan.marks, plan->marks,
              (size_t)plan->mark_count * sizeof(plan->marks[0])) == 0 &&
@@ -217,7 +219,8 @@ void led_board_restore_guide_cancel(void) {
 }
 
 void led_board_restore_guide_tick(void) {
-  if (led_gesture_anim_busy() || led_lamp_board_held()) {
+  if (led_gesture_anim_busy() || led_gesture_pair_active() ||
+      led_lamp_board_held()) {
     return;
   }
   if (!s_need_push || !s_plan.active || led_target_is_open()) {

@@ -666,6 +666,82 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     await _pollOnce(base, force: true);
   }
 
+  bool get _isBleCommandActive =>
+      _orch.phase == TransportPlane.bleRealtime ||
+      (state.transport == BoardTransport.ble && state.bleGattConnected);
+
+  bool _hasFreshSnapshotSince(int? priorStateVersion) {
+    final snap = state.snapshot;
+    if (snap == null) return false;
+    if (priorStateVersion == null) return true;
+    final current = snap.stateVersion;
+    return current != null && current != priorStateVersion;
+  }
+
+  Future<void> _waitForBleSnapshotUpdate({
+    int? priorStateVersion,
+    Duration timeout = const Duration(milliseconds: 1800),
+  }) async {
+    if (!mounted) return;
+    if (_hasFreshSnapshotSince(priorStateVersion)) return;
+
+    final completer = Completer<void>();
+    void Function()? removeListener;
+    Timer? timeoutTimer;
+    Timer? fallbackReadTimer;
+
+    void finish() {
+      if (completer.isCompleted) return;
+      timeoutTimer?.cancel();
+      fallbackReadTimer?.cancel();
+      final unsub = removeListener;
+      removeListener = null;
+      if (unsub != null) {
+        scheduleMicrotask(unsub);
+      }
+      completer.complete();
+    }
+
+    removeListener = addListener((_) {
+      if (!mounted || _hasFreshSnapshotSince(priorStateVersion)) {
+        finish();
+      }
+    }, fireImmediately: false);
+
+    if (!mounted || _hasFreshSnapshotSince(priorStateVersion)) {
+      finish();
+      return;
+    }
+
+    timeoutTimer = Timer(timeout, finish);
+
+    if (defaultTargetPlatform != TargetPlatform.iOS &&
+        state.bleGattConnected) {
+      fallbackReadTimer = Timer(const Duration(milliseconds: 450), () async {
+        if (!mounted || completer.isCompleted) return;
+        try {
+          final snap = await _ble.readSnapshot();
+          if (!mounted || completer.isCompleted) return;
+          _applySnapshot(snap, '', lane: SnapshotLane.ble, force: true);
+        } catch (_) {
+          // Notification or timeout will complete the wait.
+        }
+      });
+    }
+
+    await completer.future;
+  }
+
+  @visibleForTesting
+  Future<void> waitForBleSnapshotUpdateForTest({
+    int? priorStateVersion,
+    Duration timeout = const Duration(milliseconds: 1800),
+  }) =>
+      _waitForBleSnapshotUpdate(
+        priorStateVersion: priorStateVersion,
+        timeout: timeout,
+      );
+
   void _scheduleWsDown(String reason) {
     unawaited(_handleWsDown(reason));
   }
@@ -1381,6 +1457,39 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     }
   }
 
+  Future<bool> _waitForBlePairingOrSmp({
+    required bool Function() hasTokenArrived,
+    required bool Function() isConnected,
+    Duration maxWait = const Duration(milliseconds: 4500),
+    Duration smpFallbackWait = const Duration(milliseconds: 4200),
+    Duration step = const Duration(milliseconds: 150),
+  }) async {
+    var elapsed = Duration.zero;
+    while (mounted && isConnected() && elapsed < maxWait) {
+      if (hasTokenArrived()) return true;
+      if (elapsed >= smpFallbackWait) return true;
+      await Future<void>.delayed(step);
+      elapsed += step;
+    }
+    return mounted && isConnected();
+  }
+
+  @visibleForTesting
+  Future<bool> waitForBlePairingOrSmpForTest({
+    required bool Function() hasTokenArrived,
+    required bool Function() isConnected,
+    Duration maxWait = const Duration(milliseconds: 4500),
+    Duration smpFallbackWait = const Duration(milliseconds: 4200),
+    Duration step = const Duration(milliseconds: 150),
+  }) =>
+      _waitForBlePairingOrSmp(
+        hasTokenArrived: hasTokenArrived,
+        isConnected: isConnected,
+        maxWait: maxWait,
+        smpFallbackWait: smpFallbackWait,
+        step: step,
+      );
+
   Future<void> _connectBleBody(BluetoothDevice device,
       {String? label,
       bool preserveGameOnFailure = false,
@@ -1408,6 +1517,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       wifiChannelActive: false,
       clearError: true,
     );
+    var pairTokenArrived = false;
     try {
       await _ble.connect(
         device,
@@ -1440,6 +1550,7 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
         onNetworkNotify: (raw) => unawaited(_onBleNetworkPayload(raw)),
         requestPairToken: requestPairToken,
         onCommandToken: (token) {
+          pairTokenArrived = true;
           connDebugLog('pairing token saved', 'next to ${device.remoteId.str}');
           unawaited(_prefs.setBoardCommandToken(token));
         },
@@ -1448,37 +1559,103 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
       await _prefs.setLastBleDisplayName(label ?? device.platformName);
       await _prefs.setUseMockBoard(false);
       await _prefs.setLastBoardLinkKind('bluetooth');
+      if (requestPairToken && !pairTokenArrived && _ble.isConnected) {
+        connDebugLog(
+          'pairing',
+          'waiting for deferred SMP / pairing token before session_claim',
+        );
+        await _waitForBlePairingOrSmp(
+          hasTokenArrived: () => pairTokenArrived,
+          isConnected: () => _ble.isConnected,
+        );
+        if (!_ble.isConnected) {
+          throw const BleLinkException(BleLinkFailure.disconnected);
+        }
+      }
+      var claimed = false;
       try {
         await _claimWriteSession('ble');
+        claimed = true;
         _lastBleLivenessOkAt = DateTime.now();
         _orch.transition(TransportPlane.bleRealtime, reason: 'session_claim ble');
         state = state.copyWith(busy: false, bleGattConnected: true);
       } catch (e) {
         connDebugLog('session_claim', 'ble failed: $e');
-        _clearStaleTokenIfRejected(e);
-        if (_isPairingOrTokenRejection(e) ||
-            defaultTargetPlatform == TargetPlatform.iOS) {
-          rethrow;
+        final pairingOrAuth = _isPairingOrTokenRejection(e) ||
+            (e is BleLinkException && e.kind == BleLinkFailure.pairingRequired);
+        if ((requestPairToken || pairingOrAuth) && _ble.isConnected) {
+          connDebugLog(
+            'session_claim',
+            'waiting for deferred SMP / pairing token to retry session_claim',
+          );
+          final canRetry = await _waitForBlePairingOrSmp(
+            hasTokenArrived: () => pairTokenArrived,
+            isConnected: () => _ble.isConnected,
+          );
+          if (canRetry && _ble.isConnected) {
+            try {
+              await _claimWriteSession('ble');
+              claimed = true;
+              _lastBleLivenessOkAt = DateTime.now();
+              _orch.transition(
+                TransportPlane.bleRealtime,
+                reason: 'session_claim ble after pairing wait',
+              );
+              state = state.copyWith(busy: false, bleGattConnected: true);
+            } catch (retryErr) {
+              connDebugLog('session_claim', 'ble retry failed: $retryErr');
+              _clearStaleTokenIfRejected(retryErr);
+              rethrow;
+            }
+          }
         }
-        try {
-          final snap = await _ble.readSnapshot();
-          _lastBleLivenessOkAt = DateTime.now();
-          _orch.transition(
-            TransportPlane.bleRealtime,
-            reason: 'gatt read verified after claim error',
-          );
-          _applySnapshot(snap, '', lane: SnapshotLane.ble, force: true);
-          state = state.copyWith(
-            busy: false,
-            bleGattConnected: true,
-            lastError: e,
-          );
-        } catch (_) {
-          rethrow;
+        if (!claimed) {
+          _clearStaleTokenIfRejected(e);
+          if (_isPairingOrTokenRejection(e) ||
+              defaultTargetPlatform == TargetPlatform.iOS) {
+            rethrow;
+          }
+          try {
+            final snap = await _ble.readSnapshot();
+            _lastBleLivenessOkAt = DateTime.now();
+            _orch.transition(
+              TransportPlane.bleRealtime,
+              reason: 'gatt read verified after claim error',
+            );
+            _applySnapshot(snap, '', lane: SnapshotLane.ble, force: true);
+            state = state.copyWith(
+              busy: false,
+              bleGattConnected: true,
+              lastError: e,
+            );
+          } catch (_) {
+            rethrow;
+          }
         }
       }
       _startBleWatchdog();
       _orch.stopBackgroundReconnect();
+      if (state.snapshot == null && _ble.isConnected) {
+        connDebugLog(
+          'BoardSession.connectBle',
+          'snapshot missing after claim → requesting snapshot_now',
+        );
+        try {
+          await _ble.requestSnapshotNow();
+          var waited = Duration.zero;
+          const maxWait = Duration(milliseconds: 2500);
+          const step = Duration(milliseconds: 100);
+          while (mounted &&
+              _ble.isConnected &&
+              state.snapshot == null &&
+              waited < maxWait) {
+            await Future<void>.delayed(step);
+            waited += step;
+          }
+        } catch (e) {
+          connDebugLog('snapshot_now after connect', '$e');
+        }
+      }
       connDebugLog(
         'BoardSession.connectBle OK',
         'GATT attached → sync network metadata',
@@ -2036,8 +2213,14 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     }
     final port = await _awaitCommandPort();
     if (port == null) return;
+    final priorStateVersion = state.snapshot?.stateVersion;
+    final waitBle = _isBleCommandActive;
     await port.postNewGame(fen: fen);
-    await _refreshAfterWifiCommand();
+    if (waitBle) {
+      await _waitForBleSnapshotUpdate(priorStateVersion: priorStateVersion);
+    } else {
+      await _refreshAfterWifiCommand();
+    }
   }
 
   /// Stage a puzzle on the board. Does not start a blind `new_game`.
@@ -2622,13 +2805,19 @@ class BoardSessionNotifier extends StateNotifier<BoardSessionState> {
     if (port == null) {
       throw StateError(_strings.errNoActiveSession);
     }
+    final priorStateVersion = state.snapshot?.stateVersion;
+    final waitBle = _isBleCommandActive;
     await port.postTimerConfig(
       type: type,
       customMinutes: customMinutes,
       customIncrement: customIncrement,
     );
     await port.postNewGame();
-    await _refreshAfterWifiCommand();
+    if (waitBle) {
+      await _waitForBleSnapshotUpdate(priorStateVersion: priorStateVersion);
+    } else {
+      await _refreshAfterWifiCommand();
+    }
   }
 
   Future<void> _mockResetGame(TimerConfigPart cfg) async {

@@ -23,7 +23,8 @@ typedef enum {
   LED_GESTURE_SNAKE_CANCELLED,
   LED_GESTURE_SHUTDOWN_DONE,
   LED_GESTURE_SHUTDOWN_CANCELLED,
-  LED_GESTURE_PULSE_DONE
+  LED_GESTURE_PULSE_DONE,
+  LED_GESTURE_HALL_REST_DONE
 } led_gesture_result_t;
 
 /**
@@ -104,6 +105,18 @@ void led_gesture_stop_pair_pulse(bool success);
  * @brief True while pairing pulse or pairing outro is active.
  */
 bool led_gesture_pair_active(void);
+
+/**
+ * @brief Radial cyan-to-emerald calibration ripple for empty-board Hall reset.
+ * @return true if the animation started. false if another gesture is running.
+ */
+bool led_gesture_start_hall_rest(void);
+
+/** @brief True while the Hall rest calibration ripple is active. */
+bool led_gesture_hall_rest_active(void);
+
+/** @brief Cancel an active snake sweep animation immediately so LED guidance can run. */
+void led_gesture_snake_cancel(void);
 
 /**
  * @brief Button went up.

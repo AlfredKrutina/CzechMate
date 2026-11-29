@@ -317,8 +317,8 @@ static uint32_t s_off_cover;
 static ha_mode_t s_pending_mode;
 static bool s_pending_lamp_off;
 
-/* One-shot handoff: sweep cycle ended, game start waits 2 s on the game task. */
-#define NEW_GAME_DWELL_US (2000LL * 1000LL)
+/* One-shot handoff: sweep cycle ended, game start waits 600 ms on the game task. */
+#define NEW_GAME_DWELL_US (600LL * 1000LL)
 static esp_timer_handle_t s_dwell_timer;
 static volatile uint32_t s_dwell_seq;
 static volatile uint32_t s_dwell_expect;
@@ -865,6 +865,7 @@ static void handle_result(led_gesture_result_t result) {
     ESP_LOGI(TAG, "[STAGING] power off cancelled");
     break;
   case LED_GESTURE_PULSE_DONE:
+  case LED_GESTURE_HALL_REST_DONE:
   case LED_GESTURE_RESULT_NONE:
   default:
     break;

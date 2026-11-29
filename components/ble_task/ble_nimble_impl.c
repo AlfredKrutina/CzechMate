@@ -533,6 +533,11 @@ static int czechmate_gatt_access(uint16_t conn_handle, uint16_t attr_handle,
       if (!web_server_ble_dispatch_custom_ack_was_sent()) {
         ble_task_notify_command_result(derr, s_ble_cmd_copy);
       }
+      if (derr == ESP_OK && s_snap_notify_enabled &&
+          strstr(s_ble_cmd_copy, "\"session_claim\"") != NULL) {
+        web_server_note_full_snapshot_needed();
+        czechmate_on_game_state_changed();
+      }
       if (derr == ESP_OK || derr == ESP_ERR_NOT_SUPPORTED) {
         ESP_LOGD(TAG,
                  "[STAGING] CMD dispatch %s (%u B) — ATT write response OK",

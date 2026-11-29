@@ -104,6 +104,7 @@ int crc32Le(List<int> data) {
 /// BLE snapshot notify + chunk adding (`appendChunk` in Swift).
 class BleCzechmateClient {
   BluetoothDevice? _device;
+  bool get isConnected => _device?.isConnected ?? false;
   BluetoothCharacteristic? _snapChar;
   BluetoothCharacteristic? _cmdChar;
   BluetoothCharacteristic? _ackChar;
@@ -124,6 +125,7 @@ class BleCzechmateClient {
   void Function(List<int> raw)? _onNetworkNotify;
   void Function(String token)? _onCommandToken;
   bool _requestPairToken = false;
+  bool _receivedTokenThisSession = false;
 
   /// Set after [prepareEncryptedBleLink] sees an encrypted link. Cleared on disconnect.
   bool _secureLinkReady = false;
@@ -187,6 +189,7 @@ class BleCzechmateClient {
     _onNetworkNotify = null;
     _onCommandToken = null;
     _requestPairToken = false;
+    _receivedTokenThisSession = false;
     _secureLinkReady = false;
     _assembler.reset();
     _queueDepth = 0;
@@ -556,6 +559,7 @@ class BleCzechmateClient {
       _ackSub = ackChar.onValueReceived.listen((raw) {
         final token = commandTokenFromAck(raw);
         if (token != null) {
+          _receivedTokenThisSession = true;
           connDebugLog('pairing token', 'cmd_ack paired');
           _onCommandToken?.call(token);
           return;
@@ -708,6 +712,13 @@ class BleCzechmateClient {
 
   Future<void> _pokePairToken() async {
     await Future<void>.delayed(const Duration(seconds: 4));
+    if (_receivedTokenThisSession || !isConnected) {
+      connDebugLog(
+        'pairing',
+        'skipping pair_token (tokenAlreadyReceived=$_receivedTokenThisSession connected=$isConnected)',
+      );
+      return;
+    }
     try {
       await _writeCmd(const {'cmd': 'pair_token'}, waitForAck: false);
       connDebugLog('pairing', 'requested pair_token');
@@ -796,6 +807,11 @@ class BleCzechmateClient {
       'epoch': epoch,
       'transport': transport,
     });
+  }
+
+  /// Requests an immediate snapshot push over BLE GATT notify (`snapshot_now`).
+  Future<void> requestSnapshotNow() {
+    return _writeCmd(const {'cmd': 'snapshot_now'}, waitForAck: false);
   }
 
   /// One ATT PDU. A Prepare Write on iOS is reported as apple-code 8

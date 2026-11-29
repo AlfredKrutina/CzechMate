@@ -52,7 +52,9 @@ void led_required_step_guide_apply(const led_required_step_plan_t *plan) {
     led_required_step_guide_clear();
     return;
   }
-  bool overlay_blocks = led_gesture_anim_busy() || led_lamp_board_held();
+  bool overlay_blocks =
+      led_gesture_anim_busy() || led_gesture_pair_active() ||
+      led_lamp_board_held();
   if (!overlay_blocks && s_plan.active && s_plan.count == plan->count &&
       s_plan.fade_ms == plan->fade_ms &&
       memcmp(s_plan.px, plan->px,
@@ -102,7 +104,8 @@ void led_required_step_guide_sync_mirror(void) {
 }
 
 void led_required_step_guide_tick(void) {
-  if (led_gesture_anim_busy() || led_lamp_board_held()) {
+  if (led_gesture_anim_busy() || led_gesture_pair_active() ||
+      led_lamp_board_held()) {
     return;
   }
   if (!game_event_required_step_mirror_active()) {

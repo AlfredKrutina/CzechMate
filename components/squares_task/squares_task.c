@@ -299,6 +299,9 @@ static bool squares_sensors_accept_events(void) {
   if (simulation_mode) {
     return true;
   }
+  if (hall_i2c_squares_rest_measure_active()) {
+    return false;
+  }
   if (hall_i2c_squares_readings_usable()) {
     s_hall_was_usable = true;
   }

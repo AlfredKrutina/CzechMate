@@ -41,7 +41,8 @@ typedef enum {
   PH_SNAKE_FWD,
   PH_SNAKE_REV,
   PH_SHUTDOWN,
-  PH_PULSE
+  PH_PULSE,
+  PH_HALL_REST
 } phase_t;
 
 static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED;
@@ -728,6 +729,118 @@ bool led_gesture_snake_active(void) {
   return s_phase == PH_SNAKE_FWD || s_phase == PH_SNAKE_REV;
 }
 
+bool led_gesture_hall_rest_active(void) {
+  bool active;
+  taskENTER_CRITICAL(&s_mux);
+  active = (s_phase == PH_HALL_REST);
+  taskEXIT_CRITICAL(&s_mux);
+  return active;
+}
+
+void led_gesture_snake_cancel(void) {
+  taskENTER_CRITICAL(&s_mux);
+  if (s_phase == PH_SNAKE_FWD || s_phase == PH_SNAKE_REV) {
+    s_phase = PH_IDLE;
+    s_have_old = false;
+    s_release = false;
+    s_result = LED_GESTURE_SNAKE_CANCELLED;
+  }
+  taskEXIT_CRITICAL(&s_mux);
+}
+
+#define HALL_REST_CYAN 0x00D4FFu
+#define HALL_REST_MINT 0x007A5Cu
+#define HALL_REST_EMERALD 0x18FF78u
+#define HALL_REST_RIPPLE_END 16u
+#define HALL_REST_PEAK_END 22u
+#define HALL_REST_DONE_STEP 32u
+
+static int dist2_center_half(uint8_t row, uint8_t col) {
+  int dx = (int)col * 2 - 7;
+  int dy = (int)row * 2 - 7;
+  return dx * dx + dy * dy;
+}
+
+static void tick_hall_rest(void) {
+  if (!s_have_old) {
+    capture_board();
+  }
+  if (s_step >= HALL_REST_DONE_STEP) {
+    restore_board();
+    if (!s_pair_hold && !s_pair_outro) {
+      s_have_old = false;
+    }
+    post_result(LED_GESTURE_HALL_REST_DONE);
+    return;
+  }
+
+  if (s_step < HALL_REST_RIPPLE_END) {
+    int outer = ((int)s_step * 12) / (int)HALL_REST_RIPPLE_END + 2;
+    int inner = outer - 4;
+    int outer2 = outer * outer;
+    int inner2 = (inner > 0) ? (inner * inner) : 0;
+    for (uint8_t row = 0; row < 8; row++) {
+      for (uint8_t col = 0; col < 8; col++) {
+        uint8_t sq = sq_of(row, col);
+        int d2 = dist2_center_half(row, col);
+        uint32_t color;
+        if (d2 >= outer2) {
+          color = s_old[sq];
+        } else if (d2 > inner2) {
+          int span = outer2 - inner2;
+          int t = (span > 0) ? ((outer2 - d2) * 255) / span : 255;
+          if (t < 0) {
+            t = 0;
+          } else if (t > 255) {
+            t = 255;
+          }
+          color = lerp_rgb(s_old[sq], HALL_REST_CYAN, smoothstep_u8((uint8_t)t));
+        } else {
+          int t = (inner2 > 0) ? ((inner2 - d2) * 255) / inner2 : 255;
+          if (t < 0) {
+            t = 0;
+          } else if (t > 255) {
+            t = 255;
+          }
+          color = lerp_rgb(HALL_REST_CYAN, HALL_REST_MINT,
+                           smoothstep_u8((uint8_t)t));
+        }
+        paint_square(row, col, color);
+      }
+    }
+  } else if (s_step < HALL_REST_PEAK_END) {
+    uint8_t t = (uint8_t)(((uint32_t)(s_step - HALL_REST_RIPPLE_END) * 255u) /
+                          (HALL_REST_PEAK_END - HALL_REST_RIPPLE_END));
+    uint8_t e = smoothstep_u8(t);
+    for (uint8_t row = 0; row < 8; row++) {
+      for (uint8_t col = 0; col < 8; col++) {
+        int d2 = dist2_center_half(row, col);
+        int inner_end = 10;
+        int inner2 = inner_end * inner_end;
+        int tb = (d2 < inner2) ? ((inner2 - d2) * 255) / inner2 : 0;
+        uint32_t base = lerp_rgb(HALL_REST_CYAN, HALL_REST_MINT,
+                                 smoothstep_u8((uint8_t)tb));
+        paint_square(row, col, lerp_rgb(base, HALL_REST_EMERALD, e));
+      }
+    }
+  } else {
+    uint8_t t = (uint8_t)(((uint32_t)(s_step - HALL_REST_PEAK_END) * 255u) /
+                          (HALL_REST_DONE_STEP - HALL_REST_PEAK_END));
+    uint8_t e = smoothstep_u8(t);
+    for (uint8_t row = 0; row < 8; row++) {
+      for (uint8_t col = 0; col < 8; col++) {
+        uint8_t sq = sq_of(row, col);
+        paint_square(row, col, lerp_rgb(HALL_REST_EMERALD, s_old[sq], e));
+      }
+    }
+  }
+
+  uint32_t add = frame_steps(&s_wave_acc);
+  uint32_t next = (uint32_t)s_step + add;
+  s_step = (next > HALL_REST_DONE_STEP) ? (uint8_t)HALL_REST_DONE_STEP
+                                        : (uint8_t)next;
+}
+
 static bool s_hold_lit;
 
 /** @brief Hold step. */
@@ -911,6 +1024,9 @@ void led_gesture_anim_tick(void) {
   case PH_SHUTDOWN:
     tick_shutdown();
     break;
+  case PH_HALL_REST:
+    tick_hall_rest();
+    break;
   case PH_PULSE:
   case PH_IDLE:
   default:
@@ -996,6 +1112,16 @@ bool led_gesture_start_snake(void) {
 
 bool led_gesture_start_shutdown(void) {
   return begin_phase(PH_SHUTDOWN, true);
+}
+
+bool led_gesture_start_hall_rest(void) {
+  taskENTER_CRITICAL(&s_mux);
+  bool pair_busy = s_pair_hold || s_pair_outro;
+  taskEXIT_CRITICAL(&s_mux);
+  if (pair_busy) {
+    return false;
+  }
+  return begin_phase(PH_HALL_REST, false);
 }
 
 bool led_gesture_start_pair_pulse(void) {

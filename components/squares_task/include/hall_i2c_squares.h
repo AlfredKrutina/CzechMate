@@ -107,6 +107,9 @@ void hall_i2c_squares_debug_light_pieces(void);
 
 void hall_i2c_squares_request_rest_measure(void);
 
+/** @brief True while an explicit empty-board rest measurement is queued or running. */
+bool hall_i2c_squares_rest_measure_active(void);
+
 /* Piece classification. Kept separate from engine piece_t; game_task
  * maps and compares. Bands are the measured stacks in hall_i2c_squares.c. */
 
