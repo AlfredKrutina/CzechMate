@@ -15,7 +15,7 @@ class BoardHomeWidgetSync {
   BoardHomeWidgetSync();
 
   /// iOS App Group id. Must match the Runner and widget-extension entitlements.
-  static const appGroupId = 'group.com.example.flutterCzechmate.widget';
+  static const appGroupId = 'group.cz.alfredkrutina.czechmate.widget';
 
   static const _androidProvider =
       'com.example.flutter_czechmate.ChessBoardHomeWidgetProvider';

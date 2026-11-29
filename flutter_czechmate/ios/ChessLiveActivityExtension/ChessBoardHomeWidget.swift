@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import WidgetKit
 
-private let kWidgetAppGroup = "group.com.example.flutterCzechmate.widget"
+private let kWidgetAppGroup = "group.cz.alfredkrutina.czechmate.widget"
 
 private func czFmtMs(_ ms: Int) -> String {
   let s = max(0, ms / 1000)
